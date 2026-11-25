@@ -76,6 +76,8 @@ class Pipeline:
     def _error(self, record, exc):
         record.update(status="error", claims=[], citations=[], answer=MESSAGES["error"],
                       error={"type": type(exc).__name__, "message": str(exc)})
+        if isinstance(exc, LLMError):
+            record["error"].update(code=exc.code, retryable=exc.retryable)
 
     def _save(self, record):
         safe = redact(record)
@@ -109,7 +111,8 @@ class Pipeline:
                 self._set_insufficient_evidence(record)
                 return record
             data = self._call(record, "generate", generate.SYSTEM,
-                              generate.payload_for(question, request["versions"], evidence), generate.SCHEMA)
+                              generate.payload_for(question, request["versions"], evidence),
+                              generate.schema_for(evidence, request["versions"]))
             draft = generate.validate_draft(data, evidence, request["versions"])
             record["draft_claims"] = copy.deepcopy(draft["claims"])
             if draft["status"] == "answer":
@@ -122,24 +125,47 @@ class Pipeline:
             record["latency_ms"] = (time.perf_counter() - started) * 1000
         return record
 
-    def verify_b(self, b_record):
+    def verify_b(self, b_record, previous_c=None):
         """No new retrieval or generation here. B is never mutated."""
         if b_record.get("mode") != "B" or b_record.get("config_version") != digest(self.config):
             raise DataError("C phải nhận kết quả B cùng cấu hình")
+        if previous_c is not None:
+            if (b_record["status"] != "answer" or previous_c.get("mode") != "C"
+                    or previous_c.get("status") != "error" or not (previous_c.get("error") or {}).get("retryable")
+                    or previous_c.get("paired_b_run_id") != b_record["run_id"]
+                    or previous_c.get("config_version") != b_record["config_version"]
+                    or previous_c.get("draft_claims") != b_record["draft_claims"]
+                    or previous_c.get("evidence") != b_record["evidence"]):
+                raise DataError("Chỉ thử lại lỗi dịch vụ của C trên đúng bản B đã lưu")
+            client = self._get_client()
+            requested_model = b_record["llm_calls"][0].get("requested_model_id")
+            if requested_model and getattr(client, "model_id", None) != requested_model:
+                raise DataError("Model đã đổi; cần chạy lại câu hỏi với cấu hình hiện tại")
         c_record = copy.deepcopy(b_record)
         c_record.update(
             run_id=uuid.uuid4().hex, created_at=utc_now(), mode="C", paired_b_run_id=b_record["run_id"],
             b_draft_sha256=digest({"claims": b_record["draft_claims"], "evidence": b_record["evidence"]}))
+        c_record["prompt_versions"]["verify"] = verify.prompt_version()
         started = time.perf_counter()
         try:
             if b_record["status"] == "answer":
                 rules = verify.rule_check(b_record["draft_claims"], b_record["evidence"])
-                payload = {"claims": b_record["draft_claims"], "requested_versions": b_record["requested_versions"],
+                payload = {"question": b_record["question"], "claims": b_record["draft_claims"], "requested_versions": b_record["requested_versions"],
                            "evidence": generate.evidence_for_prompt(b_record["evidence"])}
                 data = self._call(c_record, "verify", verify.SYSTEM, payload, verify.SCHEMA)
-                c_record["verification"] = verify.validate_verdicts(data, b_record["draft_claims"], b_record["evidence"], rules)
-                if any(verdict["label"] != "supported" for verdict in c_record["verification"]):
+                verdicts, coverage = verify.validate_verification(data, b_record["draft_claims"], b_record["evidence"], rules)
+                c_record.update(verification=verdicts, question_coverage=coverage)
+                covered = {version for claim in b_record["draft_claims"] for version in claim["applies_to"]}
+                missing = sorted(set(b_record["requested_versions"]) - covered)
+                if missing:
+                    c_record["missing_versions"] = missing
+                    coverage = dict(complete=False, rule_override=True,
+                                    reason="Bản nháp thiếu nhận định cho Python " + ", ".join(missing) + ".")
+                    c_record["question_coverage"] = coverage
+                if not coverage["complete"] or any(verdict["label"] != "supported" for verdict in verdicts):
                     self._set_insufficient_evidence(c_record)
+                    if not coverage["complete"]:
+                        c_record["answer"] += " " + coverage["reason"]
         except Exception as exc:
             self._error(c_record, exc)
         c_record["verification_ms"] = (time.perf_counter() - started) * 1000
@@ -151,11 +177,17 @@ class Pipeline:
         c_record["incremental_usage"]["usage_complete"] = all(
             call.get("usage", {}).get("usage_complete", True)
             for call in c_record["llm_calls"] if call["purpose"] == "verify")
+        if previous_c is not None:
+            c_record["verification_retry_of"] = previous_c["run_id"]
+            c_record["verification_attempt"] = previous_c.get("verification_attempt", 1) + 1
+            c_record["usage"] = add_usage(previous_c["usage"], c_record["incremental_usage"])
+            c_record["latency_ms"] = previous_c["latency_ms"] + c_record["verification_ms"]
         return self._save(c_record)
 
     def run(self, question, requested_versions, mode="B", question_id=None):
         if mode == "C":
-            return self.verify_b(self._draft(question, requested_versions, "B", question_id))
+            b_record = self._save(self._draft(question, requested_versions, "B", question_id))
+            return self.verify_b(b_record)
         return self._save(self._draft(question, requested_versions, mode, question_id))
 
     def run_paired(self, question, requested_versions, question_id=None, order="AB"):

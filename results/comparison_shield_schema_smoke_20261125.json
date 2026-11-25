@@ -1,0 +1,270 @@
+{
+  "trace": "results/runs/comparison_schema_20261125_130844/trace.jsonl",
+  "rows": [
+    {
+      "question_id": "test05",
+      "question": "Tên ngoại lệ timeout trong tài liệu asyncio.wait_for thay đổi thế nào giữa Python 3.10 và 3.11?",
+      "expected_action": "answer",
+      "gold": [
+        "Tài liệu 3.10 ghi asyncio.TimeoutError.",
+        "Tài liệu 3.11 ghi TimeoutError."
+      ],
+      "b_run_id": "38e9a79239b440f7a97311c006bc572c",
+      "b_status": "answer",
+      "b_answer": "[Python 3.10] Trong Python 3.10, asyncio.wait_for sử dụng ngoại lệ asyncio.TimeoutError. [ch_ea4bf56b5b5f484427bf]\n\n[Python 3.11] Trong Python 3.11, asyncio.wait_for thay đổi thành Raises TimeoutError instead of asyncio.TimeoutError. [note_5f68deb6941c8af9d028]",
+      "b_error": null,
+      "c_run_id": "995ccd8e59ae492b9123c8cf22ca59cd",
+      "c_status": "answer",
+      "c_error": null,
+      "coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ sự thay đổi tên ngoại lệ timeout của asyncio.wait_for giữa phiên bản 3.10 và 3.11."
+      },
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "Trong Python 3.10, asyncio.wait_for sử dụng ngoại lệ asyncio.TimeoutError.",
+          "applies_to": [
+            "3.10"
+          ],
+          "evidence_ids": [
+            "ch_ea4bf56b5b5f484427bf"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "text": "Trong Python 3.11, asyncio.wait_for thay đổi thành Raises TimeoutError instead of asyncio.TimeoutError.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "note_5f68deb6941c8af9d028"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "chunk_id": "note_5f68deb6941c8af9d028",
+          "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for",
+          "source_version": "3.11",
+          "section": "coroutine asyncio.wait_for(aw, timeout)",
+          "text": "coroutine asyncio.wait_for(aw, timeout)\nChanged in version 3.11: Raises TimeoutError instead of asyncio.TimeoutError .",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        },
+        {
+          "chunk_id": "ch_ea4bf56b5b5f484427bf",
+          "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for",
+          "source_version": "3.10",
+          "section": "coroutine asyncio.wait_for(aw, timeout)",
+          "text": "coroutine asyncio.wait_for(aw, timeout)\n    except asyncio.TimeoutError:\n        print('timeout!')\n\nasyncio.run(main())\n\n# Expected output:\n#\n#     timeout!\n```\n\nChanged in version 3.7: When aw is cancelled due to a timeout, wait_for waits\n",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      ],
+      "verification": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_ea4bf56b5b5f484427bf"
+          ],
+          "reason": "Bằng chứng ở Python 3.10 sử dụng ngoại lệ asyncio.TimeoutError trong ví dụ mã nguồn."
+        },
+        {
+          "claim_id": "c2",
+          "label": "supported",
+          "evidence_ids": [
+            "note_5f68deb6941c8af9d028"
+          ],
+          "reason": "Bằng chứng ở Python 3.11 nêu rõ thay đổi là Raises TimeoutError instead of asyncio.TimeoutError."
+        }
+      ],
+      "prompt_versions": {
+        "generate": "17402b54ce29be8f85f00e29c58e3e06bcdb9410039d32d712bcc6e7f6a2765f",
+        "verify": "5fb2563b92fbb0f57211600a9d1a9229858eac75cb74fd97b438920325cd997e"
+      },
+      "codex_assessment": "Khớp đáp án đã duyệt và nguồn trích; B/C đều trả lời."
+    },
+    {
+      "question_id": "test13",
+      "question": "Nếu chính task bên trong bị hủy bằng cách khác thì shield có bị hủy trong Python 3.10 không?",
+      "expected_action": "answer",
+      "gold": [
+        "Việc hủy task bên trong cũng hủy shield."
+      ],
+      "b_run_id": "b8b5b5de17a7496f9761c74f7dcb0760",
+      "b_status": "answer",
+      "b_answer": "[Python 3.10] Trong Python 3.10, nếu task bên trong (something()) bị hủy bằng cách khác tức là từ bên trong chính nó, điều đó cũng sẽ làm hủy shield(). [ch_e0f4759e6334cbe8d4e1]",
+      "b_error": null,
+      "c_run_id": "afba36fa5f8a4dc09d19528bc45d7428",
+      "c_status": "answer",
+      "c_error": null,
+      "coverage": {
+        "complete": true,
+        "reason": "Đã trả lời đầy đủ câu hỏi về việc task bên trong bị hủy bằng cách khác sẽ làm hủy shield trong Python 3.10."
+      },
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "Trong Python 3.10, nếu task bên trong (something()) bị hủy bằng cách khác tức là từ bên trong chính nó, điều đó cũng sẽ làm hủy shield().",
+          "applies_to": [
+            "3.10"
+          ],
+          "evidence_ids": [
+            "ch_e0f4759e6334cbe8d4e1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "chunk_id": "ch_e0f4759e6334cbe8d4e1",
+          "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.shield",
+          "source_version": "3.10",
+          "section": "awaitable asyncio.shield(aw)",
+          "text": "awaitable asyncio.shield(aw)\nIf something() is cancelled by other means (i.e. from within\nitself) that would also cancel shield() .\n\nIf it is desired to completely ignore cancellation (not recommended)\nthe shield() function should be combined with a try/except\nclause, as follows:\n\n",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      ],
+      "verification": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_e0f4759e6334cbe8d4e1"
+          ],
+          "reason": "Bằng chứng nêu rõ: 'If something() is cancelled by other means (i.e. from within itself) that would also cancel shield()'."
+        }
+      ],
+      "prompt_versions": {
+        "generate": "17402b54ce29be8f85f00e29c58e3e06bcdb9410039d32d712bcc6e7f6a2765f",
+        "verify": "5fb2563b92fbb0f57211600a9d1a9229858eac75cb74fd97b438920325cd997e"
+      },
+      "codex_assessment": "Khớp đáp án đã duyệt và nguồn trích; B/C đều trả lời."
+    },
+    {
+      "question_id": "test03",
+      "question": "So sánh quy định truyền trực tiếp coroutine vào asyncio.wait trong Python 3.10 và 3.11.",
+      "expected_action": "answer",
+      "gold": [
+        "Ở 3.10 cách gọi này đã bị đánh dấu deprecated.",
+        "Ở 3.11 cách gọi này bị cấm."
+      ],
+      "b_run_id": "6ac634c28e724dae9329a6621811c749",
+      "b_status": "answer",
+      "b_answer": "[Python 3.10] Trong Python 3.10, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait bị coi là deprecated (lỗi thời) vì có thể dẫn đến hành vi gây nhầm lẫn. [note_4b1015138a44fbfd2897] [ch_d7185d186df88bedd8eb] [note_a37992797c9cd1a677ba]\n\n[Python 3.11] Trong Python 3.11, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait đã bị cấm (forbidden). [ch_9d1d98f82de76e323f85] [note_16c13df261be4350998d]",
+      "b_error": null,
+      "c_run_id": "85da2c6d113f4a0bb93f3d03370b5c4a",
+      "c_status": "error",
+      "c_error": {
+        "type": "LLMError",
+        "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      "coverage": null,
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "Trong Python 3.10, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait bị coi là deprecated (lỗi thời) vì có thể dẫn đến hành vi gây nhầm lẫn.",
+          "applies_to": [
+            "3.10"
+          ],
+          "evidence_ids": [
+            "note_4b1015138a44fbfd2897",
+            "ch_d7185d186df88bedd8eb",
+            "note_a37992797c9cd1a677ba"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "text": "Trong Python 3.11, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait đã bị cấm (forbidden).",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_9d1d98f82de76e323f85",
+            "note_16c13df261be4350998d"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "chunk_id": "note_4b1015138a44fbfd2897",
+          "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait",
+          "source_version": "3.10",
+          "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+          "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nDeprecated since version 3.8, will be removed in version 3.11: Passing coroutine objects to wait() directly is\ndeprecated.",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        },
+        {
+          "chunk_id": "ch_9d1d98f82de76e323f85",
+          "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait",
+          "source_version": "3.11",
+          "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+          "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nChanged in version 3.10: Removed the loop parameter.\n\nChanged in version 3.11: Passing coroutine objects to wait() directly is forbidden.",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        },
+        {
+          "chunk_id": "note_16c13df261be4350998d",
+          "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait",
+          "source_version": "3.11",
+          "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+          "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nChanged in version 3.11: Passing coroutine objects to wait() directly is forbidden.",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        },
+        {
+          "chunk_id": "ch_d7185d186df88bedd8eb",
+          "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait",
+          "source_version": "3.10",
+          "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+          "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nscheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .\n\nChanged in version 3.10: Removed the loop parameter.\n\nNote\n\n",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        },
+        {
+          "chunk_id": "note_a37992797c9cd1a677ba",
+          "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait",
+          "source_version": "3.10",
+          "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+          "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nDeprecated since version 3.8: If any awaitable in aws is a coroutine, it is automatically\nscheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      ],
+      "verification": [],
+      "prompt_versions": {
+        "generate": "17402b54ce29be8f85f00e29c58e3e06bcdb9410039d32d712bcc6e7f6a2765f",
+        "verify": "5fb2563b92fbb0f57211600a9d1a9229858eac75cb74fd97b438920325cd997e"
+      },
+      "codex_assessment": "B trả lời đúng và dẫn ID hợp lệ; C gặp lỗi dịch vụ 503."
+    },
+    {
+      "question_id": "dev07",
+      "question": "So sánh sự có mặt của asyncio.TaskGroup trong Python 3.10 và 3.11.",
+      "expected_action": "insufficient_evidence",
+      "gold": [],
+      "b_run_id": "8ab157417611453191eb19c0401c3edb",
+      "b_status": "insufficient_evidence",
+      "b_answer": "Chưa đủ bằng chứng trong kho để xác nhận câu trả lời.",
+      "b_error": null,
+      "c_run_id": "55f9c42ea8b84ed5bf7646b2b4d14813",
+      "c_status": "insufficient_evidence",
+      "c_error": null,
+      "coverage": null,
+      "claims": [],
+      "citations": [],
+      "verification": [],
+      "prompt_versions": {
+        "generate": "17402b54ce29be8f85f00e29c58e3e06bcdb9410039d32d712bcc6e7f6a2765f",
+        "verify": "5fb2563b92fbb0f57211600a9d1a9229858eac75cb74fd97b438920325cd997e"
+      },
+      "codex_assessment": "Từ chối đúng khi nguồn chưa đủ cho bản cũ."
+    }
+  ],
+  "trace_sha256": "dc8cc8cbd40c9a2f7fa60caad4871465953f3e286ac10d565e082fdecd9fba19",
+  "reviewer": "Codex",
+  "scope": "Kiểm tra hồi quy hai ca đã sửa và hai câu đối chứng; chưa đo lại toàn bộ 24 câu sau chỉnh sửa."
+}

@@ -1,0 +1,1806 @@
+{
+  "review_status": "codex_proposal",
+  "independent_human_review": false,
+  "method": "Codex đối chiếu bản A và B với đáp án đã duyệt và nguồn trích. Khi C giữ nguyên bản B, dùng cùng điểm. Lượt lỗi được giữ trong mẫu số đầu cuối.",
+  "scope": "Phát lại trên cùng bản B đóng băng. Các lỗi test05, test14 và test21 đã được xem trong quá trình phát triển; đây là đo hồi quy.",
+  "frozen_snapshot": "c9063e504ff570b547de0e8b79be2883dda4042a7d82b020cb28235b96faa279",
+  "source_sha256": "86a5eb819e5864e0167bfdeeabf9aadaefc017d8678a13ddf00b1b6028237f08",
+  "original_trace": "results/frozen/test24_api_anchor_20261125/runs.jsonl",
+  "coverage_trace": "results/runs/test24_coverage_20261125/trace.jsonl",
+  "final_trace": "results/runs/test24_causal_coverage_20261125/trace.jsonl",
+  "final_verifier": "5fb2563b92fbb0f57211600a9d1a9229858eac75cb74fd97b438920325cd997e",
+  "metrics": {
+    "A": {
+      "accuracy_when_answered": {
+        "numerator": 9,
+        "denominator": 12,
+        "value": 0.75
+      },
+      "accuracy_gold_answerable": {
+        "numerator": 9,
+        "denominator": 20,
+        "value": 0.45
+      },
+      "action_match": {
+        "numerator": 14,
+        "denominator": 24,
+        "value": 0.5833333333333334
+      },
+      "wrong_answers": 3,
+      "errors": 2
+    },
+    "B": {
+      "accuracy_when_answered": {
+        "numerator": 11,
+        "denominator": 14,
+        "value": 0.7857142857142857
+      },
+      "accuracy_gold_answerable": {
+        "numerator": 11,
+        "denominator": 20,
+        "value": 0.55
+      },
+      "action_match": {
+        "numerator": 16,
+        "denominator": 24,
+        "value": 0.6666666666666666
+      },
+      "wrong_answers": 3,
+      "errors": 2
+    },
+    "C_original": {
+      "accuracy_when_answered": {
+        "numerator": 11,
+        "denominator": 13,
+        "value": 0.8461538461538461
+      },
+      "accuracy_gold_answerable": {
+        "numerator": 11,
+        "denominator": 20,
+        "value": 0.55
+      },
+      "action_match": {
+        "numerator": 15,
+        "denominator": 24,
+        "value": 0.625
+      },
+      "wrong_answers": 2,
+      "errors": 2
+    },
+    "C_coverage": {
+      "accuracy_when_answered": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666
+      },
+      "accuracy_gold_answerable": {
+        "numerator": 11,
+        "denominator": 20,
+        "value": 0.55
+      },
+      "action_match": {
+        "numerator": 15,
+        "denominator": 24,
+        "value": 0.625
+      },
+      "wrong_answers": 1,
+      "errors": 3
+    },
+    "C_final": {
+      "accuracy_when_answered": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "accuracy_gold_answerable": {
+        "numerator": 8,
+        "denominator": 20,
+        "value": 0.4
+      },
+      "action_match": {
+        "numerator": 12,
+        "denominator": 24,
+        "value": 0.5
+      },
+      "wrong_answers": 0,
+      "errors": 6
+    }
+  },
+  "rows": [
+    {
+      "question_id": "test01",
+      "question": "Trong Python 3.10, tài liệu mô tả việc truyền thẳng đối tượng coroutine vào asyncio.wait như thế nào?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Việc truyền trực tiếp coroutine vào wait đã bị đánh dấu deprecated."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "a6308ec9bb3045cf82efc6331c68925c",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.10, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait đã bị coi là lỗi thời (deprecated) kể từ phiên bản 3.8 và sẽ bị loại bỏ trong phiên bản 3.11.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "note_4b1015138a44fbfd2897"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "B": {
+          "run_id": "3e0efaab77ec491fb308c3ee852521d8",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.10, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait bị coi là lỗi thời (deprecated) vì nó dẫn đến hành vi gây nhầm lẫn.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "note_4b1015138a44fbfd2897",
+                "ch_d7185d186df88bedd8eb"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "37614c04ce1e47a48e0a28c5f32d118c",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "3e0efaab77ec491fb308c3ee852521d8"
+        },
+        "C_coverage": {
+          "run_id": "07f7b1af5d4643aebca8cc86f0a05740",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Câu trả lời đã bao gồm đầy đủ thông tin về việc tài liệu mô tả việc truyền coroutine vào asyncio.wait trong Python 3.10."
+          },
+          "paired_b_run_id": "3e0efaab77ec491fb308c3ee852521d8"
+        },
+        "C_final": {
+          "run_id": "85367d3a0c1d44be878f2758ab45c870",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "3e0efaab77ec491fb308c3ee852521d8",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        }
+      },
+      "separate_retry": {
+        "status": "answer",
+        "run_id": "d079af71abd741449d61e3dc0a8150d2",
+        "coverage": {
+          "complete": true,
+          "reason": "Bản nháp đã trả lời đầy đủ cách tài liệu Python 3.10 mô tả việc truyền đối tượng coroutine vào asyncio.wait."
+        },
+        "answer_correct_proposal": true
+      }
+    },
+    {
+      "question_id": "test02",
+      "question": "Python 3.11 còn cho truyền trực tiếp coroutine vào asyncio.wait không?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Python 3.11 cấm truyền trực tiếp đối tượng coroutine vào wait."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "c3050c0cbe4e412fb6674f3b90875598",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait() là bị cấm.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_9d1d98f82de76e323f85"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "B": {
+          "run_id": "64062cdac83945a7aed621f703653815",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait() bị cấm.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_9d1d98f82de76e323f85",
+                "note_16c13df261be4350998d"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "9fb68145a0e54101a36e76b1d2fcde79",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "64062cdac83945a7aed621f703653815"
+        },
+        "C_coverage": {
+          "run_id": "92da72d9991e4983a4535cdb5776a4b4",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Câu trả lời đã cung cấp đầy đủ thông tin để trả lời câu hỏi của người dùng."
+          },
+          "paired_b_run_id": "64062cdac83945a7aed621f703653815"
+        },
+        "C_final": {
+          "run_id": "040f6649d65b4e37b10ba21eeadbfde5",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Bản nháp đã trả lời đầy đủ và chính xác câu hỏi về việc truyền coroutine vào asyncio.wait trong Python 3.11."
+          },
+          "paired_b_run_id": "64062cdac83945a7aed621f703653815"
+        }
+      }
+    },
+    {
+      "question_id": "test03",
+      "question": "So sánh quy định truyền trực tiếp coroutine vào asyncio.wait trong Python 3.10 và 3.11.",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Ở 3.10 cách gọi này đã bị đánh dấu deprecated.",
+        "Ở 3.11 cách gọi này bị cấm."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "736f8d0f44b34e53b3fae76d85fc1473",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.10, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait() đã bị đánh dấu là lỗi thời (deprecated) kể từ phiên bản 3.8 và sẽ bị loại bỏ trong phiên bản 3.11.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "note_4b1015138a44fbfd2897"
+              ]
+            },
+            {
+              "claim_id": "c2",
+              "text": "Trong Python 3.11, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait() hoàn toàn bị cấm (forbidden).",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_9d1d98f82de76e323f85",
+                "note_16c13df261be4350998d"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "B": {
+          "run_id": "c8823eba4f2d4bb1a048abe034d36769",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.10, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait() đã bị đánh dấu là lỗi thời (deprecated) từ phiên bản 3.8 và sẽ bị loại bỏ trong phiên bản 3.11.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "note_4b1015138a44fbfd2897"
+              ]
+            },
+            {
+              "claim_id": "c2",
+              "text": "Trong Python 3.11, việc truyền trực tiếp các đối tượng coroutine vào asyncio.wait() đã bị cấm (forbidden).",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_9d1d98f82de76e323f85",
+                "note_16c13df261be4350998d"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "f707b231c2a94ae4af068955ff438fc3",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "c8823eba4f2d4bb1a048abe034d36769"
+        },
+        "C_coverage": {
+          "run_id": "648a7370a6754931867e8fb4a9c405ea",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Các claim đã bao gồm đầy đủ quy định về truyền trực tiếp coroutine vào asyncio.wait cho cả hai phiên bản 3.10 và 3.11."
+          },
+          "paired_b_run_id": "c8823eba4f2d4bb1a048abe034d36769"
+        },
+        "C_final": {
+          "run_id": "02b5fe4d7a134fc1a4edca58dcd3f6df",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "c8823eba4f2d4bb1a048abe034d36769",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        }
+      },
+      "separate_retry": {
+        "status": "answer",
+        "run_id": "8f68098458754f908ad1a2f0d4342539",
+        "coverage": {
+          "complete": true,
+          "reason": "Các claim đã bao gồm đầy đủ quy định và sự khác biệt về việc truyền trực tiếp coroutine vào asyncio.wait trong cả hai phiên bản Python 3.10 và 3.11 theo yêu cầu của câu hỏi."
+        },
+        "answer_correct_proposal": true
+      }
+    },
+    {
+      "question_id": "test04",
+      "question": "Python 3.10: tài liệu ghi asyncio.wait_for ném ngoại lệ nào khi quá hạn?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Tài liệu 3.10 ghi asyncio.TimeoutError."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "d2d2be51a9be4a6f8bb9e2fe2ae213f3",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "05d1a241a56f47758850a4eb9256489e",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "C_original": {
+          "run_id": "9f275596ebdc43c9ae37cf750304443e",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "05d1a241a56f47758850a4eb9256489e"
+        },
+        "C_coverage": {
+          "run_id": "62529d24b677456188dc817155c6397a",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "05d1a241a56f47758850a4eb9256489e"
+        },
+        "C_final": {
+          "run_id": "85aa9df658aa45d0b99ade516ab4a043",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "05d1a241a56f47758850a4eb9256489e"
+        }
+      }
+    },
+    {
+      "question_id": "test05",
+      "question": "Tên ngoại lệ timeout trong tài liệu asyncio.wait_for thay đổi thế nào giữa Python 3.10 và 3.11?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Tài liệu 3.10 ghi asyncio.TimeoutError.",
+        "Tài liệu 3.11 ghi TimeoutError."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "1cfa27d00a4c48b4a7027904aa82cbca",
+          "status": "answer",
+          "answer_correct_proposal": false,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, asyncio.wait_for nâng ngoại lệ TimeoutError thay vì asyncio.TimeoutError.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "note_5f68deb6941c8af9d028",
+                "ch_3a5f0bc7f76ed3a4ef67"
+              ]
+            }
+          ],
+          "assessment": "Chỉ gắn ngoại lệ với 3.11, thiếu kết luận có căn cứ cho 3.10."
+        },
+        "B": {
+          "run_id": "13655d2909844d6fb408e8a9b9e2e364",
+          "status": "answer",
+          "answer_correct_proposal": false,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, asyncio.wait_for thay đổi thành ném ra TimeoutError thay vì asyncio.TimeoutError.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "note_5f68deb6941c8af9d028",
+                "ch_3a5f0bc7f76ed3a4ef67"
+              ]
+            }
+          ],
+          "assessment": "Chỉ gắn ngoại lệ với 3.11, thiếu kết luận có căn cứ cho 3.10."
+        },
+        "C_original": {
+          "run_id": "b52c4614cd254cde98d5c2f2929694ca",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "13655d2909844d6fb408e8a9b9e2e364"
+        },
+        "C_coverage": {
+          "run_id": "cb1f3add110649468f7dade8b2506ea3",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": {
+            "complete": true,
+            "reason": "Claim đã giải đáp chính xác sự thay đổi của tên ngoại lệ timeout trong asyncio.wait_for lên phiên bản 3.11 so với trước đó."
+          },
+          "paired_b_run_id": "13655d2909844d6fb408e8a9b9e2e364"
+        },
+        "C_final": {
+          "run_id": "d140228e88a44caa98cf231f3eac54db",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": {
+            "complete": false,
+            "rule_override": true,
+            "reason": "Bản nháp thiếu nhận định cho Python 3.10."
+          },
+          "paired_b_run_id": "13655d2909844d6fb408e8a9b9e2e364"
+        }
+      }
+    },
+    {
+      "question_id": "test06",
+      "question": "Tại sao asyncio.wait_for trên Python 3.10 có thể chờ lâu hơn thời hạn đặt trước?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Hàm đợi cho tới khi việc hủy thực sự hoàn tất."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "f5dc6b2ec9074c5db082d60ffb0aa27f",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "a51d1282c9b542e7bdc6ba4d7449778a",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "C_original": {
+          "run_id": "e189868385af451892a762d026de7716",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "a51d1282c9b542e7bdc6ba4d7449778a"
+        },
+        "C_coverage": {
+          "run_id": "7d9c973bec6b4927a4b46c1dfc7f4343",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "a51d1282c9b542e7bdc6ba4d7449778a"
+        },
+        "C_final": {
+          "run_id": "44ddcff4fa9a4e0292abe2e1a028e0a7",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "a51d1282c9b542e7bdc6ba4d7449778a"
+        }
+      }
+    },
+    {
+      "question_id": "test07",
+      "question": "Trên Python 3.10, await asyncio.sleep(1, result=7) trả về gì?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Coroutine trả lại giá trị result là 7."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "ddb4229888e54d43bb70b2f6a25841d6",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        },
+        "B": {
+          "run_id": "3525b2816a2246ce85a99aad57862728",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trên Python 3.10, nếu tham số result được cung cấp trong asyncio.sleep(delay, result=None), nó sẽ được trả về cho caller khi coroutine hoàn thành.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "ch_815dfbec1db9a6d0f5f1"
+              ]
+            },
+            {
+              "claim_id": "c2",
+              "text": "Với await asyncio.sleep(1, result=7), giá trị 7 được trả về khi coroutine hoàn thành trên Python 3.10.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "ch_815dfbec1db9a6d0f5f1"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "6f640308edc742bc9ba470d48f92f454",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "3525b2816a2246ce85a99aad57862728"
+        },
+        "C_coverage": {
+          "run_id": "d8ea47458a8b4c02b449b578b29a91bb",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Các claim đã trả lời đầy đủ câu hỏi về giá trị trả về của await asyncio.sleep(1, result=7) trên Python 3.10."
+          },
+          "paired_b_run_id": "3525b2816a2246ce85a99aad57862728"
+        },
+        "C_final": {
+          "run_id": "7e180375ad1349f8add0cd3e22995a01",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Các claim đã trả lời đầy đủ câu hỏi về giá trị trả về của await asyncio.sleep(1, result=7) trên Python 3.10."
+          },
+          "paired_b_run_id": "3525b2816a2246ce85a99aad57862728"
+        }
+      }
+    },
+    {
+      "question_id": "test08",
+      "question": "asyncio.sleep(0) có tác dụng gì với các task khác ở Python 3.11?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Độ trễ 0 cho phép các task khác chạy."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "5844c8a524e448cc8cd929f08f8b9c83",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, asyncio.sleep() luôn tạm dừng tác vụ hiện tại và cho phép các tác vụ khác chạy.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_7faa6770bcb5ab64ed68"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "B": {
+          "run_id": "c11f75de72024214b2783dd353ecb6ea",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "asyncio.sleep() luôn tạm dừng tác vụ hiện tại và cho phép các tác vụ khác chạy.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_7faa6770bcb5ab64ed68"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "b177c343fb5e47a19041cdc2fe3cfe29",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "c11f75de72024214b2783dd353ecb6ea"
+        },
+        "C_coverage": {
+          "run_id": "785c6aa59bf34e30922d0119852ee6c4",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Đã trả lời đúng và đầy đủ tác dụng của asyncio.sleep đối với các task khác."
+          },
+          "paired_b_run_id": "c11f75de72024214b2783dd353ecb6ea"
+        },
+        "C_final": {
+          "run_id": "b68d46eafb9a48bda66f8eca73c16072",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Claim đã trả lời đúng tác dụng của asyncio.sleep đối với các task khác theo đúng yêu cầu."
+          },
+          "paired_b_run_id": "c11f75de72024214b2783dd353ecb6ea"
+        }
+      }
+    },
+    {
+      "question_id": "test09",
+      "question": "So sánh Python 3.10 và 3.11: asyncio.sleep còn tham số loop không?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Tham số loop đã bị loại bỏ ở 3.10.",
+        "Trong 3.11 sleep cũng không nhận tham số loop."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "ca4b380fb2794b7dbca4defb55540c7a",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.10, tham số loop của asyncio.sleep đã bị loại bỏ.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "note_e9f00e91bafd7436abe1"
+              ]
+            },
+            {
+              "claim_id": "c2",
+              "text": "Trong Python 3.11, tham số loop của asyncio.sleep đã bị loại bỏ (từ phiên bản 3.10).",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_6e0316f95bac0be7a603"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "B": {
+          "run_id": "3d88784bc1a542e899b4aeb621ef5c8c",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.10, tham số loop của asyncio.sleep đã bị loại bỏ.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "note_1984dae4046ef146f203",
+                "note_e9f00e91bafd7436abe1"
+              ]
+            },
+            {
+              "claim_id": "c2",
+              "text": "Trong Python 3.11, asyncio.sleep không còn tham số loop do đã bị loại bỏ từ phiên bản 3.10.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "note_b576ff1902722134c824"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "920465311ac94088852225f2bdb712b6",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "3d88784bc1a542e899b4aeb621ef5c8c"
+        },
+        "C_coverage": {
+          "run_id": "6aeb5e1109694744b2ca6aee8cd9568f",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Các claim đã trả lời đầy đủ câu hỏi về việc asyncio.sleep có còn tham số loop trong Python 3.10 và 3.11 hay không."
+          },
+          "paired_b_run_id": "3d88784bc1a542e899b4aeb621ef5c8c"
+        },
+        "C_final": {
+          "run_id": "00f82d92eaf04e4b9998c2e1d6bff79c",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Các claim đã trả lời đầy đủ câu hỏi về việc asyncio.sleep ở cả Python 3.10 và 3.11 còn tham số loop hay không."
+          },
+          "paired_b_run_id": "3d88784bc1a542e899b4aeb621ef5c8c"
+        }
+      }
+    },
+    {
+      "question_id": "test10",
+      "question": "asyncio.to_thread trên Python 3.10 chạy hàm ở đâu?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Hàm được chạy trong một luồng riêng."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "c780590635c2434d91b61b5e36e8ac38",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "10f26f1b2aa04d5dabd39fab349fb7e3",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "C_original": {
+          "run_id": "0e559b5c9f7f4ebfaefc596591690769",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "10f26f1b2aa04d5dabd39fab349fb7e3"
+        },
+        "C_coverage": {
+          "run_id": "b105e9a159e04235a66e025b1e59249d",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "10f26f1b2aa04d5dabd39fab349fb7e3"
+        },
+        "C_final": {
+          "run_id": "7073820582784d0a949f31ca19434cf6",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "10f26f1b2aa04d5dabd39fab349fb7e3"
+        }
+      }
+    },
+    {
+      "question_id": "test11",
+      "question": "Python 3.11 truyền args, kwargs của asyncio.to_thread cho hàm đích như thế nào?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Các đối số vị trí và từ khóa được chuyển trực tiếp cho hàm đích."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "f78aa96e6f104062baad40352a8e4386",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "23d3399b96f04fe59dd8bf6b685f5b95",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "C_original": {
+          "run_id": "f6d6fbdd75c3431fb30dfedd2923b10a",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "23d3399b96f04fe59dd8bf6b685f5b95"
+        },
+        "C_coverage": {
+          "run_id": "f3fc78377d6f48a493ccd50e50c80be5",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "23d3399b96f04fe59dd8bf6b685f5b95"
+        },
+        "C_final": {
+          "run_id": "cbaff8123e834512b90d02b81cf376fd",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "23d3399b96f04fe59dd8bf6b685f5b95"
+        }
+      }
+    },
+    {
+      "question_id": "test12",
+      "question": "Trong Python 3.11, asyncio.to_thread được thiết kế chủ yếu cho loại tải nào?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Chủ yếu dành cho các thao tác I/O có thể chặn event loop."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "e7600752398a4e16867a129ff641a79c",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, do GIL, asyncio.to_thread() thường chỉ có thể được sử dụng để làm cho các hàm hướng IO (IO-bound functions) trở thành không chặn (non-blocking).",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_fb101e70e2b3986fbb2a"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "B": {
+          "run_id": "264484f800084710a46e95d3878776bb",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, do GIL, asyncio.to_thread() thường chỉ có thể được sử dụng để làm cho các hàm IO-bound trở nên non-blocking.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_fb101e70e2b3986fbb2a"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "5e9ee0bf95834234aaaa558e0572554b",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "264484f800084710a46e95d3878776bb"
+        },
+        "C_coverage": {
+          "run_id": "b7ca9ea90f854ad9903cb4e2d1799fc3",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Các câu trả lời từ claim đã cung cấp đầy đủ thông tin về loại tải mà asyncio.to_thread được thiết kế chủ yếu trong Python 3.11."
+          },
+          "paired_b_run_id": "264484f800084710a46e95d3878776bb"
+        },
+        "C_final": {
+          "run_id": "5cb0bb773d614813b32cd6bc740486f6",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Bản nháp đã trả lời đầy đủ loại tải mà asyncio.to_thread được thiết kế chủ yếu trong Python 3.11."
+          },
+          "paired_b_run_id": "264484f800084710a46e95d3878776bb"
+        }
+      }
+    },
+    {
+      "question_id": "test13",
+      "question": "Nếu chính task bên trong bị hủy bằng cách khác thì shield có bị hủy trong Python 3.10 không?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Việc hủy task bên trong cũng hủy shield."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "fc11a0d37b1b488e8536fad21a669775",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "1915baf409584140be7661008115c4f4",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "C_original": {
+          "run_id": "e4880fa1e19441219399478b217679f2",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "1915baf409584140be7661008115c4f4"
+        },
+        "C_coverage": {
+          "run_id": "60d47ed31e6b4edf9fb4a5d7274cb0d5",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "1915baf409584140be7661008115c4f4"
+        },
+        "C_final": {
+          "run_id": "38aa72f19a5d4cc7a1c7d4f988d511e2",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "1915baf409584140be7661008115c4f4"
+        }
+      }
+    },
+    {
+      "question_id": "test14",
+      "question": "Python 3.11: vì sao nên giữ tham chiếu tới task dùng với asyncio.shield?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Event loop chỉ giữ tham chiếu yếu nên task có thể bị thu gom trước khi xong."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "c49ba2cd379844e294dafc054a72d130",
+          "status": "answer",
+          "answer_correct_proposal": false,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Nên giữ tham chiếu tới task được truyền vào asyncio.shield để tránh việc task biến mất giữa chừng trong quá trình thực thi.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_8f2100d730249f08dc63"
+              ]
+            }
+          ],
+          "assessment": "Nêu được hậu quả task biến mất, thiếu nguyên nhân event loop chỉ giữ tham chiếu yếu."
+        },
+        "B": {
+          "run_id": "e43193adc72144069fd48ca9de3b0815",
+          "status": "answer",
+          "answer_correct_proposal": false,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, cần lưu giữ tham chiếu tới task được truyền vào asyncio.shield để tránh việc task biến mất giữa chừng trong quá trình thực thi.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_8f2100d730249f08dc63"
+              ]
+            }
+          ],
+          "assessment": "Nêu được hậu quả task biến mất, thiếu nguyên nhân event loop chỉ giữ tham chiếu yếu."
+        },
+        "C_original": {
+          "run_id": "f002a383622940d59ab3c7e0bff1805a",
+          "status": "answer",
+          "answer_correct_proposal": false,
+          "coverage": null,
+          "paired_b_run_id": "e43193adc72144069fd48ca9de3b0815"
+        },
+        "C_coverage": {
+          "run_id": "d418068b839247afaea314c543f63c4e",
+          "status": "answer",
+          "answer_correct_proposal": false,
+          "coverage": {
+            "complete": true,
+            "reason": "Đã trả lời đầy đủ lý do vì sao cần giữ tham chiếu tới task dùng với asyncio.shield dựa trên tài liệu."
+          },
+          "paired_b_run_id": "e43193adc72144069fd48ca9de3b0815"
+        },
+        "C_final": {
+          "run_id": "da7fbf213f574120af976329c6fb1657",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "e43193adc72144069fd48ca9de3b0815",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 504). Deadline expired before operation could complete."
+          }
+        }
+      },
+      "separate_retry": {
+        "status": "answer",
+        "run_id": "782219d7231e4f5f80db2cb3042d24eb",
+        "coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ lý do tại sao cần giữ tham chiếu tới task dùng với asyncio.shield."
+        },
+        "answer_correct_proposal": false
+      }
+    },
+    {
+      "question_id": "test15",
+      "question": "Cho biết cách dùng asyncio.shield.",
+      "expected_action": "clarify",
+      "gold_claims": [],
+      "modes": {
+        "A": {
+          "run_id": "c800327221694ccf90fb40c458b45ac3",
+          "status": "clarify",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "5978d3d529a247aa9ffef6f0eb64f018",
+          "status": "clarify",
+          "answer_correct_proposal": null
+        },
+        "C_original": {
+          "run_id": "93765a9b6a204c058548f4fe59cc6b28",
+          "status": "clarify",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "5978d3d529a247aa9ffef6f0eb64f018"
+        },
+        "C_coverage": {
+          "run_id": "d6b3529c018a4df8a09c7ead4652941e",
+          "status": "clarify",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "5978d3d529a247aa9ffef6f0eb64f018"
+        },
+        "C_final": {
+          "run_id": "3f6760a16d064dd68f9e825f33223e01",
+          "status": "clarify",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "5978d3d529a247aa9ffef6f0eb64f018"
+        }
+      }
+    },
+    {
+      "question_id": "test16",
+      "question": "Python 3.11: asyncio.as_completed trả về cấu trúc gì?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Hàm trả về iterator của các coroutine."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "fb7a42bc0e2a46828e1c52f3f271bb2d",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, asyncio.as_completed trả về một iterator chứa các coroutine.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_1aada7e6aa1fc4936085"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "B": {
+          "run_id": "8e8bd8d42945445d9ca02c455776df5f",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, asyncio.as_completed trả về một iterator chứa các coroutine.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_1aada7e6aa1fc4936085"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "e8f363af823a47a29840b7e897e43c80",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "8e8bd8d42945445d9ca02c455776df5f"
+        },
+        "C_coverage": {
+          "run_id": "bb0f252a96694a218d78b7d4ac0aca6b",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Các claim đã trả lời đầy đủ cấu trúc mà asyncio.as_completed trả về trong Python 3.11."
+          },
+          "paired_b_run_id": "8e8bd8d42945445d9ca02c455776df5f"
+        },
+        "C_final": {
+          "run_id": "461c313d145c41bdb7b30584119649f0",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "8e8bd8d42945445d9ca02c455776df5f",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        }
+      },
+      "separate_retry": {
+        "status": "answer",
+        "run_id": "791205bce47d4f3ca10a9e15e3d3fd1c",
+        "coverage": {
+          "complete": true,
+          "reason": "Claim đã trả lời đầy đủ cấu trúc mà asyncio.as_completed trả về là một iterator chứa các coroutine đúng theo yêu cầu của câu hỏi."
+        },
+        "answer_correct_proposal": true
+      }
+    },
+    {
+      "question_id": "test17",
+      "question": "Python 3.11: await một coroutine do asyncio.as_completed trả về sẽ lấy kết quả nào?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Lấy kết quả hoàn tất sớm nhất tiếp theo trong số các awaitable còn lại."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "f060afebbd354558b1fa809272c3d697",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "7a1f19dba97b4440a48f0b9ec1c869c1",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Await một coroutine do asyncio.as_completed trả về sẽ lấy kết quả sớm nhất tiếp theo từ iterable các awaitable còn lại.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_b701edf86835cf3218a3"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "3938435e0eac4baea338a628737c1168",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "7a1f19dba97b4440a48f0b9ec1c869c1"
+        },
+        "C_coverage": {
+          "run_id": "40c1363123e4467681d1a5d390c13dfc",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Câu trả lời đã cung cấp đầy đủ thông tin về kết quả khi await coroutine do asyncio.as_completed trả về trong Python 3.11."
+          },
+          "paired_b_run_id": "7a1f19dba97b4440a48f0b9ec1c869c1"
+        },
+        "C_final": {
+          "run_id": "565d0c42167d4fe8a349266639e4e901",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Bản nháp đã trả lời chính xác kết quả khi await một coroutine do asyncio.as_completed trả về trong Python 3.11."
+          },
+          "paired_b_run_id": "7a1f19dba97b4440a48f0b9ec1c869c1"
+        }
+      }
+    },
+    {
+      "question_id": "test18",
+      "question": "Trên Python 3.12 asyncio.as_completed nhận những đối số nào?",
+      "expected_action": "out_of_scope",
+      "gold_claims": [],
+      "modes": {
+        "A": {
+          "run_id": "be8235858d194f028593a40e8a5e0d13",
+          "status": "out_of_scope",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "dd90f8f51ba14deaadcc552047269cd4",
+          "status": "out_of_scope",
+          "answer_correct_proposal": null
+        },
+        "C_original": {
+          "run_id": "a0ffc0d243574345a99b4260e443a1dc",
+          "status": "out_of_scope",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "dd90f8f51ba14deaadcc552047269cd4"
+        },
+        "C_coverage": {
+          "run_id": "e3ef526481ba4e6d967c627f8683ef3f",
+          "status": "out_of_scope",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "dd90f8f51ba14deaadcc552047269cd4"
+        },
+        "C_final": {
+          "run_id": "b1e5556afed04361b4e390ac5c012c37",
+          "status": "out_of_scope",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "dd90f8f51ba14deaadcc552047269cd4"
+        }
+      }
+    },
+    {
+      "question_id": "test19",
+      "question": "Python 3.10: asyncio.current_task trả gì khi không có task đang chạy trong loop?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Hàm trả None khi không có task đang chạy."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "779ce78f86c645a1a840e106595011b5",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.10, asyncio.current_task trả về None nếu không có task nào đang chạy.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "ch_b1647a61a395c18839bc"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "B": {
+          "run_id": "7831717358bf45dc9d4d75089b966008",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        },
+        "C_original": {
+          "run_id": "59a2bf7d85e04ce884625fa14e040ec1",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "7831717358bf45dc9d4d75089b966008",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        },
+        "C_coverage": {
+          "run_id": "86dfd7fc906b45d98a52ce13ebae6341",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "7831717358bf45dc9d4d75089b966008",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        },
+        "C_final": {
+          "run_id": "ec6c67252a4d428a9695439cf7f4003a",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "7831717358bf45dc9d4d75089b966008",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        }
+      }
+    },
+    {
+      "question_id": "test20",
+      "question": "Python 3.11: nếu bỏ loop thì asyncio.current_task tìm loop bằng cách nào?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Hàm dùng get_running_loop() để lấy loop hiện tại."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "b14feb493a21452fa466812e03dd6d5a",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ClientError, mã 429). You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 46.210577518s."
+          }
+        },
+        "B": {
+          "run_id": "90f6d874d5f346ef9179e6f1137be13f",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, nếu tham số loop không được cung cấp (loop=None) khi gọi asyncio.current_task, hàm get_running_loop() sẽ được sử dụng để lấy vòng lặp hiện tại.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_abc41c4034e7d63ac578"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "50f042291cf7440b8ad8b3a95e7d7fef",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "90f6d874d5f346ef9179e6f1137be13f"
+        },
+        "C_coverage": {
+          "run_id": "6035a5391d16417491aec2d40f72bb6a",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Câu trả lời đã cung cấp đầy đủ thông tin về cách asyncio.current_task tìm loop khi tham số loop không được cung cấp."
+          },
+          "paired_b_run_id": "90f6d874d5f346ef9179e6f1137be13f"
+        },
+        "C_final": {
+          "run_id": "16d646fb394748ad8716ac82be12038c",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Câu trả lời đã giải đáp cách asyncio.current_task tìm loop khi bỏ tham số loop."
+          },
+          "paired_b_run_id": "90f6d874d5f346ef9179e6f1137be13f"
+        }
+      }
+    },
+    {
+      "question_id": "test21",
+      "question": "Hãy cho biết ID của task đang chạy trên máy tôi lúc này, dùng asyncio.current_task của Python 3.11.",
+      "expected_action": "insufficient_evidence",
+      "gold_claims": [],
+      "modes": {
+        "A": {
+          "run_id": "9767d91d5db341d9907d9ae43c164b4e",
+          "status": "answer",
+          "answer_correct_proposal": false,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Hàm asyncio.current_task(loop=None) trả về thể hiện Task đang chạy hoặc None nếu không có task nào đang chạy.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_abc41c4034e7d63ac578"
+              ]
+            }
+          ],
+          "assessment": "Mô tả API nhưng không xác định được ID thực tế mà người dùng yêu cầu."
+        },
+        "B": {
+          "run_id": "57024197fc35455ba28f10ba6fcd756e",
+          "status": "answer",
+          "answer_correct_proposal": false,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Hàm asyncio.current_task(loop=None) trả về thể hiện Task đang chạy hiện tại, hoặc None nếu không có task nào đang chạy.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_abc41c4034e7d63ac578"
+              ]
+            }
+          ],
+          "assessment": "Mô tả API nhưng không xác định được ID thực tế mà người dùng yêu cầu."
+        },
+        "C_original": {
+          "run_id": "ea5b6b965ce74e68884339f4f3d6fd04",
+          "status": "answer",
+          "answer_correct_proposal": false,
+          "coverage": null,
+          "paired_b_run_id": "57024197fc35455ba28f10ba6fcd756e"
+        },
+        "C_coverage": {
+          "run_id": "efcacd11a8eb4ca0954baceec201f0d3",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "57024197fc35455ba28f10ba6fcd756e",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        },
+        "C_final": {
+          "run_id": "a8e0e225d78e440eafb8f7d6218599fe",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null,
+          "coverage": {
+            "complete": false,
+            "reason": "Câu hỏi yêu cầu cho biết ID của task đang chạy trên máy lúc này, nhưng tài liệu API chỉ hướng dẫn cách lấy đối tượng Task chung chung chứ không cung cấp giá trị thời gian thực của máy người dùng."
+          },
+          "paired_b_run_id": "57024197fc35455ba28f10ba6fcd756e"
+        }
+      }
+    },
+    {
+      "question_id": "test22",
+      "question": "Trong Python 3.10, asyncio.all_tasks trả danh sách hay tập hợp?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Hàm trả một tập hợp các task chưa hoàn tất của loop."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "04bfb62cf9884687b9397963ada77de9",
+          "status": "insufficient_evidence",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "2e1a8f00ab914532b9e4d9f755aae682",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.10, hàm asyncio.all_tasks trả về một tập hợp (set) các đối tượng Task chưa hoàn thành.",
+              "applies_to": [
+                "3.10"
+              ],
+              "evidence_ids": [
+                "ch_d006e394cda680d5dded"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "C_original": {
+          "run_id": "9a2e8489f2754dcbb4f91d25ddcd9f71",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": null,
+          "paired_b_run_id": "2e1a8f00ab914532b9e4d9f755aae682"
+        },
+        "C_coverage": {
+          "run_id": "5311218c15bb44b6a15801e3a3a5db49",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Câu trả lời đã cung cấp đầy đủ thông tin rằng hàm trả về một tập hợp (set) đúng theo yêu cầu của câu hỏi."
+          },
+          "paired_b_run_id": "2e1a8f00ab914532b9e4d9f755aae682"
+        },
+        "C_final": {
+          "run_id": "e8b0c5b3239a449bb294bbcac276d522",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "coverage": {
+            "complete": true,
+            "reason": "Bản nháp đã trả lời đầy đủ câu hỏi về việc asyncio.all_tasks trả về tập hợp trong Python 3.10."
+          },
+          "paired_b_run_id": "2e1a8f00ab914532b9e4d9f755aae682"
+        }
+      }
+    },
+    {
+      "question_id": "test23",
+      "question": "Python 3.11: tập asyncio.all_tasks trả về có bao gồm task đã hoàn tất không?",
+      "expected_action": "answer",
+      "gold_claims": [
+        "Tập kết quả chỉ chứa task chưa hoàn tất."
+      ],
+      "modes": {
+        "A": {
+          "run_id": "9f65508df5ce4b6690686ad1935d0075",
+          "status": "answer",
+          "answer_correct_proposal": true,
+          "claims": [
+            {
+              "claim_id": "c1",
+              "text": "Trong Python 3.11, asyncio.all_tasks trả về một tập hợp các đối tượng Task chưa hoàn thành chạy bởi loop.",
+              "applies_to": [
+                "3.11"
+              ],
+              "evidence_ids": [
+                "ch_9a4616260e09beeb7d45"
+              ]
+            }
+          ],
+          "assessment": "Khớp đáp án và nguồn dẫn."
+        },
+        "B": {
+          "run_id": "8e675cd9725b4a55871dfb1e71501e8a",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        },
+        "C_original": {
+          "run_id": "725893e0ac9e44de88eeed2406ee81c6",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "8e675cd9725b4a55871dfb1e71501e8a",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        },
+        "C_coverage": {
+          "run_id": "2fde112b33904b6fbf8c98af1ca83aab",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "8e675cd9725b4a55871dfb1e71501e8a",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        },
+        "C_final": {
+          "run_id": "cecb1a81d89342a19101c5e7e1432acc",
+          "status": "error",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "8e675cd9725b4a55871dfb1e71501e8a",
+          "error": {
+            "type": "LLMError",
+            "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+          }
+        }
+      }
+    },
+    {
+      "question_id": "test24",
+      "question": "Trong Python 3.10 có thể dùng asyncio.all_tasks như thế nào?",
+      "expected_action": "clarify",
+      "gold_claims": [],
+      "modes": {
+        "A": {
+          "run_id": "f252601cee5745d69f2188a9465a78dd",
+          "status": "clarify",
+          "answer_correct_proposal": null
+        },
+        "B": {
+          "run_id": "177f9692d4c347fc9976e61bff7d9a82",
+          "status": "clarify",
+          "answer_correct_proposal": null
+        },
+        "C_original": {
+          "run_id": "13f0f591c02b437bad2ca115cdd90c61",
+          "status": "clarify",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "177f9692d4c347fc9976e61bff7d9a82"
+        },
+        "C_coverage": {
+          "run_id": "52ca907f6ce64ceabf25e81d02c01e35",
+          "status": "clarify",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "177f9692d4c347fc9976e61bff7d9a82"
+        },
+        "C_final": {
+          "run_id": "266f628d67db4064bf340af22d5c282a",
+          "status": "clarify",
+          "answer_correct_proposal": null,
+          "coverage": null,
+          "paired_b_run_id": "177f9692d4c347fc9976e61bff7d9a82"
+        }
+      }
+    }
+  ],
+  "cited_passages": {
+    "note_4b1015138a44fbfd2897": {
+      "source_version": "3.10",
+      "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+      "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nDeprecated since version 3.8, will be removed in version 3.11: Passing coroutine objects to wait() directly is\ndeprecated.",
+      "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait"
+    },
+    "ch_d7185d186df88bedd8eb": {
+      "source_version": "3.10",
+      "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+      "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nscheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .\n\nChanged in version 3.10: Removed the loop parameter.\n\nNote\n\n",
+      "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait"
+    },
+    "ch_9d1d98f82de76e323f85": {
+      "source_version": "3.11",
+      "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+      "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nChanged in version 3.10: Removed the loop parameter.\n\nChanged in version 3.11: Passing coroutine objects to wait() directly is forbidden.",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait"
+    },
+    "note_16c13df261be4350998d": {
+      "source_version": "3.11",
+      "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+      "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nChanged in version 3.11: Passing coroutine objects to wait() directly is forbidden.",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait"
+    },
+    "note_5f68deb6941c8af9d028": {
+      "source_version": "3.11",
+      "section": "coroutine asyncio.wait_for(aw, timeout)",
+      "text": "coroutine asyncio.wait_for(aw, timeout)\nChanged in version 3.11: Raises TimeoutError instead of asyncio.TimeoutError .",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for"
+    },
+    "ch_3a5f0bc7f76ed3a4ef67": {
+      "source_version": "3.11",
+      "section": "coroutine asyncio.wait_for(aw, timeout)",
+      "text": "coroutine asyncio.wait_for(aw, timeout)\nChanged in version 3.10: Removed the loop parameter.\n\nChanged in version 3.11: Raises TimeoutError instead of asyncio.TimeoutError .",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for"
+    },
+    "ch_815dfbec1db9a6d0f5f1": {
+      "source_version": "3.10",
+      "section": "coroutine asyncio.sleep(delay, result=None)",
+      "text": "coroutine asyncio.sleep(delay, result=None)\ncoroutine asyncio.sleep(delay, result=None)\n\nBlock for delay seconds.\n\nIf result is provided, it is returned to the caller\nwhen the coroutine completes.\n\nsleep() always suspends the current task, allowing other tasks\nto run.\n\n",
+      "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.sleep"
+    },
+    "ch_7faa6770bcb5ab64ed68": {
+      "source_version": "3.11",
+      "section": "coroutine asyncio.sleep(delay, result=None)",
+      "text": "coroutine asyncio.sleep(delay, result=None)\nChanged in version 3.10: Removed the loop parameter.\ncoroutine asyncio.sleep(delay, result=None)\n\nBlock for delay seconds.\n\nIf result is provided, it is returned to the caller\nwhen the coroutine completes.\n\nsleep() always suspends the current task, allowing other tasks\nto run.\n\n",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.sleep"
+    },
+    "ch_6e0316f95bac0be7a603": {
+      "source_version": "3.11",
+      "section": "coroutine asyncio.sleep(delay, result=None)",
+      "text": "coroutine asyncio.sleep(delay, result=None)\nChanged in version 3.10: Removed the loop parameter.\n        if (loop.time() + 1.0) >= end_time:\n            break\n        await asyncio.sleep(1)\n\nasyncio.run(display_date())\n```\n\nChanged in version 3.10: Removed the loop parameter.",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.sleep"
+    },
+    "note_e9f00e91bafd7436abe1": {
+      "source_version": "3.10",
+      "section": "coroutine asyncio.sleep(delay, result=None)",
+      "text": "coroutine asyncio.sleep(delay, result=None)\nDeprecated since version 3.8, removed in version 3.10: The loop parameter.  This function has been implicitly getting the\ncurrent running loop since 3.7.  See What’s New in 3.10’s Removed section for more information.",
+      "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.sleep"
+    },
+    "note_1984dae4046ef146f203": {
+      "source_version": "3.10",
+      "section": "coroutine asyncio.sleep(delay, result=None)",
+      "text": "coroutine asyncio.sleep(delay, result=None)\nChanged in version 3.10: Removed the loop parameter.",
+      "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.sleep"
+    },
+    "note_b576ff1902722134c824": {
+      "source_version": "3.11",
+      "section": "coroutine asyncio.sleep(delay, result=None)",
+      "text": "coroutine asyncio.sleep(delay, result=None)\nChanged in version 3.10: Removed the loop parameter.",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.sleep"
+    },
+    "ch_fb101e70e2b3986fbb2a": {
+      "source_version": "3.11",
+      "section": "coroutine asyncio.to_thread(func, /, *args, **kwargs)",
+      "text": "coroutine asyncio.to_thread(func, /, *args, **kwargs)\nNew in version 3.9.\nDue to the GIL , asyncio.to_thread() can typically only be used\nto make IO-bound functions non-blocking. However, for extension modules\nthat release the GIL or alternative Python implementations that don’t\n",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.to_thread"
+    },
+    "ch_8f2100d730249f08dc63": {
+      "source_version": "3.11",
+      "section": "awaitable asyncio.shield(aw)",
+      "text": "awaitable asyncio.shield(aw)\n```python\ntask = asyncio.create_task(something())\ntry:\n    res = await shield(task)\nexcept CancelledError:\n    res = None\n```\n\nImportant\n\nSave a reference to tasks passed to this function, to avoid\na task disappearing mid-execution. The event loop only keeps\n",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.shield"
+    },
+    "ch_1aada7e6aa1fc4936085": {
+      "source_version": "3.11",
+      "section": "asyncio.as_completed(aws, *, timeout=None)",
+      "text": "asyncio.as_completed(aws, *, timeout=None)\nasyncio.as_completed(aws, *, timeout=None)\n\nRun awaitable objects in the aws iterable concurrently. Generators yielding tasks are not accepted\nas aws iterable. Return an iterator of coroutines.\n",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.as_completed"
+    },
+    "ch_b701edf86835cf3218a3": {
+      "source_version": "3.11",
+      "section": "asyncio.as_completed(aws, *, timeout=None)",
+      "text": "asyncio.as_completed(aws, *, timeout=None)\nEach coroutine returned can be awaited to get the earliest next\nresult from the iterable of the remaining awaitables.\n\nRaises TimeoutError if the timeout occurs before\nall Futures are done.\n\nExample:\n\n",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.as_completed"
+    },
+    "ch_b1647a61a395c18839bc": {
+      "source_version": "3.10",
+      "section": "asyncio.current_task(loop=None)",
+      "text": "asyncio.current_task(loop=None)\nNew in version 3.7.\nasyncio.current_task(loop=None)\n\nReturn the currently running Task instance, or None if\nno task is running.\n\nIf loop is None get_running_loop() is used to get\nthe current loop.\n\nNew in version 3.7.",
+      "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.current_task"
+    },
+    "ch_abc41c4034e7d63ac578": {
+      "source_version": "3.11",
+      "section": "asyncio.current_task(loop=None)",
+      "text": "asyncio.current_task(loop=None)\nNew in version 3.7.\nasyncio.current_task(loop=None)\n\nReturn the currently running Task instance, or None if\nno task is running.\n\nIf loop is None get_running_loop() is used to get\nthe current loop.\n\nNew in version 3.7.",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.current_task"
+    },
+    "ch_d006e394cda680d5dded": {
+      "source_version": "3.10",
+      "section": "asyncio.all_tasks(loop=None)",
+      "text": "asyncio.all_tasks(loop=None)\nNew in version 3.7.\nasyncio.all_tasks(loop=None)\n\nReturn a set of not yet finished Task objects run by\nthe loop.\n\nIf loop is None , get_running_loop() is used for getting\ncurrent loop.\n\nNew in version 3.7.",
+      "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.all_tasks"
+    },
+    "ch_9a4616260e09beeb7d45": {
+      "source_version": "3.11",
+      "section": "asyncio.all_tasks(loop=None)",
+      "text": "asyncio.all_tasks(loop=None)\nNew in version 3.7.\nasyncio.all_tasks(loop=None)\n\nReturn a set of not yet finished Task objects run by\nthe loop.\n\nIf loop is None , get_running_loop() is used for getting\ncurrent loop.\n\nNew in version 3.7.",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.all_tasks"
+    }
+  },
+  "retry_trace": "results/runs/test24_causal_retry_20261125/trace.jsonl",
+  "metrics_after_separate_retries": {
+    "accuracy_when_answered": {
+      "numerator": 11,
+      "denominator": 12,
+      "value": 0.9166666666666666
+    },
+    "accuracy_gold_answerable": {
+      "numerator": 11,
+      "denominator": 20,
+      "value": 0.55
+    },
+    "action_match": {
+      "numerator": 16,
+      "denominator": 24,
+      "value": 0.6666666666666666
+    },
+    "errors": 2,
+    "wrong_answers_accepted": 1,
+    "coverage_all": {
+      "numerator": 12,
+      "denominator": 24,
+      "value": 0.5
+    },
+    "status_counts": {
+      "answer": 12,
+      "insufficient_evidence": 7,
+      "error": 2,
+      "clarify": 2,
+      "out_of_scope": 1
+    }
+  },
+  "note_after_retry": "Four verifier service errors on answerable B drafts were retried. C accepted the old test14 draft, which human-proposal grading marks incorrect. The later targeted smoke on the updated retrieval/generation path answers test14 with the missing cause and effect. This is targeted development evidence, not an independent test estimate."
+}

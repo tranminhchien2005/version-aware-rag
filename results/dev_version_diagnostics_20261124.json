@@ -1,0 +1,150 @@
+{
+  "split": "dev",
+  "questions": 12,
+  "corpus_version": "b80e7b1bc1e0645ff21f20ee190d1d3c3c8685abd137f403863605089f301e8f",
+  "dev_sha256": "7a1d334c01187c62775316a400fbc8575afa0881e23b373fd9b2e7b687a128e8",
+  "trace_sha256": "fbf3bc19920c9b9a86719d08a11ba9433b3e457c8189cb099ba6d076e7d1fd3e",
+  "modes": {
+    "A": {
+      "ready_questions": 9,
+      "delivered_passages": 50,
+      "ineligible_passages": 10,
+      "questions_with_ineligible_passages": 3,
+      "questions_covering_all_versions": 8,
+      "per_question": [
+        {
+          "question_id": "dev01",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev02",
+          "passages": 5,
+          "ineligible_ids": [
+            "ch_78bf5c6825871fcb3f29",
+            "note_2b3239aa32a2d4b7cc93",
+            "ch_54640cbb55815d33cf26",
+            "ch_06f2029b77574328c9a4",
+            "ch_572072edb617ce3b1bad"
+          ],
+          "missing_versions": [
+            "3.10"
+          ]
+        },
+        {
+          "question_id": "dev03",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev04",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev05",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev06",
+          "passages": 5,
+          "ineligible_ids": [
+            "ch_bef851dfe4dc51d59f25",
+            "ch_70a6822ec0cc052c6a88"
+          ],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev07",
+          "passages": 10,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev11",
+          "passages": 5,
+          "ineligible_ids": [
+            "ch_bef851dfe4dc51d59f25",
+            "ch_21f2629168c0904198e3",
+            "ch_2ccd10839a0c706945da"
+          ],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev12",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        }
+      ]
+    },
+    "B": {
+      "ready_questions": 9,
+      "delivered_passages": 50,
+      "ineligible_passages": 0,
+      "questions_with_ineligible_passages": 0,
+      "questions_covering_all_versions": 9,
+      "per_question": [
+        {
+          "question_id": "dev01",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev02",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev03",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev04",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev05",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev06",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev07",
+          "passages": 10,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev11",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        },
+        {
+          "question_id": "dev12",
+          "passages": 5,
+          "ineligible_ids": [],
+          "missing_versions": []
+        }
+      ]
+    }
+  }
+}

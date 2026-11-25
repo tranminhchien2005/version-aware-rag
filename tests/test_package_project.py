@@ -1,0 +1,53 @@
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from scripts.package_project import contains_secret, main
+from src.common import DataError, write_json
+from tests.fixtures import CONFIG
+
+
+class PackageTests(unittest.TestCase):
+    def test_secret_spanning_scan_blocks_is_detected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fixture.bin"
+            secret = b"synthetic-secret"
+            path.write_bytes(b"x" * (1024 * 1024 - 4) + secret + b"more")
+            self.assertTrue(contains_secret(path, [secret]))
+            self.assertFalse(contains_secret(path, [b"absent-value"]))
+
+    def test_embedding_option_only_adds_the_pinned_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "app"
+            root.mkdir()
+            write_json(root / "config.json", dict(CONFIG, embedding_model="example/model", embedding_revision="fixed"))
+            (root / "app.py").write_text("# synthetic app", encoding="utf-8")
+            (root / ".env").write_text("GEMINI_API_KEY=synthetic-package-secret", encoding="utf-8")
+            (root / ".venv").mkdir()
+            (root / ".venv/private.txt").write_text("runtime", encoding="utf-8")
+            snapshot = root / ".cache/huggingface/hub/models--example--model/snapshots/fixed"
+            snapshot.mkdir(parents=True)
+            (snapshot / "model.safetensors").write_bytes(b"synthetic model fixture")
+            (snapshot / "modules.json").write_text("[]", encoding="utf-8")
+            (root / ".cache/incomplete").write_bytes(b"excluded")
+            for include in (False, True):
+                out = Path(tmp) / f"bundle-{include}.zip"
+                args = ["package_project", "--out", str(out)]
+                if include:
+                    args.append("--include-embedding-model")
+                with patch("scripts.package_project.ROOT", root), patch("sys.argv", args), patch.dict(
+                        os.environ, {"GEMINI_API_KEY": "synthetic-package-secret"}):
+                    main()
+                    with self.assertRaises(DataError):
+                        main()
+                with ZipFile(out) as archive:
+                    names = archive.namelist()
+                    self.assertIsNone(archive.testzip())
+                    self.assertIn("app/app.py", names)
+                    self.assertFalse(any("/.env" in name or "/.venv/" in name or "incomplete" in name for name in names))
+                    model_names = [name for name in names if "/.cache/" in name]
+                    self.assertEqual(len(model_names), 2 if include else 0)
+                    self.assertTrue(all("/snapshots/fixed/" in name for name in model_names))

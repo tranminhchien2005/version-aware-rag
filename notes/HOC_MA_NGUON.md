@@ -63,3 +63,19 @@ Tự trả lời các câu sau bằng mã và log của chính dự án:
 5. Vì sao C từ chối nhiều hơn chưa đủ kết luận tốt hơn?
 6. Phần nào tự cài đặt và phần nào dùng thư viện/mô hình có sẵn?
 7. Tập dữ liệu nhỏ cho phép kết luận trong phạm vi nào?
+
+## Diễn tập với nhật ký thật trong 5 phút
+
+| Thời gian | Thao tác trên trang Nhật ký demo | Ý cần tự giải thích |
+|---|---|---|
+| 0–1 phút | Chọn dev02, mở nguồn đứng đầu của A và B. | Câu hỏi cần cả đúng chủ đề và đúng mốc phiên bản. B hiện chỉ tìm được đoạn asyncio cho phiên bản 3.10. |
+| 1–2 phút | Chọn dev07, mở đoạn TaskGroup ở hạng 2 của A và hạng 4 của B. | Ghi chú nằm trong tài liệu 3.11. Dùng qua phiên bản cần xác minh đúng sự kiện. |
+| 2–3 phút | Chọn dev03 và mở nguồn hạng 4. | Chủ dự án đã duyệt nguồn và đáp án câu này. Lấy được nguồn là một kết quả truy xuất. |
+| 3–4 phút | Xem lượt Gemini đã lưu, chuyển từ B sang C. | Chỉ ra ID ghép cặp, nguồn và verdict. Nêu lý do verifier có thể giữ lại lỗi của bộ sinh. |
+| 4–5 phút | Trình bày thiết kế tập test và giới hạn. | Nêu số câu đã duyệt tại ngày trình bày, phân biệt số liệu thật với mục tiêu đánh giá. |
+
+**Nếu hội đồng hỏi tại sao C có thể trả lời ít hơn B:** chỉ một claim thiếu căn cứ hoặc bản nháp thiếu một phiên bản đã đủ để C từ chối. Từ chối nhầm một câu đúng làm giảm độ bao phủ, nên cần đếm song song với số câu sai được chặn.
+
+**Nếu được hỏi về tính độc lập:** nguồn test có thể nằm trong corpus vì hệ thống cần tra chúng khi hỏi. Điều cần giữ riêng là câu hỏi, đáp án và nhóm sự kiện test không được dùng để chỉnh phương pháp trên dev. Cùng họ tài liệu asyncio vẫn là giới hạn khi khái quát.
+
+**Nếu được hỏi điều gì do sinh viên xây:** chỉ vào bộ lọc ứng viên trước top-k, quy tắc dùng ghi chú lịch sử, đường ghép B/C và công cụ khóa phép đo. Embedding và Gemini là các model dùng sẵn.

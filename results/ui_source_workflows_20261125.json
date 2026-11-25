@@ -1,0 +1,55 @@
+{
+  "method": "Streamlit AppTest with real local corpus and embedding, external socket connections blocked.",
+  "lookups": [
+    {
+      "question": "asyncio.shield trong Python 3.10",
+      "versions": [
+        "3.10"
+      ],
+      "passages": 5,
+      "ids": [
+        "note_8225c79c0c7db62b9ff8",
+        "ch_be4e79fc9dce091b3f10",
+        "ch_fd942fddba070c2357a6",
+        "ch_e0f4759e6334cbe8d4e1",
+        "ch_c4f3e23341723545cf77"
+      ]
+    },
+    {
+      "question": "asyncio.shield trong Python 3.11",
+      "versions": [
+        "3.11"
+      ],
+      "passages": 5,
+      "ids": [
+        "note_78c92f5d57a4e9ae4919",
+        "ch_8f2100d730249f08dc63",
+        "ch_3d838e1ac78c5e2cc076",
+        "ch_48079b2741ab29faa3ae",
+        "ch_c4fb8979366280d66ab9"
+      ]
+    },
+    {
+      "question": "asyncio.shield trong Python 3.10 và 3.11",
+      "versions": [
+        "3.10",
+        "3.11"
+      ],
+      "passages": 10,
+      "ids": [
+        "note_8225c79c0c7db62b9ff8",
+        "note_78c92f5d57a4e9ae4919",
+        "ch_be4e79fc9dce091b3f10",
+        "ch_8f2100d730249f08dc63",
+        "ch_fd942fddba070c2357a6",
+        "ch_3d838e1ac78c5e2cc076",
+        "ch_e0f4759e6334cbe8d4e1",
+        "ch_48079b2741ab29faa3ae",
+        "ch_c4f3e23341723545cf77",
+        "ch_c4fb8979366280d66ab9"
+      ]
+    }
+  ],
+  "unsupported_version_clears_previous_results": true,
+  "external_connections": []
+}

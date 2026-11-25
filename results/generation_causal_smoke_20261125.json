@@ -1,0 +1,66 @@
+[
+  {
+    "question_id": "test14",
+    "question": "Python 3.11: vì sao nên giữ tham chiếu tới task dùng với asyncio.shield?",
+    "gold": [
+      "Event loop chỉ giữ tham chiếu yếu nên task có thể bị thu gom trước khi xong."
+    ],
+    "b_status": "answer",
+    "b_answer": "[Python 3.11] Trong Python 3.11, nên giữ tham chiếu tới task truyền vào asyncio.shield để tránh việc task biến mất giữa chừng trong quá trình thực thi. [ch_8f2100d730249f08dc63]",
+    "citations": [
+      {
+        "chunk_id": "ch_8f2100d730249f08dc63",
+        "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.shield",
+        "source_version": "3.11",
+        "section": "awaitable asyncio.shield(aw)",
+        "text": "awaitable asyncio.shield(aw)\n```python\ntask = asyncio.create_task(something())\ntry:\n    res = await shield(task)\nexcept CancelledError:\n    res = None\n```\n\nImportant\n\nSave a reference to tasks passed to this function, to avoid\na task disappearing mid-execution. The event loop only keeps\n",
+        "evidence_role": "ordinary",
+        "history_targets": []
+      }
+    ],
+    "b_run_id": "df622beed8ad4d9f8837c3e4e46fc459",
+    "c_run_id": "5e8cd832082143c3b139d09d8b4e10f8",
+    "c_status": "answer",
+    "coverage": {
+      "complete": true,
+      "reason": "Bản nháp đã giải thích đầy đủ lý do tại sao nên giữ tham chiếu tới task khi dùng asyncio.shield dựa trên tài liệu."
+    },
+    "error": null,
+    "prompt_versions": {
+      "generate": "8415e92650da5e64b99a19aa5c7974734fb0c74b41c32baba1640d5a1a4f4753",
+      "verify": "5fb2563b92fbb0f57211600a9d1a9229858eac75cb74fd97b438920325cd997e"
+    }
+  },
+  {
+    "question_id": "dev04",
+    "question": "tomllib.load trong Python 3.11 nhận file văn bản hay file nhị phân?",
+    "gold": [
+      "Đối số đầu của tomllib.load phải là đối tượng file nhị phân có thể đọc."
+    ],
+    "b_status": "answer",
+    "b_answer": "[Python 3.11] tomllib.load trong Python 3.11 nhận đối số đầu tiên là một đối tượng tệp nhị phân có thể đọc được. [ch_a02c492f2d08b580f27f]",
+    "citations": [
+      {
+        "chunk_id": "ch_a02c492f2d08b580f27f",
+        "url": "https://docs.python.org/3.11/library/tomllib.html#tomllib.load",
+        "source_version": "3.11",
+        "section": "tomllib.load(fp, /, *, parse_float=float)",
+        "text": "tomllib.load(fp, /, *, parse_float=float)\ntomllib.load(fp, /, *, parse_float=float)\n\nRead a TOML file. The first argument should be a readable and binary file object.\nReturn a dict . Convert TOML types to Python using this conversion table .\n\n",
+        "evidence_role": "ordinary",
+        "history_targets": []
+      }
+    ],
+    "b_run_id": "e6730e7583bc4f26b3e564e71d6cbf62",
+    "c_run_id": "c7cbc5989321438fb8e03079f43373c1",
+    "c_status": "answer",
+    "coverage": {
+      "complete": true,
+      "reason": "Bản nháp đã trả lời chính xác tomllib.load nhận file nhị phân."
+    },
+    "error": null,
+    "prompt_versions": {
+      "generate": "8415e92650da5e64b99a19aa5c7974734fb0c74b41c32baba1640d5a1a4f4753",
+      "verify": "5fb2563b92fbb0f57211600a9d1a9229858eac75cb74fd97b438920325cd997e"
+    }
+  }
+]

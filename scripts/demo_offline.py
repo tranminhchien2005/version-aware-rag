@@ -3,11 +3,11 @@ import json
 
 from src.common import ROOT, write_json
 from src.pipeline import Pipeline
-from tests.fixtures import CONFIG, QueueClient, draft, retriever, verdict
+from tests.fixtures import CONFIG, QueueClient, draft, retriever, verdict, verification
 
 
 def main():
-    client = QueueClient([draft(), draft(), {"verdicts": [verdict()]}])
+    client = QueueClient([draft(), draft(), verification(verdict())])
     pipeline = Pipeline(retriever(), client, CONFIG)
     records = pipeline.run_paired("Câu hỏi giả lập để kiểm tra luồng A/B/C", ["3.11"])
     for record in records:

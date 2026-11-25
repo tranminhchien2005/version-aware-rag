@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-11-24T10:55:43.195860+00:00",
+  "scope": "offline_preflight",
+  "validation": {
+    "dev": {
+      "questions": 12,
+      "groups": 4
+    },
+    "official_test": {
+      "questions": 8,
+      "groups": 3
+    },
+    "test_proposals": {
+      "questions": 24,
+      "groups": 8
+    }
+  },
+  "proposal_sha256": "2efcd5b219870508ee57c97066b24c625a1a1453b698e8e8466e09fe6652f186",
+  "official_test_sha256": "973c9a00f240f78c421e605fa2f98f15afedf65f74619074d4132fe1804b24cc",
+  "pending_ids": [
+    "test09",
+    "test10",
+    "test11",
+    "test12",
+    "test13",
+    "test14",
+    "test15",
+    "test16",
+    "test17",
+    "test18",
+    "test19",
+    "test20",
+    "test21",
+    "test22",
+    "test23",
+    "test24"
+  ],
+  "pending_actions": {
+    "answer": 12,
+    "clarify": 2,
+    "out_of_scope": 1,
+    "insufficient_evidence": 1
+  },
+  "corpus_version": "b80e7b1bc1e0645ff21f20ee190d1d3c3c8685abd137f403863605089f301e8f",
+  "warmup_shape": [
+    1,
+    384
+  ],
+  "temporary_freeze_questions": 8,
+  "model_id_configured": true,
+  "credential_configured": true,
+  "actual_provider_calls": 0,
+  "if_all_24_approved": {
+    "policy_counts": {
+      "ready": 21,
+      "clarify": 2,
+      "out_of_scope": 1
+    },
+    "repetitions": 1,
+    "records": 72,
+    "max_model_requests": 63,
+    "max_attempts_per_request": 2,
+    "max_provider_attempts": 126
+  }
+}

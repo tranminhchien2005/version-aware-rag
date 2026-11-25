@@ -5,8 +5,32 @@ import math
 import statistics
 
 from .common import DataError, STATUSES
+from .version_policy import eligible, prepare, validate_chunk
 
-def validate_dataset(rows, other_rows=(), require_review=True, known_ids=None):
+
+def validate_gold_versions(row, chunks_by_id):
+    versions = row["requested_versions"] or prepare(row["question"], [], "B")["versions"]
+    for number, evidence_set in enumerate(row["acceptable_evidence_sets"], start=1):
+        context = f'{row["question_id"]}, bộ bằng chứng {number}'
+        covered = set()
+        for evidence_id in evidence_set:
+            chunk = chunks_by_id[evidence_id]
+            try:
+                validate_chunk(chunk)
+            except DataError as error:
+                raise DataError(f"{context}, {evidence_id}: {error}") from error
+            targets = {version for version in versions if eligible(chunk, version)}
+            if not targets:
+                raise DataError(f"{context}: {evidence_id} không áp dụng cho phiên bản được hỏi {versions}")
+            covered.update(targets)
+        missing = sorted(set(versions) - covered)
+        if missing:
+            raise DataError(f"{context}: thiếu nguồn cho Python {', '.join(missing)}")
+
+
+def validate_dataset(rows, other_rows=(), require_review=True, known_ids=None, *, chunks_by_id=None):
+    if chunks_by_id is not None:
+        known_ids = chunks_by_id
     question_ids, group_splits, normalized_questions = set(), {}, {}
     rows = list(rows)
     selected_ids = {row.get("question_id") for row in rows}
@@ -38,7 +62,9 @@ def validate_dataset(rows, other_rows=(), require_review=True, known_ids=None):
                 or any(not isinstance(evidence_id, str) or not evidence_id for evidence_id in evidence_set) for evidence_set in evidence_sets)):
             raise DataError("acceptable_evidence_sets phải chứa các bộ mã bằng chứng đủ")
         if known_ids is not None and any(evidence_id not in known_ids for evidence_set in evidence_sets for evidence_id in evidence_set):
-            raise DataError("Gold có evidence_id ngoài corpus")
+            raise DataError("Gold có evidence_id ngoài corpus: " + row["question_id"])
+        if chunks_by_id is not None and row["question_id"] in selected_ids and row["expected_action"] == "answer":
+            validate_gold_versions(row, chunks_by_id)
         if require_review and row["question_id"] in selected_ids:
             if row["review_status"] != "human_reviewed" or not row.get("reviewer") or not row.get("reviewed_at"):
                 raise DataError("Câu hỏi cần người rà soát: " + row["question_id"])
@@ -87,6 +113,31 @@ def validate_score(score, record):
     if score.get("retrieval_sufficient") is not None and type(score["retrieval_sufficient"]) is not bool:
         raise DataError("retrieval_sufficient phải là true/false hoặc null")
     return True
+
+
+def verification_outcomes(records, reviews_by_run_id):
+    """Count what C did to the very same B answer that a human scored."""
+    outcomes = {grade: {"answer": 0, "insufficient_evidence": 0, "error": 0}
+                for grade in ("correct", "incorrect", "pending_review")}
+    drafts = {row["run_id"]: row for row in records if row["mode"] == "B"}
+    for row in records:
+        if row["mode"] != "C":
+            continue
+        draft = drafts.get(row.get("paired_b_run_id"))
+        if draft is None or draft["question_id"] != row["question_id"] or draft.get("repetition") != row.get("repetition"):
+            raise DataError("Thiếu cặp B/C cùng câu hỏi và lần lặp")
+        if draft["status"] != "answer":
+            continue
+        score = reviews_by_run_id.get(draft["run_id"], {})
+        grade = "pending_review"
+        if score.get("review_status") == "human_reviewed":
+            grade = "correct" if score["answer_correct"] else "incorrect"
+        if row["status"] not in outcomes[grade]:
+            raise DataError("Trạng thái C không hợp lệ sau khi B đã trả lời")
+        if row["status"] == "answer" and row["claims"] != draft["claims"]:
+            raise DataError("C giữ câu trả lời nhưng nội dung claim khác B")
+        outcomes[grade][row["status"]] += 1
+    return outcomes
 
 
 def summarize(records, questions, reviews):
@@ -166,4 +217,5 @@ def summarize(records, questions, reviews):
             "recorded_tokens": {k: sum(record["usage"].get(k, 0) for record in mode_records)
                                 for k in ("input_tokens", "output_tokens", "thought_tokens", "total_tokens", "calls")},
             "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ"}
+    results["C"]["paired_verification"] = verification_outcomes(records, reviews_by_run_id)
     return results

@@ -6,10 +6,16 @@ from urllib.parse import urlsplit
 
 from .common import DataError, VERSIONS
 
-# Exclude version-like strings attached to identifiers and normalize patch versions.
-VERSION_RE = re.compile(r"(?<![\w.])(3\.10|3\.11)(?:\.\d+)?(?![\w.])")
+# A trailing full stop is punctuation; a dot followed by a word character
+# continues a dotted name or number (e.g. 3.11.module or 3.11.4.2).
+VERSION_END = r"(?!\.?\w)"
+VERSION_RE = re.compile(r"(?<![\w.])(3\.10|3\.11)(?:\.\d+)?" + VERSION_END)
+VERSION_NUMBER = r"(\d+\.\d+)(?:\.\d+)?" + VERSION_END
 EXPLICIT_VERSION_RE = re.compile(
-    r"(?:\bpython\s*(?:v(?:ersion)?\s*)?|\bphiên\s+bản\s+|\bversion\s+)(\d+\.\d+)(?:\.\d+)?(?![\w.])", re.IGNORECASE)
+    r"(?:\bpython\s*(?:v(?:ersion)?\s*)?|\bphiên\s+bản\s+|\bversions?\s+)" + VERSION_NUMBER, re.IGNORECASE)
+NEXT_VERSION_RE = re.compile(
+    r"\s*(?:,\s*(?:(?:and|or|và|hoặc)\s+)?|[/–-]|\b(?:vs\.?|versus|and|or|to|và|với|hoặc|đến)\s+)"
+    r"\s*" + VERSION_NUMBER, re.IGNORECASE)
 
 
 def prepare(question, requested_versions, mode):
@@ -24,7 +30,14 @@ def prepare(question, requested_versions, mode):
     selected = sorted(set(requested_versions))
     # Technical questions often contain decimals (TOML 1.0, sqrt(2.0)).
     # Recognize unsupported versions only when explicitly marked as versions.
-    mentioned = sorted(set(VERSION_RE.findall(question) + EXPLICIT_VERSION_RE.findall(question)))
+    mentioned_set = set(VERSION_RE.findall(question))
+    for first in EXPLICIT_VERSION_RE.finditer(question):
+        mentioned_set.add(first.group(1))
+        end = first.end()
+        while following := NEXT_VERSION_RE.match(question, end):
+            mentioned_set.add(following.group(1))
+            end = following.end()
+    mentioned = sorted(mentioned_set)
     if any(v not in VERSIONS for v in selected + mentioned):
         return {"status": "out_of_scope", "message": "Hiện chỉ hỗ trợ tài liệu Python 3.10 và 3.11.", "versions": selected}
     if mentioned and selected and mentioned != selected:

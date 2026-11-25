@@ -4,7 +4,7 @@ Mục đích là đo chất lượng của ba cấu hình trên cùng câu hỏi
 
 ## Rà soát bộ câu hỏi
 
-Trong `data/dev.jsonl`, mọi câu hiện có `review_status=needs_human_review`. Đây là câu và nhãn AI đề xuất. Người rà soát mở URL, kiểm tra đáp án trong phạm vi corpus thực tế, rồi mới điền người/ngày và chuyển trạng thái. Không đổi trạng thái chỉ để vượt qua kiểm tra của script.
+Đáp án chuẩn của 12 câu dev và 24 câu test đã được chủ dự án duyệt. Việc chấm đầu ra Gemini là bước riêng. Người chấm so sánh từng câu trả lời với đáp án chuẩn và đoạn nguồn đúng phiên bản, rồi ghi điểm, tên và thời điểm duyệt vào phiếu của lượt chạy.
 
 Một câu có `expected_action=answer` cần:
 
@@ -63,6 +63,8 @@ Các chỉ số dưới đây áp dụng cho từng cấu hình và từng nhóm
 Ước tính tiền chỉ thực hiện khi có model ID, ngày áp dụng, đơn giá đầu vào/đầu ra/thinking tương ứng và usage đầy đủ. Hiện dự án ghi **Chưa đo** phần chi phí. Không tự suy ra đơn giá của model khác.
 
 ## Sau khi đóng băng
+
+Bảng kiểm chứng B/C trong báo cáo đếm từng lượt B có câu trả lời. Mỗi hàng ứng với kết quả chấm thủ công của B (đúng, sai, chưa chấm). Mỗi cột cho biết C giữ câu, từ chối do thiếu bằng chứng hay gặp lỗi xử lý. Để tìm một ca chặn nhầm, xem ô B đúng và C từ chối rồi mở log theo `paired_b_run_id`. Tệp JSON lưu bảng này ở `C.paired_verification` cho toàn tập và từng nhóm. Khi còn lượt B chưa chấm, các số đếm B đúng và B sai mới phản ánh phần đã chấm.
 
 Giữ nguyên câu hỏi, gold, corpus, prompt, model, tokenizer và cấu hình đã chốt. Nếu phát hiện lỗi từ test, ghi đó là kết quả và giới hạn. Khi sửa phương pháp, tạo phiên bản mới và chuẩn bị phép đánh giá phù hợp; không dùng lại test đã nhìn để khẳng định đánh giá độc lập.
 

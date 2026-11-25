@@ -4,11 +4,19 @@ import json
 import streamlit as st
 
 from src.common import ROOT, file_hash, load_config, redact
+from src.compatibility_ui import show_scanner
+from src.retrieve import lookup_sources
 from src.runtime import make_pipeline, make_retriever
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
-st.title("Hỏi đáp tài liệu Python")
-st.caption("Tra cứu Python 3.10 và 3.11 • Câu trả lời kèm bằng chứng gốc")
+view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Kiểm tra tương thích", "Tra cứu nguồn"])
+if view == "Kiểm tra tương thích":
+    show_scanner()
+    st.stop()
+sources_only = view == "Tra cứu nguồn"
+st.title("Tra cứu nguồn" if sources_only else "Hỏi đáp tài liệu Python")
+st.caption("Tìm đoạn tài liệu theo phiên bản trong chỉ mục cục bộ." if sources_only
+           else "Tra cứu Python 3.10 và 3.11 • Câu trả lời kèm bằng chứng gốc")
 
 
 @st.cache_resource
@@ -24,20 +32,48 @@ def get_retriever():
 
 with st.form("question_form"):
     question = st.text_area("Câu hỏi", placeholder="Ví dụ: tomllib trong Python 3.11 có ghi được file TOML không?")
-    left, right = st.columns(2)
-    selection = left.selectbox("Phiên bản", ["Chưa chọn", "3.10", "3.11", "So sánh 3.10 và 3.11"])
-    mode_label = right.selectbox("Cách trả lời", ["B — Lọc phiên bản", "C — Lọc và kiểm chứng", "A — Kho chung"])
-    compare = st.checkbox("Chạy cả A, B, C để so sánh trên cùng câu hỏi")
+    version_field, mode_field = (st, None) if sources_only else st.columns(2)
+    selection = version_field.selectbox("Phiên bản", ["Chưa chọn", "3.10", "3.11", "So sánh 3.10 và 3.11"])
+    if not sources_only:
+        mode_label = mode_field.selectbox("Cách trả lời", ["B — Lọc phiên bản", "C — Lọc và kiểm chứng", "A — Kho chung"])
+        compare = st.checkbox("Chạy cả A, B, C để so sánh trên cùng câu hỏi")
     submitted = st.form_submit_button("Tra cứu", type="primary")
 
+versions = [] if selection == "Chưa chọn" else (["3.10", "3.11"] if selection.startswith("So sánh") else [selection])
+if sources_only:
+    if submitted:
+        try:
+            st.session_state["source_lookup"] = lookup_sources(question, versions, "B", get_retriever)
+        except Exception as exc:
+            st.session_state.pop("source_lookup", None)
+            st.error(redact(str(exc)))
+    result = st.session_state.get("source_lookup")
+    if result:
+        st.write(result["question"])
+        if result["status"] != "ready":
+            st.info(result["message"])
+        elif not result["evidence"]:
+            st.info("Không tìm được đoạn nguồn phù hợp trong ngân sách ngữ cảnh.")
+        for passage in result["evidence"]:
+            with st.expander(f"Python {passage['source_version']} · {passage['section']} · {passage['chunk_id']}"):
+                st.text(passage["text"])
+                st.link_button("Mở tài liệu gốc", passage["url"])
+    st.stop()
+
 if submitted:
-    versions = [] if selection == "Chưa chọn" else (["3.10", "3.11"] if selection.startswith("So sánh") else [selection])
     mode = mode_label[0]
     pipeline = None
     try:
         pipeline = make_pipeline(retriever_factory=get_retriever)
         with st.spinner("Đang tìm bằng chứng và xử lý câu hỏi..."):
-            st.session_state["records"] = pipeline.run_paired(question, versions) if compare else [pipeline.run(question, versions, mode)]
+            if not compare and mode == "C":
+                b_record = pipeline.run(question, versions, "B")
+                records = [pipeline.verify_b(b_record)]
+                st.session_state["b_drafts"] = {b_record["run_id"]: b_record}
+            else:
+                records = pipeline.run_paired(question, versions) if compare else [pipeline.run(question, versions, mode)]
+                st.session_state["b_drafts"] = {r["run_id"]: r for r in records if r["mode"] == "B"}
+            st.session_state["records"] = records
     except Exception as exc:
         st.session_state["records"] = []
         st.error("Không khởi tạo được ứng dụng: " + redact(str(exc)))
@@ -53,6 +89,23 @@ for record in st.session_state.get("records", []):
     if record["status"] == "error":
         st.error(labels[record["status"]] + ": " + record["answer"])
         st.info(record["error"]["message"] if record.get("error") else "Kiểm tra cấu hình.")
+        b_record = st.session_state.get("b_drafts", {}).get(record.get("paired_b_run_id"))
+        if (record["mode"] == "C" and b_record and b_record["status"] == "answer"
+                and (record.get("error") or {}).get("retryable")):
+            if st.button("Thử lại kiểm chứng", key="retry_" + record["run_id"]):
+                pipeline = None
+                try:
+                    pipeline = make_pipeline()
+                    with st.spinner("Đang kiểm chứng lại câu trả lời đã lưu..."):
+                        retried = pipeline.verify_b(b_record, previous_c=record)
+                    st.session_state["records"] = [
+                        retried if r["run_id"] == record["run_id"] else r for r in st.session_state["records"]]
+                    st.rerun()
+                except Exception as exc:
+                    st.error(redact(str(exc)))
+                finally:
+                    if pipeline is not None:
+                        pipeline.close()
     else:
         st.write("**" + labels[record["status"]] + "**")
         st.text(record["answer"])
@@ -66,6 +119,8 @@ for record in st.session_state.get("records", []):
                 st.caption("Ghi chú lịch sử; chỉ dùng cho sự kiện đã được rà soát.")
     with st.expander("Chi tiết truy xuất và kiểm chứng"):
         st.write("Thời gian: {:.0f} ms".format(record["latency_ms"]))
+        if record.get("question_coverage"):
+            st.text("Đối chiếu với câu hỏi: " + record["question_coverage"]["reason"])
         st.json({"run_id": record["run_id"], "usage": record["usage"], "verification": record["verification"],
                  "retrieval": [{"id": evidence_item["chunk_id"], "score": evidence_item["score"], "version": evidence_item["source_version"], "text": evidence_item["text"], "url": evidence_item["url"]}
                                for evidence_item in record["evidence"]]})

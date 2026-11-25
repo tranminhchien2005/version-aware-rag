@@ -2,6 +2,16 @@
 
 Đồ án RAG hỏi đáp bằng tiếng Việt trên tài liệu Python 3.10 và 3.11. Dự án có ba cấu hình: A tìm trong kho chung, B lọc nguồn theo phiên bản, C kiểm chứng từng nhận định trong đúng bản nháp của B. Tên API và nội dung mã giữ nguyên. Không huấn luyện hay fine-tuning LLM.
 
+## Mở demo bảo vệ
+
+Chạy `run_app.cmd` rồi mở Local URL trong trình duyệt. Ở thanh bên chọn **Ket qua thuc nghiem** để xem 24 câu A/B/C đã chấm. Trang mở sẵn test05. Chọn **Đáp án đã duyệt**, rồi mở **Mã lượt và bằng chứng** dưới B và C để giải thích câu so sánh thiếu Python 3.10. Có thể chọn test07 để minh họa lỗi dịch vụ. Trang này đọc trực tiếp gói trên máy sau khi cài môi trường. [Kịch bản 7 phút và 8 câu phản biện](notes/DIEN_TAP_BAO_VE.md) · [Báo cáo Word](notes/Bao_cao_thuc_nghiem.docx)
+
+## Demo kiểm tra tương thích mã Python
+
+Mở `run_app.cmd`, chọn **Kiểm tra tương thích** ở thanh bên và chọn Python đích **3.11**. Màn hình nạp sẵn `examples/compatibility/rglob_case.py`. Bạn cũng có thể tải một tệp `.py` từ máy. Trong ví dụ, đổi lời gọi ở dòng 18 từ `root.rglob("*.csv", case_sensitive=False)` thành `root.rglob("*.csv")`, rồi nhấn Ctrl+Enter để quét lại.
+
+Bộ quét phân tích AST cục bộ và đối chiếu quy tắc về tham số `case_sensitive` với [tài liệu Path.rglob](https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.rglob). Quy tắc này hỗ trợ đích 3.10, 3.11 và 3.12, nhận diện tên import, bí danh và phép gán Path đơn giản. Kết quả chỉ áp dụng cho quy tắc này. Có thể chạy trực tiếp tệp mẫu bằng Python 3.11 để đối chiếu lỗi thực tế.
+
 ## Trạng thái bàn giao
 
 Đã rà soát và refactor ngày 22/10/2026, gồm lượt bổ sung tên biến: 70 kiểm thử đạt, đối chiếu trước/sau giữ nguyên đầu ra truy xuất, pipeline và 368 chunk. Xem [báo cáo refactor](notes/REFACTOR.md), `results/refactor_checks.json` và `results/naming_checks.json`. Các kết quả bàn giao dưới đây được giữ nguyên theo thời điểm chạy ban đầu.
@@ -10,9 +20,9 @@ Mã nguồn cho thu thập, chia đoạn, embedding, A/B/C, giao diện, nhật 
 
 Đã cài Python **3.11.17** và các thư viện trong `.venv`, kiểm tra phụ thuộc, thu thập **3 trang HTML thật**, tạo **368 chunk** và chỉ mục embedding **384 chiều**. Đã chạy kiểm tra truy xuất A/B trên dữ liệu thật, parser HTML, cấu hình SDK và biểu mẫu Streamlit. Kết quả chi tiết nằm trong `results/data_checks.json`, `results/software_tests.json` và biên bản bàn giao. Mô hình đã nằm trong cache của dự án; việc nạp chỉ mục khi hỏi không cần tải lại model.
 
-**Đã chạy thành công cả A/B/C với Gemini thật (`gemini-3.5-flash-lite`) trên một câu phát triển. C dùng đúng bản nháp và bằng chứng B, đánh giá nhận định là supported rồi trả câu trả lời có nguồn. Chưa có số liệu chất lượng trên test độc lập.** Log mới nhất nằm trong `results/live_smoke.json`; trace giữ cả các lượt lỗi trước đó. Phản hồi LLM trong các kiểm thử phần mềm và `results/offline_demo.json` là giả lập; không dùng làm kết quả thực nghiệm. Khóa được giữ trong `.env` trên máy và không đưa vào gói bàn giao.
+Đã chấm 23 đầu ra từ lượt Gemini trên 24 câu test (72 bản ghi). Trong 20 câu có đáp án, A trả lời đúng 6 câu, B đúng 7 và C đúng 6. Có lỗi dịch vụ ở cả ba cấu hình. [Báo cáo](notes/BAO_CAO_NGHIEN_CUU.md) · [Slide bảo vệ](notes/Version_Aware_RAG_bao_ve.pptx) · [Nhật ký và điểm đã duyệt](results/test24_gemini_scored_20261124.zip)
 
-`data/dev.jsonl` có 12 câu phát triển do AI đề xuất, tất cả cần người rà soát và gắn bằng chứng. `data/test.jsonl` để trống có chủ đích; không có bộ test độc lập đã gán nhãn. Đề xuất 100 câu, chia 40/60 là kế hoạch mở rộng, không phải kết quả đã hoàn thành.
+Bộ dev đã duyệt 12/12 câu. Bộ test đã duyệt 24/24 câu và đã đóng băng cho phép so sánh A/B/C. Đề xuất 100 câu, chia 40/60, là kế hoạch mở rộng. [Trạng thái thực nghiệm](PROJECT_STATUS.md)
 
 ## 1 Cài môi trường trên Windows
 
@@ -42,6 +52,12 @@ Mở `.env` bằng trình soạn thảo trên máy. Điền `GEMINI_API_KEY` và
 `check_environment` chỉ cho biết khóa đã được cấu hình hay chưa, không hiển thị giá trị. Lần chạy embedding đầu cần tải model; máy không cần GPU cho bộ nhỏ. Không đặt `temperature=0` mặc định; chỉ sửa `llm_temperature` khi model đã chọn hỗ trợ.
 
 Để kiểm tra tên model bằng khóa đã cấu hình, dùng `python -m scripts.list_models`. Model ở lượt chạy thành công mới nhất là `gemini-3.5-flash-lite`. Nếu gặp 404, kiểm tra model và thông báo nhà cung cấp; nếu gặp 403, xử lý quyền project với Google; nếu gặp 503, đó là thông báo quá tải dịch vụ. Không tự động thử nhiều model khi bị từ chối quyền. Khi đổi model giữa các lần thử, chạy mới A/B/C để giữ cùng model, không dùng lại bản nháp B tạo bởi model khác.
+
+`LLM_MIN_INTERVAL_SECONDS` mặc định là 5 giây, giãn thời điểm bắt đầu các yêu cầu Gemini. Các client dùng cùng khóa và model trong một tiến trình chia sẻ lịch gọi này, gồm bước sinh, kiểm chứng và các lần thử lại. Bạn có thể đặt 0..60 giây trong `.env` theo hạn mức tài khoản. Khi chạy nhiều tiến trình, mỗi tiến trình có lịch riêng.
+
+Khi gặp lỗi 500/502/503/504, chương trình chờ tối thiểu 10, 20 rồi 40 giây trước các lần thử lại, cộng một khoảng ngẫu nhiên 0..1 giây. Với 429, chương trình dùng gợi ý chờ từ dịch vụ; khi thiếu gợi ý, thời gian chờ là 60 giây. Lịch chung cũng ghi nhận thời gian chờ sau lỗi cuối cùng để yêu cầu kế tiếp chờ đủ. `LLM_MAX_ATTEMPTS` mặc định là 3 và cho phép 1..4. Mỗi lần gọi thực tế được đếm trong usage; usage của lượt thất bại chưa biết được ghi `usage_complete=false`.
+
+`LLM_TOTAL_TIMEOUT_SECONDS` mặc định là 180 giây cho mỗi bước sinh hoặc kiểm chứng, gồm cả thời gian chờ lịch gọi và các lần thử lại. Timeout của từng lần gọi được giảm theo ngân sách còn lại. Khi dịch vụ yêu cầu chờ lâu hơn ngân sách, ứng dụng trả lỗi và cho phép người dùng thử lại sau.
 
 ## 2 Kiểm thử trước khi tải dữ liệu
 
@@ -95,6 +111,22 @@ Chạy lại `src.chunk` sau khi duyệt. Không dùng đáp án tập test đ�
 
 ## 5 Lập chỉ mục và kiểm tra tìm kiếm
 
+Trong ứng dụng, chọn **Tra cứu nguồn** để nhập câu hỏi và xem trực tiếp các đoạn tài liệu đúng phiên bản. Chức năng này dùng chỉ mục và embedding cục bộ, chạy được khi Gemini mất kết nối.
+
+Với `retrieval_ranking=api_anchor_context`, hệ thống ưu tiên các đoạn thuộc mục tài liệu khớp tên API trong câu hỏi, xếp theo cosine trong mỗi mục. Ví dụ, `asyncio.wait_for` khớp trực tiếp với mục cùng tên. Cách viết ngắn `wait_for()` được dùng khi nó xác định duy nhất một API trong chỉ mục. Hệ thống lấy xen kẽ hai đoạn đầu của mỗi API, bổ sung đoạn tiếp nối khi câu bị ngắt, rồi tiếp tục lấy các đoạn còn lại trong các mục khớp tên trước khi lấy nguồn ở mục khác. B/C lọc phiên bản trước khi xếp hạng và vẫn giới hạn năm đoạn mỗi phiên bản cùng ngân sách ngữ cảnh. Trường `score` trong log là điểm cosine. Cấu hình cũ thiếu khóa này dùng cách xếp hạng cosine ban đầu.
+
+Để đối chiếu hai cách xếp hạng trên cùng tập đã duyệt, chạy các lệnh dưới đây. Chỉ số đếm câu có đủ ít nhất một bộ nguồn chuẩn trong các đoạn thực sự được gửi sau khi áp dụng ngân sách ngữ cảnh. Dùng `--out <file.json>` để lưu ID và thứ hạng theo từng câu.
+
+Nếu câu hỏi chưa ghi tên đầy đủ hoặc lời gọi hàm, chế độ `api_anchor_context` nhận diện tên ngắn dạng từ riêng như `shield` khi tên đó xác định duy nhất một API trong corpus. Tên đầy đủ và lời gọi hàm có ưu tiên cao hơn các từ đơn. Với câu so sánh, bước sinh yêu cầu mỗi phiên bản có nhận định và nguồn hỗ trợ tương ứng; khi thiếu căn cứ cho một phiên bản, hệ thống trả thiếu bằng chứng.
+
+Schema gửi cho Gemini giới hạn `evidence_ids` vào đúng ID nguồn đã cấp và `applies_to` vào phiên bản được hỏi. Sau khi nhận phản hồi, chương trình tiếp tục kiểm tra cấu trúc và mã nguồn trích dẫn trước khi công bố câu trả lời.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.evaluate retrieval --split dev --ranking cosine
+.\.venv\Scripts\python.exe -m scripts.evaluate retrieval --split dev --ranking api_anchor
+.\.venv\Scripts\python.exe -m scripts.evaluate retrieval --split dev --ranking api_anchor_context
+```
+
 ```powershell
 .\.venv\Scripts\python.exe -m src.retrieve
 .\.venv\Scripts\python.exe -m src.retrieve --query 'tomllib trong Python 3.11 có ghi TOML không?' --version 3.11 --mode B
@@ -118,6 +150,10 @@ Ngân sách hiện tại là 1.500 token cho một phiên bản và 3.000 token 
 Có thể mở `run_app.cmd` để chạy giao diện. Bản bàn giao đã kiểm tra server local và biểu mẫu; Browser tích hợp không khả dụng nên chưa kiểm tra ảnh chụp giao diện trong Browser.
 
 Streamlit sẽ hiển thị URL local của ứng dụng. Giao diện có câu hỏi, phiên bản, A/B/C, nguồn, trích đoạn, điểm truy xuất và verdict. Chọn chạy cả ba để B/C dùng cùng một bản nháp. Nếu bạn tự bấm B rồi C ở hai lượt độc lập, mỗi lượt có thể sinh khác nhau; không dùng cách đó để so sánh thực nghiệm.
+
+Ở chế độ C, bộ kiểm chứng đọc câu hỏi gốc cùng các nhận định và bằng chứng của B trong một lần gọi. Trường `question_coverage` ghi bản nháp đã trả lời đủ yêu cầu hay chưa và lý do. Khi bản nháp bỏ sót điều người dùng hỏi, C trả `insufficient_evidence`. Có thể mở **Chi tiết truy xuất và kiểm chứng** để xem lý do cùng kết quả chấm từng nhận định.
+
+Nếu B đã có câu trả lời và C gặp lỗi dịch vụ tạm thời, nhấn **Thử lại kiểm chứng** để tiếp tục với đúng bản nháp và nguồn đã lưu. Mỗi lần thử có mã lượt mới dẫn về lượt C trước đó. Usage hiển thị cộng cả các lần kiểm chứng đã thất bại; log vẫn giữ từng lượt. Khi đổi model hoặc cấu hình, ứng dụng yêu cầu chạy lại câu hỏi.
 
 C chỉ trả bản nháp khi mọi claim được đánh giá `supported`. Claim bị `contradicted` hoặc `insufficient` làm kết quả thành `insufficient_evidence`. API/JSON/schema lỗi luôn là `error`. JSON hợp lệ và nhãn supported không chứng minh đúng tuyệt đối; cần người chấm bằng nguồn gốc.
 
@@ -157,7 +193,7 @@ Xem chi tiết mẫu số và hướng dẫn chấm tại [notes/CHAM_DIEM.md](n
 .\.venv\Scripts\python.exe -m scripts.evaluate review-template --runs results/frozen/test_v1/runs.jsonl --questions results/frozen/test_v1/questions.jsonl --out results/frozen/test_v1/reviews.jsonl
 ```
 
-Trước khi có test, dùng `--split dev --out results/frozen/dev_v1` để tập quy trình. Freeze từ chối tập rỗng, câu chưa được người rà soát hoặc gold thiếu bằng chứng. Nó băm mã nguồn, dữ liệu gốc, câu hỏi, cấu hình, prompt, chỉ mục và ghi phiên bản thư viện/model. Chạy sẽ từ chối nếu những thành phần này thay đổi. Mỗi snapshot chỉ bắt đầu một lần; nếu bị ngắt, giữ log, công bố lần chạy chưa hoàn tất và tạo snapshot/lần chạy mới, không âm thầm ghi đè.
+Để diễn tập trên dev, dùng `--split dev --out results/frozen/dev_v1` để tập quy trình. Freeze từ chối tập rỗng, câu chưa được người rà soát hoặc gold thiếu bằng chứng. Nó băm mã nguồn, dữ liệu gốc, câu hỏi, cấu hình, prompt, chỉ mục và ghi phiên bản thư viện/model. Chạy sẽ từ chối nếu những thành phần này thay đổi. Mỗi snapshot chỉ bắt đầu một lần; nếu bị ngắt, giữ log, công bố lần chạy chưa hoàn tất và tạo snapshot/lần chạy mới, không âm thầm ghi đè.
 
 Đọc `reviews.jsonl` cùng log và nguồn, điền các trường chấm, tên/ngày người chấm, chuyển `review_status` sau khi chấm thật. Không sao chép nhãn của verifier vào phiếu chấm. Sau đó:
 
@@ -166,6 +202,22 @@ Trước khi có test, dùng `--split dev --out results/frozen/dev_v1` để t�
 ```
 
 Kết quả gồm JSON theo toàn tập/từng group và bảng Markdown. Nếu mẫu số 0 hoặc chưa chấm đủ, giá trị là `null`/`N/A`, không tự gán 0 hay 100%. Lỗi dịch vụ vẫn ở mẫu số đầu cuối; báo tỷ lệ lỗi riêng. C có chi phí B cộng kiểm chứng dù thí nghiệm tái sử dụng B để tiết kiệm lượt gọi. Nếu usage của yêu cầu lỗi không biết, `usage_complete=false`; số token ghi được là phần quan sát, không coi đó là hóa đơn đầy đủ.
+
+Khi chỉ thay bộ kiểm chứng, dùng `python -m scripts.recheck_verifier --frozen <thu_muc_snapshot> --out <thu_muc_moi>`. Lệnh chạy C trên từng bản B của snapshot. Chỉ các bản B có câu trả lời mới cần gọi Gemini. Thư mục kết quả chứa `trace.jsonl` và `summary.json` với quyết định của C trước và sau, mã bản nháp và số lần gọi thêm.
+
+Để thử lại những bản B đã trả lời nhưng bước C gặp lỗi LLM, thêm `--retry-errors-from <thu_muc_kiem_chung_day_du>` và chọn một thư mục mới cho `--out`. Mỗi kết quả thử lại dẫn về mã lượt C đã gặp lỗi.
+
+## 9 Đóng gói và khởi động bản giải nén
+
+Để tạo gói kèm model embedding đã cố định, chạy lệnh dưới đây từ thư mục dự án.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.package_project --include-embedding-model --out ..\rag_phien_ban_final_20261125.zip
+```
+
+Gói kèm mã nguồn, corpus, chỉ mục, các trang ứng dụng và snapshot embedding đang dùng. Khi giải nén, giữ nguyên thư mục `.cache` bên trong dự án để tra cứu nguồn offline. Máy mới cần cài Python 3.11 trở lên và cài thư viện theo mục 1 hoặc `setup.ps1`, sau đó mở `run_app.cmd`.
+
+Trang kết quả đã lưu, Nhật ký demo, Kiểm tra tương thích và Tra cứu nguồn dùng được khi cài xong thư viện. Để hỏi đáp qua Gemini, tạo `.env` từ `.env.example` rồi điền khóa và model trên máy sử dụng.
 
 ## Cấu trúc mã nguồn
 

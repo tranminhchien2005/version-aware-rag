@@ -63,6 +63,34 @@ class StreamlitFormTests(unittest.TestCase):
         self.assertTrue(all(r["usage"]["calls"] == 0 for r in rows))
         self.assertEqual(len(read_jsonl(self.log_path)), 3)
 
+    def test_failed_c_can_be_retried_from_the_ui_without_regenerating_b(self):
+        from streamlit.testing.v1 import AppTest
+        from src.common import empty_usage
+        from src.llm_client import LLMError
+        from src.pipeline import Pipeline
+        from tests.fixtures import QueueClient, draft, verification, verdict, retriever
+        client = QueueClient([draft(), LLMError("busy", dict(empty_usage(), calls=1, usage_complete=False),
+                                              code=503, retryable=True), verification(verdict())])
+        def factory(**kwargs):
+            return Pipeline(retriever(), client, CONFIG, self.log_path)
+        with patch("src.runtime.make_pipeline", side_effect=factory):
+            app = AppTest.from_file(str(ROOT / "app.py")).run()
+            app.text_area[0].input("q")
+            app.selectbox[0].select("3.11")
+            app.selectbox[1].select("C — Lọc và kiểm chứng")
+            app.button[0].click().run()
+            self.assertFalse(app.exception)
+            failed = app.session_state["records"][0]
+            self.assertEqual(failed["status"], "error")
+            retry = next(b for b in app.button if b.label == "Thử lại kiểm chứng")
+            retry.click().run()
+            self.assertFalse(app.exception)
+            result = app.session_state["records"][0]
+            self.assertEqual(result["status"], "answer")
+            self.assertEqual(result["verification_retry_of"], failed["run_id"])
+            self.assertEqual(result["usage"]["calls"], 3)
+            self.assertEqual([c["purpose"] for c in client.calls], ["generate", "verify", "verify"])
+
 
 @unittest.skipUnless(importlib.util.find_spec("bs4"), "BeautifulSoup chưa được cài")
 class ChunkHistoryTests(unittest.TestCase):

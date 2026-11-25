@@ -1,18 +1,55 @@
 """Package source/data for handover, excluding secrets, runtimes and caches."""
+import argparse
 import os
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from src.common import ROOT, DataError, load_environment
+from src.common import ROOT, DataError, load_config, load_environment
+
+
+def contains_secret(path, secrets):
+    if not secrets:
+        return False
+    overlap_size = max(map(len, secrets)) - 1
+    overlap = b""
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            data = overlap + block
+            if any(secret in data for secret in secrets):
+                return True
+            overlap = data[-overlap_size:] if overlap_size else b""
+    return False
 
 
 def main():
-    load_environment()
-    target = ROOT.parent / "rag_phien_ban_ban_giao.zip"
-    allowed_roots = {"src", "scripts", "tests", "notes", "data", "results", ".streamlit"}
+    load_environment(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=ROOT.parent / "rag_phien_ban_ban_giao.zip")
+    parser.add_argument("--include-embedding-model", action="store_true",
+                        help="Kèm snapshot embedding cố định để tra cứu offline sau khi cài thư viện")
+    args = parser.parse_args()
+    target = args.out.resolve()
+    if target.exists():
+        raise DataError("Gói đã tồn tại. Dùng --out để chọn tên mới.")
+    allowed_roots = {"src", "scripts", "tests", "notes", "data", "results", "examples", "pages", ".streamlit"}
     allowed_files = {"README.md", "config.json", "requirements.txt", "requirements.lock.txt", "setup.ps1", "run_app.cmd", "app.py", ".gitignore", ".env.example"}
     secrets = [os.environ.get(k, "").encode("utf-8") for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY") if os.environ.get(k)]
+    allowed_files.update({"PROJECT_STATUS.md", "NEXT_STEPS.md"})
     selected = []
+    model_names = set()
+    if args.include_embedding_model:
+        config = load_config(ROOT)
+        revision = config.get("embedding_revision")
+        if not revision:
+            raise DataError("Cần cố định embedding_revision trước khi đóng gói model")
+        snapshot = ROOT / ".cache/huggingface/hub" / ("models--" + config["embedding_model"].replace("/", "--")) / "snapshots" / revision
+        if not (snapshot / "model.safetensors").is_file() or not (snapshot / "modules.json").is_file():
+            raise DataError("Thiếu snapshot embedding cố định trong cache")
+        for path in sorted(snapshot.rglob("*")):
+            if path.is_file():
+                name = ROOT.name + "/" + path.relative_to(ROOT).as_posix()
+                selected.append((path, name))
+                model_names.add(name)
     for folder, directories, names in os.walk(ROOT):
         relative = Path(folder).relative_to(ROOT)
         directories[:] = [d for d in directories if d not in {".venv", ".cache", ".git", "__pycache__"}
@@ -25,16 +62,20 @@ def main():
                 continue
             if name == "secrets.toml" or name == ".env" or name.endswith((".pyc", ".pyo", ".tmp")):
                 continue
-            if any(secret in path.read_bytes() for secret in secrets):
-                raise DataError("Phát hiện khóa trong file được đóng gói; kiểm tra tại máy trước khi bàn giao")
             selected.append((path, ROOT.name + "/" + rel.as_posix()))
-    with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
+    for path, _ in selected:
+        if contains_secret(path, secrets):
+            raise DataError("Phát hiện khóa trong file được đóng gói; kiểm tra tại máy trước khi bàn giao")
+    with ZipFile(target, "x", compression=ZIP_DEFLATED) as archive:
         for path, name in selected:
             archive.write(path, name)
     with ZipFile(target) as archive:
-        if archive.testzip() is not None or any(name.endswith("/.env") or "/.venv/" in name or "/.cache/" in name for name in archive.namelist()):
+        if archive.testzip() is not None or any(
+                name.endswith("/.env") or "/.venv/" in name or ("/.cache/" in name and name not in model_names)
+                for name in archive.namelist()):
             raise DataError("Gói bàn giao không hợp lệ")
-    print("Đã tạo {} ({} file, {} byte), không gồm .env, môi trường hoặc cache.".format(target, len(selected), target.stat().st_size))
+    print("Đã tạo {} ({} file, {} byte), {} file snapshot embedding.".format(
+        target, len(selected), target.stat().st_size, len(model_names)))
 
 
 if __name__ == "__main__":

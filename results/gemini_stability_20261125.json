@@ -1,0 +1,389 @@
+{
+  "scope": "Three previously failed verifier cases, each repeated three times on saved B drafts. This measures C only.",
+  "notice": "Targeted small sample from one time window. Every planned trial is included. No selective reruns.",
+  "started_at": "2026-11-25T13:39:15.425866+00:00",
+  "finished_at": "2026-11-25T13:42:25.985550+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "transport": {
+    "max_attempts": 3,
+    "total_timeout_seconds": 180.0,
+    "request_timeout_seconds": 60.0,
+    "min_interval_seconds": 5.0
+  },
+  "plan": "results/runs/gemini_stability_20261125/plan.json",
+  "trace": "results/runs/gemini_stability_20261125/trace.jsonl",
+  "trace_sha256": "20d6eb197a05c570dd09b2a9b6db7a3c75d868ab1a25b99d2d7cc5a0add66d34",
+  "source_sha256": "67bdfb78035a24a42344fc9e0cc25c588bb8e21dd648c5b20ebf438ec62925d8",
+  "overall": {
+    "trials": 9,
+    "valid_verification": 9,
+    "success_rate": 1.0,
+    "kept_answers": 9,
+    "refused_answers": 0,
+    "failed_trials": 0,
+    "first_attempt_success": 3,
+    "recovered_after_retry": 6,
+    "api_calls": 18,
+    "errors_by_code": {},
+    "latency_seconds": {
+      "min": 4.8230506999534555,
+      "median": 16.33811399998376,
+      "p95": 44.85312949999934,
+      "max": 44.85312949999934
+    },
+    "known_tokens": 15253,
+    "usage_complete": false
+  },
+  "by_question": {
+    "test08": {
+      "trials": 3,
+      "valid_verification": 3,
+      "success_rate": 1.0,
+      "kept_answers": 3,
+      "refused_answers": 0,
+      "failed_trials": 0,
+      "first_attempt_success": 1,
+      "recovered_after_retry": 2,
+      "api_calls": 7,
+      "errors_by_code": {},
+      "latency_seconds": {
+        "min": 7.585426100005861,
+        "median": 39.39615829999093,
+        "p95": 44.85312949999934,
+        "max": 44.85312949999934
+      },
+      "known_tokens": 5837,
+      "usage_complete": false
+    },
+    "test11": {
+      "trials": 3,
+      "valid_verification": 3,
+      "success_rate": 1.0,
+      "kept_answers": 3,
+      "refused_answers": 0,
+      "failed_trials": 0,
+      "first_attempt_success": 1,
+      "recovered_after_retry": 2,
+      "api_calls": 5,
+      "errors_by_code": {},
+      "latency_seconds": {
+        "min": 8.28640230000019,
+        "median": 13.607861700002104,
+        "p95": 16.33811399998376,
+        "max": 16.33811399998376
+      },
+      "known_tokens": 4630,
+      "usage_complete": false
+    },
+    "test20": {
+      "trials": 3,
+      "valid_verification": 3,
+      "success_rate": 1.0,
+      "kept_answers": 3,
+      "refused_answers": 0,
+      "failed_trials": 0,
+      "first_attempt_success": 1,
+      "recovered_after_retry": 2,
+      "api_calls": 6,
+      "errors_by_code": {},
+      "latency_seconds": {
+        "min": 4.8230506999534555,
+        "median": 16.46484239998972,
+        "p95": 39.09439519996522,
+        "max": 39.09439519996522
+      },
+      "known_tokens": 4786,
+      "usage_complete": false
+    }
+  },
+  "by_repetition": {
+    "1": {
+      "trials": 3,
+      "valid_verification": 3,
+      "success_rate": 1.0,
+      "kept_answers": 3,
+      "refused_answers": 0,
+      "failed_trials": 0,
+      "first_attempt_success": 1,
+      "recovered_after_retry": 2,
+      "api_calls": 6,
+      "errors_by_code": {},
+      "latency_seconds": {
+        "min": 4.8230506999534555,
+        "median": 16.33811399998376,
+        "p95": 44.85312949999934,
+        "max": 44.85312949999934
+      },
+      "known_tokens": 5084,
+      "usage_complete": false
+    },
+    "2": {
+      "trials": 3,
+      "valid_verification": 3,
+      "success_rate": 1.0,
+      "kept_answers": 3,
+      "refused_answers": 0,
+      "failed_trials": 0,
+      "first_attempt_success": 1,
+      "recovered_after_retry": 2,
+      "api_calls": 5,
+      "errors_by_code": {},
+      "latency_seconds": {
+        "min": 7.585426100005861,
+        "median": 13.607861700002104,
+        "p95": 16.46484239998972,
+        "max": 16.46484239998972
+      },
+      "known_tokens": 5075,
+      "usage_complete": false
+    },
+    "3": {
+      "trials": 3,
+      "valid_verification": 3,
+      "success_rate": 1.0,
+      "kept_answers": 3,
+      "refused_answers": 0,
+      "failed_trials": 0,
+      "first_attempt_success": 1,
+      "recovered_after_retry": 2,
+      "api_calls": 7,
+      "errors_by_code": {},
+      "latency_seconds": {
+        "min": 8.28640230000019,
+        "median": 39.09439519996522,
+        "p95": 39.39615829999093,
+        "max": 39.39615829999093
+      },
+      "known_tokens": 5094,
+      "usage_complete": false
+    }
+  },
+  "elapsed_seconds": 190.5835233000107,
+  "rows": [
+    {
+      "repetition": 1,
+      "question_id": "test08",
+      "run_id": "5d1d27bc8c4b4e1584bc72a736016797",
+      "b_run_id": "9889f179bacc407888792f98d37679e1",
+      "status": "answer",
+      "error": null,
+      "transport_completed": true,
+      "valid_verification": true,
+      "api_calls": 3,
+      "latency_ms": 44853.12949999934,
+      "usage": {
+        "input_tokens": 1602,
+        "output_tokens": 346,
+        "thought_tokens": 0,
+        "total_tokens": 1948,
+        "calls": 3,
+        "usage_complete": false
+      },
+      "coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ tác dụng của asyncio.sleep(0) đối với các task khác theo đúng tài liệu phiên bản 3.11."
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "repetition": 1,
+      "question_id": "test11",
+      "run_id": "e4c0741fbc394b7f96f063bc62f24b6d",
+      "b_run_id": "ff42fd4a81f34661af06c3f953d5dbac",
+      "status": "answer",
+      "error": null,
+      "transport_completed": true,
+      "valid_verification": true,
+      "api_calls": 2,
+      "latency_ms": 16338.113999983761,
+      "usage": {
+        "input_tokens": 1388,
+        "output_tokens": 156,
+        "thought_tokens": 0,
+        "total_tokens": 1544,
+        "calls": 2,
+        "usage_complete": false
+      },
+      "coverage": {
+        "complete": true,
+        "reason": "Câu trả lời đã bao gồm thông tin về cách truyền *args và **kwargs của asyncio.to_thread cho hàm đích theo đúng yêu cầu."
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "repetition": 1,
+      "question_id": "test20",
+      "run_id": "a4f4b3331c4846f288c282b0ab9acb90",
+      "b_run_id": "a3b34c8ae6944511ae9e97d0c9266706",
+      "status": "answer",
+      "error": null,
+      "transport_completed": true,
+      "valid_verification": true,
+      "api_calls": 1,
+      "latency_ms": 4823.0506999534555,
+      "usage": {
+        "input_tokens": 1446,
+        "output_tokens": 146,
+        "thought_tokens": 0,
+        "total_tokens": 1592,
+        "calls": 1,
+        "usage_complete": true
+      },
+      "coverage": {
+        "complete": true,
+        "reason": "Claim đã trả lời đầy đủ cách asyncio.current_task tìm loop khi bỏ tham số loop."
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "repetition": 2,
+      "question_id": "test08",
+      "run_id": "6b4bee3c29774618aef08292766b8e98",
+      "b_run_id": "9889f179bacc407888792f98d37679e1",
+      "status": "answer",
+      "error": null,
+      "transport_completed": true,
+      "valid_verification": true,
+      "api_calls": 1,
+      "latency_ms": 7585.426100005861,
+      "usage": {
+        "input_tokens": 1602,
+        "output_tokens": 339,
+        "thought_tokens": 0,
+        "total_tokens": 1941,
+        "calls": 1,
+        "usage_complete": true
+      },
+      "coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ tác dụng của asyncio.sleep(0) đối với các task khác và event loop theo đúng tài liệu."
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "repetition": 2,
+      "question_id": "test11",
+      "run_id": "11dc395f40c449f19ec6682848f594db",
+      "b_run_id": "ff42fd4a81f34661af06c3f953d5dbac",
+      "status": "answer",
+      "error": null,
+      "transport_completed": true,
+      "valid_verification": true,
+      "api_calls": 2,
+      "latency_ms": 13607.861700002104,
+      "usage": {
+        "input_tokens": 1388,
+        "output_tokens": 152,
+        "thought_tokens": 0,
+        "total_tokens": 1540,
+        "calls": 2,
+        "usage_complete": false
+      },
+      "coverage": {
+        "complete": true,
+        "reason": "Bản nháp đã trả lời đúng và đầy đủ cách asyncio.to_thread truyền args và kwargs cho hàm đích."
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "repetition": 2,
+      "question_id": "test20",
+      "run_id": "15612eefcffe4f469d2793b218090865",
+      "b_run_id": "a3b34c8ae6944511ae9e97d0c9266706",
+      "status": "answer",
+      "error": null,
+      "transport_completed": true,
+      "valid_verification": true,
+      "api_calls": 2,
+      "latency_ms": 16464.84239998972,
+      "usage": {
+        "input_tokens": 1446,
+        "output_tokens": 148,
+        "thought_tokens": 0,
+        "total_tokens": 1594,
+        "calls": 2,
+        "usage_complete": false
+      },
+      "coverage": {
+        "complete": true,
+        "reason": "Claim trả lời đầy đủ cách asyncio.current_task tìm loop khi bỏ tham số loop."
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "repetition": 3,
+      "question_id": "test20",
+      "run_id": "d13875d8c78648d79f4289b2add63926",
+      "b_run_id": "a3b34c8ae6944511ae9e97d0c9266706",
+      "status": "answer",
+      "error": null,
+      "transport_completed": true,
+      "valid_verification": true,
+      "api_calls": 3,
+      "latency_ms": 39094.39519996522,
+      "usage": {
+        "input_tokens": 1446,
+        "output_tokens": 154,
+        "thought_tokens": 0,
+        "total_tokens": 1600,
+        "calls": 3,
+        "usage_complete": false
+      },
+      "coverage": {
+        "complete": true,
+        "reason": "Claim trả lời đầy đủ cách asyncio.current_task tìm loop khi bỏ tham số loop (dùng get_running_loop())."
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "repetition": 3,
+      "question_id": "test11",
+      "run_id": "cade5728cdd14deb84c165a5f599da48",
+      "b_run_id": "ff42fd4a81f34661af06c3f953d5dbac",
+      "status": "answer",
+      "error": null,
+      "transport_completed": true,
+      "valid_verification": true,
+      "api_calls": 1,
+      "latency_ms": 8286.40230000019,
+      "usage": {
+        "input_tokens": 1388,
+        "output_tokens": 158,
+        "thought_tokens": 0,
+        "total_tokens": 1546,
+        "calls": 1,
+        "usage_complete": true
+      },
+      "coverage": {
+        "complete": true,
+        "reason": "Bản nháp đã trả lời đúng và đầy đủ cách asyncio.to_thread truyền args và kwargs cho hàm đích theo yêu cầu của câu hỏi."
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "repetition": 3,
+      "question_id": "test08",
+      "run_id": "38e548913d3c4260af2e51fc67974cfe",
+      "b_run_id": "9889f179bacc407888792f98d37679e1",
+      "status": "answer",
+      "error": null,
+      "transport_completed": true,
+      "valid_verification": true,
+      "api_calls": 3,
+      "latency_ms": 39396.15829999093,
+      "usage": {
+        "input_tokens": 1602,
+        "output_tokens": 346,
+        "thought_tokens": 0,
+        "total_tokens": 1948,
+        "calls": 3,
+        "usage_complete": false
+      },
+      "coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ tác dụng của asyncio.sleep(0) đối với các task khác và event loop ở Python 3.11."
+      },
+      "model": "gemini-3.5-flash-lite"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "root": "D:\\LLM\\release_check_20261125\\Unpacked App\\rag_phien_ban",
+  "checks": [
+    "home",
+    "clarification_without_key",
+    "real_offline_retrieval",
+    "missing_key_explained",
+    "compatibility_scanner",
+    "saved_demo",
+    "scored_replay"
+  ],
+  "offline_retrieval_passages": 10,
+  "embedding_bytes": 470641600,
+  "hf_home": "D:\\LLM\\release_check_20261125\\Unpacked App\\rag_phien_ban\\.cache\\huggingface",
+  "api_key_configured": false,
+  "external_connections": [],
+  "method": "Streamlit AppTest inside independently provisioned extracted application with network blocked."
+}

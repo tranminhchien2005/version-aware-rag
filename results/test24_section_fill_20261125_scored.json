@@ -1,0 +1,177 @@
+{
+  "review_status": "codex_reviewed",
+  "reviewer": "Codex",
+  "human_reviewed": false,
+  "review_method": "Codex đọc từng đầu ra và nguồn trích, đối chiếu đáp án đã duyệt. C được đối chiếu với đúng bản B. Điểm này chưa có người chấm độc lập xác nhận.",
+  "evaluation_scope": "Một lượt chạy trên bộ 24 câu đã dùng phát triển. Phản ánh hồi quy trên bộ này.",
+  "snapshot_id": "e9819e762c2f8919ded0129a77a33316fde06b9600853c9201b78105a7d65b1a",
+  "source_runs": "results/frozen/test24_section_fill_20261125/runs.jsonl",
+  "runs_sha256": "9f5c54fa9fa782bdc0425690595da735d432a9bdcfc2d941ace981b5dbc05938",
+  "review_file": "results/frozen/test24_section_fill_20261125/review_codex.jsonl",
+  "review_sha256": "518e7e3afdc63c64020df68c8080b605c542343c75e068caeb92652911dd32d0",
+  "completed_questions": 24,
+  "records": 72,
+  "summary": {
+    "A": {
+      "status_counts": {
+        "error": 2,
+        "answer": 12,
+        "insufficient_evidence": 7,
+        "clarify": 2,
+        "out_of_scope": 1
+      },
+      "correct_when_answered": {
+        "numerator": 11,
+        "denominator": 12,
+        "value": 0.9166666666666666
+      },
+      "correct_gold_answerable": {
+        "numerator": 11,
+        "denominator": 20,
+        "value": 0.55
+      },
+      "task_correct": {
+        "numerator": 15,
+        "denominator": 24,
+        "value": 0.625
+      },
+      "retrieval_gold_id_coverage": {
+        "numerator": 11,
+        "denominator": 20,
+        "value": 0.55
+      },
+      "error_rate": {
+        "numerator": 2,
+        "denominator": 24,
+        "value": 0.08333333333333333
+      },
+      "known_tokens": 27809,
+      "usage_complete": false,
+      "error_question_ids": [
+        "test01",
+        "test20"
+      ],
+      "abstention_on_answerable_ids": [
+        "test04",
+        "test06",
+        "test10",
+        "test11",
+        "test13",
+        "test14"
+      ]
+    },
+    "B": {
+      "status_counts": {
+        "answer": 16,
+        "error": 3,
+        "insufficient_evidence": 2,
+        "clarify": 2,
+        "out_of_scope": 1
+      },
+      "correct_when_answered": {
+        "numerator": 15,
+        "denominator": 16,
+        "value": 0.9375
+      },
+      "correct_gold_answerable": {
+        "numerator": 15,
+        "denominator": 20,
+        "value": 0.75
+      },
+      "task_correct": {
+        "numerator": 19,
+        "denominator": 24,
+        "value": 0.7916666666666666
+      },
+      "retrieval_gold_id_coverage": {
+        "numerator": 16,
+        "denominator": 20,
+        "value": 0.8
+      },
+      "error_rate": {
+        "numerator": 3,
+        "denominator": 24,
+        "value": 0.125
+      },
+      "known_tokens": 26457,
+      "usage_complete": false,
+      "error_question_ids": [
+        "test03",
+        "test07",
+        "test11"
+      ],
+      "abstention_on_answerable_ids": [
+        "test13"
+      ]
+    },
+    "C": {
+      "status_counts": {
+        "answer": 15,
+        "error": 3,
+        "insufficient_evidence": 3,
+        "clarify": 2,
+        "out_of_scope": 1
+      },
+      "correct_when_answered": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0
+      },
+      "correct_gold_answerable": {
+        "numerator": 15,
+        "denominator": 20,
+        "value": 0.75
+      },
+      "task_correct": {
+        "numerator": 19,
+        "denominator": 24,
+        "value": 0.7916666666666666
+      },
+      "retrieval_gold_id_coverage": {
+        "numerator": 16,
+        "denominator": 20,
+        "value": 0.8
+      },
+      "error_rate": {
+        "numerator": 3,
+        "denominator": 24,
+        "value": 0.125
+      },
+      "known_tokens": 54216,
+      "usage_complete": false,
+      "error_question_ids": [
+        "test03",
+        "test07",
+        "test11"
+      ],
+      "abstention_on_answerable_ids": [
+        "test05",
+        "test13"
+      ]
+    }
+  },
+  "paired_verification": {
+    "correct_b": {
+      "kept": 15,
+      "refused": 0,
+      "error": 0
+    },
+    "incorrect_b": {
+      "kept": 0,
+      "refused": 1,
+      "error": 0
+    }
+  },
+  "incorrect_answer_rows": [
+    {
+      "question_id": "test05",
+      "mode": "A",
+      "reason": "Bản nháp chỉ gắn ngoại lệ với Python 3.11, thiếu kết luận cho Python 3.10. Các ý đã viết có nguồn hỗ trợ."
+    },
+    {
+      "question_id": "test05",
+      "mode": "B",
+      "reason": "Bản nháp chỉ gắn ngoại lệ với Python 3.11, thiếu kết luận cho Python 3.10. Các ý đã viết có nguồn hỗ trợ."
+    }
+  ]
+}

@@ -8,13 +8,13 @@ from unittest.mock import Mock, patch
 import numpy as np
 
 from src.common import DataError, empty_usage, read_jsonl
-from src.generate import validate_draft
+from src.generate import SCHEMA, schema_for, validate_draft
 from src.llm_client import LLMError
 from src.pipeline import Pipeline
 from src.retrieve import Retriever
 from src.version_policy import eligible, prepare, valid_source_url, validate_chunk
 from src.verify import rule_check, validate_verdicts
-from tests.fixtures import CONFIG, FakeEmbedder, QueueClient, chunk, draft, retriever, verdict
+from tests.fixtures import CONFIG, FakeEmbedder, QueueClient, chunk, draft, retriever, verdict, verification
 
 
 class PolicyTests(unittest.TestCase):
@@ -41,6 +41,42 @@ class PolicyTests(unittest.TestCase):
 
     def test_comparison(self):
         self.assertEqual(prepare("So sánh Python 3.10 và 3.11", [], "B")["versions"], ["3.10", "3.11"])
+
+    def test_mixed_version_lists_stop_before_retrieval(self):
+        cases = ("So sánh Python 3.10 và 3.12.", "Compare Python 3.11 vs. 3.9",
+                 "Python 3.10, 3.11 và 3.12.1", "Python 3.10/3.12")
+        for mode in "ABC":
+            for question in cases:
+                with self.subTest(mode=mode, question=question):
+                    record = Pipeline(None, None, CONFIG).run(question, [], mode)
+                    self.assertEqual(record["status"], "out_of_scope")
+                    self.assertEqual(record["llm_calls"], [])
+                    self.assertEqual(record["retrieved_ids"], [])
+
+    def test_separate_decimal_is_not_part_of_python_version_list(self):
+        for question in ("Python 3.11 và TOML 1.0", "Python 3.11, kết quả có bằng 3.12?",
+                         "Python 3.11: f(3.11, 3.12)", "Python 3.11 và 3.12.module"):
+            with self.subTest(question=question):
+                self.assertEqual(prepare(question, [], "B")["status"], "ready")
+
+    def test_dev07_sentence_final_version(self):
+        question = "So sánh sự có mặt của asyncio.TaskGroup trong Python 3.10 và 3.11."
+        versions = ["3.10", "3.11"]
+        for mode in "ABC":
+            for selected in ([], versions):
+                with self.subTest(mode=mode, selected=selected):
+                    request = prepare(question, selected, mode)
+                    self.assertEqual(request["status"], "ready")
+                    self.assertEqual(request["versions"], versions)
+
+    def test_period_after_explicit_version(self):
+        self.assertEqual(prepare("Python3.11.4.", [], "B")["versions"], ["3.11"])
+        self.assertEqual(prepare("Python3.12.", [], "B")["status"], "out_of_scope")
+
+    def test_period_inside_identifier_is_not_a_sentence_boundary(self):
+        for question in ("3.11.module", "Python3.11.4.2", "pkg.3.11"):
+            with self.subTest(question=question):
+                self.assertEqual(prepare(question, [], "B")["status"], "clarify")
 
     def test_wrong_mode(self):
         with self.assertRaises(DataError):
@@ -111,6 +147,15 @@ class RetrievalTests(unittest.TestCase):
 
 
 class GenerationTests(unittest.TestCase):
+    def test_schema_limits_citations_and_versions_to_the_current_request(self):
+        schema = schema_for([chunk("provided")], ["3.10", "3.11"])
+        fields = schema["properties"]["claims"]["items"]["properties"]
+        self.assertEqual(fields["evidence_ids"]["items"]["enum"], ["provided"])
+        self.assertEqual(fields["applies_to"]["items"]["enum"], ["3.10", "3.11"])
+        self.assertNotIn("enum", SCHEMA["properties"]["claims"]["items"]["properties"]["evidence_ids"]["items"])
+        other = schema_for([chunk("other")], ["3.11"])
+        self.assertEqual(other["properties"]["claims"]["items"]["properties"]["evidence_ids"]["items"]["enum"], ["other"])
+
     def test_unknown_citation_is_error(self):
         with self.assertRaises(DataError):
             validate_draft(draft("invented"), [chunk()], ["3.11"])
@@ -167,7 +212,7 @@ class PipelineTests(unittest.TestCase):
     def test_paired_ba_loads_resources_once_and_verifies_without_another_search(self):
         r = retriever()
         r.search = Mock(wraps=r.search)
-        client = QueueClient([draft(), draft(), {"verdicts": [verdict()]}])
+        client = QueueClient([draft(), draft(), verification(verdict())])
         retriever_factory, client_factory = Mock(return_value=r), Mock(return_value=client)
         a, b, c = Pipeline(retriever_factory, client_factory, CONFIG).run_paired("q", ["3.11"], order="BA")
         retriever_factory.assert_called_once_with()
@@ -179,7 +224,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(b["evidence"], c["evidence"])
 
     def test_paired_reuses_b_exactly_and_accounts_cost(self):
-        client = QueueClient([draft(), draft(), {"verdicts": [verdict()]}])
+        client = QueueClient([draft(), draft(), verification(verdict())])
         pipe = Pipeline(retriever(), client, CONFIG)
         a, b, c = pipe.run_paired("q", ["3.11"])
         self.assertEqual([x["status"] for x in (a, b, c)], ["answer"] * 3)
@@ -194,18 +239,55 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(b["verification"], [])
 
     def test_c_abstains_and_keeps_draft(self):
-        client = QueueClient([draft(), {"verdicts": [verdict(label="insufficient")]}])
+        client = QueueClient([draft(), verification(verdict(label="insufficient"))])
         c = Pipeline(retriever(), client, CONFIG).run("q", ["3.11"], "C")
         self.assertEqual(c["status"], "insufficient_evidence")
         self.assertEqual(c["claims"], [])
         self.assertEqual(c["citations"], [])
         self.assertEqual(len(c["draft_claims"]), 1)
 
+    def test_standalone_c_logs_the_exact_b_it_verified(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "application.jsonl"
+            client = QueueClient([draft(), verification(verdict())])
+            c = Pipeline(retriever(), client, CONFIG, path).run("q", ["3.11"], "C")
+            b, saved = read_jsonl(path)
+            self.assertEqual(saved, c)
+            self.assertEqual(b["mode"], "B")
+            self.assertEqual(c["paired_b_run_id"], b["run_id"])
+            self.assertEqual(c["draft_claims"], b["draft_claims"])
+            self.assertEqual(c["evidence"], b["evidence"])
+            self.assertEqual([call["purpose"] for call in client.calls], ["generate", "verify"])
+
     def test_malformed_verifier_error_not_abstention(self):
-        client = QueueClient([draft(), {"verdicts": []}])
+        client = QueueClient([draft(), verification()])
         c = Pipeline(retriever(), client, CONFIG).run("q", ["3.11"], "C")
         self.assertEqual(c["status"], "error")
         self.assertEqual(c["usage"]["calls"], 2)
+
+    def test_verifier_retry_reuses_b_and_accounts_for_the_failed_attempt(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "application.jsonl"
+            usage = dict(empty_usage(), calls=2, usage_complete=False)
+            client = QueueClient([draft(), LLMError("busy", usage, code=503, retryable=True),
+                                  verification(verdict())])
+            index = retriever()
+            index.search = Mock(wraps=index.search)
+            pipe = Pipeline(index, client, CONFIG, path)
+            failed = pipe.run("q", ["3.11"], "C")
+            b = read_jsonl(path)[0]
+            recovered = pipe.verify_b(b, previous_c=failed)
+            self.assertEqual(recovered["status"], "answer")
+            self.assertEqual(recovered["verification_retry_of"], failed["run_id"])
+            self.assertEqual(recovered["paired_b_run_id"], b["run_id"])
+            self.assertEqual(recovered["usage"]["calls"], 4)
+            self.assertFalse(recovered["usage"]["usage_complete"])
+            self.assertEqual(recovered["incremental_usage"]["calls"], 1)
+            self.assertEqual(read_jsonl(path)[-1], recovered)
+            index.search.assert_called_once()
+            self.assertEqual([c["purpose"] for c in client.calls], ["generate", "verify", "verify"])
+            with self.assertRaises(DataError):
+                pipe.verify_b(b, previous_c=dict(failed, paired_b_run_id="other"))
 
     def test_api_error_is_error(self):
         usage = dict(empty_usage(), calls=2, usage_complete=False)

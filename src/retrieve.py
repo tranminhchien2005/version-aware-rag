@@ -3,13 +3,40 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import numpy as np
 
 from .common import ROOT, DataError, digest, file_hash, load_config, read_json, read_jsonl, write_json
 from .generate import evidence_for_prompt
-from .version_policy import eligible, validate_chunk
+from .version_policy import eligible, prepare, validate_chunk
+
+
+# Python documentation uses case-sensitive qualified names as anchor IDs.
+QUALIFIED_NAME = re.compile(r"\b[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+\b")
+QUERY_SYMBOL = re.compile(r"(?<![\w.])[A-Za-z_]\w*(?:(?:\.[A-Za-z_]\w*)+|(?=\s*\())")
+BARE_SYMBOL = re.compile(r"(?<![\w.])[A-Za-z_]\w*(?![\w.])")
+
+
+def api_sections(chunks):
+    sections = {}
+    for index, chunk in enumerate(chunks):
+        anchor = urlsplit(chunk["url"]).fragment
+        if QUALIFIED_NAME.fullmatch(anchor):
+            sections.setdefault(anchor, set()).add(index)
+    # A short spelling such as wait_for() can identify a section only if
+    # all versions that document it use the same fully qualified name.
+    aliases = {}
+    for anchor in sections:
+        parts = anchor.split(".")
+        for start in range(1, len(parts)):
+            aliases.setdefault(".".join(parts[start:]), set()).add(anchor)
+    for alias, anchors in aliases.items():
+        if len(anchors) == 1:
+            sections.setdefault(alias, sections[next(iter(anchors))])
+    return sections
 
 
 def build_index(root, embedder):
@@ -46,6 +73,23 @@ class Retriever:
         for chunk in chunks:
             validate_chunk(chunk)
         self.corpus_version = meta["corpus_version"]
+        self.ranking = config.get("retrieval_ranking", "cosine")
+        if self.ranking not in ("cosine", "api_anchor", "api_anchor_context"):
+            raise DataError("Kiểu xếp hạng truy xuất không hợp lệ")
+        self.api_sections = api_sections(chunks) if self.ranking != "cosine" else {}
+        self.continuations = {}
+        if self.ranking == "api_anchor_context":
+            offsets = {(c["url"], c["parent_id"], c["parent_start"]): i for i, c in enumerate(chunks)
+                       if c["evidence_role"] == "ordinary" and c.get("parent_start") is not None}
+            for i, c in enumerate(chunks):
+                if c["evidence_role"] != "ordinary" or not c["text"].rstrip()[-1:].isalnum():
+                    continue
+                following = offsets.get((c["url"], c.get("parent_id"), c.get("parent_end")))
+                if following is not None:
+                    # The first line repeats the section title on every split.
+                    body = chunks[following]["text"].partition("\n")[2].lstrip()
+                    if body[:1].islower():
+                        self.continuations[i] = following
 
     @classmethod
     def load(cls, root, embedder, config):
@@ -68,8 +112,34 @@ class Retriever:
             raise DataError("Vector câu hỏi sai số chiều hoặc không chuẩn hóa")
         similarity_scores = self.vectors @ query_vector
 
+        names = QUERY_SYMBOL.findall(question)
+        if not names and self.ranking == "api_anchor_context":
+            # Unique short names are indexed by api_sections. Qualified names
+            # and explicit calls take precedence over words such as parameters.
+            names = BARE_SYMBOL.findall(question)
+        names = dict.fromkeys(names)
+        matching_sections = [self.api_sections[name] for name in names if name in self.api_sections]
+
         def ranked(indices, top_k):
-            return sorted(indices, key=lambda chunk_index: (-float(similarity_scores[chunk_index]), chunk_index))[:top_k]
+            ordered = sorted(indices, key=lambda i: (-float(similarity_scores[i]), i))
+            if not matching_sections:
+                return ordered[:top_k]
+            # Reserve up to two passages per named API. Take one from each
+            # section first so a comparison can retrieve both definitions.
+            per_api = [[i for i in ordered if i in section] for section in matching_sections]
+            preferred = [section[rank] for rank in range(2) for section in per_api if rank < len(section)]
+            for section in per_api:
+                if section and section[0] in self.continuations:
+                    following = self.continuations[section[0]]
+                    if following in indices:
+                        preferred.append(following)
+            if self.ranking == "api_anchor_context":
+                # Fill the remaining slots from the named APIs before unrelated
+                # sections. Interleave APIs so the first one cannot take all slots.
+                remaining = [section[rank] for rank in range(2, max(map(len, per_api), default=0))
+                             for section in per_api if rank < len(section)]
+                preferred.extend(remaining)
+            return list(dict.fromkeys(preferred + ordered))[:top_k]
 
         if mode == "A":
             selected_indices = ranked(range(len(self.chunks)), 5 * len(versions))
@@ -102,6 +172,14 @@ class Retriever:
         return evidence
 
 
+def lookup_sources(question, versions, mode, get_retriever):
+    request = prepare(question, versions, mode)
+    evidence = []
+    if request["status"] == "ready":
+        evidence = get_retriever().search(question, request["versions"], mode)
+    return {**request, "question": question, "evidence": evidence}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--query")
@@ -110,16 +188,13 @@ def main():
     args = parser.parse_args()
     from .embedding import SentenceEmbedder
     config = load_config()
-    embedder = SentenceEmbedder(config)
-    if args.query:
-        from .version_policy import prepare
-        prepared = prepare(args.query, args.version, args.mode)
-        if prepared["status"] != "ready":
-            print(prepared["message"])
-            return
-        print(json.dumps(Retriever.load(ROOT, embedder, config).search(args.query, prepared["versions"], args.mode), ensure_ascii=False, indent=2))
+    if args.query is not None:
+        result = lookup_sources(args.query, args.version, args.mode,
+                                lambda: Retriever.load(ROOT, SentenceEmbedder(config), config))
+        print(json.dumps(result["evidence"], ensure_ascii=False, indent=2)
+              if result["status"] == "ready" else result["message"])
     else:
-        meta = build_index(ROOT, embedder)
+        meta = build_index(ROOT, SentenceEmbedder(config))
         print(json.dumps({"shape": meta["shape"], "embedding": meta["embedding"],
                           "corpus_version": meta["corpus_version"], "metadata": "data/index/meta.json"}, ensure_ascii=False, indent=2))
 

@@ -10,7 +10,8 @@ import sys
 from pathlib import Path
 
 from src.common import ROOT, DataError, append_jsonl, digest, file_hash, load_environment, read_json, read_jsonl, utc_now, write_json, write_jsonl
-from src.evaluation import summarize, validate_dataset
+from src.evaluation import ratio, summarize, validate_dataset
+from src.version_policy import prepare
 from src.generate import prompt_version as generation_version
 from src.verify import prompt_version as verification_version
 
@@ -27,8 +28,57 @@ def fingerprint(root=ROOT):
     return {"files": {path.relative_to(root).as_posix(): file_hash(path) for path in paths},
             "packages": package_versions, "python": sys.version, "model_id": os.environ.get("LLM_MODEL", ""),
             "llm_timeout_seconds": os.environ.get("LLM_TIMEOUT_SECONDS", "60"),
-            "llm_max_attempts": os.environ.get("LLM_MAX_ATTEMPTS", "2"),
+            "llm_max_attempts": os.environ.get("LLM_MAX_ATTEMPTS", "3"),
+            "llm_total_timeout_seconds": os.environ.get("LLM_TOTAL_TIMEOUT_SECONDS", "180"),
+            "llm_min_interval_seconds": os.environ.get("LLM_MIN_INTERVAL_SECONDS", "5"),
             "prompts": {"generate": generation_version(), "verify": verification_version()}}
+
+
+def corpus_for_review():
+    chunks = read_jsonl(ROOT / "data/chunks.jsonl")
+    by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
+    if len(by_id) != len(chunks):
+        raise DataError("Trùng chunk_id trong corpus")
+    return by_id
+
+
+def retrieval_report(args):
+    from src.common import load_config
+    from src.runtime import make_retriever
+
+    path = ROOT / "data" / (args.split + ".jsonl")
+    questions = read_jsonl(path)
+    if not questions or any(q.get("split") != args.split for q in questions):
+        raise DataError("Tập câu hỏi rỗng hoặc sai split: " + args.split)
+    config = load_config()
+    if args.ranking:
+        config["retrieval_ranking"] = args.ranking
+    retriever = make_retriever(config)
+    validate_dataset(questions, chunks_by_id={c["chunk_id"]: c for c in retriever.chunks})
+    hits = {"A": 0, "B": 0}
+    answerable = sum(q["expected_action"] == "answer" for q in questions)
+    rows = []
+    for q in questions:
+        request = prepare(q["question"], q["requested_versions"], "B")
+        row = {"question_id": q["question_id"], "input_status": request["status"],
+               "expected_action": q["expected_action"], "modes": {}}
+        if request["status"] == "ready":
+            for mode in hits:
+                evidence = retriever.search(q["question"], request["versions"], mode)
+                ids = [e["chunk_id"] for e in evidence]
+                positions = {cid: rank for rank, cid in enumerate(ids, 1)}
+                rank = min((max(positions[cid] for cid in group) for group in q["acceptable_evidence_sets"]
+                            if all(cid in positions for cid in group)), default=None)
+                row["modes"][mode] = {"ranked_ids": ids, "first_complete_rank": rank}
+                hits[mode] += q["expected_action"] == "answer" and rank is not None
+        rows.append(row)
+    summary = {mode: ratio(count, answerable) for mode, count in hits.items()}
+    report_data = {"split": args.split, "questions_sha256": file_hash(path),
+                   "corpus_version": retriever.corpus_version, "config": config,
+                   "hits_at_delivered_context": summary, "rows": rows}
+    if args.out:
+        write_json(args.out, report_data)
+    print(json.dumps(summary, indent=2))
 
 
 def freeze(args):
@@ -36,9 +86,8 @@ def freeze(args):
     other_questions = read_jsonl(ROOT / "data" / ("test.jsonl" if args.split == "dev" else "dev.jsonl"))
     if not questions:
         raise DataError("Tập câu hỏi rỗng; chuẩn bị và rà soát trước khi đóng băng")
-    known_chunk_ids = {chunk["chunk_id"] for chunk in read_jsonl(ROOT / "data/chunks.jsonl")}
-    validate_dataset(questions, other_questions, require_review=True, known_ids=known_chunk_ids)
-    if any(question["split"] != args.split for question in questions):
+    validate_dataset(questions, other_questions, require_review=True, chunks_by_id=corpus_for_review())
+    if any(q["split"] != args.split for q in questions) or any(q["split"] == args.split for q in other_questions):
         raise DataError("Nhãn split không khớp tên tập")
     state = fingerprint()
     if not state["model_id"]:
@@ -50,20 +99,31 @@ def freeze(args):
         raise DataError("Thư mục đóng băng đã tồn tại; chọn thư mục mới")
     target.mkdir(parents=True)
     write_jsonl(target / "questions.jsonl", questions)
-    write_json(target / "freeze.json", {"created_at": utc_now(), "split": args.split, "state": state,
+    snapshot = {"created_at": utc_now(), "split": args.split, "state": state,
                "fingerprint": digest(state), "questions_sha256": file_hash(target / "questions.jsonl"),
                "seed": args.seed, "repeats": args.repeats,
-               "timing": "Nạp và warm-up embedding trước vòng đo; C = tổng B + kiểm chứng; p95 nearest rank"})
+               "timing": "Nạp và warm-up embedding trước vòng đo; C = tổng B + kiểm chứng; p95 nearest rank"}
+    snapshot["snapshot_id"] = digest(snapshot)
+    write_json(target / "freeze.json", snapshot)
     print("Đã đóng băng: " + str(target))
+
+
+def read_snapshot(path):
+    snapshot = read_json(path)
+    if snapshot["fingerprint"] != digest(snapshot["state"]):
+        raise DataError("Snapshot có fingerprint không nhất quán")
+    if "snapshot_id" in snapshot:
+        identity = digest({k: v for k, v in snapshot.items() if k != "snapshot_id"})
+        if identity != snapshot["snapshot_id"]:
+            raise DataError("Kế hoạch chạy đã thay đổi sau đóng băng")
+    return snapshot
 
 
 def run(args):
     from src.runtime import make_pipeline, make_retriever
     from src.common import load_config
     folder = Path(args.frozen)
-    snapshot = read_json(folder / "freeze.json")
-    if snapshot["fingerprint"] != digest(snapshot["state"]):
-        raise DataError("Snapshot có fingerprint không nhất quán")
+    snapshot = read_snapshot(folder / "freeze.json")
     if not os.environ.get("GEMINI_API_KEY"):
         raise DataError("Cấu hình API key trên máy trước khi bắt đầu lượt thực nghiệm")
     if fingerprint() != snapshot["state"]:
@@ -93,6 +153,8 @@ def run(args):
                 records = pipeline.run_paired(question["question"], question["requested_versions"], question["question_id"], order)
                 for record in records:
                     record.update(repetition=repetition + 1, freeze_fingerprint=snapshot["fingerprint"])
+                    if "snapshot_id" in snapshot:
+                        record["snapshot_id"] = snapshot["snapshot_id"]
                     append_jsonl(output, record)
                 completed += 1
                 print("{} lượt câu hỏi đã hoàn thành".format(completed), flush=True)
@@ -130,6 +192,26 @@ def report(args):
     # Require all A/B/C for every question/repetition; incomplete experiments are
     # visible as errors, not denominators quietly shrinking to successful rows.
     repetitions = {record.get("repetition", 1) for record in records}
+    folder = Path(args.runs).parent
+    snapshot_path = folder / "freeze.json"
+    finished = folder / "RUN_FINISHED.json"
+    if snapshot_path.exists() or any("repetition" in record or "freeze_fingerprint" in record for record in records):
+        if not snapshot_path.is_file() or not finished.is_file():
+            raise DataError("Log thực nghiệm cần freeze.json và RUN_FINISHED.json cùng thư mục")
+        snapshot = read_snapshot(snapshot_path)
+        if any(record.get("freeze_fingerprint") != snapshot["fingerprint"]
+               or record.get("snapshot_id") != snapshot.get("snapshot_id") for record in records):
+            raise DataError("Log không thuộc snapshot đã chỉ định")
+        if file_hash(args.questions) != snapshot["questions_sha256"]:
+            raise DataError("Gold đã thay đổi so với tập câu hỏi đóng băng")
+        repeats = snapshot["repeats"]
+        if type(repeats) is not int or repeats < 1:
+            raise DataError("Số lần lặp trong snapshot không hợp lệ")
+        repetitions = range(1, repeats + 1)
+        if any(type(record.get("repetition")) is not int for record in records):
+            raise DataError("Log đóng băng thiếu số thứ tự lần lặp hợp lệ")
+        if read_json(finished)["expected_question_runs"] != repeats * len(question_ids):
+            raise DataError("Số lượt dự kiến không khớp snapshot")
     identities = [(record["question_id"], record.get("repetition", 1), record["mode"]) for record in records]
     expected = {(question_id, repetition, mode) for question_id in question_ids for repetition in repetitions for mode in "ABC"}
     if not records or len(set(identities)) != len(identities) or set(identities) != expected:
@@ -137,7 +219,6 @@ def report(args):
     run_lookup = {record["run_id"]: record for record in records}
     if len({record.get("freeze_fingerprint") for record in records}) != 1:
         raise DataError("Không gộp kết quả của nhiều snapshot vào cùng phép so sánh")
-    finished = Path(args.runs).parent / "RUN_FINISHED.json"
     if finished.exists():
         finish = read_json(finished)
         if finish["completed_question_runs"] != finish["expected_question_runs"]:
@@ -146,6 +227,7 @@ def report(args):
         if record["mode"] == "C":
             b_record = run_lookup.get(record.get("paired_b_run_id"))
             if (not b_record or b_record["mode"] != "B" or b_record["question_id"] != record["question_id"]
+                    or b_record.get("repetition", 1) != record.get("repetition", 1)
                     or b_record["draft_claims"] != record["draft_claims"] or b_record["evidence"] != record["evidence"]
                     or record["latency_ms"] < b_record["latency_ms"] or record["usage"]["calls"] < b_record["usage"]["calls"]):
                 raise DataError("Kết quả C không khớp bản nháp, bằng chứng hoặc chi phí của B")
@@ -168,6 +250,12 @@ def report(args):
             value = "N/A" if metric["value"] is None else "{:.1%}".format(metric["value"])
             metric_cells.append("{} ({}/{})".format(value, metric["numerator"], metric["denominator"]))
         lines.append("| " + " | ".join([name] + metric_cells) + " |")
+    lines.extend(["", "## Kiểm chứng trên các lượt B đã trả lời", "",
+                  "| Người chấm đánh giá B | C giữ câu trả lời | C từ chối do thiếu bằng chứng | C gặp lỗi |",
+                  "|---|---:|---:|---:|"])
+    for grade, label in (("correct", "B đúng"), ("incorrect", "B sai"), ("pending_review", "B chưa chấm")):
+        counts = metrics["C"]["paired_verification"][grade]
+        lines.append(f'| {label} | {counts["answer"]} | {counts["insufficient_evidence"]} | {counts["error"]} |')
     Path(args.out).with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("Đã tổng hợp từ log và phiếu chấm, không dùng verifier làm giám khảo.")
 
@@ -178,6 +266,11 @@ def main():
     subcommands = parser.add_subparsers(dest="command", required=True)
     command_parser = subcommands.add_parser("validate")
     command_parser.add_argument("--require-review", action="store_true")
+    command_parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    command_parser = subcommands.add_parser("retrieval", help="Đo độ phủ nguồn đã duyệt bằng embedding cục bộ")
+    command_parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    command_parser.add_argument("--ranking", choices=["cosine", "api_anchor", "api_anchor_context"])
+    command_parser.add_argument("--out", help="Ghi JSON gồm thứ hạng nguồn của từng câu")
     command_parser = subcommands.add_parser("freeze")
     command_parser.add_argument("--split", choices=["dev", "test"], required=True)
     command_parser.add_argument("--out", required=True)
@@ -194,9 +287,17 @@ def main():
         command_parser.add_argument("--" + option, required=True)
     args = parser.parse_args()
     if args.command == "validate":
-        print(validate_dataset(read_jsonl(ROOT / "data/dev.jsonl"), read_jsonl(ROOT / "data/test.jsonl"), require_review=args.require_review))
+        selected = read_jsonl(ROOT / "data" / (args.split + ".jsonl"))
+        other = read_jsonl(ROOT / "data" / ("test.jsonl" if args.split == "dev" else "dev.jsonl"))
+        if args.require_review and not selected:
+            raise DataError("Tập cần rà soát đang rỗng: " + args.split)
+        if any(q.get("split") != args.split for q in selected) or any(q.get("split") == args.split for q in other):
+            raise DataError("Nhãn split không khớp tên tập")
+        chunks = corpus_for_review() if args.require_review else None
+        print(validate_dataset(selected, other, require_review=args.require_review, chunks_by_id=chunks))
     else:
-        {"freeze": freeze, "run": run, "review-template": template, "summarize": report}[args.command](args)
+        {"freeze": freeze, "run": run, "review-template": template, "summarize": report,
+         "retrieval": retrieval_report}[args.command](args)
 
 
 if __name__ == "__main__":

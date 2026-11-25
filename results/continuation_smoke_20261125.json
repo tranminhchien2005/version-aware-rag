@@ -1,0 +1,139 @@
+{
+  "scope": "Targeted live regression after adjacent chunk retrieval. Includes test14 retry after a Gemini 503 and dev04 control.",
+  "test14_retry_trace": "results/runs/continuation_smoke_test14_retry_20261125.jsonl",
+  "rows": [
+    {
+      "question_id": "test14",
+      "question": "Python 3.11: vì sao nên giữ tham chiếu tới task dùng với asyncio.shield?",
+      "gold_claims": [
+        "Event loop chỉ giữ tham chiếu yếu nên task có thể bị thu gom trước khi xong."
+      ],
+      "b_status": "answer",
+      "b_answer": "[Python 3.11] Nên giữ tham chiếu tới task được truyền vào asyncio.shield để tránh việc task biến mất giữa chừng trong lúc đang thực thi. [ch_8f2100d730249f08dc63]\n\n[Python 3.11] Nguyên nhân là do vòng lặp sự kiện (event loop) chỉ duy trì tham chiếu yếu (weak references) tới các task. [ch_c0c67ef0ba6b816adee8]\n\n[Python 3.11] Hệ quả là một task không được tham chiếu ở nơi khác có thể bị thu gom rác (garbage collected) vào bất kỳ thời điểm nào, ngay cả trước khi nó hoàn thành. [ch_c0c67ef0ba6b816adee8]",
+      "citations": [
+        {
+          "chunk_id": "ch_8f2100d730249f08dc63",
+          "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.shield",
+          "source_version": "3.11",
+          "section": "awaitable asyncio.shield(aw)",
+          "text": "awaitable asyncio.shield(aw)\n```python\ntask = asyncio.create_task(something())\ntry:\n    res = await shield(task)\nexcept CancelledError:\n    res = None\n```\n\nImportant\n\nSave a reference to tasks passed to this function, to avoid\na task disappearing mid-execution. The event loop only keeps\n",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        },
+        {
+          "chunk_id": "ch_c0c67ef0ba6b816adee8",
+          "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.shield",
+          "source_version": "3.11",
+          "section": "awaitable asyncio.shield(aw)",
+          "text": "awaitable asyncio.shield(aw)\nweak references to tasks. A task that isn’t referenced elsewhere\nmay get garbage collected at any time, even before it’s done.\n\nChanged in version 3.10: Removed the loop parameter.\n\nDeprecated since version 3.10: Deprecation warning is emitted if aw is not Future-like object\nand there is no running event loop.",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      ],
+      "retrieved_ids": [
+        "ch_8f2100d730249f08dc63",
+        "ch_3d838e1ac78c5e2cc076",
+        "ch_c0c67ef0ba6b816adee8",
+        "ch_d374df80ab87fe958280",
+        "ch_22463e67a11f7a68c48c"
+      ],
+      "b_run_id": "6d12545683c9464ca7ea52635c4783a2",
+      "c_run_id": "bbf4fc89e17f4aeab54963911df9f2fd",
+      "c_status": "error",
+      "coverage": null,
+      "verification": [],
+      "error": {
+        "type": "LLMError",
+        "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      "prompt_versions": {
+        "generate": "8415e92650da5e64b99a19aa5c7974734fb0c74b41c32baba1640d5a1a4f4753",
+        "verify": "5fb2563b92fbb0f57211600a9d1a9229858eac75cb74fd97b438920325cd997e"
+      },
+      "c_retry": {
+        "c_run_id": "9bd2370e72984a35b090eb5fe3155ebc",
+        "status": "answer",
+        "coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ nguyên nhân vì sao cần giữ tham chiếu tới task dùng với asyncio.shield."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_8f2100d730249f08dc63"
+            ],
+            "reason": "Bằng chứng nêu rõ cần lưu tham chiếu tới task truyền vào hàm này để tránh task biến mất giữa chừng."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_c0c67ef0ba6b816adee8"
+            ],
+            "reason": "Bằng chứng giải thích vòng lặp sự kiện chỉ duy trì tham chiếu yếu tới các task."
+          },
+          {
+            "claim_id": "c3",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_c0c67ef0ba6b816adee8"
+            ],
+            "reason": "Bằng chứng xác nhận task không được tham chiếu ở nơi khác có thể bị thu gom rác bất cứ lúc nào trước khi hoàn thành."
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "question_id": "dev04",
+      "question": "tomllib.load trong Python 3.11 nhận file văn bản hay file nhị phân?",
+      "gold_claims": [
+        "Đối số đầu của tomllib.load phải là đối tượng file nhị phân có thể đọc."
+      ],
+      "b_status": "answer",
+      "b_answer": "[Python 3.11] tomllib.load trong Python 3.11 nhận file nhị phân (binary file object). [ch_a02c492f2d08b580f27f]",
+      "citations": [
+        {
+          "chunk_id": "ch_a02c492f2d08b580f27f",
+          "url": "https://docs.python.org/3.11/library/tomllib.html#tomllib.load",
+          "source_version": "3.11",
+          "section": "tomllib.load(fp, /, *, parse_float=float)",
+          "text": "tomllib.load(fp, /, *, parse_float=float)\ntomllib.load(fp, /, *, parse_float=float)\n\nRead a TOML file. The first argument should be a readable and binary file object.\nReturn a dict . Convert TOML types to Python using this conversion table .\n\n",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      ],
+      "retrieved_ids": [
+        "ch_a02c492f2d08b580f27f",
+        "ch_285987e3f1260d94c0bb",
+        "ch_78bf5c6825871fcb3f29",
+        "ch_5c54158be990df9c6dc1",
+        "ch_999915bd8a4d1128c7be"
+      ],
+      "b_run_id": "9aa0bd263e904f5ba5e0e1556558dd3f",
+      "c_run_id": "5256cfda1f58483f82c89c281210f08f",
+      "c_status": "answer",
+      "coverage": {
+        "complete": true,
+        "reason": "Bản nháp đã trả lời chính xác tomllib.load trong Python 3.11 nhận file nhị phân."
+      },
+      "verification": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_a02c492f2d08b580f27f"
+          ],
+          "reason": "Bằng chứng nêu rõ tomllib.load nhận đối số đầu tiên là một binary file object."
+        }
+      ],
+      "error": null,
+      "prompt_versions": {
+        "generate": "8415e92650da5e64b99a19aa5c7974734fb0c74b41c32baba1640d5a1a4f4753",
+        "verify": "5fb2563b92fbb0f57211600a9d1a9229858eac75cb74fd97b438920325cd997e"
+      }
+    }
+  ]
+}

@@ -31,3 +31,4 @@ tmp/
 *.tmp
 *.log
 *.zip
+!results/test24_gemini_scored_20261124.zip

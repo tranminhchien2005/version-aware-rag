@@ -1,0 +1,739 @@
+{
+  "scope": "frozen_test_offline_retrieval_only",
+  "checked_at": "2026-11-24T13:37:54.018718+00:00",
+  "snapshot_id": "6024345a38157f08634537942db4602259e21c2d76a63eda3b1d5f4275e55da3",
+  "questions_sha256": "04345ff27fdd5210ee8d029736109895d4f6fb3b8d4495683013ba15838dfd91",
+  "corpus_version": "b80e7b1bc1e0645ff21f20ee190d1d3c3c8685abd137f403863605089f301e8f",
+  "records": 24,
+  "ready": 21,
+  "hits_at_delivered_context": {
+    "A": {
+      "hits": 4,
+      "total": 20
+    },
+    "B": {
+      "hits": 7,
+      "total": 20
+    }
+  },
+  "paired_hits": {
+    "neither": 13,
+    "B": 3,
+    "AB": 4
+  },
+  "actual_provider_calls": 0,
+  "rows": [
+    {
+      "question_id": "test01",
+      "group_id": "asyncio_wait",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_50361951d67fea895e30",
+            "ch_7229c1df6ab197c1f2cf",
+            "ch_9d1d98f82de76e323f85",
+            "note_4b1015138a44fbfd2897",
+            "note_16c13df261be4350998d"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_50361951d67fea895e30",
+            "note_4b1015138a44fbfd2897",
+            "ch_39f81cc4c915d121412b",
+            "ch_0df37badf70350e254e4",
+            "ch_0ee9d08e0013042d2ab3"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test02",
+      "group_id": "asyncio_wait",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_50361951d67fea895e30",
+            "note_3390881057bb6bd31c44",
+            "ch_3b27e0d74ea0bded255a",
+            "ch_10fb5a72fec2b1938827",
+            "ch_d1bd9825e9b48bea9720"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "note_3390881057bb6bd31c44",
+            "ch_3b27e0d74ea0bded255a",
+            "ch_10fb5a72fec2b1938827",
+            "ch_d1bd9825e9b48bea9720",
+            "ch_7229c1df6ab197c1f2cf"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test03",
+      "group_id": "asyncio_wait",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10",
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_50361951d67fea895e30",
+            "ch_7229c1df6ab197c1f2cf",
+            "note_4b1015138a44fbfd2897",
+            "ch_9d1d98f82de76e323f85",
+            "note_16c13df261be4350998d",
+            "note_3390881057bb6bd31c44",
+            "ch_8da03fac9be3aa5a789e",
+            "ch_10fb5a72fec2b1938827",
+            "ch_105a11aa6d95e2281612",
+            "ch_0df37badf70350e254e4"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_50361951d67fea895e30",
+            "ch_7229c1df6ab197c1f2cf",
+            "note_4b1015138a44fbfd2897",
+            "ch_9d1d98f82de76e323f85",
+            "ch_8da03fac9be3aa5a789e",
+            "note_16c13df261be4350998d",
+            "ch_105a11aa6d95e2281612",
+            "note_3390881057bb6bd31c44",
+            "ch_0df37badf70350e254e4",
+            "ch_10fb5a72fec2b1938827"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test04",
+      "group_id": "asyncio_wait_for",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_62dbc2f539782b6c5ea6",
+            "ch_d5fb420e89726d2134b5",
+            "ch_c55eba65b684d0b688bd",
+            "ch_f89cbea1b8e3b6208554",
+            "ch_3dbf63a1ece3dc60d6b6"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_3dbf63a1ece3dc60d6b6",
+            "ch_04d05ed0c3a688bba86c",
+            "ch_70a6822ec0cc052c6a88",
+            "ch_ab130514f6cbf4817188",
+            "ch_ec0e0348c391dd1a9cc9"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test05",
+      "group_id": "asyncio_wait_for",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10",
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_62dbc2f539782b6c5ea6",
+            "ch_a198e55489dacbf5525b",
+            "ch_c55eba65b684d0b688bd",
+            "note_84bb936bf386a40fc66a",
+            "note_5f68deb6941c8af9d028",
+            "ch_d5fb420e89726d2134b5",
+            "ch_2422716a1901ed625931",
+            "ch_3a5f0bc7f76ed3a4ef67",
+            "note_ccb60b15430d0edcd208",
+            "note_69a6ed14f5e733780f0a"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "note_69a6ed14f5e733780f0a",
+            "ch_62dbc2f539782b6c5ea6",
+            "ch_04d05ed0c3a688bba86c",
+            "ch_a198e55489dacbf5525b",
+            "note_e7e77d2d50d0e1f808d9",
+            "ch_c55eba65b684d0b688bd",
+            "ch_70a6822ec0cc052c6a88",
+            "note_84bb936bf386a40fc66a",
+            "note_5a5589b98c5eb15a055e",
+            "note_5f68deb6941c8af9d028"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test06",
+      "group_id": "asyncio_wait_for",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_62dbc2f539782b6c5ea6",
+            "ch_c55eba65b684d0b688bd",
+            "ch_ec0e0348c391dd1a9cc9",
+            "ch_ddd8630fd293c75dfe1a",
+            "ch_e2042da3fb3c7b20d55e"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_ec0e0348c391dd1a9cc9",
+            "ch_04d05ed0c3a688bba86c",
+            "ch_3dbf63a1ece3dc60d6b6",
+            "note_69a6ed14f5e733780f0a",
+            "ch_9ca9d25bcf11dd75d6f7"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test07",
+      "group_id": "asyncio_sleep",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_ec0e0348c391dd1a9cc9",
+            "ch_ddd8630fd293c75dfe1a",
+            "ch_6e0316f95bac0be7a603",
+            "ch_7faa6770bcb5ab64ed68",
+            "ch_ab130514f6cbf4817188"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_ec0e0348c391dd1a9cc9",
+            "ch_ab130514f6cbf4817188",
+            "ch_815dfbec1db9a6d0f5f1",
+            "ch_857d33a1f8641cebd7b0",
+            "note_1984dae4046ef146f203"
+          ],
+          "first_complete_rank": 3
+        }
+      }
+    },
+    {
+      "question_id": "test08",
+      "group_id": "asyncio_sleep",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_857d33a1f8641cebd7b0",
+            "ch_7faa6770bcb5ab64ed68",
+            "ch_ab130514f6cbf4817188",
+            "ch_d2c4b7a9e0d5e2d5e3cc",
+            "ch_6e0316f95bac0be7a603"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_7faa6770bcb5ab64ed68",
+            "ch_d2c4b7a9e0d5e2d5e3cc",
+            "ch_6e0316f95bac0be7a603",
+            "note_b576ff1902722134c824",
+            "ch_e83a98641236ed806a38"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test09",
+      "group_id": "asyncio_sleep",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10",
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_6e0316f95bac0be7a603",
+            "note_1984dae4046ef146f203",
+            "note_b576ff1902722134c824",
+            "note_e9f00e91bafd7436abe1",
+            "ch_147316ae47fc543c8f9b",
+            "ch_0579716ecfd4e9b5b48c",
+            "ch_8f4e87b1e1b056b3912b",
+            "ch_7faa6770bcb5ab64ed68",
+            "ch_e215c367f0a4519018b1",
+            "ch_ab130514f6cbf4817188"
+          ],
+          "first_complete_rank": 3
+        },
+        "B": {
+          "ranked_ids": [
+            "note_1984dae4046ef146f203",
+            "ch_6e0316f95bac0be7a603",
+            "note_e9f00e91bafd7436abe1",
+            "note_b576ff1902722134c824",
+            "ch_147316ae47fc543c8f9b",
+            "ch_8f4e87b1e1b056b3912b",
+            "ch_0579716ecfd4e9b5b48c",
+            "ch_7faa6770bcb5ab64ed68",
+            "ch_e215c367f0a4519018b1",
+            "ch_d2c4b7a9e0d5e2d5e3cc"
+          ],
+          "first_complete_rank": 4
+        }
+      }
+    },
+    {
+      "question_id": "test10",
+      "group_id": "asyncio_thread",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_857d33a1f8641cebd7b0",
+            "note_95103d0f7b5185a76e37",
+            "note_64c29cd6c3f55b872352",
+            "note_c43710794c25d1a1462d",
+            "note_77b631ba6099ec053482"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_857d33a1f8641cebd7b0",
+            "note_95103d0f7b5185a76e37",
+            "note_c43710794c25d1a1462d",
+            "ch_2ccd10839a0c706945da",
+            "note_d99a5f25783e5284e5aa"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test11",
+      "group_id": "asyncio_thread",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_2ccd10839a0c706945da",
+            "ch_fb101e70e2b3986fbb2a",
+            "ch_70a6822ec0cc052c6a88",
+            "note_4ecf8272d59716b25a65",
+            "note_8559940db8b5dd65ecf0"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_fb101e70e2b3986fbb2a",
+            "note_8559940db8b5dd65ecf0",
+            "ch_3c57900e458033e22d3e",
+            "ch_f89cbea1b8e3b6208554",
+            "ch_0378024f4a738b6ee594"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test12",
+      "group_id": "asyncio_thread",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_2ccd10839a0c706945da",
+            "ch_fb101e70e2b3986fbb2a",
+            "ch_8efe3142dbcc0930af10",
+            "ch_757d259c48e4a47beb36",
+            "ch_d1e39f8da85e3a4dff9c"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_fb101e70e2b3986fbb2a",
+            "ch_757d259c48e4a47beb36",
+            "ch_d1e39f8da85e3a4dff9c",
+            "ch_e83a98641236ed806a38",
+            "ch_70f0fd5b4c9e8a55ac0d"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test13",
+      "group_id": "asyncio_shield",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_be4e79fc9dce091b3f10",
+            "ch_8f2100d730249f08dc63",
+            "ch_c4f3e23341723545cf77",
+            "ch_c4fb8979366280d66ab9",
+            "ch_23a8cbfa3ec82a39a888"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_be4e79fc9dce091b3f10",
+            "ch_c4f3e23341723545cf77",
+            "ch_dc286314425d2d3aaaa4",
+            "ch_9e9007b1d11644a9a7a3",
+            "ch_fd942fddba070c2357a6"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test14",
+      "group_id": "asyncio_shield",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_be4e79fc9dce091b3f10",
+            "ch_8f2100d730249f08dc63",
+            "ch_fd942fddba070c2357a6",
+            "ch_3d838e1ac78c5e2cc076",
+            "ch_456a0faa7d14ad9cb0b7"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_8f2100d730249f08dc63",
+            "ch_3d838e1ac78c5e2cc076",
+            "ch_d374df80ab87fe958280",
+            "ch_22463e67a11f7a68c48c",
+            "ch_12094662e04c803df62c"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test15",
+      "group_id": "asyncio_shield",
+      "gold_action": "clarify",
+      "input_policy": "clarify",
+      "requested_versions": [],
+      "modes": {}
+    },
+    {
+      "question_id": "test16",
+      "group_id": "asyncio_as_completed",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_7229c1df6ab197c1f2cf",
+            "ch_bef851dfe4dc51d59f25",
+            "ch_f89cbea1b8e3b6208554",
+            "ch_3c57900e458033e22d3e",
+            "ch_d1e39f8da85e3a4dff9c"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_7229c1df6ab197c1f2cf",
+            "ch_f89cbea1b8e3b6208554",
+            "ch_3c57900e458033e22d3e",
+            "ch_d1e39f8da85e3a4dff9c",
+            "note_58ca945b3386f0f9fff4"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test17",
+      "group_id": "asyncio_as_completed",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_f89cbea1b8e3b6208554",
+            "ch_101717a09982a543a7df",
+            "ch_3dbf63a1ece3dc60d6b6",
+            "note_4b1015138a44fbfd2897",
+            "ch_50361951d67fea895e30"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_f89cbea1b8e3b6208554",
+            "ch_101717a09982a543a7df",
+            "ch_266d29d7b52beb4e21a4",
+            "ch_b701edf86835cf3218a3",
+            "ch_9d1d98f82de76e323f85"
+          ],
+          "first_complete_rank": 4
+        }
+      }
+    },
+    {
+      "question_id": "test18",
+      "group_id": "asyncio_as_completed",
+      "gold_action": "out_of_scope",
+      "input_policy": "out_of_scope",
+      "requested_versions": [
+        "3.12"
+      ],
+      "modes": {}
+    },
+    {
+      "question_id": "test19",
+      "group_id": "asyncio_current_task",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_b1647a61a395c18839bc",
+            "ch_abc41c4034e7d63ac578",
+            "ch_d006e394cda680d5dded",
+            "ch_9a4616260e09beeb7d45",
+            "ch_2ec7fcc0bee826431092"
+          ],
+          "first_complete_rank": 1
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_b1647a61a395c18839bc",
+            "ch_d006e394cda680d5dded",
+            "note_c43710794c25d1a1462d",
+            "note_95103d0f7b5185a76e37",
+            "ch_6d7acd4c0735e0ee06d4"
+          ],
+          "first_complete_rank": 1
+        }
+      }
+    },
+    {
+      "question_id": "test20",
+      "group_id": "asyncio_current_task",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_d006e394cda680d5dded",
+            "ch_9a4616260e09beeb7d45",
+            "ch_b1647a61a395c18839bc",
+            "ch_abc41c4034e7d63ac578",
+            "note_c43710794c25d1a1462d"
+          ],
+          "first_complete_rank": 4
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_9a4616260e09beeb7d45",
+            "ch_abc41c4034e7d63ac578",
+            "note_77b631ba6099ec053482",
+            "ch_c55eba65b684d0b688bd",
+            "ch_2ec7fcc0bee826431092"
+          ],
+          "first_complete_rank": 2
+        }
+      }
+    },
+    {
+      "question_id": "test21",
+      "group_id": "asyncio_current_task",
+      "gold_action": "insufficient_evidence",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_14cd6d05f500e67091a2",
+            "ch_6d7acd4c0735e0ee06d4",
+            "ch_eb23e6bba963142cfaf1",
+            "ch_2ec7fcc0bee826431092",
+            "ch_456a0faa7d14ad9cb0b7"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_2ec7fcc0bee826431092",
+            "ch_abc41c4034e7d63ac578",
+            "ch_d1ad12a9e7c661fa881c",
+            "ch_d374df80ab87fe958280",
+            "ch_12094662e04c803df62c"
+          ],
+          "first_complete_rank": null
+        }
+      }
+    },
+    {
+      "question_id": "test22",
+      "group_id": "asyncio_all_tasks",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.10"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_12094662e04c803df62c",
+            "ch_d1e39f8da85e3a4dff9c",
+            "note_95103d0f7b5185a76e37",
+            "note_64c29cd6c3f55b872352",
+            "ch_d374df80ab87fe958280"
+          ],
+          "first_complete_rank": null
+        },
+        "B": {
+          "ranked_ids": [
+            "note_95103d0f7b5185a76e37",
+            "ch_d006e394cda680d5dded",
+            "ch_b5c7ccc24fd5ea7a0d24",
+            "ch_456a0faa7d14ad9cb0b7",
+            "ch_eb23e6bba963142cfaf1"
+          ],
+          "first_complete_rank": 2
+        }
+      }
+    },
+    {
+      "question_id": "test23",
+      "group_id": "asyncio_all_tasks",
+      "gold_action": "answer",
+      "input_policy": "ready",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {
+        "A": {
+          "ranked_ids": [
+            "ch_a4a3ba63b12784dedc19",
+            "ch_c5a7e4882209fb10eec4",
+            "ch_d006e394cda680d5dded",
+            "ch_9a4616260e09beeb7d45",
+            "ch_b5c7ccc24fd5ea7a0d24"
+          ],
+          "first_complete_rank": 4
+        },
+        "B": {
+          "ranked_ids": [
+            "ch_c5a7e4882209fb10eec4",
+            "ch_9a4616260e09beeb7d45",
+            "ch_96dd1b60ab6e4e14c0c1",
+            "ch_12094662e04c803df62c",
+            "ch_2ec7fcc0bee826431092"
+          ],
+          "first_complete_rank": 2
+        }
+      }
+    },
+    {
+      "question_id": "test24",
+      "group_id": "asyncio_all_tasks",
+      "gold_action": "clarify",
+      "input_policy": "clarify",
+      "requested_versions": [
+        "3.11"
+      ],
+      "modes": {}
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "question_id": "test14",
+  "b_run_id": "6d12545683c9464ca7ea52635c4783a2",
+  "c_run_id": "9bd2370e72984a35b090eb5fe3155ebc",
+  "status": "answer",
+  "error": null,
+  "coverage": {
+    "complete": true,
+    "reason": "Các claim đã trả lời đầy đủ nguyên nhân vì sao cần giữ tham chiếu tới task dùng với asyncio.shield."
+  },
+  "verification": [
+    {
+      "claim_id": "c1",
+      "label": "supported",
+      "evidence_ids": [
+        "ch_8f2100d730249f08dc63"
+      ],
+      "reason": "Bằng chứng nêu rõ cần lưu tham chiếu tới task truyền vào hàm này để tránh task biến mất giữa chừng."
+    },
+    {
+      "claim_id": "c2",
+      "label": "supported",
+      "evidence_ids": [
+        "ch_c0c67ef0ba6b816adee8"
+      ],
+      "reason": "Bằng chứng giải thích vòng lặp sự kiện chỉ duy trì tham chiếu yếu tới các task."
+    },
+    {
+      "claim_id": "c3",
+      "label": "supported",
+      "evidence_ids": [
+        "ch_c0c67ef0ba6b816adee8"
+      ],
+      "reason": "Bằng chứng xác nhận task không được tham chiếu ở nơi khác có thể bị thu gom rác bất cứ lúc nào trước khi hoàn thành."
+    }
+  ],
+  "b_answer": "[Python 3.11] Nên giữ tham chiếu tới task được truyền vào asyncio.shield để tránh việc task biến mất giữa chừng trong lúc đang thực thi. [ch_8f2100d730249f08dc63]\n\n[Python 3.11] Nguyên nhân là do vòng lặp sự kiện (event loop) chỉ duy trì tham chiếu yếu (weak references) tới các task. [ch_c0c67ef0ba6b816adee8]\n\n[Python 3.11] Hệ quả là một task không được tham chiếu ở nơi khác có thể bị thu gom rác (garbage collected) vào bất kỳ thời điểm nào, ngay cả trước khi nó hoàn thành. [ch_c0c67ef0ba6b816adee8]",
+  "citations": [
+    {
+      "chunk_id": "ch_8f2100d730249f08dc63",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.shield",
+      "source_version": "3.11",
+      "section": "awaitable asyncio.shield(aw)",
+      "text": "awaitable asyncio.shield(aw)\n```python\ntask = asyncio.create_task(something())\ntry:\n    res = await shield(task)\nexcept CancelledError:\n    res = None\n```\n\nImportant\n\nSave a reference to tasks passed to this function, to avoid\na task disappearing mid-execution. The event loop only keeps\n",
+      "evidence_role": "ordinary",
+      "history_targets": []
+    },
+    {
+      "chunk_id": "ch_c0c67ef0ba6b816adee8",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.shield",
+      "source_version": "3.11",
+      "section": "awaitable asyncio.shield(aw)",
+      "text": "awaitable asyncio.shield(aw)\nweak references to tasks. A task that isn’t referenced elsewhere\nmay get garbage collected at any time, even before it’s done.\n\nChanged in version 3.10: Removed the loop parameter.\n\nDeprecated since version 3.10: Deprecation warning is emitted if aw is not Future-like object\nand there is no running event loop.",
+      "evidence_role": "ordinary",
+      "history_targets": []
+    }
+  ]
+}

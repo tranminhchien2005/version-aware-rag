@@ -6,6 +6,8 @@ from src.chunk import extract_units, split_exact
 from src.collect import validate_response
 from src.common import DataError
 from src.evaluation import ratio, summarize, validate_dataset
+from scripts.prepare_dev_review import version_diagnostics
+from tests.fixtures import chunk
 
 
 class SplitTests(unittest.TestCase):
@@ -86,6 +88,47 @@ class DatasetTests(unittest.TestCase):
         other["review_status"] = "needs_human_review"
         self.assertEqual(validate_dataset([question()], [other])["questions"], 1)
 
+    def test_each_alternative_must_cover_every_version(self):
+        chunks = {"d310": chunk("d310", "3.10"), "d311": chunk(), "note": chunk("note", history=True)}
+        row = dict(question(), requested_versions=["3.10", "3.11"],
+                   acceptable_evidence_sets=[["d310", "d311"], ["note"]])
+        self.assertEqual(validate_dataset([row], chunks_by_id=chunks)["questions"], 1)
+        row["acceptable_evidence_sets"].append(["d311"])
+        with self.assertRaisesRegex(DataError, "3.10"):
+            validate_dataset([row], chunks_by_id=chunks)
+
+    def test_source_version_in_question_and_unrelated_extra_chunk(self):
+        chunks = {"d310": chunk("d310", "3.10"), "d311": chunk()}
+        row = dict(question(), requested_versions=[], question="Python 3.11?")
+        self.assertEqual(validate_dataset([row], chunks_by_id=chunks)["questions"], 1)
+        row["acceptable_evidence_sets"] = [["d311", "d310"]]
+        with self.assertRaisesRegex(DataError, "d310"):
+            validate_dataset([row], chunks_by_id=chunks)
+
+    def test_unreviewed_history_note_is_ineligible(self):
+        note = dict(chunk("note", history=True), review_status="needs_human_review")
+        row = dict(question(), requested_versions=["3.10"], acceptable_evidence_sets=[["note"]])
+        with self.assertRaisesRegex(DataError, "note"):
+            validate_dataset([row], chunks_by_id={"note": note})
+
+
+class VersionDiagnosticTests(unittest.TestCase):
+    def test_history_exception_empty_context_and_unqueried_rows(self):
+        chunks = {"both": chunk("both", history=True), "d311": chunk()}
+        rows = [{"question_id": "q1", "input_policy": {"status": "ready", "versions": ["3.10", "3.11"]},
+                 "ranked_ids": {"A": ["d311"], "B": ["both"]}},
+                {"question_id": "q2", "input_policy": {"status": "ready", "versions": ["3.10"]},
+                 "ranked_ids": {"A": ["d311"], "B": []}},
+                {"question_id": "q3", "input_policy": {"status": "clarify"}, "ranked_ids": {}}]
+        metrics = version_diagnostics(rows, chunks)
+        self.assertEqual(metrics["A"]["ineligible_passages"], 1)
+        self.assertEqual(metrics["A"]["questions_with_ineligible_passages"], 1)
+        self.assertEqual(metrics["A"]["questions_covering_all_versions"], 0)
+        self.assertEqual(metrics["B"]["questions_covering_all_versions"], 1)
+        self.assertEqual(metrics["B"]["ready_questions"], 2)
+        self.assertEqual(metrics["B"]["delivered_passages"], 1)
+        self.assertEqual(metrics["B"]["per_question"][1]["missing_versions"], ["3.10"])
+
 
 class MetricTests(unittest.TestCase):
     def fixture(self):
@@ -108,6 +151,24 @@ class MetricTests(unittest.TestCase):
                                "claims_supported": 1 if i == 0 else 0, "claims_total": 1,
                                "retrieval_sufficient": None})
         return records, gold, scores
+
+    def test_paired_verification_uses_human_grade_on_b_only(self):
+        records, gold, scores = self.fixture()
+        drafts = [dict(row, mode="B") for row in records]
+        # Incorrect B accepted; correct B refused. One ungraded B ends in a C error.
+        drafts[2] = dict(drafts[2], status="answer", claims=drafts[0]["claims"])
+        statuses = ["insufficient_evidence", "answer", "error", "clarify", "insufficient_evidence"]
+        verified = [dict(b, mode="C", run_id="c" + b["run_id"], paired_b_run_id=b["run_id"],
+                         status=status, claims=b["claims"] if status == "answer" else [])
+                    for b, status in zip(drafts, statuses)]
+        counts = summarize(verified + drafts, gold, scores)["C"]["paired_verification"]
+        self.assertEqual(counts, {
+            "correct": {"answer": 0, "insufficient_evidence": 1, "error": 0},
+            "incorrect": {"answer": 1, "insufficient_evidence": 0, "error": 0},
+            "pending_review": {"answer": 0, "insufficient_evidence": 0, "error": 1}})
+        verified[1]["claims"] = []
+        with self.assertRaisesRegex(DataError, "claim"):
+            summarize(drafts + verified, gold, scores)
 
     def test_five_examples_checked_by_hand(self):
         records, gold, scores = self.fixture()

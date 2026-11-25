@@ -36,11 +36,11 @@ class FakeEmbedder:
         return np.asarray([[1., 0.] for _ in texts], dtype=np.float32)
 
 
-def retriever(chunks=None, vectors=None):
+def retriever(chunks=None, vectors=None, config=None):
     chunks = chunks if chunks is not None else [chunk()]
     vectors = np.array(vectors if vectors is not None else [[1., 0.] for c in chunks])
     meta = {"chunk_ids": [c["chunk_id"] for c in chunks], "shape": list(vectors.shape), "corpus_version": "synthetic"}
-    return Retriever(chunks, vectors, FakeEmbedder(), meta, CONFIG)
+    return Retriever(chunks, vectors, FakeEmbedder(), meta, CONFIG if config is None else config)
 
 
 def draft(cid="d311", version="3.11"):
@@ -50,6 +50,10 @@ def draft(cid="d311", version="3.11"):
 
 def verdict(cid="c1", label="supported", eid="d311"):
     return {"claim_id": cid, "label": label, "evidence_ids": [eid], "reason": "Synthetic verdict for control-flow testing only."}
+
+
+def verification(*verdicts, complete=True, reason="Synthetic coverage judgment."):
+    return {"verdicts": list(verdicts), "question_coverage": {"complete": complete, "reason": reason}}
 
 
 class QueueClient:
