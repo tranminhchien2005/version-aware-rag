@@ -14,13 +14,17 @@ Bộ quét phân tích AST cục bộ và đối chiếu quy tắc về tham s�
 
 ## Trạng thái bàn giao
 
-Đã rà soát và refactor ngày 22/10/2026, gồm lượt bổ sung tên biến: 70 kiểm thử đạt, đối chiếu trước/sau giữ nguyên đầu ra truy xuất, pipeline và 368 chunk. Xem [báo cáo refactor](notes/REFACTOR.md), `results/refactor_checks.json` và `results/naming_checks.json`. Các kết quả bàn giao dưới đây được giữ nguyên theo thời điểm chạy ban đầu.
+Trạng thái cập nhật ngày **26/11/2026**: đã kiểm tra cài mới từ tệp khóa với **85/85 thư viện khớp phiên bản**, **136/136 kiểm thử đạt**, **7 luồng giao diện đạt** trên bản giải nén và Streamlit trả HTTP 200. [Biên bản cài mới](results/clean_install_20261126.json) · [Trạng thái đầy đủ](PROJECT_STATUS.md)
 
-Mã nguồn cho thu thập, chia đoạn, embedding, A/B/C, giao diện, nhật ký, đóng băng và đánh giá đã được triển khai. Xem [biên bản kiểm tra](notes/BAN_GIAO.md) để biết chính xác phần đã chạy.
+Mã nguồn cho thu thập, chia đoạn, embedding, A/B/C, giao diện, nhật ký, đóng băng và đánh giá đã được triển khai. Bản phát hành `release-2026-11-25` ở commit `69e9a30` đã đóng gói và kiểm tra khởi động từ thư mục giải nén. [Biên bản gói ứng dụng](results/release_check_20261125.json)
 
-Đã cài Python **3.11.17** và các thư viện trong `.venv`, kiểm tra phụ thuộc, thu thập **3 trang HTML thật**, tạo **368 chunk** và chỉ mục embedding **384 chiều**. Đã chạy kiểm tra truy xuất A/B trên dữ liệu thật, parser HTML, cấu hình SDK và biểu mẫu Streamlit. Kết quả chi tiết nằm trong `results/data_checks.json`, `results/software_tests.json` và biên bản bàn giao. Mô hình đã nằm trong cache của dự án; việc nạp chỉ mục khi hỏi không cần tải lại model.
+Corpus gồm **3 trang HTML thật**, **368 chunk**, chỉ mục **384 chiều** và snapshot embedding cố định có trong gói đầy đủ. [Biên bản triển khai ban đầu](notes/BAN_GIAO.md) và [báo cáo refactor](notes/REFACTOR.md) giữ số liệu lịch sử theo ngày của từng lượt.
 
-Đã chấm 23 đầu ra từ lượt Gemini trên 24 câu test (72 bản ghi). Trong 20 câu có đáp án, A trả lời đúng 6 câu, B đúng 7 và C đúng 6. Có lỗi dịch vụ ở cả ba cấu hình. [Báo cáo](notes/BAO_CAO_NGHIEN_CUU.md) · [Slide bảo vệ](notes/Version_Aware_RAG_bao_ve.pptx) · [Nhật ký và điểm đã duyệt](results/test24_gemini_scored_20261124.zip)
+Điểm **đã được chủ dự án duyệt ngày 24/11** là A **6/20**, B **7/20**, C **6/20**. Trang phát lại, báo cáo và slide hiện dùng lượt này. [Báo cáo](notes/BAO_CAO_NGHIEN_CUU.md) · [Slide bảo vệ](notes/Version_Aware_RAG_bao_ve.pptx) · [Nhật ký và điểm đã duyệt](results/test24_gemini_scored_20261124.zip)
+
+Lượt hồi quy **25/11** chạy đủ 24 câu và 72 bản ghi có điểm do **Codex chấm, chưa được người chấm xác nhận**: A **9/20**, B **15/20**, C **12/20**; lỗi dịch vụ lần lượt 7, 5, 8 lượt. Bộ câu hỏi đã dùng trong phát triển nên kết quả này phản ánh hồi quy. [Bảng điểm hồi quy](results/test24_final_20261125_scored.json)
+
+Đã đo riêng độ ổn định bước C trên ba bản B lưu sẵn, mỗi bản lặp ba lần: **9/9 lượt thành công**, trong đó **3/9 thành công lần đầu**, **6/9 phục hồi sau thử lại**, tổng 18 lần gọi API. Đây là mẫu nhỏ trong một khoảng thời gian; kết quả thử lại được lưu riêng với bảng 24 câu. [Phép đo Gemini](results/gemini_stability_20261125.json)
 
 Bộ dev đã duyệt 12/12 câu. Bộ test đã duyệt 24/24 câu và đã đóng băng cho phép so sánh A/B/C. Đề xuất 100 câu, chia 40/60, là kế hoạch mở rộng. [Trạng thái thực nghiệm](PROJECT_STATUS.md)
 
@@ -37,11 +41,12 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pip freeze | Set-Content -Encoding utf8 requirements.lock.txt
-Copy-Item .env.example .env
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath .env.example -Destination .env }
 ```
 
 Dùng đường dẫn `.venv\Scripts\python.exe` trực tiếp nên không cần đổi ExecutionPolicy hoặc kích hoạt môi trường. `setup.ps1` tự động hóa việc cài nếu máy cho phép chạy PowerShell script; các lệnh trực tiếp ở trên là đủ. `requirements.txt` chứa khoảng phiên bản; `requirements.lock.txt` là danh sách phiên bản thực tế đã cài và kiểm tra. Các phiên bản chính: Sentence Transformers 5.7.0, Google GenAI 2.32.0, Streamlit 1.66.0, NumPy 2.4.6 và BeautifulSoup 4.15.0.
+
+Ngày 26/11/2026 đã kiểm tra cài mới trên Windows, Python 3.11.17: tạo venv sạch và tải thư viện bằng `pip install --no-cache-dir -r requirements.lock.txt`. Đủ 85/85 phiên bản khớp khóa, `pip check` đạt, 136/136 kiểm thử đạt. Bản ZIP bàn giao giải nén lại chạy được 7 luồng giao diện qua AppTest, tra cứu offline bằng model trong gói và khởi động Streamlit trả HTTP 200. Lượt này dùng môi trường mới trên cùng máy Windows; kiểm tra bằng các lệnh trực tiếp, chưa chạy `setup.ps1`. [Biên bản cài mới](results/clean_install_20261126.json) · [Nhật ký kiểm thử](results/clean_install_tests_20261126.txt)
 
 Mở `.env` bằng trình soạn thảo trên máy. Điền `GEMINI_API_KEY` và `LLM_MODEL` có thật, được tài khoản hỗ trợ. Không gửi khóa trong chat, không đưa vào Git hoặc ảnh chụp. Lấy khóa tại [Google AI Studio](https://aistudio.google.com/apikey). Dự án không tự chọn một model ID có thể đã hết hỗ trợ. Có thể dùng biến môi trường PowerShell thay `.env`; biến môi trường có ưu tiên cao hơn.
 
@@ -209,10 +214,12 @@ Khi chỉ thay bộ kiểm chứng, dùng `python -m scripts.recheck_verifier --
 
 ## 9 Đóng gói và khởi động bản giải nén
 
-Để tạo gói kèm model embedding đã cố định, chạy lệnh dưới đây từ thư mục dự án.
+Bản đã kiểm tra là `rag_phien_ban_final_20261125.zip`, gồm 150 tệp, dung lượng 416,24 MiB, SHA256 `336a27831e60959dea5c6becc57b04118c5904bad20b6887a5a1df665e2a9067`. Gói này lưu trạng thái ngày 25/11; tài liệu và biên bản cài mới ngày 26/11 nằm trong repo hiện tại.
+
+Để tạo gói mới kèm model embedding đã cố định, chạy lệnh dưới đây từ thư mục dự án. Chọn tên chưa tồn tại; công cụ từ chối ghi đè gói cũ.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.package_project --include-embedding-model --out ..\rag_phien_ban_final_20261125.zip
+.\.venv\Scripts\python.exe -m scripts.package_project --include-embedding-model --out ..\rag_phien_ban_updated.zip
 ```
 
 Gói kèm mã nguồn, corpus, chỉ mục, các trang ứng dụng và snapshot embedding đang dùng. Khi giải nén, giữ nguyên thư mục `.cache` bên trong dự án để tra cứu nguồn offline. Máy mới cần cài Python 3.11 trở lên và cài thư viện theo mục 1 hoặc `setup.ps1`, sau đó mở `run_app.cmd`.

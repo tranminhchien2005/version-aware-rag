@@ -2,6 +2,8 @@
 
 Ngày cập nhật: 21/10/2026. Dự án: `D:\LLM\rag_phien_ban`.
 
+Trạng thái mới nhất ngày 26/11/2026 nằm tại [PROJECT_STATUS.md](../PROJECT_STATUS.md): cài mới khớp 85 thư viện, 136/136 kiểm thử và 7 luồng giao diện đạt. [Biên bản cài mới](../results/clean_install_20261126.json). Nội dung dưới đây giữ nguyên kết quả của đợt triển khai ban đầu.
+
 Các lượt rà soát sau bàn giao ngày 22/10/2026, gồm bổ sung tên biến, đã hoàn thành với 70 kiểm thử đạt; xem [báo cáo refactor](REFACTOR.md). Các kết quả và số liệu bên dưới là biên bản của lượt bàn giao ban đầu.
 
 ## Phạm vi và phần đã triển khai

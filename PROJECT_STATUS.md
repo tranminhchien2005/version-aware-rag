@@ -1,18 +1,22 @@
-# Trạng thái dự án ngày 24/11/2026
+# Trạng thái dự án ngày 26/11/2026
 
-Nền Git là `405ce5a`. Bản làm việc local có các thay đổi sau mốc này. Biên bản bàn giao tháng 10 ghi lại các lần chạy cũ.
+Bản phát hành `release-2026-11-25` ở commit `69e9a30`. Tài liệu và biên bản cài mới ngày 26/11 bổ sung sau mốc phát hành. Biên bản bàn giao tháng 10 và các báo cáo có ngày cụ thể giữ nguyên số liệu lịch sử.
 
-| Hạng mục | Đã xác minh | Phần còn mở |
+| Hạng mục | Đã xác minh | Giới hạn hoặc việc còn lại |
 |---|---|---|
-| Pipeline | A/B/C, parser dev07 và chính sách độ phủ của C đã chạy qua hồi quy. | Chưa đo độ ổn định qua nhiều lần lặp. |
-| Corpus | 3 HTML, 368 đoạn × 384 chiều, 0 history_note chính thức. | Ghi chú tomllib chờ duyệt theo quyết định của chủ dự án. |
-| Dev | Đã duyệt 12/12 câu thuộc 4 nhóm. Có 6 câu trả lời, 3 câu thiếu bằng chứng, 2 câu hỏi lại và 1 câu ngoài phạm vi. A và B đều lấy đủ nguồn chuẩn trong top 5 trên 6/6 câu có đáp án. | Độ đúng của câu trả lời sinh cần chấm riêng. |
-| Test | Đã chạy 24/24 câu với Gemini thật, đủ 72 bản ghi và 24 cặp B/C khớp bản nháp cùng nguồn. A trả lời 8, B trả lời 9 và C trả lời 6 câu. | Đã chấm 23 đầu ra trong 17 nhóm. Chưa có người chấm độc lập thứ hai. |
-| Kiểm thử | 98/98 ca đạt trên Python 3.11.17, 0 ca bỏ qua. Gồm diễn tập từ freeze đến summarize, kiểm tra nguồn sai phiên bản và câu hỏi có phiên bản ngoài phạm vi. | Chưa thử trên máy hội đồng. |
-| Demo | Streamlit có giao diện hỏi đáp, demo AST local và trang Nhật ký demo hoạt động offline. Trang kết quả mới phát lại cả 24 câu và 72 bản ghi A/B/C, đã kiểm tra bằng AppTest khi chặn kết nối ra Internet. Ví dụ rglob đã chạy trên Python 3.11.17 và 3.12.14. | Diễn tập trên máy dùng khi bảo vệ. |
-| Báo cáo và slide | Có báo cáo thực nghiệm Word 5 trang, kịch bản demo, câu hỏi phản biện và 8 slide bảo vệ, gồm bảng điểm A/B/C và phân tích test05. | Đối chiếu mẫu trình bày của khoa khi có. |
+| Pipeline | A/B/C, truy xuất theo tên API, kiểm tra độ phủ câu hỏi và thử lại C trên đúng bản B đã qua hồi quy. | Corpus hiện tại giới hạn phạm vi câu hỏi có bằng chứng. |
+| Corpus và dev | 3 HTML, 368 đoạn × 384 chiều, 0 history_note chính thức; dev đã duyệt 12/12 câu. | Ghi chú tomllib chờ duyệt; mở rộng nguồn và tập câu hỏi là công việc nghiên cứu tiếp theo. |
+| Điểm đã duyệt 24/11 | Đủ 24 câu và 72 bản ghi; A/B/C đúng lần lượt 6/20, 7/20, 6/20 câu có đáp án. Chủ dự án đã duyệt 17 nhóm tương ứng 23 đầu ra trả lời. | Trang phát lại, báo cáo và slide dùng mốc này; chưa có người chấm độc lập thứ hai. |
+| Hồi quy 25/11 | Đủ 24 câu và 72 bản ghi; Codex chấm A/B/C đúng 9/20, 15/20, 12/20. Lỗi dịch vụ lần lượt 7, 5, 8 lượt. | `human_reviewed=false`; tập câu hỏi đã dùng trong phát triển. Giữ nguyên lỗi trong bảng điểm. |
+| Gemini | Kiểm chứng ba bản B lưu sẵn × ba lần lặp: 9/9 thành công, 3/9 thành công lần đầu, 6/9 phục hồi sau thử lại; 18 lần gọi API. Trung vị 16,34 giây, lâu nhất 44,85 giây. | Chỉ đo bước C trên mẫu nhỏ trong một khoảng thời gian; chưa đo độ ổn định dài hạn. |
+| Cài đặt và kiểm thử | Venv sạch Python 3.11.17 tải từ PyPI: 85/85 thư viện khớp khóa, `pip check` đạt, 136/136 kiểm thử đạt, 0 bỏ qua. | Thực hiện trên cùng máy Windows bằng lệnh trực tiếp; chưa kiểm tra quy trình `setup.ps1`. |
+| Giao diện | Bản giải nén đạt 7 luồng AppTest, tra cứu offline 10 đoạn cho hai phiên bản; Streamlit trả HTTP 200. | Chưa kiểm tra hiển thị bằng trình duyệt trực quan. |
+| Gói ứng dụng | ZIP ngày 25/11 gồm 150 tệp, 416,24 MiB; có corpus, chỉ mục và snapshot embedding cố định, không kèm khóa API. | Tài liệu và biên bản cài mới ngày 26/11 bổ sung trong repo sau khi tạo gói này. |
+| Báo cáo và slide | Có báo cáo thực nghiệm Word 5 trang, kịch bản demo, câu hỏi phản biện và 8 slide bảo vệ, dùng điểm đã duyệt 24/11. | Đối chiếu mẫu trình bày của khoa; muốn dùng điểm hồi quy mới cần người chấm xác nhận riêng. |
 
-## Thay đổi đã kiểm chứng
+[Cài mới và khởi động](results/clean_install_20261126.json) · [Nhật ký 136 kiểm thử](results/clean_install_tests_20261126.txt) · [Hồi quy 24 câu](results/test24_final_20261125_scored.json) · [Đo Gemini](results/gemini_stability_20261125.json) · [Gói ứng dụng](results/release_check_20261125.json)
+
+## Lịch sử kiểm chứng và điểm đã duyệt ngày 24/11
 
 - Đã đọc 17 nhóm câu trả lời cùng nguồn cho 23 lượt A/B/C có trả lời. Ngày 24/11, chủ dự án duyệt cả 17 mục. A/B/C lần lượt trả lời đúng 6/20, 7/20, 6/20 câu có đáp án. Bốn lượt cần cân nhắc là test05 A và B, test14 B, test17 A. Phiếu duyệt liên kết từng quyết định với mã lượt trong log. [Phiếu duyệt điểm](notes/PHIEU_DUYET_DIEM_TEST24.md)
 
