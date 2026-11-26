@@ -2,6 +2,8 @@
 
 Đã hoàn tất ứng dụng, gói ngày 25/11, kiểm tra cài mới ngày 26/11 với 136/136 kiểm thử và 7 luồng giao diện đạt. Đã đo Gemini trên 9 lượt kiểm chứng và chạy hồi quy đủ 24 câu. [Trạng thái và giới hạn hiện tại](PROJECT_STATUS.md) · [Kịch bản trình bày](notes/DIEN_TAP_BAO_VE.md)
 
+Mã hiện tại đã thêm thử lại bước tạo câu trả lời A/B, lịch sử hỏi đáp, thử lại từ lịch sử, bộ lọc và phân trang vượt 500 bản ghi, đạt 205/205 kiểm thử. [Biên bản hồi quy mới nhất](results/history_pagination_20261126.json)
+
 Tài liệu cập nhật và biên bản cài mới được chốt cùng bản cập nhật Git này. Nếu phát hành lại, tạo ZIP với tên mới để giữ khả năng đối chiếu gói ngày 25/11 bằng SHA256.
 
 | Ưu tiên | Việc còn lại | Phụ thuộc | Nghiệm thu |

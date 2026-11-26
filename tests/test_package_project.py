@@ -11,6 +11,22 @@ from tests.fixtures import CONFIG
 
 
 class PackageTests(unittest.TestCase):
+    def test_private_application_history_is_excluded_from_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "app"
+            history = root / "results/runs/application.jsonl"
+            history.parent.mkdir(parents=True)
+            history.write_text('{"question":"PRIVATE_SYNTHETIC_QUESTION"}\n', encoding="utf-8")
+            (root / "app.py").write_text("# synthetic app", encoding="utf-8")
+            (root / "results/public-check.json").write_text("{}", encoding="utf-8")
+            target = Path(tmp) / "bundle.zip"
+            with patch("scripts.package_project.ROOT", root), patch("sys.argv", ["package_project", "--out", str(target)]):
+                main()
+            with ZipFile(target) as archive:
+                self.assertIn("app/results/public-check.json", archive.namelist())
+                self.assertFalse(any("/results/runs/" in name for name in archive.namelist()))
+                self.assertFalse(any(b"PRIVATE_SYNTHETIC_QUESTION" in archive.read(name) for name in archive.namelist()))
+
     def test_secret_spanning_scan_blocks_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "fixture.bin"

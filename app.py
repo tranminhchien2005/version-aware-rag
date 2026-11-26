@@ -1,15 +1,21 @@
 """Vietnamese local UI. Run: python -m streamlit run app.py"""
 import json
+import uuid
 
 import streamlit as st
 
 from src.common import ROOT, file_hash, load_config, redact
 from src.compatibility_ui import show_scanner
+from src.pipeline import can_retry_generation
 from src.retrieve import lookup_sources
 from src.runtime import make_pipeline, make_retriever
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
-view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Kiểm tra tương thích", "Tra cứu nguồn"])
+view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Kiểm tra tương thích", "Tra cứu nguồn", "Lịch sử hỏi đáp"], key="app_view")
+if view == "Lịch sử hỏi đáp":
+    from src.history_ui import show_history
+    show_history()
+    st.stop()
 if view == "Kiểm tra tương thích":
     show_scanner()
     st.stop()
@@ -30,13 +36,28 @@ def get_retriever():
                             file_hash(ROOT / "data/index/vectors.npy"), file_hash(ROOT / "data/index/meta.json"))
 
 
+def retry_generation(pipeline, previous):
+    retried = pipeline.retry_generation(previous)
+    records = st.session_state["records"]
+    paired = [r for r in records if r.get("paired_b_run_id") == previous["run_id"]]
+    verified = pipeline.verify_b(retried) if paired else None
+    replacements = {previous["run_id"]: retried}
+    replacements.update({r["run_id"]: verified for r in paired})
+    st.session_state["records"] = [replacements.get(r["run_id"], r) for r in records]
+    if previous["mode"] == "B":
+        drafts = dict(st.session_state.get("b_drafts", {}))
+        drafts.pop(previous["run_id"], None)
+        drafts[retried["run_id"]] = retried
+        st.session_state["b_drafts"] = drafts
+
+
 with st.form("question_form"):
-    question = st.text_area("Câu hỏi", placeholder="Ví dụ: tomllib trong Python 3.11 có ghi được file TOML không?")
+    question = st.text_area("Câu hỏi", placeholder="Ví dụ: tomllib trong Python 3.11 có ghi được file TOML không?", key="question_text")
     version_field, mode_field = (st, None) if sources_only else st.columns(2)
-    selection = version_field.selectbox("Phiên bản", ["Chưa chọn", "3.10", "3.11", "So sánh 3.10 và 3.11"])
+    selection = version_field.selectbox("Phiên bản", ["Chưa chọn", "3.10", "3.11", "So sánh 3.10 và 3.11"], key="requested_version")
     if not sources_only:
-        mode_label = mode_field.selectbox("Cách trả lời", ["B — Lọc phiên bản", "C — Lọc và kiểm chứng", "A — Kho chung"])
-        compare = st.checkbox("Chạy cả A, B, C để so sánh trên cùng câu hỏi")
+        mode_label = mode_field.selectbox("Cách trả lời", ["B — Lọc phiên bản", "C — Lọc và kiểm chứng", "A — Kho chung"], key="answer_mode")
+        compare = st.checkbox("Chạy cả A, B, C để so sánh trên cùng câu hỏi", key="compare_modes")
     submitted = st.form_submit_button("Tra cứu", type="primary")
 
 versions = [] if selection == "Chưa chọn" else (["3.10", "3.11"] if selection.startswith("So sánh") else [selection])
@@ -64,7 +85,7 @@ if submitted:
     mode = mode_label[0]
     pipeline = None
     try:
-        pipeline = make_pipeline(retriever_factory=get_retriever)
+        pipeline = make_pipeline(retriever_factory=get_retriever, interaction_id=uuid.uuid4().hex)
         with st.spinner("Đang tìm bằng chứng và xử lý câu hỏi..."):
             if not compare and mode == "C":
                 b_record = pipeline.run(question, versions, "B")
@@ -90,6 +111,23 @@ for record in st.session_state.get("records", []):
         st.error(labels[record["status"]] + ": " + record["answer"])
         st.info(record["error"]["message"] if record.get("error") else "Kiểm tra cấu hình.")
         b_record = st.session_state.get("b_drafts", {}).get(record.get("paired_b_run_id"))
+        failed_generation = record if can_retry_generation(record) else None
+        # In C-only mode the failed B is hidden; offer its generation retry here.
+        if (record["mode"] == "C" and b_record and can_retry_generation(b_record)
+                and not any(r["run_id"] == b_record["run_id"] for r in st.session_state["records"])):
+            failed_generation = b_record
+        if failed_generation and st.button("Thử lại tạo câu trả lời", key="generate_retry_" + record["run_id"]):
+            pipeline = None
+            try:
+                pipeline = make_pipeline()
+                with st.spinner("Đang thử lại với các đoạn nguồn đã lấy..."):
+                    retry_generation(pipeline, failed_generation)
+                st.rerun()
+            except Exception as exc:
+                st.error(redact(str(exc)))
+            finally:
+                if pipeline is not None:
+                    pipeline.close()
         if (record["mode"] == "C" and b_record and b_record["status"] == "answer"
                 and (record.get("error") or {}).get("retryable")):
             if st.button("Thử lại kiểm chứng", key="retry_" + record["run_id"]):
@@ -109,6 +147,8 @@ for record in st.session_state.get("records", []):
     else:
         st.write("**" + labels[record["status"]] + "**")
         st.text(record["answer"])
+    if record.get("generation_attempt", 1) > 1:
+        st.caption(f"Đã thử lại bước tạo câu trả lời {record['generation_attempt'] - 1} lần.")
     if record["mode"] == "C" and record["status"] == "answer":
         st.caption("Bộ kiểm chứng đánh giá các nhận định là có căn cứ. Hãy đối chiếu tài liệu gốc khi sử dụng.")
     for source in record["citations"]:

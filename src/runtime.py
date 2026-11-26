@@ -12,8 +12,8 @@ def make_retriever(config, root=ROOT):
     return Retriever.load(root, SentenceEmbedder(config), config)
 
 
-def make_pipeline(root=ROOT, retriever_factory=None, log_path=None):
+def make_pipeline(root=ROOT, retriever_factory=None, log_path=None, interaction_id=None):
     load_environment(root)
     config = load_config(root)
     return Pipeline(retriever_factory or (lambda: make_retriever(config, root)), lambda: GeminiClient(config), config,
-                    log_path=log_path or root / "results/runs/application.jsonl")
+                    log_path=log_path or root / "results/runs/application.jsonl", interaction_id=interaction_id)

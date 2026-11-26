@@ -5,16 +5,32 @@ Bản phát hành `release-2026-11-25` ở commit `69e9a30`. Tài liệu và bi�
 | Hạng mục | Đã xác minh | Giới hạn hoặc việc còn lại |
 |---|---|---|
 | Pipeline | A/B/C, truy xuất theo tên API, kiểm tra độ phủ câu hỏi và thử lại C trên đúng bản B đã qua hồi quy. | Corpus hiện tại giới hạn phạm vi câu hỏi có bằng chứng. |
+| Thử lại tạo câu trả lời | Lỗi dịch vụ tạm thời của A/B có thể thử lại trên nguồn đã lưu; B phục hồi tạo C đi kèm mới, A phục hồi giữ nguyên B/C. Chế độ chỉ C cũng phục hồi được B bị lỗi. | Giữ số lần gọi/usage thất bại và mã liên kết; đổi model, cấu hình hoặc prompt cần gửi lại câu hỏi. |
+| Lịch sử hỏi đáp | Tìm và mở lại câu trả lời, nguồn, A/B/C cùng các lần thử từ nhật ký trên đĩa. Đã kiểm tra phiên giao diện mới và tiến trình Python mới; dòng ghi dở không làm mất lượt ghi tiếp theo. | Nhật ký cũ có thể thiếu thông tin nhóm A với B/C. Đưa vào biểu mẫu cần nhấn Tra cứu để gửi lại. |
+| Thử lại từ lịch sử | Lỗi tạm thời A/B và C có nút thử lại từ dữ liệu trên đĩa; tiếp tục C khi B đã lưu mà C gián đoạn. Giữ lượt cũ, cộng usage và tự mở kết quả mới. | Chỉ nhấn nút mới gọi Gemini; bản ghi lỗi thời, thiếu dữ liệu hoặc khác model/cấu hình/prompt sinh cần gửi câu hỏi mới. |
+| Bộ lọc lịch sử | Kết hợp tìm câu hỏi với nhiều phiên bản và trạng thái; có lựa chọn câu so sánh/chưa chọn phiên bản, số kết quả và nút xóa bộ lọc. | Xét trạng thái mới nhất, giữ toàn bộ A/B/C của lượt khớp; khi thử lại đổi trạng thái, chỉ bỏ bộ lọc trạng thái nếu cần để xem kết quả mới. |
+| Phân trang lịch sử | Mở toàn bộ nhật ký, 25 lượt hỏi/trang, có trước/sau và nhập số trang; bộ lọc áp dụng toàn bộ dữ liệu. Đã kiểm tra với 651 bản ghi và thử lại từ trang 25. | Nhật ký được đọc vào bộ nhớ trước khi nhóm/lọc/chia trang; chưa có chỉ mục riêng cho nhật ký rất lớn. |
 | Corpus và dev | 3 HTML, 368 đoạn × 384 chiều, 0 history_note chính thức; dev đã duyệt 12/12 câu. | Ghi chú tomllib chờ duyệt; mở rộng nguồn và tập câu hỏi là công việc nghiên cứu tiếp theo. |
 | Điểm đã duyệt 24/11 | Đủ 24 câu và 72 bản ghi; A/B/C đúng lần lượt 6/20, 7/20, 6/20 câu có đáp án. Chủ dự án đã duyệt 17 nhóm tương ứng 23 đầu ra trả lời. | Trang phát lại, báo cáo và slide dùng mốc này; chưa có người chấm độc lập thứ hai. |
 | Hồi quy 25/11 | Đủ 24 câu và 72 bản ghi; Codex chấm A/B/C đúng 9/20, 15/20, 12/20. Lỗi dịch vụ lần lượt 7, 5, 8 lượt. | `human_reviewed=false`; tập câu hỏi đã dùng trong phát triển. Giữ nguyên lỗi trong bảng điểm. |
 | Gemini | Kiểm chứng ba bản B lưu sẵn × ba lần lặp: 9/9 thành công, 3/9 thành công lần đầu, 6/9 phục hồi sau thử lại; 18 lần gọi API. Trung vị 16,34 giây, lâu nhất 44,85 giây. | Chỉ đo bước C trên mẫu nhỏ trong một khoảng thời gian; chưa đo độ ổn định dài hạn. |
 | Cài đặt và kiểm thử | Venv sạch Python 3.11.17 tải từ PyPI: 85/85 thư viện khớp khóa, `pip check` đạt, 136/136 kiểm thử đạt, 0 bỏ qua. | Thực hiện trên cùng máy Windows bằng lệnh trực tiếp; chưa kiểm tra quy trình `setup.ps1`. |
+| Kiểm thử mã hiện tại | 205/205 kiểm thử đạt: thêm 10 ca phân trang sau mốc 195; đã mở đủ 36 mục thực tế qua 2 trang, không thay đổi nhật ký hay gọi dịch vụ. | Dùng lỗi dịch vụ giả lập để kiểm tra phục hồi; không đo lại độ sẵn sàng Gemini. |
 | Giao diện | Bản giải nén đạt 7 luồng AppTest, tra cứu offline 10 đoạn cho hai phiên bản; Streamlit trả HTTP 200. | Chưa kiểm tra hiển thị bằng trình duyệt trực quan. |
 | Gói ứng dụng | ZIP ngày 25/11 gồm 150 tệp, 416,24 MiB; có corpus, chỉ mục và snapshot embedding cố định, không kèm khóa API. | Tài liệu và biên bản cài mới ngày 26/11 bổ sung trong repo sau khi tạo gói này. |
 | Báo cáo và slide | Có báo cáo thực nghiệm Word 5 trang, kịch bản demo, câu hỏi phản biện và 8 slide bảo vệ, dùng điểm đã duyệt 24/11. | Đối chiếu mẫu trình bày của khoa; muốn dùng điểm hồi quy mới cần người chấm xác nhận riêng. |
 
 [Cài mới và khởi động](results/clean_install_20261126.json) · [Nhật ký 136 kiểm thử](results/clean_install_tests_20261126.txt) · [Hồi quy 24 câu](results/test24_final_20261125_scored.json) · [Đo Gemini](results/gemini_stability_20261125.json) · [Gói ứng dụng](results/release_check_20261125.json)
+
+[Hồi quy thử lại A/B: 147 kiểm thử](results/generation_retry_20261126.json) · [Nhật ký 147 kiểm thử](results/generation_retry_tests_20261126.txt)
+
+[Lịch sử: 167 kiểm thử](results/history_20261126.json) · [Nhật ký 167 kiểm thử](results/history_tests_20261126.txt)
+
+[Thử lại từ lịch sử: 182 kiểm thử](results/history_retry_20261126.json) · [Nhật ký 182 kiểm thử](results/history_retry_tests_20261126.txt)
+
+[Bộ lọc lịch sử: 195 kiểm thử](results/history_filters_20261126.json) · [Nhật ký 195 kiểm thử](results/history_filters_tests_20261126.txt)
+
+[Phân trang lịch sử và hồi quy hiện tại: 205 kiểm thử](results/history_pagination_20261126.json) · [Nhật ký 205 kiểm thử](results/history_pagination_tests_20261126.txt)
 
 ## Lịch sử kiểm chứng và điểm đã duyệt ngày 24/11
 

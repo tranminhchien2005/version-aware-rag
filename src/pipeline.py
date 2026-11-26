@@ -14,10 +14,20 @@ MESSAGES = {"insufficient_evidence": "Chưa đủ bằng chứng trong kho để
             "error": "Không hoàn thành được yêu cầu do lỗi dữ liệu hoặc dịch vụ."}
 
 
+def can_retry_generation(record):
+    error = record.get("error") or {}
+    calls = record.get("llm_calls") or []
+    return (record.get("mode") in ("A", "B") and record.get("status") == "error"
+            and isinstance(error, dict) and error.get("type") == "LLMError" and bool(error.get("retryable"))
+            and bool(record.get("evidence")) and isinstance(calls, list) and bool(calls)
+            and isinstance(calls[-1], dict) and calls[-1].get("purpose") == "generate")
+
+
 class Pipeline:
-    def __init__(self, retriever, client, config, log_path=None):
+    def __init__(self, retriever, client, config, log_path=None, interaction_id=None):
         self._retriever, self._client = retriever, client
         self.config, self.log_path = config, log_path
+        self.interaction_id = interaction_id
 
     def _get_retriever(self):
         if callable(self._retriever):
@@ -34,7 +44,7 @@ class Pipeline:
             self._client.close()
 
     def _new(self, question, versions, mode, question_id):
-        return {"run_id": uuid.uuid4().hex, "created_at": utc_now(), "question_id": question_id,
+        record = {"run_id": uuid.uuid4().hex, "created_at": utc_now(), "question_id": question_id,
                 "question": question, "requested_versions": versions, "mode": mode,
                 "status": "error", "answer": "", "claims": [], "citations": [],
                 "retrieved_ids": [], "evidence": [], "draft_claims": [], "verification": [],
@@ -42,6 +52,9 @@ class Pipeline:
                 "config": copy.deepcopy(self.config), "config_version": digest(self.config),
                 "prompt_versions": {"generate": generate.prompt_version(), "verify": verify.prompt_version()},
                 "corpus_version": None, "error": None, "synthetic": False}
+        if self.interaction_id is not None:
+            record["interaction_id"] = self.interaction_id
+        return record
 
     def _call(self, record, purpose, system, payload, schema):
         started = time.perf_counter()
@@ -72,6 +85,17 @@ class Pipeline:
         # Keep the draft and evidence for tracing, but publish no unchecked claims.
         record.update(status="insufficient_evidence", claims=[], citations=[],
                       answer=MESSAGES["insufficient_evidence"])
+
+    def _generate(self, record):
+        data = self._call(record, "generate", generate.SYSTEM,
+                          generate.payload_for(record["question"], record["requested_versions"], record["evidence"]),
+                          generate.schema_for(record["evidence"], record["requested_versions"]))
+        draft = generate.validate_draft(data, record["evidence"], record["requested_versions"])
+        record["draft_claims"] = copy.deepcopy(draft["claims"])
+        if draft["status"] == "answer":
+            self._set_answer(record, draft["claims"])
+        else:
+            self._set_insufficient_evidence(record)
 
     def _error(self, record, exc):
         record.update(status="error", claims=[], citations=[], answer=MESSAGES["error"],
@@ -110,20 +134,47 @@ class Pipeline:
             if not evidence:
                 self._set_insufficient_evidence(record)
                 return record
-            data = self._call(record, "generate", generate.SYSTEM,
-                              generate.payload_for(question, request["versions"], evidence),
-                              generate.schema_for(evidence, request["versions"]))
-            draft = generate.validate_draft(data, evidence, request["versions"])
-            record["draft_claims"] = copy.deepcopy(draft["claims"])
-            if draft["status"] == "answer":
-                self._set_answer(record, draft["claims"])
-            else:
-                self._set_insufficient_evidence(record)
+            self._generate(record)
         except Exception as exc:
             self._error(record, exc)
         finally:
             record["latency_ms"] = (time.perf_counter() - started) * 1000
         return record
+
+    def retry_generation(self, previous):
+        """Retry a temporary A/B service failure on its saved evidence only."""
+        if not can_retry_generation(previous):
+            raise DataError("Chỉ thử lại lỗi dịch vụ tạm thời ở bước tạo câu trả lời A/B")
+        self.check_retry_context(previous)
+        record = self._new(previous["question"], copy.deepcopy(previous["requested_versions"]),
+                           previous["mode"], previous.get("question_id"))
+        for field in ("corpus_version", "evidence", "retrieved_ids"):
+            record[field] = copy.deepcopy(previous[field])
+        if "interaction_id" in previous:
+            record["interaction_id"] = previous["interaction_id"]
+        record.update(generation_retry_of=previous["run_id"],
+                      generation_attempt=previous.get("generation_attempt", 1) + 1)
+        started = time.perf_counter()
+        try:
+            self._generate(record)
+        except Exception as exc:
+            self._error(record, exc)
+        record["generation_ms"] = (time.perf_counter() - started) * 1000
+        record["latency_ms"] = previous["latency_ms"] + record["generation_ms"]
+        record["incremental_usage"] = copy.deepcopy(record["usage"])
+        record["usage"] = add_usage(previous["usage"], record["usage"])
+        record["llm_calls"] = copy.deepcopy(previous["llm_calls"]) + record["llm_calls"]
+        return self._save(record)
+
+    def check_retry_context(self, record):
+        """Check compatibility before sending a saved context to a service."""
+        if (record.get("config_version") != digest(self.config)
+                or record.get("prompt_versions", {}).get("generate") != generate.prompt_version()):
+            raise DataError("Cấu hình hoặc prompt đã đổi; cần gửi lại câu hỏi")
+        client = self._get_client()
+        requested_model = record["llm_calls"][0].get("requested_model_id")
+        if requested_model and requested_model != getattr(client, "model_id", None):
+            raise DataError("Model đã đổi; cần gửi lại câu hỏi với cấu hình hiện tại")
 
     def verify_b(self, b_record, previous_c=None):
         """No new retrieval or generation here. B is never mutated."""
@@ -137,10 +188,7 @@ class Pipeline:
                     or previous_c.get("draft_claims") != b_record["draft_claims"]
                     or previous_c.get("evidence") != b_record["evidence"]):
                 raise DataError("Chỉ thử lại lỗi dịch vụ của C trên đúng bản B đã lưu")
-            client = self._get_client()
-            requested_model = b_record["llm_calls"][0].get("requested_model_id")
-            if requested_model and getattr(client, "model_id", None) != requested_model:
-                raise DataError("Model đã đổi; cần chạy lại câu hỏi với cấu hình hiện tại")
+            self.check_retry_context(b_record)
         c_record = copy.deepcopy(b_record)
         c_record.update(
             run_id=uuid.uuid4().hex, created_at=utc_now(), mode="C", paired_b_run_id=b_record["run_id"],

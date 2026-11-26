@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-26T14:20:02.353777+00:00",
+  "kind": "software_regression_and_readonly_history_replay",
+  "python": "3.11.17",
+  "command": "python -m unittest discover -s tests -t . -v",
+  "tests_run": 205,
+  "new_pagination_test_cases": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "elapsed_seconds": 19.365,
+  "live_gemini_called": false,
+  "page_size_question_groups": 25,
+  "default_record_limit": null,
+  "test_log": "results/history_pagination_tests_20261126.txt",
+  "test_log_sha256": "f2ca820c6243b9d8c27f41d615fb54d7f0e536927e0a9352a1d95243bc4e1742",
+  "source_sha256": {
+    "src/history.py": "7899594ab56266c7040d48c6ea5924072cded995ea3f3297efbcc3f249ae6a66",
+    "src/history_ui.py": "86f4a07a82bbab3215a655b167cb7a029323497c61843c74d79100cf73114455",
+    "tests/test_history_pagination.py": "ea157f496b1b4811b66fe957ba4a6073bef264910eaa1d0a303830cee5734126"
+  },
+  "existing_history_ui": {
+    "entries_opened": 36,
+    "pages_checked": 2,
+    "page_size": 25,
+    "external_connections": [],
+    "journal_unchanged": true,
+    "pipeline_created_while_browsing": false
+  },
+  "large_history_tests": {
+    "records_read": 651,
+    "ui_history_entries": 601,
+    "maximum_page_navigated": 25,
+    "records_between_paired_b_c": 501
+  },
+  "scenarios": [
+    "All records are available by default; explicit limited-reader calls remain supported",
+    "Pagination follows full-history grouping and filtering, never splits A/B/C groups",
+    "Every entry appears once across page boundaries in newest-first order",
+    "Previous/next and page-number jump open older-than-500 records without requests",
+    "Filter changes/reset return to first page; shrinking data clamps page bounds",
+    "Retrying an old failure appends linked results and focuses the new result on its page",
+    "A stale old failure is rejected after recovery; page navigation does not repeat requests"
+  ],
+  "limitations": [
+    "The JSONL journal is scanned and parsed in memory before grouping/filtering/pagination. Pagination bounds rendered question choices, not journal memory usage.",
+    "UI checks use Streamlit AppTest; retries use controlled responses, not live Gemini."
+  ],
+  "test_log_original_sha256": "284e33a5eee43d7f9f876b84e8c04562de407dd988ad8dd01b5cd9a384970bcc",
+  "test_log_original_backup": "D:\\LLM\\tmp\\history_commit_20261126\\history_pagination_tests_20261126.txt",
+  "test_log_format": "UTF-8, LF line endings, trailing horizontal whitespace removed; recorded test outcomes preserved."
+}

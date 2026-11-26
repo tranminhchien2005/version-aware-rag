@@ -4,12 +4,14 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = ("3.10", "3.11")
 STATUSES = ("answer", "clarify", "insufficient_evidence", "out_of_scope", "error")
+_append_lock = threading.Lock()
 
 
 class DataError(ValueError):
@@ -67,8 +69,15 @@ def write_jsonl(path, rows):
 def append_jsonl(path, row):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as stream:
-        stream.write(json.dumps(redact(row), ensure_ascii=False) + "\n")
+    content = (json.dumps(redact(row), ensure_ascii=False) + "\n").encode("utf-8")
+    with _append_lock, path.open("a+b") as stream:
+        # Preserve an interrupted last line, but keep the next result readable.
+        stream.seek(0, os.SEEK_END)
+        if stream.tell():
+            stream.seek(-1, os.SEEK_END)
+            if stream.read(1) != b"\n":
+                stream.write(b"\n")
+        stream.write(content)
 
 
 def redact(value):

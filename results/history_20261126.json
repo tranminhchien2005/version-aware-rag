@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-11-26T05:25:33.036051+00:00",
+  "kind": "software_tests_and_readonly_history_replay",
+  "python": "3.11.17",
+  "command": "python -m unittest discover -s tests -t . -v",
+  "tests_run": 167,
+  "new_history_test_cases": 20,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "elapsed_seconds": 10.62,
+  "live_gemini_called": false,
+  "history_path": "results/runs/application.jsonl",
+  "display_limit_records": 500,
+  "test_log": "results/history_tests_20261126.txt",
+  "test_log_sha256": "2a627c6ce4ed77136fa44e83e2d88c7e082ac99737a3b56f037aafb0deaea545",
+  "source_sha256": {
+    "app.py": "d0b2a492190a31fb9cb1df64fc9d3d057e8253bc8abaf98433153a456330c9c9",
+    "src/common.py": "f01a6dc3f377dc3291549bb5043eeb22ade1676ca6ca260909dbc67b94bb99bb",
+    "src/history.py": "0910e577d86f47f6be5ea34ce89b9822114041181c29b9353039fc5679be8a33",
+    "src/history_ui.py": "2562596e1ec05148b0ff89854fec47f7e347ab09264b229b945e19ae92c2bd0f",
+    "src/pipeline.py": "b0f0ed78f31149593cf75aca5672ade07eeec180ef697d9c670de15ba4a0d960",
+    "src/runtime.py": "9b40df82838447e07d75a66c177acf2bd553268a06d37eac089e66fa757250eb",
+    "tests/test_history.py": "43d9a6f26f3ef9aa77ed4d9ad1c69b19e414e32abea067a7b8c3e5766c709114",
+    "tests/test_package_project.py": "f6650722b3fd30bafed65af3972b8ca4f66826f733641c0381cae89ef98169a3"
+  },
+  "existing_history_ui_check": {
+    "entries_opened": 36,
+    "external_connections": [],
+    "journal_unchanged": true,
+    "method": "Streamlit AppTest opened every existing application-history entry with generation/retrieval guarded and external sockets blocked."
+  },
+  "scenarios": [
+    "A UI question persists and reopens in a fresh AppTest session",
+    "A fresh Python process reads the stored answer and source text",
+    "New A/B/C records share an interaction; repeated questions stay distinct",
+    "Older B/C and retry records are linked only by explicit parent IDs",
+    "A newer B is never displayed with an older C as its verifier",
+    "Malformed/duplicate rows and interrupted UTF-8 tails do not hide valid results",
+    "Writing after a partial last line preserves the next result on a separate line",
+    "Search clears stale results; prefilling requires an explicit new submission",
+    "History rendering makes no generation/retrieval calls; application history is excluded from handover archives"
+  ],
+  "limitations": [
+    "Automated UI checks use Streamlit AppTest, not visual browser inspection.",
+    "Restart tests use controlled fixture responses; existing saved history was replayed read-only.",
+    "Only the latest 500 valid records are displayed; older records remain in the journal.",
+    "Historical records without interaction metadata may show A separately from its B/C pair."
+  ],
+  "test_log_original_sha256": "36c10c4aa0abee52c7408ffca3f5291c980ccd784477d6da5a28cfe42ca9e1d7",
+  "test_log_original_backup": "D:\\LLM\\tmp\\history_commit_20261126\\history_tests_20261126.txt",
+  "test_log_format": "UTF-8, LF line endings, trailing horizontal whitespace removed; recorded test outcomes preserved."
+}

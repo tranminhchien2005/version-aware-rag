@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-11-26T14:10:09.483824+00:00",
+  "kind": "software_regression_not_live_service_measurement",
+  "python": "3.11.17",
+  "command": "python -m unittest discover -s tests -t . -v",
+  "tests_run": 195,
+  "new_filter_test_cases": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "exit_code": 0,
+  "elapsed_seconds": 17.098,
+  "live_gemini_called": false,
+  "test_log": "results/history_filters_tests_20261126.txt",
+  "test_log_sha256": "6212473442345f213d63e086c8f508cfa690dbb921593a8d2b2315a4449dab23",
+  "source_sha256": {
+    "src/history.py": "22415d560fe89892c4e774c4982c14fd75c2168ec8437af498eab6f781aa4a11",
+    "src/history_ui.py": "c1d65d544908ff861f810b74e459f2e1335de45f41323c085aa25cf1051aa2cc",
+    "tests/test_history.py": "3d3d80ea19bc991e3b4cdfcd7b51ffbd290d05f1ed4c6eee22982f14636158a1",
+    "tests/test_history_filters.py": "8fbbc673c4d63f37e3ebcca66c627ee2994ae66528d3c03d24a2ca0d76ffb6ae"
+  },
+  "existing_history_filter_check": {
+    "existing_entries": 36,
+    "filter_combinations_checked": 20,
+    "external_connections": [],
+    "journal_unchanged": true,
+    "pipeline_created_while_filtering": false
+  },
+  "semantics": {
+    "within_one_filter": "OR",
+    "between_query_version_status": "AND",
+    "status_scope": "latest A/B/C results, not superseded failed attempts",
+    "version_scope": "requested Python versions; a version also matches comparisons containing it",
+    "retry_changes_status": "clear only the status filter if needed to show the retried result; preserve query and version filters"
+  },
+  "scenarios": [
+    "Combined search, version and status filters leave saved journal unchanged",
+    "Comparison-only, unversioned and observed out-of-scope version options",
+    "No-match clears stale answers and resetting restores every filter",
+    "Mixed A/B/C statuses retain the whole question context",
+    "Successful retry stays visible; repeated failure keeps the error filter",
+    "A remaining C error keeps the error filter and the recovered B visible"
+  ],
+  "notice": "Automated UI checks use Streamlit AppTest. Retry cases use controlled responses. All existing-journal filter combinations were exercised with generation, index creation and external networking blocked.",
+  "test_log_original_sha256": "08dd46e19bb28cc25b4170a6287bfe943dc394363bcdb61d7ebf4f929c587721",
+  "test_log_original_backup": "D:\\LLM\\tmp\\history_commit_20261126\\history_filters_tests_20261126.txt",
+  "test_log_format": "UTF-8, LF line endings, trailing horizontal whitespace removed; recorded test outcomes preserved."
+}

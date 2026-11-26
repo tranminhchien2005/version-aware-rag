@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-11-26T05:08:53.691377+00:00",
+  "kind": "software_regression_not_live_service_measurement",
+  "python": "3.11.17",
+  "command": "python -m unittest discover -s tests -t . -v",
+  "exit_code": 0,
+  "tests_run": 147,
+  "new_test_cases": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 8.741,
+  "live_gemini_called": false,
+  "test_log": "results/generation_retry_tests_20261126.txt",
+  "test_log_sha256": "5c38acaccdf074b14a0865e607fec6ef861f971ec3765927b710c6802440d8f4",
+  "source_sha256": {
+    "app.py": "2c6fd75e3d9f5d7698afa04f20168abdc5e5b7be87968e497734d8864ba95e44",
+    "src/pipeline.py": "60340c19eee83f3908769d1ac7cadf1d534e79bb7cfd8001b5d06e82d23a9f42",
+    "tests/test_generation_retry.py": "d7aee520b21c385f67e4dfd160043575697242f6f1c9645d375fbafc7f9eefe9",
+    "tests/test_app_workflows.py": "388b5f7cc62fdc89c88602817c5bd78f9650c57a5a684e784f2deb100cf5ab9d"
+  },
+  "scenarios": [
+    "Temporary A/B failure retries on exactly the saved evidence without retrieval",
+    "Repeated failures retain cumulative usage, latency and run lineage",
+    "A retry leaves B/C unchanged; B retry replaces the paired C",
+    "C-only mode recovers the hidden failed B before verification",
+    "Changed model/configuration/prompt and permanent failures are rejected",
+    "Edited but unsubmitted form fields do not change the retried question",
+    "Malformed responses publish no unchecked claims or unknown sources"
+  ],
+  "notice": "Service errors are injected test doubles. This verifies recovery behavior; it does not remeasure Gemini availability or update the frozen 24-question scores.",
+  "test_log_original_sha256": "8d6800fc69c2149b61de8807a24aab1547046f65bcd0ba6141d42940aadf8d3b",
+  "test_log_original_backup": "D:\\LLM\\tmp\\history_commit_20261126\\generation_retry_tests_20261126.txt",
+  "test_log_format": "UTF-8, LF line endings, trailing horizontal whitespace removed; recorded test outcomes preserved."
+}

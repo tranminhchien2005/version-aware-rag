@@ -124,6 +124,93 @@ class AppWorkflowTests(unittest.TestCase):
         self.assertNotIn(old["answer"], [t.value for t in self.app.text])
         self.assertFalse(self.app.get("link_button"))
 
+    def generation_retry(self):
+        next(b for b in self.app.button if b.label == "Thử lại tạo câu trả lời").click().run()
+        self.assertFalse(self.app.exception)
+        return self.app.session_state["records"]
+
+    def test_individual_generation_retries_keep_the_submitted_question_and_sources(self):
+        for mode in "AB":
+            with self.subTest(mode=mode):
+                self.index.search.reset_mock()
+                self.client.responses.extend([LLMError("busy", dict(empty_usage(), calls=1, usage_complete=False),
+                                                       code=503, retryable=True), draft()])
+                failed = self.submit("original question", mode=mode)[0]
+                self.app.text_area[0].input("unsent edit")
+                self.app.selectbox[0].select("3.10")
+                recovered = self.generation_retry()[0]
+                self.assertEqual(recovered["question"], "original question")
+                self.assertEqual(recovered["requested_versions"], ["3.11"])
+                self.assertEqual(recovered["status"], "answer")
+                self.assertEqual(recovered["generation_retry_of"], failed["run_id"])
+                self.assertEqual(recovered["evidence"], failed["evidence"])
+                self.assertEqual(recovered["usage"]["calls"], 2)
+                self.index.search.assert_called_once()
+
+    def test_retry_a_keeps_successful_b_and_c_unchanged(self):
+        self.client.responses.extend([LLMError("busy", code=503, retryable=True), draft(),
+                                      verification(verdict()), draft()])
+        original = self.submit("q", compare=True)
+        recovered = self.generation_retry()
+        self.assertEqual(recovered[0]["status"], "answer")
+        self.assertEqual(recovered[1:], original[1:])
+        self.assertEqual(self.index.search.call_count, 2)
+        self.assertEqual([c["purpose"] for c in self.client.calls], ["generate", "generate", "verify", "generate"])
+
+    def test_retry_b_keeps_a_and_pairs_new_c_then_allows_verifier_retry(self):
+        usage = dict(empty_usage(), calls=1, usage_complete=False)
+        self.client.responses.extend([draft(), LLMError("busy B", usage, code=503, retryable=True),
+                                      draft(), LLMError("busy C", usage, code=503, retryable=True), verification(verdict())])
+        original = self.submit("q", compare=True)
+        self.assertEqual([r["status"] for r in original], ["answer", "error", "error"])
+        self.assertEqual(sum(b.label == "Thử lại tạo câu trả lời" for b in self.app.button), 1)
+        recovered = self.generation_retry()
+        self.assertEqual(recovered[0], original[0])
+        self.assertEqual(recovered[1]["status"], "answer")
+        self.assertEqual(recovered[2]["paired_b_run_id"], recovered[1]["run_id"])
+        self.assertEqual(recovered[1]["generation_retry_of"], original[1]["run_id"])
+        self.assertNotIn(original[1]["run_id"], self.app.session_state["b_drafts"])
+        next(b for b in self.app.button if b.label == "Thử lại kiểm chứng").click().run()
+        self.assertFalse(self.app.exception)
+        final = self.app.session_state["records"]
+        self.assertEqual(final[:2], recovered[:2])
+        self.assertEqual(final[2]["status"], "answer")
+        self.assertEqual(final[2]["usage"]["calls"], 4)
+        self.assertFalse(final[2]["usage"]["usage_complete"])
+        self.assertEqual(self.index.search.call_count, 2)
+        self.assertEqual([c["purpose"] for c in self.client.calls], ["generate", "generate", "generate", "verify", "verify"])
+
+    def test_c_only_recovers_hidden_b_after_two_generation_failures(self):
+        usage = dict(empty_usage(), calls=1, usage_complete=False)
+        self.client.responses.extend([LLMError("busy", usage, code=503, retryable=True),
+                                      LLMError("busy again", usage, code=503, retryable=True),
+                                      draft(), verification(verdict())])
+        self.submit("q", mode="C")
+        for expected in ("error", "answer"):
+            rows = self.generation_retry()
+            self.assertEqual([(r["mode"], r["status"]) for r in rows], [("C", expected)])
+            self.assertEqual(len(self.app.session_state["b_drafts"]), 1)
+            self.assertIn(rows[0]["paired_b_run_id"], self.app.session_state["b_drafts"])
+        self.assertEqual(rows[0]["usage"]["calls"], 4)
+        self.index.search.assert_called_once()
+
+    def test_permanent_generation_errors_offer_no_retry_in_any_mode(self):
+        for mode in "ABC":
+            with self.subTest(mode=mode):
+                self.client.responses.append(LLMError("unauthorized", code=401))
+                self.assertEqual(self.submit("q", mode=mode)[0]["status"], "error")
+                self.assertFalse(any(b.label.startswith("Thử lại") for b in self.app.button))
+
+    def test_model_change_during_retry_keeps_the_previous_result_without_calling_service(self):
+        self.client.model_id = "initial-model"
+        self.client.responses.append(LLMError("busy", code=503, retryable=True))
+        failed = self.submit("q")
+        self.client.model_id = "changed-model"
+        self.assertEqual(self.generation_retry(), failed)
+        self.assertTrue(any("Model đã đổi" in error.value for error in self.app.error))
+        self.assertEqual(len(self.client.calls), 1)
+        self.index.search.assert_called_once()
+
     def test_permanent_verifier_failure_publishes_no_draft_or_retry_button(self):
         self.client.responses.extend([draft(), LLMError("unauthorized", code=401)])
         row = self.submit("q", mode="C")[0]

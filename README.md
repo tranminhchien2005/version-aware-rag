@@ -16,6 +16,8 @@ Bộ quét phân tích AST cục bộ và đối chiếu quy tắc về tham s�
 
 Trạng thái cập nhật ngày **26/11/2026**: đã kiểm tra cài mới từ tệp khóa với **85/85 thư viện khớp phiên bản**, **136/136 kiểm thử đạt**, **7 luồng giao diện đạt** trên bản giải nén và Streamlit trả HTTP 200. [Biên bản cài mới](results/clean_install_20261126.json) · [Trạng thái đầy đủ](PROJECT_STATUS.md)
 
+Mã hiện tại bổ sung thử lại bước tạo câu trả lời A/B, lịch sử hỏi đáp, thử lại từ lịch sử, lọc và phân trang toàn bộ lịch sử; bộ kiểm thử đạt **205/205**. [Hồi quy thử lại A/B](results/generation_retry_20261126.json) · [Kiểm tra lịch sử và khởi động lại](results/history_20261126.json) · [Thử lại từ lịch sử](results/history_retry_20261126.json) · [Bộ lọc lịch sử](results/history_filters_20261126.json) · [Phân trang lịch sử](results/history_pagination_20261126.json). Biên bản cài mới 136 ca mô tả gói ngày 25/11.
+
 Mã nguồn cho thu thập, chia đoạn, embedding, A/B/C, giao diện, nhật ký, đóng băng và đánh giá đã được triển khai. Bản phát hành `release-2026-11-25` ở commit `69e9a30` đã đóng gói và kiểm tra khởi động từ thư mục giải nén. [Biên bản gói ứng dụng](results/release_check_20261125.json)
 
 Corpus gồm **3 trang HTML thật**, **368 chunk**, chỉ mục **384 chiều** và snapshot embedding cố định có trong gói đầy đủ. [Biên bản triển khai ban đầu](notes/BAN_GIAO.md) và [báo cáo refactor](notes/REFACTOR.md) giữ số liệu lịch sử theo ngày của từng lượt.
@@ -160,6 +162,18 @@ Streamlit sẽ hiển thị URL local của ứng dụng. Giao diện có câu h
 
 Nếu B đã có câu trả lời và C gặp lỗi dịch vụ tạm thời, nhấn **Thử lại kiểm chứng** để tiếp tục với đúng bản nháp và nguồn đã lưu. Mỗi lần thử có mã lượt mới dẫn về lượt C trước đó. Usage hiển thị cộng cả các lần kiểm chứng đã thất bại; log vẫn giữ từng lượt. Khi đổi model hoặc cấu hình, ứng dụng yêu cầu chạy lại câu hỏi.
 
+Nếu A hoặc B lỗi dịch vụ tạm thời ở bước sinh, nhấn **Thử lại tạo câu trả lời**. Ứng dụng dùng đúng câu hỏi, phiên bản và nguồn đã lưu, kể cả khi ô nhập đang có nội dung sửa nhưng chưa gửi. Thử lại A giữ nguyên kết quả B/C; thử lại B sẽ kiểm chứng C từ bản B vừa tạo nếu đang chạy so sánh. Ở chế độ chỉ C, cùng nút này phục hồi bước B bị lỗi trước khi kiểm chứng. Mỗi lượt có mã mới, giữ lịch sử gọi và cộng cả usage thất bại; lỗi vĩnh viễn không có nút thử lại. Khi model, cấu hình hoặc prompt sinh đổi, cần gửi lại câu hỏi. Các thao tác thử lại trong giao diện được lưu riêng, không cập nhật điểm thực nghiệm đã đóng băng.
+
+Chọn **Lịch sử hỏi đáp** ở thanh bên để tìm và mở lại câu hỏi, kết quả A/B/C và nguyên văn nguồn sau khi tắt ứng dụng. Dữ liệu được đọc từ `results/runs/application.jsonl`, không gọi Gemini hoặc nạp model embedding. Các lượt mới được nhóm theo lần gửi; câu hỏi giống nhau ở hai lần gửi vẫn tách riêng. Với nhật ký cũ thiếu thông tin nhóm, A và cặp B/C có thể hiển thị thành hai mục.
+
+Kết hợp ô tìm câu hỏi với **Phiên bản Python** và **Trạng thái kết quả** để thu hẹp danh sách. Để trống ô lọc để xem tất cả; chọn nhiều giá trị trong cùng ô để mở rộng kết quả. Chọn 3.10 hoặc 3.11 cũng lấy câu so sánh có phiên bản đó; có lựa chọn riêng cho câu so sánh và câu chưa chọn phiên bản. Trạng thái xét theo kết quả mới nhất của A/B/C: lọc lỗi sẽ lấy lượt hỏi còn ít nhất một cấu hình báo lỗi, giữ đủ A/B/C để đối chiếu và bỏ các lỗi cũ đã phục hồi. Dùng **Xóa bộ lọc** để trở về toàn bộ danh sách. Nếu thử lại làm kết quả không còn khớp bộ lọc trạng thái, ứng dụng bỏ riêng bộ lọc đó và báo rõ, giữ nguyên câu tìm kiếm và phiên bản đang lọc.
+
+Lịch sử hiển thị kết quả mới nhất cùng mục **Các lần đã lưu của câu hỏi này** để xem các lần thử trước. Nếu B mới chưa có C tương ứng, ứng dụng báo rõ và giữ C cũ trong phần các lần đã lưu. Nút **Đưa câu hỏi vào biểu mẫu** điền lại câu hỏi và phiên bản; chỉ gửi yêu cầu khi bạn nhấn **Tra cứu**. Dòng lỗi hoặc ghi dở được bỏ qua khi đọc; lượt ghi tiếp theo được tách thành dòng mới. Nhật ký hỏi đáp cá nhân được loại khỏi Git và gói bàn giao.
+
+Toàn bộ lịch sử được chia thành **25 lượt hỏi mỗi trang**, gồm cả các lượt cũ hơn 500 bản ghi. Dùng **Trang trước**, **Trang sau** hoặc nhập số **Trang** để chuyển; nhóm A/B/C cùng các lần thử luôn nằm trong một lượt hỏi. Tìm kiếm và bộ lọc áp dụng trên toàn bộ lịch sử trước khi chia trang. Đổi bộ lọc sẽ trở về trang đầu; thử lại từ trang cũ sẽ tự mở kết quả mới. Hiện nhật ký JSONL được quét và đọc vào bộ nhớ trước khi chia trang; phân trang giới hạn danh sách hiển thị.
+
+Với lỗi dịch vụ tạm thời đủ dữ liệu, lịch sử có nút **Thử lại tạo câu trả lời A/B** hoặc **Thử lại kiểm chứng C**. Thử lại A giữ nguyên B/C; thử lại B tạo C đi kèm từ đúng bản B vừa phục hồi; thử lại C dùng nguyên bản B đã lưu. Nếu B đã được lưu nhưng C bị gián đoạn, dùng **Tiếp tục kiểm chứng C**. Chỉ thao tác nhấn nút mới gọi Gemini. Kết quả mới được lưu thêm, cộng usage của các lần thất bại và tự được chọn để xem; mở trang hoặc tải lại không tự gửi tiếp. Lượt đã có kết quả mới hơn, lỗi vĩnh viễn, dữ liệu thiếu hoặc khác model/cấu hình/prompt sinh không được ghép để thử lại; khi đó hãy đưa câu hỏi vào biểu mẫu để gửi yêu cầu mới.
+
 C chỉ trả bản nháp khi mọi claim được đánh giá `supported`. Claim bị `contradicted` hoặc `insufficient` làm kết quả thành `insufficient_evidence`. API/JSON/schema lỗi luôn là `error`. JSON hợp lệ và nhãn supported không chứng minh đúng tuyệt đối; cần người chấm bằng nguồn gốc.
 
 Chạy `python -m scripts.check_llm` để thử một câu phát triển qua A/B/C. Lệnh này giới hạn một attempt cho mỗi bước, tối đa ba request sinh/kiểm chứng; SDK automatic continuation được tắt. Nó lưu `results/live_smoke.json`, không phải bảng chất lượng trên test độc lập. Có thể dùng `--mode B` để chỉ kiểm tra một lần sinh khi chẩn đoán kết nối. Nếu chỉ verifier bị lỗi tạm thời, `--retry-verification` gửi một request kiểm chứng lại trên đúng bản nháp/nguồn B đã lưu, không sinh lại B; kết quả kiểm chứng trước được giữ trong `previous_verification_records` và trace. Không dùng việc thử lại có chọn lọc này trong phép đo test đã đóng băng.
@@ -240,6 +254,8 @@ Trang kết quả đã lưu, Nhật ký demo, Kiểm tra tương thích và Tra 
 | `src/pipeline.py` | Điều phối A/B/C, tái sử dụng B, log |
 | `src/evaluation.py`, `scripts/evaluate.py` | Đóng băng, chạy cặp, phiếu chấm, chỉ số |
 | `app.py` | Giao diện tiếng Việt |
+| `src/history.py`, `src/history_ui.py` | Đọc nhật ký, nhóm lượt hỏi, tìm kiếm và mở lại kết quả đã lưu |
+| `src/history_actions.py` | Kiểm tra bản ghi và thực hiện thử lại lỗi từ lịch sử trên đúng dữ liệu đã lưu |
 | `tests/` | Kiểm thử logic với dữ liệu giả lập |
 | `notes/` | Hướng dẫn đọc mã, chấm điểm, khung báo cáo, bàn giao |
 
