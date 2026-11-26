@@ -18,6 +18,8 @@ Trạng thái cập nhật ngày **26/11/2026**: đã kiểm tra cài mới từ
 
 Mã hiện tại bổ sung thử lại bước tạo câu trả lời A/B, lịch sử hỏi đáp, thử lại từ lịch sử, lọc và phân trang toàn bộ lịch sử; bộ kiểm thử đạt **205/205**. [Hồi quy thử lại A/B](results/generation_retry_20261126.json) · [Kiểm tra lịch sử và khởi động lại](results/history_20261126.json) · [Thử lại từ lịch sử](results/history_retry_20261126.json) · [Bộ lọc lịch sử](results/history_filters_20261126.json) · [Phân trang lịch sử](results/history_pagination_20261126.json). Biên bản cài mới 136 ca mô tả gói ngày 25/11.
 
+Đã nghiệm thu ngày 26/11 trên mã `a716831`: hỏi chế độ C bằng Gemini thật, dừng/khởi động lại Streamlit rồi mở đúng kết quả và nguồn đã lưu, kiểm tra bộ lọc cùng 37 mục lịch sử qua 2 trang. Lượt hỏi thật không phát sinh lỗi dịch vụ; để kiểm tra nút thử lại, một lỗi 503 được mô phỏng trong nhật ký riêng rồi phục hồi bằng Gemini thật, giữ nguyên B. Tổng cộng 3 lần gọi HTTP thật, không phát hiện lỗi cần sửa trong các luồng đã chạy. Thao tác giao diện dùng AppTest; chưa kiểm tra hình ảnh qua trình duyệt. [Biên bản nghiệm thu](results/acceptance_ui_20261126.json)
+
 Mã nguồn cho thu thập, chia đoạn, embedding, A/B/C, giao diện, nhật ký, đóng băng và đánh giá đã được triển khai. Bản phát hành `release-2026-11-25` ở commit `69e9a30` đã đóng gói và kiểm tra khởi động từ thư mục giải nén. [Biên bản gói ứng dụng](results/release_check_20261125.json)
 
 Corpus gồm **3 trang HTML thật**, **368 chunk**, chỉ mục **384 chiều** và snapshot embedding cố định có trong gói đầy đủ. [Biên bản triển khai ban đầu](notes/BAN_GIAO.md) và [báo cáo refactor](notes/REFACTOR.md) giữ số liệu lịch sử theo ngày của từng lượt.

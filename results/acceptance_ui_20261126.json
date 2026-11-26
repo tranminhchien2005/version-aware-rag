@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-11-26T14:54:12.836454+00:00",
+  "commit": "a716831a55ecca4eb2b4a4ca6f87d1cc4cfdaf50",
+  "question": "tomllib.load trong Python 3.11 nhận file văn bản hay file nhị phân?",
+  "method": "Real Streamlit form interactions through AppTest in independent Python processes; actual Streamlit server stopped/restarted and checked over HTTP.",
+  "visual_browser_available": false,
+  "phases": {
+    "live": {
+      "natural_history_retries": [],
+      "status": "answer",
+      "run_id": "b8cb46ef143d46bf9594891893bfc954",
+      "b_run_id": "4dc9341722904c96bf8677fc9c821e38",
+      "answer": "[Python 3.11] tomllib.load trong Python 3.11 nhận đối số đầu tiên là một đối tượng file nhị phân (binary file object) có thể đọc được. [ch_a02c492f2d08b580f27f]",
+      "citations": [
+        {
+          "chunk_id": "ch_a02c492f2d08b580f27f",
+          "url": "https://docs.python.org/3.11/library/tomllib.html#tomllib.load",
+          "source_version": "3.11",
+          "section": "tomllib.load(fp, /, *, parse_float=float)",
+          "text": "tomllib.load(fp, /, *, parse_float=float)\ntomllib.load(fp, /, *, parse_float=float)\n\nRead a TOML file. The first argument should be a readable and binary file object.\nReturn a dict . Convert TOML types to Python using this conversion table .\n\n",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      ],
+      "usage": {
+        "input_tokens": 2868,
+        "output_tokens": 280,
+        "thought_tokens": 0,
+        "total_tokens": 3148,
+        "calls": 2,
+        "usage_complete": true
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "restart_and_history": {
+      "process_id": 25252,
+      "reopened_run_id": "b8cb46ef143d46bf9594891893bfc954",
+      "answer_and_original_sources_matched": true,
+      "version_and_status_filters": "passed",
+      "entries_opened": 37,
+      "pages_checked": 2,
+      "external_connections": [],
+      "journal_unchanged": true
+    },
+    "history_retry": {
+      "needed": true,
+      "initial_failure": "injected_503_not_from_provider",
+      "injected_failure_http_calls": 0,
+      "retry_service": "real Gemini",
+      "retry_buttons": [
+        "Thử lại kiểm chứng C"
+      ],
+      "completion_purposes": [
+        "verify"
+      ],
+      "status": "answer",
+      "same_b_preserved": true,
+      "old_records_preserved": true,
+      "new_result_persisted": true,
+      "usage": {
+        "input_tokens": 2868,
+        "output_tokens": 277,
+        "thought_tokens": 0,
+        "total_tokens": 3145,
+        "calls": 2,
+        "usage_complete": true
+      },
+      "incremental_usage": {
+        "input_tokens": 1438,
+        "output_tokens": 154,
+        "thought_tokens": 0,
+        "total_tokens": 1592,
+        "calls": 1,
+        "usage_complete": true
+      },
+      "journal": "D:\\LLM\\tmp\\acceptance_20261126\\controlled_503.jsonl",
+      "new_run_id": "2a70b961472945db8a155444d17cd545"
+    },
+    "retry_result_reopened": {
+      "new_process_reopened_live_retry": true,
+      "latest_error_filter_excludes_recovered_case": true,
+      "reset_restores_result": true,
+      "extra_service_calls": 0,
+      "journal_unchanged": true
+    }
+  },
+  "notice": "One integration acceptance question, not a new 24-question quality experiment. Controlled 503 is isolated from the application journal and labelled separately.",
+  "server_restart": {
+    "first_process_id": 10500,
+    "second_process_id": 7936,
+    "health_http": 200,
+    "processes_stopped": true,
+    "port_closed_after_checks": true
+  },
+  "successful": true,
+  "kind": "live_ui_integration_acceptance_not_quality_evaluation",
+  "actual_gemini_http_attempts": 3,
+  "known_total_tokens": 4740,
+  "usage_complete": true,
+  "simulated_failure_http_attempts": 0,
+  "natural_provider_failure_observed": false,
+  "software_regression_reference": "results/history_pagination_20261126.json",
+  "production_source_changes_required": false,
+  "source_sha256": {
+    "app.py": "d0b2a492190a31fb9cb1df64fc9d3d057e8253bc8abaf98433153a456330c9c9",
+    "src/pipeline.py": "e9bd24ed34b65583001363e8538a4c5644766a9dec91788c648587fa39ce4359",
+    "src/history.py": "7899594ab56266c7040d48c6ea5924072cded995ea3f3297efbcc3f249ae6a66",
+    "src/history_ui.py": "86f4a07a82bbab3215a655b167cb7a029323497c61843c74d79100cf73114455",
+    "src/history_actions.py": "463bb21fdc1a3694733b90670cf05b2a26c3797115319ed779684fc7b853224a",
+    "src/runtime.py": "9b40df82838447e07d75a66c177acf2bd553268a06d37eac089e66fa757250eb",
+    "src/llm_client.py": "da5be40b80c11d50c0f665388125871ce763db33f4508e886479d5061fa0bd0a"
+  },
+  "acceptance_driver": {
+    "path": "D:\\LLM\\tmp\\acceptance_20261126\\run_acceptance.py",
+    "sha256": "320f4930f15c52c95e281bbd952c64b3a0745cade5cba477f635226b6248dbe6"
+  },
+  "private_evidence": {
+    "live_records": "D:\\LLM\\tmp\\acceptance_20261126\\live.json",
+    "controlled_retry_journal": "D:\\LLM\\tmp\\acceptance_20261126\\controlled_503.jsonl"
+  },
+  "limitations": [
+    "UI forms and history were exercised with Streamlit AppTest; no connected browser was available for visual inspection.",
+    "The initial live question completed without a provider error. The 503 used to exercise retry was injected into an isolated journal; the recovery request went to the real Gemini service.",
+    "One integration question and one time window do not establish long-term provider availability."
+  ]
+}

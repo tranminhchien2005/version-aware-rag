@@ -10,6 +10,7 @@ Bản phát hành `release-2026-11-25` ở commit `69e9a30`. Tài liệu và bi�
 | Thử lại từ lịch sử | Lỗi tạm thời A/B và C có nút thử lại từ dữ liệu trên đĩa; tiếp tục C khi B đã lưu mà C gián đoạn. Giữ lượt cũ, cộng usage và tự mở kết quả mới. | Chỉ nhấn nút mới gọi Gemini; bản ghi lỗi thời, thiếu dữ liệu hoặc khác model/cấu hình/prompt sinh cần gửi câu hỏi mới. |
 | Bộ lọc lịch sử | Kết hợp tìm câu hỏi với nhiều phiên bản và trạng thái; có lựa chọn câu so sánh/chưa chọn phiên bản, số kết quả và nút xóa bộ lọc. | Xét trạng thái mới nhất, giữ toàn bộ A/B/C của lượt khớp; khi thử lại đổi trạng thái, chỉ bỏ bộ lọc trạng thái nếu cần để xem kết quả mới. |
 | Phân trang lịch sử | Mở toàn bộ nhật ký, 25 lượt hỏi/trang, có trước/sau và nhập số trang; bộ lọc áp dụng toàn bộ dữ liệu. Đã kiểm tra với 651 bản ghi và thử lại từ trang 25. | Nhật ký được đọc vào bộ nhớ trước khi nhóm/lọc/chia trang; chưa có chỉ mục riêng cho nhật ký rất lớn. |
+| Nghiệm thu 26/11 | Gemini thật trả lời chế độ C về file nhị phân của tomllib.load, nguồn khớp corpus. Đã dừng/mở lại server, xem đúng kết quả cùng 37 mục qua 2 trang, lọc và phục hồi kiểm chứng bằng Gemini thật sau lỗi 503 mô phỏng riêng. | 3 lần gọi HTTP thật; lỗi 503 được tiêm để kiểm tra nút thử lại, không phải sự cố tự phát của nhà cung cấp. AppTest không thay thế kiểm tra hình ảnh trình duyệt. |
 | Corpus và dev | 3 HTML, 368 đoạn × 384 chiều, 0 history_note chính thức; dev đã duyệt 12/12 câu. | Ghi chú tomllib chờ duyệt; mở rộng nguồn và tập câu hỏi là công việc nghiên cứu tiếp theo. |
 | Điểm đã duyệt 24/11 | Đủ 24 câu và 72 bản ghi; A/B/C đúng lần lượt 6/20, 7/20, 6/20 câu có đáp án. Chủ dự án đã duyệt 17 nhóm tương ứng 23 đầu ra trả lời. | Trang phát lại, báo cáo và slide dùng mốc này; chưa có người chấm độc lập thứ hai. |
 | Hồi quy 25/11 | Đủ 24 câu và 72 bản ghi; Codex chấm A/B/C đúng 9/20, 15/20, 12/20. Lỗi dịch vụ lần lượt 7, 5, 8 lượt. | `human_reviewed=false`; tập câu hỏi đã dùng trong phát triển. Giữ nguyên lỗi trong bảng điểm. |
@@ -31,6 +32,8 @@ Bản phát hành `release-2026-11-25` ở commit `69e9a30`. Tài liệu và bi�
 [Bộ lọc lịch sử: 195 kiểm thử](results/history_filters_20261126.json) · [Nhật ký 195 kiểm thử](results/history_filters_tests_20261126.txt)
 
 [Phân trang lịch sử và hồi quy hiện tại: 205 kiểm thử](results/history_pagination_20261126.json) · [Nhật ký 205 kiểm thử](results/history_pagination_tests_20261126.txt)
+
+[Nghiệm thu ba luồng với Gemini thật và khởi động lại](results/acceptance_ui_20261126.json)
 
 ## Lịch sử kiểm chứng và điểm đã duyệt ngày 24/11
 

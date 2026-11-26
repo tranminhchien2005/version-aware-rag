@@ -4,6 +4,8 @@
 
 Mã hiện tại đã thêm thử lại bước tạo câu trả lời A/B, lịch sử hỏi đáp, thử lại từ lịch sử, bộ lọc và phân trang vượt 500 bản ghi, đạt 205/205 kiểm thử. [Biên bản hồi quy mới nhất](results/history_pagination_20261126.json)
 
+Đã nghiệm thu ba luồng bằng Gemini thật và tiến trình Streamlit khởi động lại: hỏi có nguồn, mở lại lịch sử, lọc/phân trang và thử lại kiểm chứng. Không phát hiện lỗi cần sửa trong các luồng đã chạy; lỗi 503 dùng cho kiểm tra được mô phỏng trong nhật ký riêng. [Biên bản nghiệm thu](results/acceptance_ui_20261126.json)
+
 Tài liệu cập nhật và biên bản cài mới được chốt cùng bản cập nhật Git này. Nếu phát hành lại, tạo ZIP với tên mới để giữ khả năng đối chiếu gói ngày 25/11 bằng SHA256.
 
 | Ưu tiên | Việc còn lại | Phụ thuộc | Nghiệm thu |
