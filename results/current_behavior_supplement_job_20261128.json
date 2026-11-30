@@ -1,0 +1,102 @@
+{
+  "created_at": "2026-11-28T04:04:15.099002+00:00",
+  "status": "blocked_by_service",
+  "run_after_utc": "2026-11-28T08:02:00+00:00",
+  "run_after_bangkok": "2026-11-28T15:02:00+07:00",
+  "out": "results/runs/current_behavior_supplement_20261128",
+  "case_ids": [
+    "warning_then_current",
+    "warning_only_both"
+  ],
+  "input_plan_sha256": "c0b228013b24d2013918517f143aaa382aa108318beee6bcd95ae146339e0998",
+  "source_code": {
+    "src/verify.py": "860a8bdcd1704892ced74de6e245de46201fd98a5e197d6b1510ba59248b1ccd",
+    "src/pipeline.py": "e58210adfafbe6dae2d0eb4a8ae3a7babe7832821fc5c07647ec966a60b7c86c",
+    "src/generate.py": "fa2e4893f0f14b8f5731374b4562650d4b8caccb3286d6396404d1f9002e34e8",
+    "config.json": "c178a33142a7d5c81a7d5fe287607a77639b26b59a1c2222ccdb61d3ca8d2e9d",
+    "scripts/supplement_current_behavior.py": "55460532784e25d07cba6e9a67f4c9aa84f7c74c3c4956ff541ec9207394b59d"
+  },
+  "quota_probe": "results/runs/current_behavior_quota_probe_20261128/summary.json",
+  "execution": "Local background process; no provider calls until run_after_utc; one attempt per case, stop on service error.",
+  "started_at": "2026-11-29T04:22:56.307146+00:00",
+  "running_at": "2026-11-29T04:22:56.308144+00:00",
+  "result": {
+    "created_at": "2026-11-29T04:23:03.087746+00:00",
+    "plan_id": "f4ea2eefbe2ee5d76e730b3b2692168135662eba3885e341246d67616ea3f87b",
+    "model_id": "gemini-3.5-flash-lite",
+    "rows": [
+      {
+        "case_id": "warning_then_current",
+        "b_run_id": "synthetic-warning_then_current",
+        "c_run_id": "5c26c25b621744448ac8004e9e6cfed4",
+        "expected_status": "answer",
+        "status": "answer",
+        "passed": true,
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_f0dbe830b10d00d52dd5",
+              "ch_1719a25acac20e07fbfb",
+              "note_90e047bbfb8d01f99793",
+              "note_3358d5b21ac937580d01",
+              "ch_6803e7b40edf4586c07c"
+            ],
+            "reason": "Nguồn Python 3.10 thể hiện population vẫn hỗ trợ set hoặc sequence, và cảnh báo deprecated từ 3.9 cho tương lai."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_f9c50503d7aabb57f910",
+              "note_cbb6359ebe264efea72c",
+              "note_9f5b5185b35e32d20dc6",
+              "ch_c9ec7ca5ee7630e4c066",
+              "ch_d310ab790864d3e66b3e"
+            ],
+            "reason": "Nguồn Python 3.11 nêu rõ thay đổi là population bắt buộc phải là sequence và không còn hỗ trợ chuyển đổi tự động từ set sang list."
+          }
+        ],
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ và riêng biệt cho cả Python 3.10 và 3.11 theo đúng yêu cầu."
+        },
+        "semantic_question_coverage": null,
+        "error": null,
+        "calls": 1
+      },
+      {
+        "case_id": "warning_only_both",
+        "b_run_id": "synthetic-warning_only_both",
+        "c_run_id": "05e6bddb7ac04869bb09559631f1e6e7",
+        "expected_status": "insufficient_evidence",
+        "status": "error",
+        "passed": false,
+        "verification": [],
+        "question_coverage": null,
+        "semantic_question_coverage": null,
+        "error": {
+          "type": "LLMError",
+          "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+          "code": 503,
+          "retryable": true
+        },
+        "calls": 1
+      }
+    ],
+    "planned_cases": 2,
+    "live": true,
+    "offline_replay": false,
+    "completed_cases": 2,
+    "passed": 1,
+    "physical_calls": 2,
+    "complete": false,
+    "protected_sources_unchanged": true
+  },
+  "finished_at": "2026-11-29T04:23:35.208585+00:00",
+  "retry_runs": [
+    "results/runs/current_behavior_supplement_retry_20261129"
+  ],
+  "retry_updated_at": "2026-11-29T04:28:37.018040+00:00"
+}
