@@ -16,13 +16,15 @@ Bộ quét phân tích AST cục bộ và đối chiếu quy tắc về tham s�
 
 Trạng thái cập nhật ngày **26/11/2026**: đã kiểm tra cài mới từ tệp khóa với **85/85 thư viện khớp phiên bản**, **136/136 kiểm thử đạt**, **7 luồng giao diện đạt** trên bản giải nén và Streamlit trả HTTP 200. [Biên bản cài mới](results/clean_install_20261126.json) · [Trạng thái đầy đủ](PROJECT_STATUS.md)
 
-Mã hiện tại bổ sung thử lại bước tạo câu trả lời A/B, lịch sử hỏi đáp, thử lại từ lịch sử, lọc và phân trang toàn bộ lịch sử; bộ kiểm thử đạt **205/205**. [Hồi quy thử lại A/B](results/generation_retry_20261126.json) · [Kiểm tra lịch sử và khởi động lại](results/history_20261126.json) · [Thử lại từ lịch sử](results/history_retry_20261126.json) · [Bộ lọc lịch sử](results/history_filters_20261126.json) · [Phân trang lịch sử](results/history_pagination_20261126.json). Biên bản cài mới 136 ca mô tả gói ngày 25/11.
+Ngày 30/11/2026, mã hiện tại đạt **351/351 kiểm thử**. Các ca hồi quy bao gồm khôi phục corpus, kiểm tra trích dẫn, thử lại từ lịch sử và mở lại câu hỏi đúng chế độ. Bộ 24 câu đã chấm cho cùng chín nhóm chỉ số khi phát lại. [Kết quả rà soát ngày 30/11](notes/RA_SOAT_VA_KE_HOACH_3_TUAN_20261129.md) · [Biên bản mở rộng corpus](results/corpus_expansion_20261126.json)
 
 Đã nghiệm thu ngày 26/11 trên mã `a716831`: hỏi chế độ C bằng Gemini thật, dừng/khởi động lại Streamlit rồi mở đúng kết quả và nguồn đã lưu, kiểm tra bộ lọc cùng 37 mục lịch sử qua 2 trang. Lượt hỏi thật không phát sinh lỗi dịch vụ; để kiểm tra nút thử lại, một lỗi 503 được mô phỏng trong nhật ký riêng rồi phục hồi bằng Gemini thật, giữ nguyên B. Tổng cộng 3 lần gọi HTTP thật, không phát hiện lỗi cần sửa trong các luồng đã chạy. Thao tác giao diện dùng AppTest; chưa kiểm tra hình ảnh qua trình duyệt. [Biên bản nghiệm thu](results/acceptance_ui_20261126.json)
 
 Mã nguồn cho thu thập, chia đoạn, embedding, A/B/C, giao diện, nhật ký, đóng băng và đánh giá đã được triển khai. Bản phát hành `release-2026-11-25` ở commit `69e9a30` đã đóng gói và kiểm tra khởi động từ thư mục giải nén. [Biên bản gói ứng dụng](results/release_check_20261125.json)
 
-Corpus gồm **3 trang HTML thật**, **368 chunk**, chỉ mục **384 chiều** và snapshot embedding cố định có trong gói đầy đủ. [Biên bản triển khai ban đầu](notes/BAN_GIAO.md) và [báo cáo refactor](notes/REFACTOR.md) giữ số liệu lịch sử theo ngày của từng lượt.
+Corpus đang hoạt động gồm **933 trang HTML**, **80.803 chunk**, chỉ mục **384 chiều**: Python 3.10 có 461 trang, Python 3.11 có 472 trang. Ánh xạ bổ sung từ HTML gốc giúp **102/102** truy vấn API mẫu tìm đúng chủ thể, gồm ba ca trước đây thiếu anchor riêng; tập C API mới đạt **48/48** truy vấn có đủ chữ ký và khối mô tả đầu. Bộ 36 câu nhiều ý vẫn lấy đủ nguồn, không đổi chunk/vector hoặc dữ liệu frozen. Đây là kiểm tra truy xuất offline, chưa phải điểm chất lượng đáp án C API. [Biên bản mở rộng](results/corpus_expansion_20261126.json) · [Kiểm tra ánh xạ ký hiệu](results/symbol_map_final_20261127.json)
+
+Bộ gốc **3 trang, 368 chunk** vẫn được giữ nguyên trong snapshot cục bộ và là dữ liệu của các thí nghiệm ngày 24–25/11 cùng gói ngày 25/11. Các bảng điểm cũ không mô tả chất lượng corpus 933 trang. [Biên bản triển khai ban đầu](notes/BAN_GIAO.md) và [báo cáo refactor](notes/REFACTOR.md) giữ số liệu lịch sử theo ngày của từng lượt.
 
 Điểm **đã được chủ dự án duyệt ngày 24/11** là A **6/20**, B **7/20**, C **6/20**. Trang phát lại, báo cáo và slide hiện dùng lượt này. [Báo cáo](notes/BAO_CAO_NGHIEN_CUU.md) · [Slide bảo vệ](notes/Version_Aware_RAG_bao_ve.pptx) · [Nhật ký và điểm đã duyệt](results/test24_gemini_scored_20261124.zip)
 
@@ -31,6 +33,48 @@ Lượt hồi quy **25/11** chạy đủ 24 câu và 72 bản ghi có điểm do
 Đã đo riêng độ ổn định bước C trên ba bản B lưu sẵn, mỗi bản lặp ba lần: **9/9 lượt thành công**, trong đó **3/9 thành công lần đầu**, **6/9 phục hồi sau thử lại**, tổng 18 lần gọi API. Đây là mẫu nhỏ trong một khoảng thời gian; kết quả thử lại được lưu riêng với bảng 24 câu. [Phép đo Gemini](results/gemini_stability_20261125.json)
 
 Bộ dev đã duyệt 12/12 câu. Bộ test đã duyệt 24/24 câu và đã đóng băng cho phép so sánh A/B/C. Đề xuất 100 câu, chia 40/60, là kế hoạch mở rộng. [Trạng thái thực nghiệm](PROJECT_STATUS.md)
+
+Đã tạo thêm bộ **40 câu trên 12 nhóm API** cho corpus 933 trang: 12 dev và 28 test, rà soát nguồn bởi Codex. Lượt Gemini thật chạy đủ 28 câu/84 bản ghi, 73 lần gọi HTTP, không lỗi dịch vụ. Codex chấm nghiêm 24 câu có đáp án: **A 16/24, B 18/24, C 18/24**; bốn câu chính sách đều đúng. Đây là điểm thăm dò chưa được người duyệt độc lập xác nhận, không thay điểm cũ. [Kết quả và lỗi cụ thể](results/expanded28_20261126.md) · [Bộ câu hỏi và nguồn](notes/EXPANDED_EVALUATION_20261126.md)
+
+Hồi quy ngày 27/11 đã sửa chọn nguồn theo từng vế, giữ thông tin tham số/giá trị và nối các đoạn bị cắt. B lấy đủ bộ ID nguồn ở **36/36** câu có đáp án của tập mở rộng. Gemini trả lời đủ ý cho **9/9** câu lru_cache, bisect_left, asdict ở B; C cuối giữ cả 9 và chặn hai bản asdict cũ thiếu loại được xử lý đệ quy. Đây là hồi quy trên câu đã dùng phát triển; A còn thiếu nguồn đúng phiên bản và kết quả đóng băng cũ giữ nguyên. [Biên bản hồi quy](results/multifact_20261127.json) · [231 kiểm thử](results/multifact_tests_20261127.json)
+
+Đề xuất gốc gồm **36 câu về 12 sự kiện thay đổi thực giữa 3.10 và 3.11**, chia 12 dev/24 test theo 8 họ module. Mỗi câu có nguồn, đáp án sự kiện và phiếu duyệt; 12 ghi chú New/Changed được chọn để kiểm tra phạm vi lịch sử. Theo corpus nền chưa có lịch sử, 26 câu đủ nguồn và 10 câu thiếu bằng chứng. Bộ đề xuất gốc giữ trạng thái trước duyệt; bản đáp án đã chốt và lượt chạy mới được mô tả bên dưới. [Mở bộ đề và phiếu duyệt gốc](data/version_differences_20261127/REVIEW.md) · [Kiểm tra dữ liệu](results/version_differences_20261127.json)
+
+`data/version_differences_20261127/dev.jsonl` và `test.jsonl` giữ nhãn theo nguồn hợp lệ hiện tại; `references.jsonl` giữ riêng đáp án đề xuất sau duyệt lịch sử. Người duyệt điền `question_reviews.jsonl` và `history_reviews.json` theo hướng dẫn trong REVIEW.md. Lệnh sau kiểm tra hash, nguồn, chia tập và trạng thái phiếu, không công bố ghi chú lịch sử hay chạy Gemini:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_version_differences validate
+```
+
+Thêm `--require-review` để yêu cầu đủ 36 phiếu câu hỏi và 5 ghi chú bắt buộc đã được duyệt với tên/ngày thật. Bảy ghi chú tùy chọn không chặn bước này. Để tạo đề xuất ở mốc mới, dùng `prepare --out data/version_differences_next`; lệnh từ chối ghi đè thư mục đang có và chỉ tái tạo trên snapshot chưa công bố history_note.
+
+Theo chỉ dẫn tiếp theo của chủ dự án, 5 ghi chú bắt buộc đã được chấp thuận công bố trên **snapshot riêng**, và Codex chốt 36 câu có đáp án. Corpus thử nghiệm có **80.808 đoạn**, giữ nguyên 80.803 đoạn/vector nền và thêm 5 history_note; corpus dùng chung và các kết quả cũ giữ nguyên. Biên bản phân biệt rõ chấp thuận của chủ dự án với việc đối chiếu nguồn/chốt đáp án bởi Codex; 36 câu không được gắn nhãn người chấm độc lập. [Nguồn đã duyệt và gold đã chốt](data/version_differences_approved_20261127/APPROVAL.md)
+
+Đã chạy đủ **108 bản ghi**, tách 12 dev và 24 test, **103 lần gọi HTTP**, không có bản ghi lỗi dịch vụ ở kết quả cuối. Test có trả lời A/B/C lần lượt **15/24, 18/24, 16/24**; đây chưa phải độ chính xác. C dùng đúng bản nháp B cùng lượt. Đã quan sát lỗi đọc deprecated ở random.sample 3.10, C từ chối nhầm câu lựa chọn sqlite3.threadsafety 3.10, và các câu lịch sử chỉ hỏi 3.10 vẫn bị B/C từ chối. [Kết quả và phân tích nguồn](results/version_differences_run_20261127.json) · [Phiếu chấm dev](results/version_differences_dev_reviews_20261127.jsonl) · [Phiếu chấm test](results/version_differences_test_reviews_20261127.jsonl)
+
+Hồi quy sau sửa history_note giữ nguyên dữ liệu trên: **5/5 câu chỉ hỏi 3.10 đã trả lời ở B/C**, cả **15 ca** gồm 3.11 và so sánh đều có trả lời. Ghi chú lịch sử của API được giữ một chỗ trước các đoạn thường/constant; bộ sinh và C hiểu rõ mốc New/Changed, history_targets và nhánh “nếu có”. Thiếu ghi chú hợp lệ vẫn phải từ chối; nguồn ordinary khác phiên bản vẫn bị B lọc và C chặn. Trên 7 đối chứng B/C đều từ chối đúng; A không lọc vẫn có 4 đối chứng suy luận từ ordinary bản mới. Đây là hồi quy phát triển, chưa phải điểm độc lập. [Biên bản và giới hạn](results/history_answer_fix_20261127.json) · [270 kiểm thử](results/history_answer_fix_tests_20261127.json)
+
+C đã được làm rõ cách chấm câu lựa chọn: “X hay Y” về cùng một thuộc tính có thể được trả lời bằng phương án đúng có nguồn, không cần thêm câu phủ định vế kia. Nếu còn yêu cầu độc lập, so sánh phiên bản hoặc liệt kê đầy đủ thì vẫn phải đáp ứng đủ. C hiện giữ bản B sqlite3.threadsafety 3.10 trả lời “đặt cứng bằng 1”, đồng thời chặn khi thiếu truy vấn SQL được hỏi thêm. Lượt cuối đạt **31/32** ca; 9 bản nhiều ý và 5 bản lịch sử vẫn được giữ. Còn lỗi chấm claim ghép sai “vừa đặt cứng vừa tự đổi theo cấu hình”; các lần thêm prompt chưa xử lý ổn định. Đây là kiểm chứng lại B đã lưu, không phải điểm độc lập; giữ nguyên các lượt chưa đạt và snapshot cũ. [Biên bản hồi quy và giới hạn](results/choice_coverage_20261127.json) · [270 kiểm thử](results/choice_coverage_current_tests_20261127.json)
+
+Bước tiếp theo đã xử lý ca claim ghép còn lọt: C tách cấu trúc rõ chủ thể “vừa X vừa Y”, kiểm chứng riêng từng vế và chỉ giữ claim khi mọi vế supported. Kết quả từng vế nằm trong `verification[].propositions`, đơn vị kiểm chứng nằm ở `verification_units`; B và trích dẫn gốc giữ nguyên. Cùng 32 ca hồi quy đạt **32/32**, bộ kiểm thử đạt **277/277**. Vẫn chỉ một lần gọi C; các cấu trúc khác hoặc phạm vi phủ định/điều kiện chưa rõ được chấm nguyên câu. [Biên bản và giới hạn](results/proposition_verification_20261127.json) · [277 kiểm thử](results/proposition_tests_20261127.json)
+
+Đã sửa cách đọc deprecated ở `random.sample`: giữ đoạn định nghĩa hiện tại cùng cảnh báo, đánh dấu phạm vi tương lai mà không sửa nguyên văn nguồn, và tính cả metadata vào ngân sách ngữ cảnh. B/C trả lời đúng 3 câu 3.10/3.11/so sánh; 32/32 ca C cũ, 36/36 bộ nguồn và 282/282 kiểm thử đạt. Đối chứng đạt 5/6: C vẫn có lúc coi câu so sánh cũ chỉ nhắc cảnh báo tương lai cho 3.10 là đủ ý. Các lượt từ chối quá mức và suy diễn thiếu nguồn được lưu riêng, không thay bằng probe thành công. [Biên bản và giới hạn](results/deprecation_scope_20261127.json)
+
+Ngày 28/11, C bổ sung kiểm tra kết luận hiện tại cho từng phiên bản trong câu so sánh về nhận đầu vào. Đáp án chỉ thuật lại cảnh báo/tương lai không được tính là kết luận; giữ riêng đánh giá ngữ nghĩa ban đầu và danh sách phiên bản còn thiếu. Ca so sánh random.sample cũ bị chặn cả 3 lượt Gemini, 3 đáp án đúng vẫn được giữ. Phát lại offline khớp nguyên system/schema/payload đạt 43/43 ca; đó là phản hồi cũ được đánh dấu offline, không phải lượt Gemini mới. Lượt gốc dừng vì hết hạn mức ngày, để lại 2 đối chứng mới cần gọi thật. [Biên bản và giới hạn](results/current_behavior_coverage_20261128.json)
+
+Ngày 29/11 đã chạy bổ sung và đối chiếu đủ **2/2 đối chứng bằng Gemini thật**: giữ đáp án kết luận hiện tại cho cả hai phiên bản, từ chối đáp án chỉ nhắc cảnh báo tương lai và ghi thiếu kết luận ở cả 3.10 lẫn 3.11. Tổng 3 lần gọi gồm 2 thành công và 1 lỗi 503; chỉ ca lỗi được thử lại, B/nguồn/prompt/schema giữ nguyên. Lượt hẹn cũ không tự chạy do tiến trình chờ không còn hoạt động; kết quả và lỗi từng lần được lưu riêng, không thay điểm cũ hay kết quả offline. Đây là nghiệm thu phát triển, chưa phải điểm độc lập. [Biên bản hai ca](results/current_behavior_supplement_review_20261128.json) · [Kiểm tra dấu vết và chống ghi nhận sai](results/current_behavior_supplement_audit_checks_20261129.json)
+
+Trong lúc chờ hạn mức, đã chuẩn bị thêm 9 câu phát triển và 12 claim đối chứng về deprecated ở randrange/shuffle, có nguồn và phiếu duyệt. Truy xuất offline đủ 9/9 bộ nguồn; tại mốc này chưa gọi mô hình hay kích hoạt gold. Chẩn đoán cũ còn bỏ sót kết luận “đã bị loại bỏ” ở shuffle; chẩn đoán được giữ nguyên, kết quả sửa ngày 29/11 ghi riêng bên dưới. [Biên bản offline](results/deprecation_transfer_20261128.json)
+
+Đã rà soát theo nguồn toàn bộ 108 bản ghi gốc và tổng hợp lỗi, không gọi Gemini: nội dung đúng/đủ A/B/C là 24/36, 25/36, 24/36; đủ căn cứ ngay trong ID được mỗi claim dẫn là 22/36, 23/36, 22/36. C giữ 4 B sai/thiếu ý, chặn đúng 1 B thiếu ý và chặn nhầm 1 B đúng. Đây là nhận xét Codex trên tập phát triển đã biết, chưa phải điểm độc lập; kết quả sửa sau và điểm chính thức cũ giữ riêng. [Rà soát đáp án](results/reviews/version_diff_20261128_final/answer_review.html) · [Bảng lỗi A/B/C](results/reviews/version_diff_20261128_final/error_matrix.html) · [Số liệu và giới hạn](results/version_diff_review_summary_20261128.json)
+
+Ngày 28/11 đã chuẩn bị 14 cặp / 28 đối chứng cho lỗi khẳng định “mọi ISO 8601” nhưng bỏ ngoại lệ ở date/datetime.fromisoformat, kèm nguồn và 14 phiếu chờ duyệt. Có đối chứng câu hỏi hẹp để tránh bắt liệt kê ngoại lệ không cần thiết; 8 mẫu chạy đúng trên Python 3.11.17. Tại mốc chuẩn bị chưa chạy C/Gemini hay kích hoạt gold, mã niêm phong được giữ nguyên. [Xem từng cặp và nguồn](data/iso8601_qualifier_controls_20261128/preview.html) · [Biên bản chuẩn bị](results/iso8601_qualifier_controls_20261128.json)
+
+Ngày 29/11 đã sửa C bằng hướng dẫn giữ lượng từ/điều kiện và kiểm tra hẹp trên chính nguồn claim dẫn: định nghĩa nêu ngoại lệ bác bỏ khẳng định nhận mọi dạng; ví dụ thành công chỉ cho phép kết luận thiếu bằng chứng khi suy rộng. Lượt xác nhận mã cuối đạt **28/28** bằng Gemini thật: giữ 14 đáp án đúng/có phạm vi phù hợp, chặn 14 đáp án sai hoặc quá rộng, với 28 lần gọi. Có 3 nhãn Gemini được điều chỉnh bởi kiểm tra nguồn, giữ nguyên đánh giá gốc trong `semantic_verdict`. Chỉ sửa prompt từng đạt 25/28; các lượt trước được lưu riêng, tổng 85 lần gọi trong phát triển. C không đòi liệt kê ngoại lệ cho câu hỏi hẹp; câu có miền đã giới hạn vẫn được chấm ngữ nghĩa. B/nguồn/gold/frozen giữ nguyên, 306/306 kiểm thử đạt. Đây là hồi quy phát triển, chưa phải điểm độc lập hay kiểm tra truy xuất. [Biên bản và giới hạn](results/iso8601_qualifier_fix_20261129.json)
+
+Đã sửa kiểm tra độ đầy đủ để nhận “đã bị loại bỏ” là kết luận hiện tại; cảnh báo, tương lai, trích dẫn và trường hợp giả định/chưa rõ không được tính tương tự. C vẫn phải kiểm chứng việc loại bỏ bằng nguồn. Shuffle đạt **7/7 ca**, gồm bản so sánh từng bị từ chối nhầm; cả 9 tham chiếu được giữ và hai đối chứng cảnh báo cũ vẫn đạt. Lượt này có 23/23 trạng thái đúng nhưng chỉ **22/23 khớp đủ tiêu chí**: một đối chứng randrange 3.11 bị từ chối đúng với nhãn insufficient thay vì contradicted đề xuất. Tổng 25 lần gọi; phát lại đúng phản hồi ngữ nghĩa cũ cho ISO vẫn 28/28, 0 lời gọi mới. B/nguồn/gold giữ nguyên, 312/312 kiểm thử đạt. Lượt này được giữ nguyên để đối chiếu với bước chuẩn hóa bên dưới. [Biên bản lượt sửa loại bỏ](results/removal_coverage_20261129.json)
+
+Đã chuẩn hóa nhãn randrange: nguồn cùng phiên bản nêu ngoại lệ sẽ đổi từ ValueError sang TypeError cho đúng đầu vào thì claim hiện gây TypeError là contradicted; chỉ có cảnh báo tương lai không nêu trạng thái cũ vẫn chưa đủ để suy ra ngoại lệ hiện tại. C có hướng dẫn và kiểm tra hẹp trên nguồn claim dẫn, giữ riêng đánh giá ngữ nghĩa gốc khi điều chỉnh. Bộ 23 ca cũ đạt **23/23**, ca từng lệch nhãn đạt **3/3** trên cùng B, ISO gọi mới đạt **28/28**; tổng **53/53 lượt C**, 55 lần gọi và 325/325 kiểm thử phần mềm. Một lần Gemini vẫn trả insufficient và được điều chỉnh bằng nguồn, không sửa kết quả cũ. Đây là hồi quy phát triển có lặp, không phải 53 câu độc lập; nguồn/gold/frozen giữ nguyên. [Biên bản và giới hạn](results/exception_transition_20261129.json) · [Quy ước chấm](notes/CHAM_DIEM.md)
 
 ## 1 Cài môi trường trên Windows
 
@@ -86,7 +130,9 @@ Có thể kiểm tra nhánh hỏi lại bằng CLI mà chưa cần model/API/cor
 
 Kết quả mong đợi: A/B/C đều `clarify`, không gọi LLM. Nếu thiếu `.venv`, Python 3.8 hiện có chạy được các kiểm thử lõi dùng thư viện đã có; không dùng Python 3.8 để cài/chạy ứng dụng đầy đủ.
 
-## 3 Thu thập bản nhỏ
+## 3 Thu thập bản nhỏ hoặc dùng corpus đầy đủ
+
+Máy hiện tại đã có corpus đầy đủ và chỉ mục sẵn dùng; không cần chạy lại các bước dựng dữ liệu để mở ứng dụng. Lệnh dưới đây dành cho bản nhỏ ban đầu. Quy trình dựng kho đầy đủ nằm ở mục 4.
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.collect
@@ -98,12 +144,33 @@ Chạy lại lệnh sẽ dùng snapshot đã có nếu mã băm khớp. `--refre
 
 ## 4 Chia đoạn và rà soát ghi chú lịch sử
 
+Kho mở rộng từ archive chính thức có quy trình riêng, thực hiện trong snapshot trước khi kích hoạt:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.expand_corpus download
+.\.venv\Scripts\python.exe -m scripts.expand_corpus build
+.\.venv\Scripts\python.exe -m scripts.check_expanded_corpus
+.\.venv\Scripts\python.exe -m scripts.expand_corpus activate
+```
+
+Quy trình này bắt đầu từ bộ dữ liệu gốc đang có, giữ snapshot tại `data/corpora/baseline_20261126`, dựng bản mới tại `data/corpora/full_20261126`, giữ nguyên ba HTML và các đoạn đã dùng chấm điểm. `data/sources_full.json` là danh sách URL của kho đầy đủ. Nguồn bổ sung lấy từ [archive Python 3.10](https://docs.python.org/3.10/download.html) và [archive Python 3.11](https://docs.python.org/3.11/download.html), gồm library, reference, tutorial, HOWTO, FAQ, C API, extending, using, installing/distributing, distutils, glossary và ghi chú phát hành đúng phiên bản. Không đưa các trang chỉ mục toàn cục, tài nguyên giao diện và lịch sử phát hành của các phiên bản khác vào chỉ mục.
+
+Ghi chú quá dài được tách thành các đoạn nguồn thường có mapping và giữ nguyên bản đầy đủ để rà soát; không tự công nhận ghi chú lịch sử đã được người duyệt. Chữ ký API đầy đủ vẫn nằm trong metadata và văn bản cha khi cần dùng tiền tố ngắn hơn cho embedding. Lập chỉ mục theo batch có tiến độ và kiểm tra số chiều, không cắt đầu vào vượt cửa sổ mô hình. Snapshot gốc và snapshot đang dựng được loại khỏi Git và khỏi gói bàn giao để tránh nhân đôi dữ liệu; gói chỉ mang corpus đang hoạt động.
+
+Để quay về corpus gốc đã lưu:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.expand_corpus activate --snapshot data/corpora/baseline_20261126
+```
+
+Lệnh `build` mới lưu cả bản đồ ký hiệu API và SHA-256 của nó trong snapshot đầy đủ. Khi kích hoạt, chương trình dùng bản đồ ghi trong danh mục của snapshot. Các snapshot cũ như `baseline_20261126` và `full_20261126` thiếu mục này vẫn tra cứu được ngay sau khi chuyển. Nếu cần thêm ánh xạ ký hiệu cho một snapshot cũ, chạy `scripts.build_symbol_map` trên corpus đang hoạt động sau khi kích hoạt.
+
 ```powershell
 .\.venv\Scripts\python.exe -m src.chunk
 .\.venv\Scripts\python.exe -m scripts.review_history
 ```
 
-Mô hình mặc định là `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`. Chương trình đọc `model.max_seq_length` và tokenizer thật. Mục/hàm/lớp được giữ thành đơn vị cha; đoạn con chứa chủ thể, chữ ký, mapping về cha. Code giữ xuống dòng và thụt lề. Ghi chú phiên bản có đoạn riêng chứa nguyên ghi chú và chủ thể, không cắt âm thầm. Nếu một ghi chú vượt cả cửa sổ mô hình, chương trình dừng để bạn chọn mô hình dài hơn thay vì mất thông tin.
+Mô hình mặc định là `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`. Chương trình đọc `model.max_seq_length` và tokenizer thật. Mục/hàm/lớp được giữ thành đơn vị cha; đoạn con chứa chủ thể, chữ ký, mapping về cha. Code giữ xuống dòng và thụt lề. Ghi chú vừa cửa sổ có đoạn nguyên khối; ghi chú chưa duyệt quá dài được chia có mapping, giữ nguyên nội dung đầy đủ trong danh sách ứng viên. Nếu một ghi chú lịch sử đã duyệt vượt cửa sổ, chương trình dừng để chọn mô hình dài hơn. Corpus mới có 7.488 ứng viên chờ duyệt, trong đó 144 ghi chú cần chia; chưa công bố history_note nào.
 
 Revision đã cố định trong config là `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`; giới hạn thực tế là 128 token. Cache nằm trong `.cache/huggingface` của dự án. Bước chia đoạn được phép tải model; bước hỏi/lập chỉ mục chỉ nạp bản đã có để tránh âm thầm đổi model. Nếu Xet bị đứng trên Windows, dự án mặc định dùng HTTPS tiêu chuẩn; không cần HF token để tải model công khai này.
 
@@ -124,6 +191,10 @@ Trong ứng dụng, chọn **Tra cứu nguồn** để nhập câu hỏi và xem
 
 Với `retrieval_ranking=api_anchor_context`, hệ thống ưu tiên các đoạn thuộc mục tài liệu khớp tên API trong câu hỏi, xếp theo cosine trong mỗi mục. Ví dụ, `asyncio.wait_for` khớp trực tiếp với mục cùng tên. Cách viết ngắn `wait_for()` được dùng khi nó xác định duy nhất một API trong chỉ mục. Hệ thống lấy xen kẽ hai đoạn đầu của mỗi API, bổ sung đoạn tiếp nối khi câu bị ngắt, rồi tiếp tục lấy các đoạn còn lại trong các mục khớp tên trước khi lấy nguồn ở mục khác. B/C lọc phiên bản trước khi xếp hạng và vẫn giới hạn năm đoạn mỗi phiên bản cùng ngân sách ngữ cảnh. Trường `score` trong log là điểm cosine. Cấu hình cũ thiếu khóa này dùng cách xếp hạng cosine ban đầu.
 
+Với câu nhiều ý, hệ thống còn xếp hạng từng vế và ưu tiên cặp tham số/giá trị cùng phần đầu định nghĩa. Tệp tùy chọn `data/index/api_symbols.json` ánh xạ chữ ký C API, alias và mô tả không có anchor riêng tới khoảng văn bản trong các đoạn hiện có. Với phương thức trong bảng, ánh xạ giữ cả dòng thao tác và đoạn xác nhận lớp triển khai các thao tác đó. Phần định nghĩa/bằng chứng áp dụng được ưu tiên trước các ví dụ điểm cao. URL và ID trích dẫn gốc giữ nguyên; ánh xạ không tạo nguồn hay suy diễn quan hệ không được tài liệu nêu.
+
+Khi có history_note đã duyệt thuộc API được hỏi và áp dụng cho bản đích, chế độ api_anchor_context giữ một chỗ cho ghi chú đó trước nguồn thường và các hằng số được nhắc trong câu. history_targets xác định bản được chứng minh, còn source_version là bản tài liệu ghi lại sự kiện. Ghi chú thêm chính API ở bản mới có thể chứng minh API chưa có trong module chuẩn ở bản cũ đã duyệt; ghi chú thêm một tham số không chứng minh cả API chưa có. Khi API chưa tồn tại, phần “nếu có thì dùng thế nào” không áp dụng. Quy tắc này được kiểm tra trên snapshot có 5 ghi chú đã duyệt; corpus chung chưa được kích hoạt các ghi chú đó.
+
 Để đối chiếu hai cách xếp hạng trên cùng tập đã duyệt, chạy các lệnh dưới đây. Chỉ số đếm câu có đủ ít nhất một bộ nguồn chuẩn trong các đoạn thực sự được gửi sau khi áp dụng ngân sách ngữ cảnh. Dùng `--out <file.json>` để lưu ID và thứ hạng theo từng câu.
 
 Nếu câu hỏi chưa ghi tên đầy đủ hoặc lời gọi hàm, chế độ `api_anchor_context` nhận diện tên ngắn dạng từ riêng như `shield` khi tên đó xác định duy nhất một API trong corpus. Tên đầy đủ và lời gọi hàm có ưu tiên cao hơn các từ đơn. Với câu so sánh, bước sinh yêu cầu mỗi phiên bản có nhận định và nguồn hỗ trợ tương ứng; khi thiếu căn cứ cho một phiên bản, hệ thống trả thiếu bằng chứng.
@@ -138,12 +209,15 @@ Schema gửi cho Gemini giới hạn `evidence_ids` vào đúng ID nguồn đã 
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.retrieve
+.\.venv\Scripts\python.exe -m scripts.build_symbol_map
 .\.venv\Scripts\python.exe -m src.retrieve --query 'tomllib trong Python 3.11 có ghi TOML không?' --version 3.11 --mode B
 .\.venv\Scripts\python.exe -m scripts.inspect_corpus --contains 'New in version 3.11' --parent
 .\.venv\Scripts\python.exe -m scripts.check_data
 ```
 
 Mỗi vector tương ứng chính xác một `chunk_id`. Metadata chỉ mục lưu mã băm chunks/vector, thứ tự ID, model, revision và tokenizer. Dữ liệu hoặc thứ tự bị thay đổi làm chương trình từ chối dùng chỉ mục cũ. Khi đổi model hoặc chunk, chạy lại cả `src.chunk` và `src.retrieve`.
+
+Sau khi đổi corpus/chỉ mục, chạy lại `scripts.build_symbol_map` để cập nhật ánh xạ. Nếu tệp ánh xạ đang có không khớp hash chunks/parent/manifest hoặc chỉ mục, hệ thống từ chối dùng và yêu cầu dựng lại. Khi chưa có tệp, tra cứu dùng các anchor đã trích như trước. Hash ánh xạ tham gia định danh corpus và cache Streamlit; `scripts.evaluate freeze` cũng ghi tệp này để ràng buộc thí nghiệm mới.
 
 B lọc tập ứng viên trước top-k. Với so sánh, B lấy tối đa 5 đoạn mỗi phiên bản rồi khử trùng; A lấy tối đa 10 toàn kho. Hai bên có chung ngân sách serialized evidence, được đếm bằng tokenizer embedding. Đây là thước đo ngữ cảnh nhất quán để so sánh, **không phải** số token tính tiền của Gemini. Token thực nhận từ API được ghi riêng trong log. Điểm cosine chỉ dùng xếp hạng, không phải xác suất đúng.
 
@@ -170,7 +244,7 @@ Chọn **Lịch sử hỏi đáp** ở thanh bên để tìm và mở lại câu
 
 Kết hợp ô tìm câu hỏi với **Phiên bản Python** và **Trạng thái kết quả** để thu hẹp danh sách. Để trống ô lọc để xem tất cả; chọn nhiều giá trị trong cùng ô để mở rộng kết quả. Chọn 3.10 hoặc 3.11 cũng lấy câu so sánh có phiên bản đó; có lựa chọn riêng cho câu so sánh và câu chưa chọn phiên bản. Trạng thái xét theo kết quả mới nhất của A/B/C: lọc lỗi sẽ lấy lượt hỏi còn ít nhất một cấu hình báo lỗi, giữ đủ A/B/C để đối chiếu và bỏ các lỗi cũ đã phục hồi. Dùng **Xóa bộ lọc** để trở về toàn bộ danh sách. Nếu thử lại làm kết quả không còn khớp bộ lọc trạng thái, ứng dụng bỏ riêng bộ lọc đó và báo rõ, giữ nguyên câu tìm kiếm và phiên bản đang lọc.
 
-Lịch sử hiển thị kết quả mới nhất cùng mục **Các lần đã lưu của câu hỏi này** để xem các lần thử trước. Nếu B mới chưa có C tương ứng, ứng dụng báo rõ và giữ C cũ trong phần các lần đã lưu. Nút **Đưa câu hỏi vào biểu mẫu** điền lại câu hỏi và phiên bản; chỉ gửi yêu cầu khi bạn nhấn **Tra cứu**. Dòng lỗi hoặc ghi dở được bỏ qua khi đọc; lượt ghi tiếp theo được tách thành dòng mới. Nhật ký hỏi đáp cá nhân được loại khỏi Git và gói bàn giao.
+Lịch sử hiển thị kết quả mới nhất cùng mục **Các lần đã lưu của câu hỏi này** để xem các lần thử trước. Nếu yêu cầu C bị ngắt sau khi lưu bản B có câu trả lời, bạn có thể chọn **Tiếp tục kiểm chứng C** để dùng lại bản B và nguồn đã lấy. Nút **Đưa câu hỏi vào biểu mẫu** khôi phục câu hỏi, phiên bản và chế độ đã gửi. Bạn có thể sửa trước khi nhấn **Tra cứu**. Với nhật ký cũ chỉ còn một bản B, biểu mẫu mở ở chế độ B. Khi đọc, ứng dụng bỏ qua dòng lỗi hoặc ghi dở và tách lượt ghi tiếp theo thành dòng mới. Nhật ký hỏi đáp cá nhân được loại khỏi Git và gói bàn giao.
 
 Toàn bộ lịch sử được chia thành **25 lượt hỏi mỗi trang**, gồm cả các lượt cũ hơn 500 bản ghi. Dùng **Trang trước**, **Trang sau** hoặc nhập số **Trang** để chuyển; nhóm A/B/C cùng các lần thử luôn nằm trong một lượt hỏi. Tìm kiếm và bộ lọc áp dụng trên toàn bộ lịch sử trước khi chia trang. Đổi bộ lọc sẽ trở về trang đầu; thử lại từ trang cũ sẽ tự mở kết quả mới. Hiện nhật ký JSONL được quét và đọc vào bộ nhớ trước khi chia trang; phân trang giới hạn danh sách hiển thị.
 
@@ -188,21 +262,13 @@ Giao diện chỉ cache model/chỉ mục, khóa cache gồm cấu hình và mã
 .\.venv\Scripts\python.exe -m scripts.evaluate validate
 ```
 
-12 câu dev là đề xuất có nguồn để bạn rà soát, chưa phải gold. Với từng câu có đáp án, mở nguồn, xác nhận `gold_claims`, điền `acceptable_evidence_sets` bằng ID thật từ corpus. Mỗi danh sách con là **một bộ bằng chứng đủ cho toàn bộ đáp án**; nhiều danh sách con là những bộ thay thế. Không tự bịa ID. Với câu không trả lời, ghi `rationale` và hành động mong đợi. Điền thông tin người/ngày rà soát thật.
+Bộ gốc đã có 12 câu dev và 24 câu test được duyệt. Khi bổ sung câu mới, mở nguồn, xác nhận `gold_claims`, điền `acceptable_evidence_sets` bằng ID thật từ corpus. Mỗi danh sách con là **một bộ bằng chứng đủ cho toàn bộ đáp án**; nhiều danh sách con là những bộ thay thế. Với câu không trả lời, ghi `rationale` và hành động mong đợi. Điền thông tin người/ngày rà soát thật; lưu đề xuất mới riêng trước khi duyệt.
 
-Đã tạo `data/dev_evidence_candidates.jsonl` với các đoạn gợi ý truy xuất cho 12 câu và `data/history_review_draft.json` với 67 ghi chú chờ rà soát. Đây là gợi ý để mở nguồn kiểm tra, chưa được tự động đưa vào gold hoặc history_note. Khi dựng corpus mới có thể tạo lại bằng `scripts.prepare_dev_review --out <file_mới>` và `scripts.review_history --out <file_mới>`.
+Các tệp gợi ý `data/dev_evidence_candidates.jsonl` và `data/history_review_draft.json` trước đây dùng corpus ba trang, với 67 ghi chú chờ rà soát. Chúng không được tự động đưa vào gold hoặc history_note. Với corpus mới, tạo lại bằng `scripts.prepare_dev_review --out <file_mới>` và `scripts.review_history --out <file_mới>`.
 
 Tạo test từ các nhóm API/sự kiện chưa dùng điều chỉnh. Mọi câu diễn đạt lại, câu phiên bản cũ/mới của cùng sự kiện nằm cùng `group_id` và cùng split. Kiểm tra tự động bắt nhóm trùng và câu trùng nguyên văn; vẫn cần người rà soát các cách diễn đạt gần nghĩa. Không đưa gold vào corpus/prompt.
 
-Khi cần mở rộng:
-
-```powershell
-.\.venv\Scripts\python.exe -m src.collect --sources data/sources_extended.json
-.\.venv\Scripts\python.exe -m src.chunk
-.\.venv\Scripts\python.exe -m src.retrieve
-```
-
-Danh sách mở rộng tải các trang re, math, builtins ở cả hai phiên bản. Chọn các mục cụ thể và các nhóm câu hỏi có kiểm soát; không tuyên bố đã đánh giá toàn bộ thư viện chỉ vì đã tải trang. Rà lại các ID bằng chứng sau mỗi lần dựng corpus.
+Kho đầy đủ hiện đã được dựng theo quy trình archive ở mục 4. `data/sources_extended.json` là danh sách thử mở rộng nhỏ trước đây, chỉ nên dùng trong snapshot thí nghiệm riêng. `data/sources_full.json` liệt kê 933 nguồn hiện tại. Chọn các nhóm API chưa dùng điều chỉnh để xây bộ câu hỏi mới; số trang đã tải không phải độ chính xác trả lời. Rà lại các ID bằng chứng sau mỗi lần dựng corpus.
 
 ## 8 Đóng băng chạy và chấm thủ công
 
@@ -247,6 +313,7 @@ Trang kết quả đã lưu, Nhật ký demo, Kiểm tra tương thích và Tra 
 | File | Trách nhiệm |
 |---|---|
 | `src/collect.py` | Tải và xác minh HTML, manifest |
+| `scripts/expand_corpus.py`, `scripts/check_expanded_corpus.py` | Nhập archive chính thức, dựng snapshot, kiểm tra và kích hoạt corpus đầy đủ |
 | `src/chunk.py` | Trích nội dung, chia đoạn, tạo ứng viên history_note |
 | `src/embedding.py`, `src/retrieve.py` | Tokenizer, vector, chỉ mục, xếp hạng |
 | `src/version_policy.py` | Chuẩn hóa yêu cầu và điều kiện hợp lệ nguồn |

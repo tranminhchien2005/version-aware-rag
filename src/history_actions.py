@@ -1,5 +1,9 @@
 """Explicit retries from the application journal; reading history stays offline."""
 import math
+from contextlib import contextmanager
+from pathlib import Path
+
+from filelock import FileLock, Timeout
 
 from . import generate
 from .common import DataError, digest, empty_usage
@@ -62,13 +66,12 @@ def saved_context_complete(record):
 def retry_options(entry):
     options = []
     attempts = {r["run_id"]: r for r in entry["attempts"]}
-    has_c = any(r["mode"] == "C" for r in entry["attempts"])
     for record in entry["records"]:
         if not saved_context_complete(record):
             continue
         if can_retry_generation(record):
             options.append({"kind": "generate", "record": record,
-                            "verify_after": record["mode"] == "B" and has_c,
+                            "verify_after": record["mode"] == "B" and entry["requested_mode"] in ("C", "ABC"),
                             "label": "Thử lại tạo câu trả lời " + record["mode"]})
         elif record["mode"] == "C" and record["status"] == "error":
             error = record["error"] or {}
@@ -85,10 +88,39 @@ def retry_options(entry):
     return options
 
 
+def _current_entry(path, run_id):
+    for entry in load_history(path)["entries"]:
+        if any(record["run_id"] == run_id for record in entry["records"]):
+            return entry
+    raise DataError("Lượt này không còn trong kết quả mới nhất. Hãy mở lại lịch sử.")
+
+
+@contextmanager
+def claim_retry(path, run_id):
+    path = Path(path).resolve()
+    entry_id = _current_entry(path, run_id)["id"]
+    # A recovered B and its pending C belong to the same interaction.
+    directory = path.parent / (path.name + ".retry-locks")
+    directory.mkdir(exist_ok=True)
+    lock = FileLock(directory / (digest(entry_id) + ".lock"))
+    try:
+        lock.acquire(timeout=0)
+    except Timeout:
+        raise DataError("Một phiên khác đang thử lại câu hỏi này. Hãy mở kết quả mới nhất trong lịch sử.") from None
+    try:
+        # The previous owner may have finished between the first read and acquisition.
+        yield _current_entry(path, run_id)
+    finally:
+        lock.release()
+
+
 def retry_saved_result(path, run_id, pipeline_factory=None):
-    # Re-read at click time: another session may already have recovered this run.
-    option = next((option for entry in load_history(path)["entries"] for option in retry_options(entry)
-                   if option["record"]["run_id"] == run_id), None)
+    with claim_retry(path, run_id) as entry:
+        return _retry_from_entry(path, entry, run_id, pipeline_factory)
+
+
+def _retry_from_entry(path, entry, run_id, pipeline_factory):
+    option = next((option for option in retry_options(entry) if option["record"]["run_id"] == run_id), None)
     if option is None:
         raise DataError("Lượt này không còn lỗi có thể thử lại hoặc thiếu dữ liệu. Mở kết quả mới nhất, hoặc đưa câu hỏi vào biểu mẫu.")
     if pipeline_factory is None:

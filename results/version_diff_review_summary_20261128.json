@@ -1,0 +1,188 @@
+{
+  "created_at": "2026-11-28T04:37:29.728555+00:00",
+  "kind": "manual_codex_source_review_and_derived_error_analysis",
+  "human_reviewed": false,
+  "independent_benchmark": false,
+  "questions": 36,
+  "records": 108,
+  "cited_source_chunks": 43,
+  "provider_calls": 0,
+  "metrics": {
+    "all": {
+      "A": {
+        "questions": 36,
+        "answered": 26,
+        "content_correct_complete": 24,
+        "citation_bound_complete": 22,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 6,
+        "unjustified_refusals": 4
+      },
+      "B": {
+        "questions": 36,
+        "answered": 30,
+        "content_correct_complete": 25,
+        "citation_bound_complete": 23,
+        "incorrect_or_incomplete_answers": 5,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 2,
+        "unjustified_refusals": 4
+      },
+      "C": {
+        "questions": 36,
+        "answered": 28,
+        "content_correct_complete": 24,
+        "citation_bound_complete": 22,
+        "incorrect_or_incomplete_answers": 4,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 3,
+        "unjustified_refusals": 5
+      }
+    },
+    "dev": {
+      "A": {
+        "questions": 12,
+        "answered": 11,
+        "content_correct_complete": 9,
+        "citation_bound_complete": 9,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 0,
+        "justified_refusals": 1,
+        "unjustified_refusals": 0
+      },
+      "B": {
+        "questions": 12,
+        "answered": 12,
+        "content_correct_complete": 10,
+        "citation_bound_complete": 10,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 0,
+        "justified_refusals": 0,
+        "unjustified_refusals": 0
+      },
+      "C": {
+        "questions": 12,
+        "answered": 12,
+        "content_correct_complete": 10,
+        "citation_bound_complete": 10,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 0,
+        "justified_refusals": 0,
+        "unjustified_refusals": 0
+      }
+    },
+    "test": {
+      "A": {
+        "questions": 24,
+        "answered": 15,
+        "content_correct_complete": 15,
+        "citation_bound_complete": 13,
+        "incorrect_or_incomplete_answers": 0,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 5,
+        "unjustified_refusals": 4
+      },
+      "B": {
+        "questions": 24,
+        "answered": 18,
+        "content_correct_complete": 15,
+        "citation_bound_complete": 13,
+        "incorrect_or_incomplete_answers": 3,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 2,
+        "unjustified_refusals": 4
+      },
+      "C": {
+        "questions": 24,
+        "answered": 16,
+        "content_correct_complete": 14,
+        "citation_bound_complete": 12,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 3,
+        "unjustified_refusals": 5
+      }
+    }
+  },
+  "paired_C": {
+    "kept_correct_B": 24,
+    "kept_incorrect_or_incomplete_B": 4,
+    "blocked_correct_B": 1,
+    "propagated_B_refusal": 6,
+    "blocked_incorrect_or_incomplete_B": 1
+  },
+  "paired_C_by_citation_bound": {
+    "kept_fully_supported_B": 22,
+    "kept_B_without_complete_cited_proof": 6,
+    "blocked_fully_supported_B": 1,
+    "propagated_B_refusal": 6,
+    "blocked_B_without_complete_cited_proof": 1
+  },
+  "priorities": [
+    {
+      "priority": "P0",
+      "issue": "universal_claim_drops_exceptions",
+      "evidence": [
+        "diff_datetime_date_fromisoformat_compare"
+      ],
+      "next_action": "Create source-qualified universal-claim contrasts and check C keeps the with-exceptions qualifier. Do not edit sealed C before its scheduled run."
+    },
+    {
+      "priority": "P1",
+      "issue": "citation_fragment_missing_continuation",
+      "evidence": [
+        "diff_sqlite3_threadsafety_311",
+        "diff_sqlite3_threadsafety_compare"
+      ],
+      "next_action": "Require the claim to cite both the opening and its continuation; content correctness is separate from chunk-bound citation completeness."
+    },
+    {
+      "priority": "P1",
+      "issue": "missing_scope_or_limit_conclusion",
+      "evidence": [
+        "diff_datetime_datetime_fromisoformat_310",
+        "diff_datetime_datetime_fromisoformat_311"
+      ],
+      "next_action": "Retrieve the actual scope/caution opening rather than only examples; verify explicit scope conclusions, not literal gold wording."
+    },
+    {
+      "priority": "P1",
+      "issue": "citation_does_not_prove_absence",
+      "evidence": [
+        "diff_enum_StrEnum_compare"
+      ],
+      "next_action": "Select the eligible history note already present in A context instead of a DIY example as proof of standard-library absence."
+    }
+  ],
+  "protected_sources_unchanged": true,
+  "formal_scores_unchanged": true,
+  "scope": "Original frozen version-difference experiment only; later corrections are documented separately, not pooled into these counts.",
+  "review_policy": "Correct and complete for the actual question; cited-chunk proof evaluated separately from semantic content and linked full-section contents.",
+  "artifacts": {
+    "review_manifest.json": {
+      "path": "results/reviews/version_diff_20261128_final/review_manifest.json",
+      "sha256": "40928369651b3f05ca0ae842e6ab65547ee69d1d5a305907100561c10561bf10"
+    },
+    "codex_reviews.jsonl": {
+      "path": "results/reviews/version_diff_20261128_final/codex_reviews.jsonl",
+      "sha256": "9211441d6856e86dd3417915c7cc2e958920992512dddca35b243b63418460d3"
+    },
+    "cited_sources.jsonl": {
+      "path": "results/reviews/version_diff_20261128_final/cited_sources.jsonl",
+      "sha256": "ca685dc4761cf40887bea114e727aa6fe468b103edf2a9aaa6277f03b1d8f20a"
+    },
+    "answer_review.html": {
+      "path": "results/reviews/version_diff_20261128_final/answer_review.html",
+      "sha256": "5db08aca8c7df952a87a477296e877a94296e5c135609933168df19af08943e0"
+    },
+    "error_matrix.json": {
+      "path": "results/reviews/version_diff_20261128_final/error_matrix.json",
+      "sha256": "ecfb33b18e10844bed75bcbec36cd55105df5542d0bf0299ca9109f0fdf44064"
+    },
+    "error_matrix.html": {
+      "path": "results/reviews/version_diff_20261128_final/error_matrix.html",
+      "sha256": "eebb5c1985ef94e37f45623096e20686b80ea72cf49e7e9b1cc190baa0f1cdd6"
+    }
+  }
+}

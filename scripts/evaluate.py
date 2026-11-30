@@ -21,6 +21,8 @@ def fingerprint(root=ROOT):
     paths += sorted((root / "src").glob("*.py")) + sorted((root / "scripts").glob("*.py"))
     paths += [root / "data" / name for name in ("manifest.json", "chunks.jsonl", "parents.jsonl", "chunk_meta.json", "history_reviews.json", "dev.jsonl", "test.jsonl")]
     paths += [root / "data/index/meta.json", root / "data/index/vectors.npy"]
+    if (root / "data/index/api_symbols.json").is_file():
+        paths.append(root / "data/index/api_symbols.json")
     manifest = read_json(root / "data/manifest.json")
     paths += [root / page["local_path"] for page in manifest]
     package_versions = {dist.metadata["Name"].lower(): dist.version for dist in importlib.metadata.distributions()
@@ -164,12 +166,22 @@ def run(args):
                    "expected_question_runs": len(questions) * snapshot["repeats"]})
 
 
+def match_gold_question(record, questions_by_id):
+    question_id = record.get("question_id")
+    if question_id not in questions_by_id:
+        raise DataError("Log chứa câu hỏi không có trong gold: " + str(question_id))
+    question = questions_by_id[question_id]
+    if record.get("question") != question["question"]:
+        raise DataError(f"Nội dung câu hỏi trong log khác gold: {question_id} (mode {record.get('mode')})")
+    return question
+
+
 def template(args):
     records = read_jsonl(args.runs)
     questions_by_id = {question["question_id"]: question for question in read_jsonl(args.questions)}
     review_rows = []
     for record in records:
-        question = questions_by_id[record["question_id"]]
+        question = match_gold_question(record, questions_by_id)
         review_rows.append({"run_id": record["run_id"], "question_id": record["question_id"], "mode": record["mode"],
                      "question": record["question"], "expected_action": question["expected_action"], "gold_claims": question["gold_claims"],
                      "system_status": record["status"], "system_answer": record["answer"], "claims": record["claims"],
@@ -186,9 +198,9 @@ def template(args):
 def report(args):
     records, questions, reviews = read_jsonl(args.runs), read_jsonl(args.questions), read_jsonl(args.reviews)
     validate_dataset(questions, require_review=True)
-    question_ids = {question["question_id"] for question in questions}
-    if any(record["question_id"] not in question_ids for record in records):
-        raise DataError("Log chứa câu hỏi không có trong gold")
+    questions_by_id = {question["question_id"]: question for question in questions}
+    for record in records:
+        match_gold_question(record, questions_by_id)
     # Require all A/B/C for every question/repetition; incomplete experiments are
     # visible as errors, not denominators quietly shrinking to successful rows.
     repetitions = {record.get("repetition", 1) for record in records}
@@ -210,10 +222,10 @@ def report(args):
         repetitions = range(1, repeats + 1)
         if any(type(record.get("repetition")) is not int for record in records):
             raise DataError("Log đóng băng thiếu số thứ tự lần lặp hợp lệ")
-        if read_json(finished)["expected_question_runs"] != repeats * len(question_ids):
+        if read_json(finished)["expected_question_runs"] != repeats * len(questions_by_id):
             raise DataError("Số lượt dự kiến không khớp snapshot")
     identities = [(record["question_id"], record.get("repetition", 1), record["mode"]) for record in records]
-    expected = {(question_id, repetition, mode) for question_id in question_ids for repetition in repetitions for mode in "ABC"}
+    expected = {(question_id, repetition, mode) for question_id in questions_by_id for repetition in repetitions for mode in "ABC"}
     if not records or len(set(identities)) != len(identities) or set(identities) != expected:
         raise DataError("Log chưa đủ A/B/C cho mọi câu hoặc có lượt bị trùng")
     run_lookup = {record["run_id"]: record for record in records}

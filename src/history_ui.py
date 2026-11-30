@@ -24,11 +24,11 @@ def prepare_question(entry):
     selection = versions[0] if len(versions) == 1 and versions[0] in ("3.10", "3.11") else "Chưa chọn"
     if set(versions) == {"3.10", "3.11"}:
         selection = "So sánh 3.10 và 3.11"
-    modes = {r["mode"] for r in entry["records"]}
-    mode = "B" if "B" in modes else ("C" if "C" in modes else "A")
+    compare = entry["requested_mode"] == "ABC"
+    mode = "B" if compare else entry["requested_mode"]
     labels = {"A": "A — Kho chung", "B": "B — Lọc phiên bản", "C": "C — Lọc và kiểm chứng"}
     st.session_state.update(app_view="Hỏi đáp tài liệu", question_text=entry["question"],
-                            requested_version=selection, answer_mode=labels[mode], compare_modes={"A", "B"} <= modes)
+                            requested_version=selection, answer_mode=labels[mode], compare_modes=compare)
     for key in ("records", "b_drafts", "source_lookup"):
         st.session_state.pop(key, None)
 
@@ -138,7 +138,7 @@ def show_history():
     st.caption("Python " + (", ".join(entry["versions"]) or "chưa chọn"))
     st.button("Đưa câu hỏi vào biểu mẫu", on_click=prepare_question, args=(entry,))
     if entry["pending_verification"]:
-        st.warning("Bản B mới chưa có kết quả C đi kèm. Kết quả C cũ nằm trong các lần đã lưu bên dưới.")
+        st.warning("Bản B mới nhất chưa có kết quả C đi kèm.")
     for record in entry["records"]:
         show_record(record)
     options = retry_options(entry)

@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-28T04:22:21.894374+00:00",
+  "kind": "offline_draft_validation_not_model_evaluation",
+  "questions": 9,
+  "claim_controls": 12,
+  "question_review_forms": 9,
+  "source_checks": 6,
+  "complete_retrieval_source_sets": 9,
+  "retrieval_questions": 9,
+  "reference_coverage_gaps": [
+    {
+      "question_id": "transfer_shuffle_optional_random_compare",
+      "gap": {
+        "complete": false,
+        "rule_override": true,
+        "missing_current_behavior_versions": [
+          "3.11"
+        ],
+        "current_behavior_claims": {
+          "3.10": [
+            "c1"
+          ],
+          "3.11": []
+        },
+        "reason": "Bản nháp chưa kết luận hành vi hiện tại cho Python 3.11; chỉ nhắc cảnh báo hoặc thay đổi tương lai chưa trả lời phần phiên bản đó."
+      },
+      "notice": "Compatibility of a source-reviewed reference with the lexical guard, not a model score."
+    }
+  ],
+  "provider_calls": 0,
+  "human_reviewed": false,
+  "draft_gold_not_activated": true,
+  "review_gate_rejects_unapproved": true,
+  "protected_sources_unchanged": true,
+  "scheduled_job_code_unchanged": true,
+  "draft_directory": "data/deprecation_transfer_20261128",
+  "validation_sha256": "0293b37e167e243249770d332fd35c4cfb5737d18cca7e0bb62557207dc2dfab",
+  "next_step": "Prepare an isolated patch for present removal conclusions; apply only after the sealed scheduled C run has finished."
+}

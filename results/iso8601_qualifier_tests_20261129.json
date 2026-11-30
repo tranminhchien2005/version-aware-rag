@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-29T04:52:48.609277+00:00",
+  "tests_run": 306,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "elapsed_seconds": 20.804799100000082,
+  "source_code": {
+    "src/verify.py": "594a22cbde023d6a9665b03665b69fbc6666f69f2a9aac886a2bbb554b0ff301",
+    "src/claim_scope.py": "999aa5af94d7c17f4bd611c32f5b3c607973b34340a412bf022e522e5398401e",
+    "src/pipeline.py": "e58210adfafbe6dae2d0eb4a8ae3a7babe7832821fc5c07647ec966a60b7c86c",
+    "tests/test_current_behavior_coverage.py": "fbf9394aefe6cde3f4853474bd2143bcf1e10d71f102b2bccebef7b7475f64b6",
+    "tests/test_claim_scope.py": "c8feb8b604901cec0fa774eeba164ae9edb0767f47ef8da9c5f3bd3aac234e5f"
+  }
+}

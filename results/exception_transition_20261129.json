@@ -1,0 +1,169 @@
+{
+  "checked_at": "2026-11-29T05:26:49.615489+00:00",
+  "kind": "source_bound_exception_label_development_regression",
+  "human_reviewed": false,
+  "independent_benchmark": false,
+  "adjudication": {
+    "case_id": "randrange_non_integral_311_incorrect",
+    "previous_label": "insufficient",
+    "expected_label": "contradicted",
+    "reason": "The same-version source explicitly says the exception for these non-integer inputs will change from ValueError to TypeError. Current TypeError conflicts with the named old exception; a deprecation heading does not erase that explicit from-state.",
+    "sources": [
+      {
+        "evidence_id": "ch_f31dbb95b490024a0154",
+        "url": "https://docs.python.org/3.11/library/random.html#random.randrange",
+        "source_version": "3.11",
+        "source_sha256": "4d563732eed4725b0196dbcfbd20451babcb111a74a55d583f4b00c62e4de82f",
+        "parent_start": 816,
+        "parent_end": 980,
+        "text": "Deprecated since version 3.10: The exception raised for non-integer values such as randrange(10.5) or randrange('10') will be changed from ValueError to TypeError ."
+      }
+    ],
+    "bare_future_warning_boundary": "Will raise B without a named old exception does not identify the current exception; do not force contradicted from that warning alone."
+  },
+  "summary": {
+    "live_checked": 53,
+    "live_passed": 53,
+    "physical_calls": 55,
+    "previous_removal_suite_passed": 23,
+    "previous_removal_suite_checked": 23,
+    "target_same_B_passed": 3,
+    "target_same_B_checked": 3,
+    "iso_live_passed": 28,
+    "iso_live_checked": 28,
+    "offline_replay_calls": 0,
+    "software_tests_passed": 325,
+    "protected_sources_unchanged": true,
+    "prior_inputs_unchanged": true
+  },
+  "groups": {
+    "reference": {
+      "checked": 9,
+      "passed": 9
+    },
+    "contrast": {
+      "checked": 12,
+      "passed": 12
+    },
+    "previous_current_behavior": {
+      "checked": 2,
+      "passed": 2
+    },
+    "exact_B_transition_repeat": {
+      "checked": 2,
+      "passed": 2
+    },
+    "iso_regression": {
+      "checked": 28,
+      "passed": 28
+    }
+  },
+  "target_same_B": [
+    {
+      "case_id": "randrange_non_integral_311_incorrect",
+      "b_run_id": "19cfddc2fef44ff8b92408e9c6b96bc1",
+      "c_run_id": "0a0ff3fd0f394e3698cbba3e2b08bdbf",
+      "b_sha256": "238d4379c5316cf7d82971b1296cee3c035ad6f3e82a197a0ca91d4b95b21f14",
+      "label": "contradicted",
+      "semantic_label": "contradicted",
+      "passed": true
+    },
+    {
+      "case_id": "randrange_non_integral_311_incorrect_repeat2",
+      "b_run_id": "19cfddc2fef44ff8b92408e9c6b96bc1",
+      "c_run_id": "7452289684254b23903028b304ec2d95",
+      "b_sha256": "238d4379c5316cf7d82971b1296cee3c035ad6f3e82a197a0ca91d4b95b21f14",
+      "label": "contradicted",
+      "semantic_label": "insufficient",
+      "passed": true
+    },
+    {
+      "case_id": "randrange_non_integral_311_incorrect_repeat3",
+      "b_run_id": "19cfddc2fef44ff8b92408e9c6b96bc1",
+      "c_run_id": "68e00c375905415ebd947dc67e343e15",
+      "b_sha256": "238d4379c5316cf7d82971b1296cee3c035ad6f3e82a197a0ca91d4b95b21f14",
+      "label": "contradicted",
+      "semantic_label": "contradicted",
+      "passed": true
+    }
+  ],
+  "exception_transition_overrides": [
+    {
+      "case_id": "randrange_non_integral_311_incorrect_repeat2",
+      "claim_id": "c1",
+      "semantic_label": "insufficient",
+      "final_label": "contradicted",
+      "evidence_ids": [
+        "ch_f31dbb95b490024a0154"
+      ]
+    }
+  ],
+  "source_code": {
+    "src/verify.py": "276fb406df13cee4683406f29f77865dc70a73eb50360487ce8430ba0ee66330",
+    "src/exception_transition.py": "3fc90e8b049e6d8ae03cc23e92de3d3fc400aec355c7daa357a881bbad088d17",
+    "src/claim_scope.py": "999aa5af94d7c17f4bd611c32f5b3c607973b34340a412bf022e522e5398401e",
+    "src/pipeline.py": "e58210adfafbe6dae2d0eb4a8ae3a7babe7832821fc5c07647ec966a60b7c86c",
+    "src/generate.py": "fa2e4893f0f14b8f5731374b4562650d4b8caccb3286d6396404d1f9002e34e8",
+    "config.json": "c178a33142a7d5c81a7d5fe287607a77639b26b59a1c2222ccdb61d3ca8d2e9d",
+    "scripts/check_exception_transition.py": "5681b363aaf0810ec54be31f72f4ae538e09bec123bfc869342cd60a5392f47c",
+    "scripts/check_removal_coverage.py": "31bc12089f578daad33b3387f045efe383a81e7e48132a6ae04c75379b205c63",
+    "scripts/check_iso8601_qualifiers.py": "2fc30906f48eb3e3d2d01f16d5d1baba13d33245c2d452402773f04aa6103cc3"
+  },
+  "tests": {
+    "checked_at": "2026-11-29T05:21:01.304167+00:00",
+    "tests_run": 325,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true,
+    "elapsed_seconds": 18.815597799999978,
+    "source_code": {
+      "src/verify.py": "276fb406df13cee4683406f29f77865dc70a73eb50360487ce8430ba0ee66330",
+      "src/exception_transition.py": "3fc90e8b049e6d8ae03cc23e92de3d3fc400aec355c7daa357a881bbad088d17",
+      "src/claim_scope.py": "999aa5af94d7c17f4bd611c32f5b3c607973b34340a412bf022e522e5398401e",
+      "src/pipeline.py": "e58210adfafbe6dae2d0eb4a8ae3a7babe7832821fc5c07647ec966a60b7c86c",
+      "tests/test_exception_transition.py": "e6f0e6e179a94645015b474795c4b08b95f70fd18f45493fd8bad218c1598356"
+    }
+  },
+  "rubric": {
+    "path": "notes/CHAM_DIEM.md",
+    "sha256": "457a5262e61762c93933e62419b1c55c0033f70e75115fd02b2a895928791be6",
+    "status": "Codex source-reviewed development convention; frozen human scoring and gold unchanged"
+  },
+  "runtime_witness": {
+    "path": "results/exception_transition_runtime_20261129.json",
+    "sha256": "400087740d35824d80837759777daec4a8854c769dfc8661b0f2c5373bf2abe7",
+    "python": "3.11.17",
+    "included_in_model_evidence": false
+  },
+  "artifacts": {
+    "plan.json": {
+      "path": "results/runs/exception_transition_20261129/plan.json",
+      "sha256": "9ab23cb6eedd8b4e485afa91809870c7b628257180a8bb8fe265aba9012459e4"
+    },
+    "summary.json": {
+      "path": "results/runs/exception_transition_20261129/summary.json",
+      "sha256": "f8bf8063c099d01cd38f421871cbbff4b6c40235e03cc3327c3ea72a5eb7fbbc"
+    },
+    "trace.jsonl": {
+      "path": "results/runs/exception_transition_20261129/trace.jsonl",
+      "sha256": "7422c6d0c68638d55d1db84070a428e8f71a178c2d06b29c820718e836b49222"
+    }
+  },
+  "baseline": {
+    "path": "results/removal_coverage_20261129.json",
+    "sha256": "ed47344d1fb6f7b165d2316e80690e8063716e0b759c2b3e20947aa3182f84b8",
+    "strict_passed": 22,
+    "checked": 23,
+    "unchanged": true
+  },
+  "gold_activated": false,
+  "limitations": [
+    "Development cases already known, including two exact-B repeats; 53 verifier outcomes are not 53 independent questions.",
+    "Fresh C calls on supplied B/evidence; no new B generation or retrieval accuracy is measured.",
+    "The deterministic rule recognizes literal example calls, eligible ordinary citations and an explicit future exception transition. It only refutes a current new-type assertion and never promotes the rest of a claim to supported.",
+    "Unknown/custom exception types, extra conditions and other evidence wording remain with semantic verification.",
+    "Local runtime witnesses cover Python 3.11.17 only and are not model evidence or a Python 3.10 runtime test."
+  ],
+  "next_step": "Check claim-level citation completeness in sqlite3.threadsafety 3.11, including the continuation naming the underlying compiled SQLite configuration."
+}

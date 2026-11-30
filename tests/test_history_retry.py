@@ -1,8 +1,12 @@
 """Retries re-read disk state and never mix a recovered B with an older C."""
 import copy
+from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
+from threading import Event
 import unittest
 from unittest.mock import Mock, patch
 
@@ -41,6 +45,65 @@ class RetryFixture:
 
 
 class HistoryRetryTests(RetryFixture, unittest.TestCase):
+    def test_resume_interrupted_first_c_uses_the_saved_b(self):
+        pipeline = self.initial([draft(), verification(verdict())])
+        with patch.object(pipeline, "verify_b", side_effect=InterruptedError), self.assertRaises(InterruptedError):
+            pipeline.run("q", ["3.11"], "C")
+        entry = self.entry()
+        self.assertEqual(entry["requested_mode"], "C")
+        self.assertTrue(entry["pending_verification"])
+        b, = entry["records"]
+        self.assertEqual([o["kind"] for o in retry_options(entry)], ["verify"])
+        c, = retry_saved_result(self.log, b["run_id"], self.factory)
+        self.assertEqual(c["paired_b_run_id"], b["run_id"])
+        self.assertEqual([call["purpose"] for call in self.client.calls], ["generate", "verify"])
+        self.assertFalse(self.entry()["pending_verification"])
+
+    def test_interrupted_comparison_finishes_c_after_retrying_failed_b(self):
+        pipeline = self.initial([draft(), busy(), draft(), verification(verdict())])
+        with patch.object(pipeline, "verify_b", side_effect=InterruptedError), self.assertRaises(InterruptedError):
+            pipeline.run_paired("q", ["3.11"])
+        entry = self.entry()
+        self.assertEqual(entry["requested_mode"], "ABC")
+        self.assertTrue(retry_options(entry)[0]["verify_after"])
+        b, c = retry_saved_result(self.log, entry["records"][1]["run_id"], self.factory)
+        self.assertEqual(b["requested_mode"], "ABC")
+        self.assertEqual(c["paired_b_run_id"], b["run_id"])
+        self.assertFalse(self.entry()["pending_verification"])
+
+    def test_two_sessions_cannot_retry_the_same_failure(self):
+        failed = self.initial([busy(), draft()]).run("q", ["3.11"])
+        started, finish = Event(), Event()
+
+        def paused_factory(**kwargs):
+            started.set()
+            self.assertTrue(finish.wait(10))
+            return self.factory(**kwargs)
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            first = pool.submit(retry_saved_result, self.log, failed["run_id"], paused_factory)
+            try:
+                self.assertTrue(started.wait(10))
+                with self.assertRaises(DataError):
+                    retry_saved_result(self.log, failed["run_id"], self.factory)
+            finally:
+                finish.set()
+            self.assertEqual(first.result()[0]["status"], "answer")
+        self.assertEqual(len(self.client.calls), 2)  # Original failure and one retry.
+        self.assertEqual(len(self.entry()["attempts"]), 2)
+
+    def test_retry_lock_is_released_if_process_exits_before_the_call(self):
+        failed = self.initial([busy(), draft()]).run("q", ["3.11"])
+        script = ("import os, sys\n"
+                  "from src.history_actions import claim_retry\n"
+                  "with claim_retry(sys.argv[1], sys.argv[2]):\n"
+                  "    os._exit(0)\n")
+        subprocess.run([sys.executable, "-B", "-c", script, str(self.log), failed["run_id"]],
+                       cwd=ROOT, check=True, timeout=15)
+        result = retry_saved_result(self.log, failed["run_id"], self.factory)
+        self.assertEqual(result[0]["status"], "answer")
+        self.assertEqual(len(self.client.calls), 2)
+
     def test_retry_a_leaves_successful_b_c_unchanged_and_preserves_old_log(self):
         pipeline = self.initial([busy(), draft(), verification(verdict()), draft()])
         original = pipeline.run_paired("q", ["3.11"])

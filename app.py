@@ -6,9 +6,10 @@ import streamlit as st
 
 from src.common import ROOT, file_hash, load_config, redact
 from src.compatibility_ui import show_scanner
+from src.history_actions import claim_retry
 from src.pipeline import can_retry_generation
 from src.retrieve import lookup_sources
-from src.runtime import make_pipeline, make_retriever
+from src.runtime import index_files, make_pipeline, make_retriever
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Kiểm tra tương thích", "Tra cứu nguồn", "Lịch sử hỏi đáp"], key="app_view")
@@ -26,14 +27,16 @@ st.caption("Tìm đoạn tài liệu theo phiên bản trong chỉ mục cục b
 
 
 @st.cache_resource
-def cached_retriever(config_json, chunks_hash, vectors_hash, meta_hash):
+def cached_retriever(config_json, chunks_hash, vectors_hash, meta_hash, symbols_hash=None):
     # Every source of index identity is part of the cache key. Answers are not cached.
     return make_retriever(json.loads(config_json))
 
 
 def get_retriever():
-    return cached_retriever(json.dumps(load_config(), sort_keys=True), file_hash(ROOT / "data/chunks.jsonl"),
-                            file_hash(ROOT / "data/index/vectors.npy"), file_hash(ROOT / "data/index/meta.json"))
+    symbols_path = ROOT / "data/index/api_symbols.json"
+    hashes = [file_hash(path) for path in index_files(ROOT)]
+    return cached_retriever(json.dumps(load_config(), sort_keys=True), *hashes,
+                            symbols_hash=file_hash(symbols_path) if symbols_path.is_file() else None)
 
 
 def retry_generation(pipeline, previous):
@@ -88,8 +91,8 @@ if submitted:
         pipeline = make_pipeline(retriever_factory=get_retriever, interaction_id=uuid.uuid4().hex)
         with st.spinner("Đang tìm bằng chứng và xử lý câu hỏi..."):
             if not compare and mode == "C":
-                b_record = pipeline.run(question, versions, "B")
-                records = [pipeline.verify_b(b_record)]
+                b_record, c_record = pipeline.run_verified(question, versions)
+                records = [c_record]
                 st.session_state["b_drafts"] = {b_record["run_id"]: b_record}
             else:
                 records = pipeline.run_paired(question, versions) if compare else [pipeline.run(question, versions, mode)]
@@ -120,7 +123,7 @@ for record in st.session_state.get("records", []):
             pipeline = None
             try:
                 pipeline = make_pipeline()
-                with st.spinner("Đang thử lại với các đoạn nguồn đã lấy..."):
+                with claim_retry(pipeline.log_path, failed_generation["run_id"]), st.spinner("Đang thử lại với các đoạn nguồn đã lấy..."):
                     retry_generation(pipeline, failed_generation)
                 st.rerun()
             except Exception as exc:
@@ -134,7 +137,7 @@ for record in st.session_state.get("records", []):
                 pipeline = None
                 try:
                     pipeline = make_pipeline()
-                    with st.spinner("Đang kiểm chứng lại câu trả lời đã lưu..."):
+                    with claim_retry(pipeline.log_path, record["run_id"]), st.spinner("Đang kiểm chứng lại câu trả lời đã lưu..."):
                         retried = pipeline.verify_b(b_record, previous_c=record)
                     st.session_state["records"] = [
                         retried if r["run_id"] == record["run_id"] else r for r in st.session_state["records"]]

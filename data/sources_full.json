@@ -1,0 +1,5600 @@
+[
+  {
+    "source_id": "py310_002db7deb92168d1",
+    "source_version": "3.10",
+    "module": "email.headerregistry",
+    "url": "https://docs.python.org/3.10/library/email.headerregistry.html"
+  },
+  {
+    "source_id": "py310_003e261fb0a62ee2",
+    "source_version": "3.10",
+    "module": "c-api.utilities",
+    "url": "https://docs.python.org/3.10/c-api/utilities.html"
+  },
+  {
+    "source_id": "py310_00736f07f6fd3beb",
+    "source_version": "3.10",
+    "module": "logging.handlers",
+    "url": "https://docs.python.org/3.10/library/logging.handlers.html"
+  },
+  {
+    "source_id": "py310_01b4f55aeb582ae3",
+    "source_version": "3.10",
+    "module": "faulthandler",
+    "url": "https://docs.python.org/3.10/library/faulthandler.html"
+  },
+  {
+    "source_id": "py310_02a1991e290890ab",
+    "source_version": "3.10",
+    "module": "urllib.request",
+    "url": "https://docs.python.org/3.10/library/urllib.request.html"
+  },
+  {
+    "source_id": "py310_035385b483641ee1",
+    "source_version": "3.10",
+    "module": "urllib",
+    "url": "https://docs.python.org/3.10/library/urllib.html"
+  },
+  {
+    "source_id": "py310_0391dad29ea2bb0d",
+    "source_version": "3.10",
+    "module": "email.encoders",
+    "url": "https://docs.python.org/3.10/library/email.encoders.html"
+  },
+  {
+    "source_id": "py310_057d5f611b091fac",
+    "source_version": "3.10",
+    "module": "operator",
+    "url": "https://docs.python.org/3.10/library/operator.html"
+  },
+  {
+    "source_id": "py310_06c12e94d0d852c0",
+    "source_version": "3.10",
+    "module": "xml.sax.handler",
+    "url": "https://docs.python.org/3.10/library/xml.sax.handler.html"
+  },
+  {
+    "source_id": "py310_0713d65b985fa4e3",
+    "source_version": "3.10",
+    "module": "xml.sax",
+    "url": "https://docs.python.org/3.10/library/xml.sax.html"
+  },
+  {
+    "source_id": "py310_07297275a4621836",
+    "source_version": "3.10",
+    "module": "c-api.buffer",
+    "url": "https://docs.python.org/3.10/c-api/buffer.html"
+  },
+  {
+    "source_id": "py310_07af094976c7dc8b",
+    "source_version": "3.10",
+    "module": "test",
+    "url": "https://docs.python.org/3.10/library/test.html"
+  },
+  {
+    "source_id": "py310_07d173ca6c625f9b",
+    "source_version": "3.10",
+    "module": "c-api.iterator",
+    "url": "https://docs.python.org/3.10/c-api/iterator.html"
+  },
+  {
+    "source_id": "py310_081637217caec00c",
+    "source_version": "3.10",
+    "module": "distutils.setupscript",
+    "url": "https://docs.python.org/3.10/distutils/setupscript.html"
+  },
+  {
+    "source_id": "py310_088ab05c2110bae6",
+    "source_version": "3.10",
+    "module": "smtplib",
+    "url": "https://docs.python.org/3.10/library/smtplib.html"
+  },
+  {
+    "source_id": "py310_08bf7c33357580cb",
+    "source_version": "3.10",
+    "module": "tutorial.modules",
+    "url": "https://docs.python.org/3.10/tutorial/modules.html"
+  },
+  {
+    "source_id": "py310_08e8de01ff3b3294",
+    "source_version": "3.10",
+    "module": "tkinter.ttk",
+    "url": "https://docs.python.org/3.10/library/tkinter.ttk.html"
+  },
+  {
+    "source_id": "py310_094bc159f7a38fda",
+    "source_version": "3.10",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.10/library/functions.html"
+  },
+  {
+    "source_id": "py310_09dfccef618848cb",
+    "source_version": "3.10",
+    "module": "tutorial.introduction",
+    "url": "https://docs.python.org/3.10/tutorial/introduction.html"
+  },
+  {
+    "source_id": "py310_0accda9d009486d3",
+    "source_version": "3.10",
+    "module": "__future__",
+    "url": "https://docs.python.org/3.10/library/__future__.html"
+  },
+  {
+    "source_id": "py310_0cd6e6cd9add7a62",
+    "source_version": "3.10",
+    "module": "bz2",
+    "url": "https://docs.python.org/3.10/library/bz2.html"
+  },
+  {
+    "source_id": "py310_0d0b2aa6fa03dbcf",
+    "source_version": "3.10",
+    "module": "re",
+    "url": "https://docs.python.org/3.10/library/re.html"
+  },
+  {
+    "source_id": "py310_0d40735dd39e316f",
+    "source_version": "3.10",
+    "module": "c-api.gen",
+    "url": "https://docs.python.org/3.10/c-api/gen.html"
+  },
+  {
+    "source_id": "py310_0f5dbca1060af986",
+    "source_version": "3.10",
+    "module": "distutils.extending",
+    "url": "https://docs.python.org/3.10/distutils/extending.html"
+  },
+  {
+    "source_id": "py310_103fe987aa81c6c2",
+    "source_version": "3.10",
+    "module": "shlex",
+    "url": "https://docs.python.org/3.10/library/shlex.html"
+  },
+  {
+    "source_id": "py310_114867f2ecd88a45",
+    "source_version": "3.10",
+    "module": "tutorial.stdlib2",
+    "url": "https://docs.python.org/3.10/tutorial/stdlib2.html"
+  },
+  {
+    "source_id": "py310_12306db91666ce7a",
+    "source_version": "3.10",
+    "module": "tkinter",
+    "url": "https://docs.python.org/3.10/library/tkinter.html"
+  },
+  {
+    "source_id": "py310_13e096c93f66dd8d",
+    "source_version": "3.10",
+    "module": "unittest",
+    "url": "https://docs.python.org/3.10/library/unittest.html"
+  },
+  {
+    "source_id": "py310_148bcc6e6034b995",
+    "source_version": "3.10",
+    "module": "curses",
+    "url": "https://docs.python.org/3.10/library/curses.html"
+  },
+  {
+    "source_id": "py310_150819d3243e460d",
+    "source_version": "3.10",
+    "module": "tabnanny",
+    "url": "https://docs.python.org/3.10/library/tabnanny.html"
+  },
+  {
+    "source_id": "py310_15694ef0b778b21d",
+    "source_version": "3.10",
+    "module": "mailcap",
+    "url": "https://docs.python.org/3.10/library/mailcap.html"
+  },
+  {
+    "source_id": "py310_15dae8f554f19010",
+    "source_version": "3.10",
+    "module": "tutorial.stdlib",
+    "url": "https://docs.python.org/3.10/tutorial/stdlib.html"
+  },
+  {
+    "source_id": "py310_1782bdfcb33926f2",
+    "source_version": "3.10",
+    "module": "codecs",
+    "url": "https://docs.python.org/3.10/library/codecs.html"
+  },
+  {
+    "source_id": "py310_1783c4f018a7cbe4",
+    "source_version": "3.10",
+    "module": "email.examples",
+    "url": "https://docs.python.org/3.10/library/email.examples.html"
+  },
+  {
+    "source_id": "py310_17f5cb652b359455",
+    "source_version": "3.10",
+    "module": "shutil",
+    "url": "https://docs.python.org/3.10/library/shutil.html"
+  },
+  {
+    "source_id": "py310_18c1508ff331867b",
+    "source_version": "3.10",
+    "module": "c-api.float",
+    "url": "https://docs.python.org/3.10/c-api/float.html"
+  },
+  {
+    "source_id": "py310_19399fb8225b7fcd",
+    "source_version": "3.10",
+    "module": "struct",
+    "url": "https://docs.python.org/3.10/library/struct.html"
+  },
+  {
+    "source_id": "py310_1943a6c6788dfbec",
+    "source_version": "3.10",
+    "module": "c-api.object",
+    "url": "https://docs.python.org/3.10/c-api/object.html"
+  },
+  {
+    "source_id": "py310_1a48724a4841cbe5",
+    "source_version": "3.10",
+    "module": "howto.descriptor",
+    "url": "https://docs.python.org/3.10/howto/descriptor.html"
+  },
+  {
+    "source_id": "py310_1a6f29c4447947ab",
+    "source_version": "3.10",
+    "module": "functional",
+    "url": "https://docs.python.org/3.10/library/functional.html"
+  },
+  {
+    "source_id": "py310_1bf812e15cd370bf",
+    "source_version": "3.10",
+    "module": "netrc",
+    "url": "https://docs.python.org/3.10/library/netrc.html"
+  },
+  {
+    "source_id": "py310_1c916effcba75f93",
+    "source_version": "3.10",
+    "module": "collections.abc",
+    "url": "https://docs.python.org/3.10/library/collections.abc.html"
+  },
+  {
+    "source_id": "py310_1d44eab2560ba49a",
+    "source_version": "3.10",
+    "module": "c-api.long",
+    "url": "https://docs.python.org/3.10/c-api/long.html"
+  },
+  {
+    "source_id": "py310_1e6f133ebf78719f",
+    "source_version": "3.10",
+    "module": "urllib.error",
+    "url": "https://docs.python.org/3.10/library/urllib.error.html"
+  },
+  {
+    "source_id": "py310_1f8e831ecc07a2b1",
+    "source_version": "3.10",
+    "module": "tutorial.whatnow",
+    "url": "https://docs.python.org/3.10/tutorial/whatnow.html"
+  },
+  {
+    "source_id": "py310_1fa3e28077480008",
+    "source_version": "3.10",
+    "module": "html.parser",
+    "url": "https://docs.python.org/3.10/library/html.parser.html"
+  },
+  {
+    "source_id": "py310_2057974d0fda74f0",
+    "source_version": "3.10",
+    "module": "rlcompleter",
+    "url": "https://docs.python.org/3.10/library/rlcompleter.html"
+  },
+  {
+    "source_id": "py310_219a5fa50ae6561d",
+    "source_version": "3.10",
+    "module": "c-api.structures",
+    "url": "https://docs.python.org/3.10/c-api/structures.html"
+  },
+  {
+    "source_id": "py310_21cfd8609689a21c",
+    "source_version": "3.10",
+    "module": "uuid",
+    "url": "https://docs.python.org/3.10/library/uuid.html"
+  },
+  {
+    "source_id": "py310_21ee9102a14820f2",
+    "source_version": "3.10",
+    "module": "dbm",
+    "url": "https://docs.python.org/3.10/library/dbm.html"
+  },
+  {
+    "source_id": "py310_227a450a6916e8c4",
+    "source_version": "3.10",
+    "module": "howto.cporting",
+    "url": "https://docs.python.org/3.10/howto/cporting.html"
+  },
+  {
+    "source_id": "py310_228cd3fd8f38e1c2",
+    "source_version": "3.10",
+    "module": "graphlib",
+    "url": "https://docs.python.org/3.10/library/graphlib.html"
+  },
+  {
+    "source_id": "py310_250b12bd020bfa4c",
+    "source_version": "3.10",
+    "module": "pipes",
+    "url": "https://docs.python.org/3.10/library/pipes.html"
+  },
+  {
+    "source_id": "py310_25c429bbe9043c58",
+    "source_version": "3.10",
+    "module": "using.mac",
+    "url": "https://docs.python.org/3.10/using/mac.html"
+  },
+  {
+    "source_id": "py310_25edc28e6d810403",
+    "source_version": "3.10",
+    "module": "using.editors",
+    "url": "https://docs.python.org/3.10/using/editors.html"
+  },
+  {
+    "source_id": "py310_2619a1c6a9e30426",
+    "source_version": "3.10",
+    "module": "profile",
+    "url": "https://docs.python.org/3.10/library/profile.html"
+  },
+  {
+    "source_id": "py310_2751c8de9992e23e",
+    "source_version": "3.10",
+    "module": "c-api.bytearray",
+    "url": "https://docs.python.org/3.10/c-api/bytearray.html"
+  },
+  {
+    "source_id": "py310_27b2e2249197047f",
+    "source_version": "3.10",
+    "module": "pty",
+    "url": "https://docs.python.org/3.10/library/pty.html"
+  },
+  {
+    "source_id": "py310_2830146415a8d595",
+    "source_version": "3.10",
+    "module": "asyncio-sync",
+    "url": "https://docs.python.org/3.10/library/asyncio-sync.html"
+  },
+  {
+    "source_id": "py310_2832854b02fac18a",
+    "source_version": "3.10",
+    "module": "base64",
+    "url": "https://docs.python.org/3.10/library/base64.html"
+  },
+  {
+    "source_id": "py310_283adbd07157d1a8",
+    "source_version": "3.10",
+    "module": "c-api.code",
+    "url": "https://docs.python.org/3.10/c-api/code.html"
+  },
+  {
+    "source_id": "py310_2897e3a29dd8d02a",
+    "source_version": "3.10",
+    "module": "language",
+    "url": "https://docs.python.org/3.10/library/language.html"
+  },
+  {
+    "source_id": "py310_28d891a2f92b720b",
+    "source_version": "3.10",
+    "module": "xml.dom.minidom",
+    "url": "https://docs.python.org/3.10/library/xml.dom.minidom.html"
+  },
+  {
+    "source_id": "py310_28ec32821f7abf81",
+    "source_version": "3.10",
+    "module": "math",
+    "url": "https://docs.python.org/3.10/library/math.html"
+  },
+  {
+    "source_id": "py310_29a70bfde611d1ea",
+    "source_version": "3.10",
+    "module": "tutorial.venv",
+    "url": "https://docs.python.org/3.10/tutorial/venv.html"
+  },
+  {
+    "source_id": "py310_29bab9add94390f5",
+    "source_version": "3.10",
+    "module": "c-api.coro",
+    "url": "https://docs.python.org/3.10/c-api/coro.html"
+  },
+  {
+    "source_id": "py310_2a359e8ab6829afd",
+    "source_version": "3.10",
+    "module": "reference.expressions",
+    "url": "https://docs.python.org/3.10/reference/expressions.html"
+  },
+  {
+    "source_id": "py310_2b09f608b2136b98",
+    "source_version": "3.10",
+    "module": "wave",
+    "url": "https://docs.python.org/3.10/library/wave.html"
+  },
+  {
+    "source_id": "py310_2b8d69d62c362e46",
+    "source_version": "3.10",
+    "module": "statistics",
+    "url": "https://docs.python.org/3.10/library/statistics.html"
+  },
+  {
+    "source_id": "py310_2c3b7bda183667b0",
+    "source_version": "3.10",
+    "module": "using.configure",
+    "url": "https://docs.python.org/3.10/using/configure.html"
+  },
+  {
+    "source_id": "py310_2cb0570b1a077ca0",
+    "source_version": "3.10",
+    "module": "internet",
+    "url": "https://docs.python.org/3.10/library/internet.html"
+  },
+  {
+    "source_id": "py310_2d6aa80ac1d8f30d",
+    "source_version": "3.10",
+    "module": "unicodedata",
+    "url": "https://docs.python.org/3.10/library/unicodedata.html"
+  },
+  {
+    "source_id": "py310_2da2264d036cab84",
+    "source_version": "3.10",
+    "module": "cmd",
+    "url": "https://docs.python.org/3.10/library/cmd.html"
+  },
+  {
+    "source_id": "py310_2e31c67fce555546",
+    "source_version": "3.10",
+    "module": "http.cookiejar",
+    "url": "https://docs.python.org/3.10/library/http.cookiejar.html"
+  },
+  {
+    "source_id": "py310_2eaf9017785a087d",
+    "source_version": "3.10",
+    "module": "c-api.tuple",
+    "url": "https://docs.python.org/3.10/c-api/tuple.html"
+  },
+  {
+    "source_id": "py310_2f22c1a958348eed",
+    "source_version": "3.10",
+    "module": "contextvars",
+    "url": "https://docs.python.org/3.10/library/contextvars.html"
+  },
+  {
+    "source_id": "py310_2f32545427155882",
+    "source_version": "3.10",
+    "module": "tutorial.errors",
+    "url": "https://docs.python.org/3.10/tutorial/errors.html"
+  },
+  {
+    "source_id": "py310_31037658e147d8a5",
+    "source_version": "3.10",
+    "module": "c-api.list",
+    "url": "https://docs.python.org/3.10/c-api/list.html"
+  },
+  {
+    "source_id": "py310_3125d08044210960",
+    "source_version": "3.10",
+    "module": "importlib",
+    "url": "https://docs.python.org/3.10/library/importlib.html"
+  },
+  {
+    "source_id": "py310_3267e2ec7de999c8",
+    "source_version": "3.10",
+    "module": "secrets",
+    "url": "https://docs.python.org/3.10/library/secrets.html"
+  },
+  {
+    "source_id": "py310_3292f086901bee86",
+    "source_version": "3.10",
+    "module": "pdb",
+    "url": "https://docs.python.org/3.10/library/pdb.html"
+  },
+  {
+    "source_id": "py310_3440616c683bcd57",
+    "source_version": "3.10",
+    "module": "json",
+    "url": "https://docs.python.org/3.10/library/json.html"
+  },
+  {
+    "source_id": "py310_3452fc0c51ce1e4a",
+    "source_version": "3.10",
+    "module": "zipapp",
+    "url": "https://docs.python.org/3.10/library/zipapp.html"
+  },
+  {
+    "source_id": "py310_3499c7c456d05a68",
+    "source_version": "3.10",
+    "module": "curses.ascii",
+    "url": "https://docs.python.org/3.10/library/curses.ascii.html"
+  },
+  {
+    "source_id": "py310_35addf770079d044",
+    "source_version": "3.10",
+    "module": "reference.introduction",
+    "url": "https://docs.python.org/3.10/reference/introduction.html"
+  },
+  {
+    "source_id": "py310_36432b93e6123b37",
+    "source_version": "3.10",
+    "module": "modulefinder",
+    "url": "https://docs.python.org/3.10/library/modulefinder.html"
+  },
+  {
+    "source_id": "py310_3688cab944f9c95d",
+    "source_version": "3.10",
+    "module": "calendar",
+    "url": "https://docs.python.org/3.10/library/calendar.html"
+  },
+  {
+    "source_id": "py310_371dbaa709353407",
+    "source_version": "3.10",
+    "module": "tutorial.inputoutput",
+    "url": "https://docs.python.org/3.10/tutorial/inputoutput.html"
+  },
+  {
+    "source_id": "py310_377058dfc9cce31e",
+    "source_version": "3.10",
+    "module": "email.header",
+    "url": "https://docs.python.org/3.10/library/email.header.html"
+  },
+  {
+    "source_id": "py310_37ffde1b5d4cb8d1",
+    "source_version": "3.10",
+    "module": "tutorial.datastructures",
+    "url": "https://docs.python.org/3.10/tutorial/datastructures.html"
+  },
+  {
+    "source_id": "py310_381a409ca7c5e2eb",
+    "source_version": "3.10",
+    "module": "markup",
+    "url": "https://docs.python.org/3.10/library/markup.html"
+  },
+  {
+    "source_id": "py310_3844dd21e77cfa51",
+    "source_version": "3.10",
+    "module": "c-api.capsule",
+    "url": "https://docs.python.org/3.10/c-api/capsule.html"
+  },
+  {
+    "source_id": "py310_384f906aea392747",
+    "source_version": "3.10",
+    "module": "c-api.dict",
+    "url": "https://docs.python.org/3.10/c-api/dict.html"
+  },
+  {
+    "source_id": "py310_38512a7af9a866ed",
+    "source_version": "3.10",
+    "module": "winreg",
+    "url": "https://docs.python.org/3.10/library/winreg.html"
+  },
+  {
+    "source_id": "py310_3922da22ef71ce49",
+    "source_version": "3.10",
+    "module": "selectors",
+    "url": "https://docs.python.org/3.10/library/selectors.html"
+  },
+  {
+    "source_id": "py310_39ac87f9bf64a9e1",
+    "source_version": "3.10",
+    "module": "howto.annotations",
+    "url": "https://docs.python.org/3.10/howto/annotations.html"
+  },
+  {
+    "source_id": "py310_3b8f7f0bb7a30524",
+    "source_version": "3.10",
+    "module": "c-api.arg",
+    "url": "https://docs.python.org/3.10/c-api/arg.html"
+  },
+  {
+    "source_id": "py310_3bf4d0a4a71953ad",
+    "source_version": "3.10",
+    "module": "mailbox",
+    "url": "https://docs.python.org/3.10/library/mailbox.html"
+  },
+  {
+    "source_id": "py310_3c0b50b0f0a12dbf",
+    "source_version": "3.10",
+    "module": "c-api.datetime",
+    "url": "https://docs.python.org/3.10/c-api/datetime.html"
+  },
+  {
+    "source_id": "py310_3c8cb14f54bb1dd8",
+    "source_version": "3.10",
+    "module": "itertools",
+    "url": "https://docs.python.org/3.10/library/itertools.html"
+  },
+  {
+    "source_id": "py310_3ce88c79aeb235ee",
+    "source_version": "3.10",
+    "module": "pathlib",
+    "url": "https://docs.python.org/3.10/library/pathlib.html"
+  },
+  {
+    "source_id": "py310_3d836a47f25e5ea7",
+    "source_version": "3.10",
+    "module": "c-api.number",
+    "url": "https://docs.python.org/3.10/c-api/number.html"
+  },
+  {
+    "source_id": "py310_3da087a74b948cae",
+    "source_version": "3.10",
+    "module": "telnetlib",
+    "url": "https://docs.python.org/3.10/library/telnetlib.html"
+  },
+  {
+    "source_id": "py310_3e4b4702de07323b",
+    "source_version": "3.10",
+    "module": "tkinter.messagebox",
+    "url": "https://docs.python.org/3.10/library/tkinter.messagebox.html"
+  },
+  {
+    "source_id": "py310_3ec2b6fb4122ada8",
+    "source_version": "3.10",
+    "module": "msvcrt",
+    "url": "https://docs.python.org/3.10/library/msvcrt.html"
+  },
+  {
+    "source_id": "py310_3eeb9819e3243b10",
+    "source_version": "3.10",
+    "module": "extending.newtypes_tutorial",
+    "url": "https://docs.python.org/3.10/extending/newtypes_tutorial.html"
+  },
+  {
+    "source_id": "py310_4033cc101e7b5ee5",
+    "source_version": "3.10",
+    "module": "configparser",
+    "url": "https://docs.python.org/3.10/library/configparser.html"
+  },
+  {
+    "source_id": "py310_407a99e8bafa8032",
+    "source_version": "3.10",
+    "module": "atexit",
+    "url": "https://docs.python.org/3.10/library/atexit.html"
+  },
+  {
+    "source_id": "py310_40b675f9d408a47f",
+    "source_version": "3.10",
+    "module": "traceback",
+    "url": "https://docs.python.org/3.10/library/traceback.html"
+  },
+  {
+    "source_id": "py310_414377359a6fdd21",
+    "source_version": "3.10",
+    "module": "ipc",
+    "url": "https://docs.python.org/3.10/library/ipc.html"
+  },
+  {
+    "source_id": "py310_42210273f124f4ed",
+    "source_version": "3.10",
+    "module": "installing.index",
+    "url": "https://docs.python.org/3.10/installing/index.html"
+  },
+  {
+    "source_id": "py310_440013131ba9fddc",
+    "source_version": "3.10",
+    "module": "development",
+    "url": "https://docs.python.org/3.10/library/development.html"
+  },
+  {
+    "source_id": "py310_444b0efadb35548e",
+    "source_version": "3.10",
+    "module": "using.unix",
+    "url": "https://docs.python.org/3.10/using/unix.html"
+  },
+  {
+    "source_id": "py310_44d23bdf3cd0de46",
+    "source_version": "3.10",
+    "module": "subprocess",
+    "url": "https://docs.python.org/3.10/library/subprocess.html"
+  },
+  {
+    "source_id": "py310_453e075feeedd43e",
+    "source_version": "3.10",
+    "module": "tkinter.scrolledtext",
+    "url": "https://docs.python.org/3.10/library/tkinter.scrolledtext.html"
+  },
+  {
+    "source_id": "py310_45b4c3f5489f2819",
+    "source_version": "3.10",
+    "module": "extending.embedding",
+    "url": "https://docs.python.org/3.10/extending/embedding.html"
+  },
+  {
+    "source_id": "py310_463a427f8aa6210f",
+    "source_version": "3.10",
+    "module": "reference.compound_stmts",
+    "url": "https://docs.python.org/3.10/reference/compound_stmts.html"
+  },
+  {
+    "source_id": "py310_46988d9c06b2b8e4",
+    "source_version": "3.10",
+    "module": "windows",
+    "url": "https://docs.python.org/3.10/library/windows.html"
+  },
+  {
+    "source_id": "py310_46c4fd912c9f6e52",
+    "source_version": "3.10",
+    "module": "importlib.metadata",
+    "url": "https://docs.python.org/3.10/library/importlib.metadata.html"
+  },
+  {
+    "source_id": "py310_4775a44de41106bf",
+    "source_version": "3.10",
+    "module": "lzma",
+    "url": "https://docs.python.org/3.10/library/lzma.html"
+  },
+  {
+    "source_id": "py310_47d6d2c474769398",
+    "source_version": "3.10",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.10/library/builtins.html"
+  },
+  {
+    "source_id": "py310_47fe023d54b8fcb7",
+    "source_version": "3.10",
+    "module": "marshal",
+    "url": "https://docs.python.org/3.10/library/marshal.html"
+  },
+  {
+    "source_id": "py310_48040b693339ea43",
+    "source_version": "3.10",
+    "module": "email.parser",
+    "url": "https://docs.python.org/3.10/library/email.parser.html"
+  },
+  {
+    "source_id": "py310_48714f819294a80a",
+    "source_version": "3.10",
+    "module": "c-api.cell",
+    "url": "https://docs.python.org/3.10/c-api/cell.html"
+  },
+  {
+    "source_id": "py310_48983a26be9eeca8",
+    "source_version": "3.10",
+    "module": "multiprocessing",
+    "url": "https://docs.python.org/3.10/library/multiprocessing.html"
+  },
+  {
+    "source_id": "py310_48da64ce006e2ec2",
+    "source_version": "3.10",
+    "module": "distribution",
+    "url": "https://docs.python.org/3.10/library/distribution.html"
+  },
+  {
+    "source_id": "py310_49ee474daff5b7b9",
+    "source_version": "3.10",
+    "module": "datatypes",
+    "url": "https://docs.python.org/3.10/library/datatypes.html"
+  },
+  {
+    "source_id": "py310_4a83fafdce9e9fc4",
+    "source_version": "3.10",
+    "module": "resource",
+    "url": "https://docs.python.org/3.10/library/resource.html"
+  },
+  {
+    "source_id": "py310_4aa5794bb0a9e341",
+    "source_version": "3.10",
+    "module": "tarfile",
+    "url": "https://docs.python.org/3.10/library/tarfile.html"
+  },
+  {
+    "source_id": "py310_4b61b5b805ab00af",
+    "source_version": "3.10",
+    "module": "c-api.contextvars",
+    "url": "https://docs.python.org/3.10/c-api/contextvars.html"
+  },
+  {
+    "source_id": "py310_4b78e8b534e9ee65",
+    "source_version": "3.10",
+    "module": "threading",
+    "url": "https://docs.python.org/3.10/library/threading.html"
+  },
+  {
+    "source_id": "py310_4bb547e846e4ad6a",
+    "source_version": "3.10",
+    "module": "winsound",
+    "url": "https://docs.python.org/3.10/library/winsound.html"
+  },
+  {
+    "source_id": "py310_4e3de2b763753528",
+    "source_version": "3.10",
+    "module": "asyncio-llapi-index",
+    "url": "https://docs.python.org/3.10/library/asyncio-llapi-index.html"
+  },
+  {
+    "source_id": "py310_4e45b787ad23842d",
+    "source_version": "3.10",
+    "module": "logging",
+    "url": "https://docs.python.org/3.10/library/logging.html"
+  },
+  {
+    "source_id": "py310_4f536fa5ca08122f",
+    "source_version": "3.10",
+    "module": "c-api.memoryview",
+    "url": "https://docs.python.org/3.10/c-api/memoryview.html"
+  },
+  {
+    "source_id": "py310_50a1b96c7c7fe200",
+    "source_version": "3.10",
+    "module": "glossary.glossary",
+    "url": "https://docs.python.org/3.10/glossary.html"
+  },
+  {
+    "source_id": "py310_50a2d36f1dbd6812",
+    "source_version": "3.10",
+    "module": "distutils._setuptools_disclaimer",
+    "url": "https://docs.python.org/3.10/distutils/_setuptools_disclaimer.html"
+  },
+  {
+    "source_id": "py310_50bee195dc47d501",
+    "source_version": "3.10",
+    "module": "email.generator",
+    "url": "https://docs.python.org/3.10/library/email.generator.html"
+  },
+  {
+    "source_id": "py310_5254e2fe56176382",
+    "source_version": "3.10",
+    "module": "queue",
+    "url": "https://docs.python.org/3.10/library/queue.html"
+  },
+  {
+    "source_id": "py310_5281256b73072ac4",
+    "source_version": "3.10",
+    "module": "email",
+    "url": "https://docs.python.org/3.10/library/email.html"
+  },
+  {
+    "source_id": "py310_5296da5b8852e54d",
+    "source_version": "3.10",
+    "module": "debug",
+    "url": "https://docs.python.org/3.10/library/debug.html"
+  },
+  {
+    "source_id": "py310_52f0e77aeddabea0",
+    "source_version": "3.10",
+    "module": "dataclasses",
+    "url": "https://docs.python.org/3.10/library/dataclasses.html"
+  },
+  {
+    "source_id": "py310_53425c8461df3363",
+    "source_version": "3.10",
+    "module": "curses.panel",
+    "url": "https://docs.python.org/3.10/library/curses.panel.html"
+  },
+  {
+    "source_id": "py310_53431db8a724e5da",
+    "source_version": "3.10",
+    "module": "glob",
+    "url": "https://docs.python.org/3.10/library/glob.html"
+  },
+  {
+    "source_id": "py310_542fcc1de718eae7",
+    "source_version": "3.10",
+    "module": "stringprep",
+    "url": "https://docs.python.org/3.10/library/stringprep.html"
+  },
+  {
+    "source_id": "py310_5466337c1707aff1",
+    "source_version": "3.10",
+    "module": "xml.dom",
+    "url": "https://docs.python.org/3.10/library/xml.dom.html"
+  },
+  {
+    "source_id": "py310_5468955dc6cd415a",
+    "source_version": "3.10",
+    "module": "faq.windows",
+    "url": "https://docs.python.org/3.10/faq/windows.html"
+  },
+  {
+    "source_id": "py310_5531a1ebff4c1668",
+    "source_version": "3.10",
+    "module": "enum",
+    "url": "https://docs.python.org/3.10/library/enum.html"
+  },
+  {
+    "source_id": "py310_56309b26b89a4802",
+    "source_version": "3.10",
+    "module": "asyncio-eventloop",
+    "url": "https://docs.python.org/3.10/library/asyncio-eventloop.html"
+  },
+  {
+    "source_id": "py310_5774bd7458233bb6",
+    "source_version": "3.10",
+    "module": "types",
+    "url": "https://docs.python.org/3.10/library/types.html"
+  },
+  {
+    "source_id": "py310_57a67fce3c316280",
+    "source_version": "3.10",
+    "module": "ftplib",
+    "url": "https://docs.python.org/3.10/library/ftplib.html"
+  },
+  {
+    "source_id": "py310_57e5201f27849b10",
+    "source_version": "3.10",
+    "module": "fractions",
+    "url": "https://docs.python.org/3.10/library/fractions.html"
+  },
+  {
+    "source_id": "py310_57e9cd20e9288076",
+    "source_version": "3.10",
+    "module": "c-api.sys",
+    "url": "https://docs.python.org/3.10/c-api/sys.html"
+  },
+  {
+    "source_id": "py310_58be45e2fc8094f4",
+    "source_version": "3.10",
+    "module": "textwrap",
+    "url": "https://docs.python.org/3.10/library/textwrap.html"
+  },
+  {
+    "source_id": "py310_58f4d4a7a73407cd",
+    "source_version": "3.10",
+    "module": "http",
+    "url": "https://docs.python.org/3.10/library/http.html"
+  },
+  {
+    "source_id": "py310_59441e8113f905a3",
+    "source_version": "3.10",
+    "module": "extending.newtypes",
+    "url": "https://docs.python.org/3.10/extending/newtypes.html"
+  },
+  {
+    "source_id": "py310_599a226d80820f7c",
+    "source_version": "3.10",
+    "module": "ctypes",
+    "url": "https://docs.python.org/3.10/library/ctypes.html"
+  },
+  {
+    "source_id": "py310_5a0d9c1445ad873a",
+    "source_version": "3.10",
+    "module": "tokenize",
+    "url": "https://docs.python.org/3.10/library/tokenize.html"
+  },
+  {
+    "source_id": "py310_5aa02264fff22bc6",
+    "source_version": "3.10",
+    "module": "ssl",
+    "url": "https://docs.python.org/3.10/library/ssl.html"
+  },
+  {
+    "source_id": "py310_5aa51d4f74197da0",
+    "source_version": "3.10",
+    "module": "venv",
+    "url": "https://docs.python.org/3.10/library/venv.html"
+  },
+  {
+    "source_id": "py310_5be6d0fe158b061f",
+    "source_version": "3.10",
+    "module": "collections",
+    "url": "https://docs.python.org/3.10/library/collections.html"
+  },
+  {
+    "source_id": "py310_5e3308cb4448e373",
+    "source_version": "3.10",
+    "module": "nntplib",
+    "url": "https://docs.python.org/3.10/library/nntplib.html"
+  },
+  {
+    "source_id": "py310_5eceb2f5d74403b2",
+    "source_version": "3.10",
+    "module": "codeop",
+    "url": "https://docs.python.org/3.10/library/codeop.html"
+  },
+  {
+    "source_id": "py310_5eebfbf0e1286907",
+    "source_version": "3.10",
+    "module": "socketserver",
+    "url": "https://docs.python.org/3.10/library/socketserver.html"
+  },
+  {
+    "source_id": "py310_5f1779e21e311939",
+    "source_version": "3.10",
+    "module": "imp",
+    "url": "https://docs.python.org/3.10/library/imp.html"
+  },
+  {
+    "source_id": "py310_60245162dbbbc14a",
+    "source_version": "3.10",
+    "module": "csv",
+    "url": "https://docs.python.org/3.10/library/csv.html"
+  },
+  {
+    "source_id": "py310_6035e057d8c55fcf",
+    "source_version": "3.10",
+    "module": "howto.urllib2",
+    "url": "https://docs.python.org/3.10/howto/urllib2.html"
+  },
+  {
+    "source_id": "py310_60718e59c7950cdf",
+    "source_version": "3.10",
+    "module": "readline",
+    "url": "https://docs.python.org/3.10/library/readline.html"
+  },
+  {
+    "source_id": "py310_62070a29d41d06a5",
+    "source_version": "3.10",
+    "module": "pickletools",
+    "url": "https://docs.python.org/3.10/library/pickletools.html"
+  },
+  {
+    "source_id": "py310_627051ab731e5c77",
+    "source_version": "3.10",
+    "module": "http.client",
+    "url": "https://docs.python.org/3.10/library/http.client.html"
+  },
+  {
+    "source_id": "py310_643197b14c3b7e8a",
+    "source_version": "3.10",
+    "module": "pkgutil",
+    "url": "https://docs.python.org/3.10/library/pkgutil.html"
+  },
+  {
+    "source_id": "py310_6546b81e119ec9a8",
+    "source_version": "3.10",
+    "module": "socket",
+    "url": "https://docs.python.org/3.10/library/socket.html"
+  },
+  {
+    "source_id": "py310_6589c3e6ed10711f",
+    "source_version": "3.10",
+    "module": "fileinput",
+    "url": "https://docs.python.org/3.10/library/fileinput.html"
+  },
+  {
+    "source_id": "py310_678067465365d973",
+    "source_version": "3.10",
+    "module": "colorsys",
+    "url": "https://docs.python.org/3.10/library/colorsys.html"
+  },
+  {
+    "source_id": "py310_67fc7401529e7767",
+    "source_version": "3.10",
+    "module": "faq.programming",
+    "url": "https://docs.python.org/3.10/faq/programming.html"
+  },
+  {
+    "source_id": "py310_68a866709b112bc4",
+    "source_version": "3.10",
+    "module": "datetime",
+    "url": "https://docs.python.org/3.10/library/datetime.html"
+  },
+  {
+    "source_id": "py310_69a9cc57375369cd",
+    "source_version": "3.10",
+    "module": "gettext",
+    "url": "https://docs.python.org/3.10/library/gettext.html"
+  },
+  {
+    "source_id": "py310_6a34e4293a7c3ac5",
+    "source_version": "3.10",
+    "module": "extending.extending",
+    "url": "https://docs.python.org/3.10/extending/extending.html"
+  },
+  {
+    "source_id": "py310_6ac80bbafabe9aa6",
+    "source_version": "3.10",
+    "module": "reference.simple_stmts",
+    "url": "https://docs.python.org/3.10/reference/simple_stmts.html"
+  },
+  {
+    "source_id": "py310_6b0f7842f355976c",
+    "source_version": "3.10",
+    "module": "hashlib",
+    "url": "https://docs.python.org/3.10/library/hashlib.html"
+  },
+  {
+    "source_id": "py310_6c6efb0b1c414efa",
+    "source_version": "3.10",
+    "module": "argparse",
+    "url": "https://docs.python.org/3.10/library/argparse.html"
+  },
+  {
+    "source_id": "py310_6c9b6c8cce54e4ed",
+    "source_version": "3.10",
+    "module": "tkinter.dnd",
+    "url": "https://docs.python.org/3.10/library/tkinter.dnd.html"
+  },
+  {
+    "source_id": "py310_6d31833e6f13381e",
+    "source_version": "3.10",
+    "module": "c-api.call",
+    "url": "https://docs.python.org/3.10/c-api/call.html"
+  },
+  {
+    "source_id": "py310_6d3c68dadac3019c",
+    "source_version": "3.10",
+    "module": "howto.argparse",
+    "url": "https://docs.python.org/3.10/howto/argparse.html"
+  },
+  {
+    "source_id": "py310_6d93bf542708a89b",
+    "source_version": "3.10",
+    "module": "tutorial.controlflow",
+    "url": "https://docs.python.org/3.10/tutorial/controlflow.html"
+  },
+  {
+    "source_id": "py310_6e3b5c4566d2eeb8",
+    "source_version": "3.10",
+    "module": "email.errors",
+    "url": "https://docs.python.org/3.10/library/email.errors.html"
+  },
+  {
+    "source_id": "py310_6e8a80ec34be27a0",
+    "source_version": "3.10",
+    "module": "symtable",
+    "url": "https://docs.python.org/3.10/library/symtable.html"
+  },
+  {
+    "source_id": "py310_6ffa2aa4ff39aa84",
+    "source_version": "3.10",
+    "module": "distributing.index",
+    "url": "https://docs.python.org/3.10/distributing/index.html"
+  },
+  {
+    "source_id": "py310_7058a9cb9930fc9a",
+    "source_version": "3.10",
+    "module": "platform",
+    "url": "https://docs.python.org/3.10/library/platform.html"
+  },
+  {
+    "source_id": "py310_71ea46c8bf28c6cf",
+    "source_version": "3.10",
+    "module": "faq.gui",
+    "url": "https://docs.python.org/3.10/faq/gui.html"
+  },
+  {
+    "source_id": "py310_721ae6705b3d5234",
+    "source_version": "3.10",
+    "module": "tutorial.index",
+    "url": "https://docs.python.org/3.10/tutorial/index.html"
+  },
+  {
+    "source_id": "py310_72da8f96428d8ec5",
+    "source_version": "3.10",
+    "module": "using.cmdline",
+    "url": "https://docs.python.org/3.10/using/cmdline.html"
+  },
+  {
+    "source_id": "py310_73650a151398f852",
+    "source_version": "3.10",
+    "module": "trace",
+    "url": "https://docs.python.org/3.10/library/trace.html"
+  },
+  {
+    "source_id": "py310_73f03d4bee943de7",
+    "source_version": "3.10",
+    "module": "c-api.method",
+    "url": "https://docs.python.org/3.10/c-api/method.html"
+  },
+  {
+    "source_id": "py310_744e171badb78a62",
+    "source_version": "3.10",
+    "module": "copyreg",
+    "url": "https://docs.python.org/3.10/library/copyreg.html"
+  },
+  {
+    "source_id": "py310_749f65a9b951cc64",
+    "source_version": "3.10",
+    "module": "os.path",
+    "url": "https://docs.python.org/3.10/library/os.path.html"
+  },
+  {
+    "source_id": "py310_7530af8566439cf5",
+    "source_version": "3.10",
+    "module": "modules",
+    "url": "https://docs.python.org/3.10/library/modules.html"
+  },
+  {
+    "source_id": "py310_75b212c2207f3a5f",
+    "source_version": "3.10",
+    "module": "c-api.init_config",
+    "url": "https://docs.python.org/3.10/c-api/init_config.html"
+  },
+  {
+    "source_id": "py310_75b8690cad14555c",
+    "source_version": "3.10",
+    "module": "urllib.robotparser",
+    "url": "https://docs.python.org/3.10/library/urllib.robotparser.html"
+  },
+  {
+    "source_id": "py310_76475d1616c5dad1",
+    "source_version": "3.10",
+    "module": "asyncio",
+    "url": "https://docs.python.org/3.10/library/asyncio.html"
+  },
+  {
+    "source_id": "py310_76c933893f07c2dc",
+    "source_version": "3.10",
+    "module": "c-api.mapping",
+    "url": "https://docs.python.org/3.10/c-api/mapping.html"
+  },
+  {
+    "source_id": "py310_77088ed9d917eb77",
+    "source_version": "3.10",
+    "module": "http.cookies",
+    "url": "https://docs.python.org/3.10/library/http.cookies.html"
+  },
+  {
+    "source_id": "py310_7849ff52b47b98eb",
+    "source_version": "3.10",
+    "module": "howto.curses",
+    "url": "https://docs.python.org/3.10/howto/curses.html"
+  },
+  {
+    "source_id": "py310_78d6a6b6e8751e60",
+    "source_version": "3.10",
+    "module": "c-api.gcsupport",
+    "url": "https://docs.python.org/3.10/c-api/gcsupport.html"
+  },
+  {
+    "source_id": "py310_78d80ba861488e61",
+    "source_version": "3.10",
+    "module": "dis",
+    "url": "https://docs.python.org/3.10/library/dis.html"
+  },
+  {
+    "source_id": "py310_793ad2cc9cbbc6be",
+    "source_version": "3.10",
+    "module": "grp",
+    "url": "https://docs.python.org/3.10/library/grp.html"
+  },
+  {
+    "source_id": "py310_793f0e0a83e47bbd",
+    "source_version": "3.10",
+    "module": "distutils.builtdist",
+    "url": "https://docs.python.org/3.10/distutils/builtdist.html"
+  },
+  {
+    "source_id": "py310_79727aadfe9c2f2e",
+    "source_version": "3.10",
+    "module": "urllib.parse",
+    "url": "https://docs.python.org/3.10/library/urllib.parse.html"
+  },
+  {
+    "source_id": "py310_7a045437f4388087",
+    "source_version": "3.10",
+    "module": "faq.general",
+    "url": "https://docs.python.org/3.10/faq/general.html"
+  },
+  {
+    "source_id": "py310_7a8176631dc6eae8",
+    "source_version": "3.10",
+    "module": "tutorial.interpreter",
+    "url": "https://docs.python.org/3.10/tutorial/interpreter.html"
+  },
+  {
+    "source_id": "py310_7b2d0627c7fd2e35",
+    "source_version": "3.10",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.10/library/exceptions.html"
+  },
+  {
+    "source_id": "py310_7bafe6e3df60500b",
+    "source_version": "3.10",
+    "module": "xml.etree.elementtree",
+    "url": "https://docs.python.org/3.10/library/xml.etree.elementtree.html"
+  },
+  {
+    "source_id": "py310_7bbd619818bd2ada",
+    "source_version": "3.10",
+    "module": "c-api.reflection",
+    "url": "https://docs.python.org/3.10/c-api/reflection.html"
+  },
+  {
+    "source_id": "py310_7bff921705f4026a",
+    "source_version": "3.10",
+    "module": "netdata",
+    "url": "https://docs.python.org/3.10/library/netdata.html"
+  },
+  {
+    "source_id": "py310_7c3f58a813898c43",
+    "source_version": "3.10",
+    "module": "posix",
+    "url": "https://docs.python.org/3.10/library/posix.html"
+  },
+  {
+    "source_id": "py310_7ce0c7472a9caffd",
+    "source_version": "3.10",
+    "module": "logging.config",
+    "url": "https://docs.python.org/3.10/library/logging.config.html"
+  },
+  {
+    "source_id": "py310_7d056c44c5b7d36c",
+    "source_version": "3.10",
+    "module": "asyncore",
+    "url": "https://docs.python.org/3.10/library/asyncore.html"
+  },
+  {
+    "source_id": "py310_7d1fc37c8a819a50",
+    "source_version": "3.10",
+    "module": "c-api.marshal",
+    "url": "https://docs.python.org/3.10/c-api/marshal.html"
+  },
+  {
+    "source_id": "py310_7d74793f38ad7b28",
+    "source_version": "3.10",
+    "module": "runpy",
+    "url": "https://docs.python.org/3.10/library/runpy.html"
+  },
+  {
+    "source_id": "py310_7e480266699acc69",
+    "source_version": "3.10",
+    "module": "c-api.veryhigh",
+    "url": "https://docs.python.org/3.10/c-api/veryhigh.html"
+  },
+  {
+    "source_id": "py310_8013ac902d59814c",
+    "source_version": "3.10",
+    "module": "concurrent.futures",
+    "url": "https://docs.python.org/3.10/library/concurrent.futures.html"
+  },
+  {
+    "source_id": "py310_806f72be2b8b6fec",
+    "source_version": "3.10",
+    "module": "numbers",
+    "url": "https://docs.python.org/3.10/library/numbers.html"
+  },
+  {
+    "source_id": "py310_80a32df878b9e87a",
+    "source_version": "3.10",
+    "module": "plistlib",
+    "url": "https://docs.python.org/3.10/library/plistlib.html"
+  },
+  {
+    "source_id": "py310_8146de2edecf60a6",
+    "source_version": "3.10",
+    "module": "reference.grammar",
+    "url": "https://docs.python.org/3.10/reference/grammar.html"
+  },
+  {
+    "source_id": "py310_81b3500191154266",
+    "source_version": "3.10",
+    "module": "pwd",
+    "url": "https://docs.python.org/3.10/library/pwd.html"
+  },
+  {
+    "source_id": "py310_81e3bca2b7ffa597",
+    "source_version": "3.10",
+    "module": "c-api.allocation",
+    "url": "https://docs.python.org/3.10/c-api/allocation.html"
+  },
+  {
+    "source_id": "py310_825befa390c676d2",
+    "source_version": "3.10",
+    "module": "howto.sorting",
+    "url": "https://docs.python.org/3.10/howto/sorting.html"
+  },
+  {
+    "source_id": "py310_829c497a81decca2",
+    "source_version": "3.10",
+    "module": "poplib",
+    "url": "https://docs.python.org/3.10/library/poplib.html"
+  },
+  {
+    "source_id": "py310_829ecc4f5dea9ce0",
+    "source_version": "3.10",
+    "module": "timeit",
+    "url": "https://docs.python.org/3.10/library/timeit.html"
+  },
+  {
+    "source_id": "py310_82cd031f9860a49f",
+    "source_version": "3.10",
+    "module": "c-api.set",
+    "url": "https://docs.python.org/3.10/c-api/set.html"
+  },
+  {
+    "source_id": "py310_83afb70db690307f",
+    "source_version": "3.10",
+    "module": "c-api.concrete",
+    "url": "https://docs.python.org/3.10/c-api/concrete.html"
+  },
+  {
+    "source_id": "py310_83f6c34c64dd94cb",
+    "source_version": "3.10",
+    "module": "dialog",
+    "url": "https://docs.python.org/3.10/library/dialog.html"
+  },
+  {
+    "source_id": "py310_8416226af3bf2e96",
+    "source_version": "3.10",
+    "module": "email.policy",
+    "url": "https://docs.python.org/3.10/library/email.policy.html"
+  },
+  {
+    "source_id": "py310_84e155cdf3d4d605",
+    "source_version": "3.10",
+    "module": "filecmp",
+    "url": "https://docs.python.org/3.10/library/filecmp.html"
+  },
+  {
+    "source_id": "py310_853331277b01fab2",
+    "source_version": "3.10",
+    "module": "c-api.bytes",
+    "url": "https://docs.python.org/3.10/c-api/bytes.html"
+  },
+  {
+    "source_id": "py310_862271ff3b5a7d61",
+    "source_version": "3.10",
+    "module": "c-api.typeobj",
+    "url": "https://docs.python.org/3.10/c-api/typeobj.html"
+  },
+  {
+    "source_id": "py310_8705a0dd68b98379",
+    "source_version": "3.10",
+    "module": "pprint",
+    "url": "https://docs.python.org/3.10/library/pprint.html"
+  },
+  {
+    "source_id": "py310_8728b19de3cd1aa6",
+    "source_version": "3.10",
+    "module": "faq.index",
+    "url": "https://docs.python.org/3.10/faq/index.html"
+  },
+  {
+    "source_id": "py310_874a45b23ab1f55e",
+    "source_version": "3.10",
+    "module": "distutils.commandref",
+    "url": "https://docs.python.org/3.10/distutils/commandref.html"
+  },
+  {
+    "source_id": "py310_874f4301a5c1215c",
+    "source_version": "3.10",
+    "module": "email.mime",
+    "url": "https://docs.python.org/3.10/library/email.mime.html"
+  },
+  {
+    "source_id": "py310_882c2265b69d82f5",
+    "source_version": "3.10",
+    "module": "spwd",
+    "url": "https://docs.python.org/3.10/library/spwd.html"
+  },
+  {
+    "source_id": "py310_888fc9ad8d38fd4b",
+    "source_version": "3.10",
+    "module": "unittest.mock",
+    "url": "https://docs.python.org/3.10/library/unittest.mock.html"
+  },
+  {
+    "source_id": "py310_889bd163570d14de",
+    "source_version": "3.10",
+    "module": "email.iterators",
+    "url": "https://docs.python.org/3.10/library/email.iterators.html"
+  },
+  {
+    "source_id": "py310_89c3ea6899f8b70b",
+    "source_version": "3.10",
+    "module": "imaplib",
+    "url": "https://docs.python.org/3.10/library/imaplib.html"
+  },
+  {
+    "source_id": "py310_8a5d7f0e1488693d",
+    "source_version": "3.10",
+    "module": "bdb",
+    "url": "https://docs.python.org/3.10/library/bdb.html"
+  },
+  {
+    "source_id": "py310_8d2534d286d8d89a",
+    "source_version": "3.10",
+    "module": "xml",
+    "url": "https://docs.python.org/3.10/library/xml.html"
+  },
+  {
+    "source_id": "py310_8d8e610c2e7c0756",
+    "source_version": "3.10",
+    "module": "http.server",
+    "url": "https://docs.python.org/3.10/library/http.server.html"
+  },
+  {
+    "source_id": "py310_8dd82499e372dbba",
+    "source_version": "3.10",
+    "module": "asyncio-policy",
+    "url": "https://docs.python.org/3.10/library/asyncio-policy.html"
+  },
+  {
+    "source_id": "py310_8e017b66033083d8",
+    "source_version": "3.10",
+    "module": "fcntl",
+    "url": "https://docs.python.org/3.10/library/fcntl.html"
+  },
+  {
+    "source_id": "py310_8fdbff8f0308512d",
+    "source_version": "3.10",
+    "module": "ipaddress",
+    "url": "https://docs.python.org/3.10/library/ipaddress.html"
+  },
+  {
+    "source_id": "py310_8ff25ce9decf737e",
+    "source_version": "3.10",
+    "module": "reference.import",
+    "url": "https://docs.python.org/3.10/reference/import.html"
+  },
+  {
+    "source_id": "py310_90070b5f56b3ed8d",
+    "source_version": "3.10",
+    "module": "html.entities",
+    "url": "https://docs.python.org/3.10/library/html.entities.html"
+  },
+  {
+    "source_id": "py310_901d55dd6c1808a2",
+    "source_version": "3.10",
+    "module": "signal",
+    "url": "https://docs.python.org/3.10/library/signal.html"
+  },
+  {
+    "source_id": "py310_90eae0b3344a0498",
+    "source_version": "3.10",
+    "module": "tempfile",
+    "url": "https://docs.python.org/3.10/library/tempfile.html"
+  },
+  {
+    "source_id": "py310_916dddafedeb2d22",
+    "source_version": "3.10",
+    "module": "distutils",
+    "url": "https://docs.python.org/3.10/library/distutils.html"
+  },
+  {
+    "source_id": "py310_9185bd1ccb67f240",
+    "source_version": "3.10",
+    "module": "howto.unicode",
+    "url": "https://docs.python.org/3.10/howto/unicode.html"
+  },
+  {
+    "source_id": "py310_91dd813744c68821",
+    "source_version": "3.10",
+    "module": "sched",
+    "url": "https://docs.python.org/3.10/library/sched.html"
+  },
+  {
+    "source_id": "py310_91ee17b42ee5f55a",
+    "source_version": "3.10",
+    "module": "termios",
+    "url": "https://docs.python.org/3.10/library/termios.html"
+  },
+  {
+    "source_id": "py310_9319330b84cd2835",
+    "source_version": "3.10",
+    "module": "email.utils",
+    "url": "https://docs.python.org/3.10/library/email.utils.html"
+  },
+  {
+    "source_id": "py310_934edafe49b39a54",
+    "source_version": "3.10",
+    "module": "tracemalloc",
+    "url": "https://docs.python.org/3.10/library/tracemalloc.html"
+  },
+  {
+    "source_id": "py310_938a07d6a8bc0abc",
+    "source_version": "3.10",
+    "module": "distutils.sourcedist",
+    "url": "https://docs.python.org/3.10/distutils/sourcedist.html"
+  },
+  {
+    "source_id": "py310_93ad0868273041ec",
+    "source_version": "3.10",
+    "module": "webbrowser",
+    "url": "https://docs.python.org/3.10/library/webbrowser.html"
+  },
+  {
+    "source_id": "py310_949a6997071b3c20",
+    "source_version": "3.10",
+    "module": "typing",
+    "url": "https://docs.python.org/3.10/library/typing.html"
+  },
+  {
+    "source_id": "py310_953713392f06d6a0",
+    "source_version": "3.10",
+    "module": "c-api.memory",
+    "url": "https://docs.python.org/3.10/c-api/memory.html"
+  },
+  {
+    "source_id": "py310_9691a88b29dce0e5",
+    "source_version": "3.10",
+    "module": "audit_events",
+    "url": "https://docs.python.org/3.10/library/audit_events.html"
+  },
+  {
+    "source_id": "py310_96a2149b2ecb3814",
+    "source_version": "3.10",
+    "module": "c-api.objimpl",
+    "url": "https://docs.python.org/3.10/c-api/objimpl.html"
+  },
+  {
+    "source_id": "py310_96eee7ecde3475bc",
+    "source_version": "3.10",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.10/library/stdtypes.html"
+  },
+  {
+    "source_id": "py310_97a8d279118760fa",
+    "source_version": "3.10",
+    "module": "inspect",
+    "url": "https://docs.python.org/3.10/library/inspect.html"
+  },
+  {
+    "source_id": "py310_97af7444c3f24f48",
+    "source_version": "3.10",
+    "module": "time",
+    "url": "https://docs.python.org/3.10/library/time.html"
+  },
+  {
+    "source_id": "py310_99c609fd7dae228a",
+    "source_version": "3.10",
+    "module": "xml.sax.reader",
+    "url": "https://docs.python.org/3.10/library/xml.sax.reader.html"
+  },
+  {
+    "source_id": "py310_9add5b1a05922303",
+    "source_version": "3.10",
+    "module": "faq.extending",
+    "url": "https://docs.python.org/3.10/faq/extending.html"
+  },
+  {
+    "source_id": "py310_9b9c609a99455be3",
+    "source_version": "3.10",
+    "module": "_thread",
+    "url": "https://docs.python.org/3.10/library/_thread.html"
+  },
+  {
+    "source_id": "py310_9be76aefe9a7c588",
+    "source_version": "3.10",
+    "module": "idle",
+    "url": "https://docs.python.org/3.10/library/idle.html"
+  },
+  {
+    "source_id": "py310_9c3ca397686e9426",
+    "source_version": "3.10",
+    "module": "zlib",
+    "url": "https://docs.python.org/3.10/library/zlib.html"
+  },
+  {
+    "source_id": "py310_9cb6d4e66c7014b6",
+    "source_version": "3.10",
+    "module": "chunk",
+    "url": "https://docs.python.org/3.10/library/chunk.html"
+  },
+  {
+    "source_id": "py310_9d613c0b78fe4b1e",
+    "source_version": "3.10",
+    "module": "site",
+    "url": "https://docs.python.org/3.10/library/site.html"
+  },
+  {
+    "source_id": "py310_9e35039bfc1e8461",
+    "source_version": "3.10",
+    "module": "tk",
+    "url": "https://docs.python.org/3.10/library/tk.html"
+  },
+  {
+    "source_id": "py310_9e3ddf4d28907c32",
+    "source_version": "3.10",
+    "module": "howto.sockets",
+    "url": "https://docs.python.org/3.10/howto/sockets.html"
+  },
+  {
+    "source_id": "py310_9fc059b8c94fa165",
+    "source_version": "3.10",
+    "module": "asyncio-queue",
+    "url": "https://docs.python.org/3.10/library/asyncio-queue.html"
+  },
+  {
+    "source_id": "py310_9fe3f15e3bac7fe5",
+    "source_version": "3.10",
+    "module": "asyncio-stream",
+    "url": "https://docs.python.org/3.10/library/asyncio-stream.html"
+  },
+  {
+    "source_id": "py310_a032098a095eb109",
+    "source_version": "3.10",
+    "module": "syslog",
+    "url": "https://docs.python.org/3.10/library/syslog.html"
+  },
+  {
+    "source_id": "py310_a19bd3205f15c11c",
+    "source_version": "3.10",
+    "module": "cmath",
+    "url": "https://docs.python.org/3.10/library/cmath.html"
+  },
+  {
+    "source_id": "py310_a1cbcb2956df7462",
+    "source_version": "3.10",
+    "module": "distutils.index",
+    "url": "https://docs.python.org/3.10/distutils/index.html"
+  },
+  {
+    "source_id": "py310_a1f6ba7d767250e2",
+    "source_version": "3.10",
+    "module": "email.compat32-message",
+    "url": "https://docs.python.org/3.10/library/email.compat32-message.html"
+  },
+  {
+    "source_id": "py310_a28100047d0fbdb9",
+    "source_version": "3.10",
+    "module": "asyncio-protocol",
+    "url": "https://docs.python.org/3.10/library/asyncio-protocol.html"
+  },
+  {
+    "source_id": "py310_a2d11fa7fb10ccb2",
+    "source_version": "3.10",
+    "module": "zipfile",
+    "url": "https://docs.python.org/3.10/library/zipfile.html"
+  },
+  {
+    "source_id": "py310_a2d9df16e40f8b16",
+    "source_version": "3.10",
+    "module": "security_warnings",
+    "url": "https://docs.python.org/3.10/library/security_warnings.html"
+  },
+  {
+    "source_id": "py310_a31167b0d67855dd",
+    "source_version": "3.10",
+    "module": "crypt",
+    "url": "https://docs.python.org/3.10/library/crypt.html"
+  },
+  {
+    "source_id": "py310_a355b10c59426fef",
+    "source_version": "3.10",
+    "module": "frameworks",
+    "url": "https://docs.python.org/3.10/library/frameworks.html"
+  },
+  {
+    "source_id": "py310_a506618030b9e44e",
+    "source_version": "3.10",
+    "module": "difflib",
+    "url": "https://docs.python.org/3.10/library/difflib.html"
+  },
+  {
+    "source_id": "py310_a58a3bf79f080dbb",
+    "source_version": "3.10",
+    "module": "binascii",
+    "url": "https://docs.python.org/3.10/library/binascii.html"
+  },
+  {
+    "source_id": "py310_a66de858fe5e800c",
+    "source_version": "3.10",
+    "module": "getpass",
+    "url": "https://docs.python.org/3.10/library/getpass.html"
+  },
+  {
+    "source_id": "py310_a69fb299853e0a76",
+    "source_version": "3.10",
+    "module": "c-api.module",
+    "url": "https://docs.python.org/3.10/c-api/module.html"
+  },
+  {
+    "source_id": "py310_a7ecbf14d928b489",
+    "source_version": "3.10",
+    "module": "select",
+    "url": "https://docs.python.org/3.10/library/select.html"
+  },
+  {
+    "source_id": "py310_a89ee2309a80fbc0",
+    "source_version": "3.10",
+    "module": "mimetypes",
+    "url": "https://docs.python.org/3.10/library/mimetypes.html"
+  },
+  {
+    "source_id": "py310_a8d8f1f0af41715e",
+    "source_version": "3.10",
+    "module": "i18n",
+    "url": "https://docs.python.org/3.10/library/i18n.html"
+  },
+  {
+    "source_id": "py310_a9295901e2b7eb0f",
+    "source_version": "3.10",
+    "module": "gzip",
+    "url": "https://docs.python.org/3.10/library/gzip.html"
+  },
+  {
+    "source_id": "py310_aa4d5d4ba433483b",
+    "source_version": "3.10",
+    "module": "allos",
+    "url": "https://docs.python.org/3.10/library/allos.html"
+  },
+  {
+    "source_id": "py310_aab60724f538671a",
+    "source_version": "3.10",
+    "module": "c-api.iter",
+    "url": "https://docs.python.org/3.10/c-api/iter.html"
+  },
+  {
+    "source_id": "py310_ab22f8031a1c3e1f",
+    "source_version": "3.10",
+    "module": "getopt",
+    "url": "https://docs.python.org/3.10/library/getopt.html"
+  },
+  {
+    "source_id": "py310_ab5aba92087a3f70",
+    "source_version": "3.10",
+    "module": "distutils.uploading",
+    "url": "https://docs.python.org/3.10/distutils/uploading.html"
+  },
+  {
+    "source_id": "py310_abb03fedf10eba37",
+    "source_version": "3.10",
+    "module": "xmlrpc.server",
+    "url": "https://docs.python.org/3.10/library/xmlrpc.server.html"
+  },
+  {
+    "source_id": "py310_ac0c0d0af25d7fc8",
+    "source_version": "3.10",
+    "module": "devmode",
+    "url": "https://docs.python.org/3.10/library/devmode.html"
+  },
+  {
+    "source_id": "py310_acc75dbc2db13023",
+    "source_version": "3.10",
+    "module": "nis",
+    "url": "https://docs.python.org/3.10/library/nis.html"
+  },
+  {
+    "source_id": "py310_adb25fe607a2eec5",
+    "source_version": "3.10",
+    "module": "filesys",
+    "url": "https://docs.python.org/3.10/library/filesys.html"
+  },
+  {
+    "source_id": "py310_aec7f052c987cfd6",
+    "source_version": "3.10",
+    "module": "howto.clinic",
+    "url": "https://docs.python.org/3.10/howto/clinic.html"
+  },
+  {
+    "source_id": "py310_aee73a5dae68352e",
+    "source_version": "3.10",
+    "module": "howto.logging-cookbook",
+    "url": "https://docs.python.org/3.10/howto/logging-cookbook.html"
+  },
+  {
+    "source_id": "py310_af8d499472043850",
+    "source_version": "3.10",
+    "module": "zipimport",
+    "url": "https://docs.python.org/3.10/library/zipimport.html"
+  },
+  {
+    "source_id": "py310_afba651e671f2fd6",
+    "source_version": "3.10",
+    "module": "xml.dom.pulldom",
+    "url": "https://docs.python.org/3.10/library/xml.dom.pulldom.html"
+  },
+  {
+    "source_id": "py310_asyncio_task",
+    "source_version": "3.10",
+    "module": "asyncio",
+    "url": "https://docs.python.org/3.10/library/asyncio-task.html"
+  },
+  {
+    "source_id": "py310_b00cbfb44c96257b",
+    "source_version": "3.10",
+    "module": "c-api.slice",
+    "url": "https://docs.python.org/3.10/c-api/slice.html"
+  },
+  {
+    "source_id": "py310_b0873a687121fb2a",
+    "source_version": "3.10",
+    "module": "linecache",
+    "url": "https://docs.python.org/3.10/library/linecache.html"
+  },
+  {
+    "source_id": "py310_b09a79f77f70388e",
+    "source_version": "3.10",
+    "module": "gc",
+    "url": "https://docs.python.org/3.10/library/gc.html"
+  },
+  {
+    "source_id": "py310_b0c4577cc467a059",
+    "source_version": "3.10",
+    "module": "using.index",
+    "url": "https://docs.python.org/3.10/using/index.html"
+  },
+  {
+    "source_id": "py310_b0db554b9d1b5473",
+    "source_version": "3.10",
+    "module": "warnings",
+    "url": "https://docs.python.org/3.10/library/warnings.html"
+  },
+  {
+    "source_id": "py310_b15b3bec9ffaad67",
+    "source_version": "3.10",
+    "module": "multiprocessing.shared_memory",
+    "url": "https://docs.python.org/3.10/library/multiprocessing.shared_memory.html"
+  },
+  {
+    "source_id": "py310_b19c29a9a89ff24d",
+    "source_version": "3.10",
+    "module": "imghdr",
+    "url": "https://docs.python.org/3.10/library/imghdr.html"
+  },
+  {
+    "source_id": "py310_b1c36bb0383627cb",
+    "source_version": "3.10",
+    "module": "c-api.complex",
+    "url": "https://docs.python.org/3.10/c-api/complex.html"
+  },
+  {
+    "source_id": "py310_b2037a3de0a11f51",
+    "source_version": "3.10",
+    "module": "aifc",
+    "url": "https://docs.python.org/3.10/library/aifc.html"
+  },
+  {
+    "source_id": "py310_b30fa9bd29ea1a50",
+    "source_version": "3.10",
+    "module": "c-api.function",
+    "url": "https://docs.python.org/3.10/c-api/function.html"
+  },
+  {
+    "source_id": "py310_b357f79c35cd4f37",
+    "source_version": "3.10",
+    "module": "distutils.introduction",
+    "url": "https://docs.python.org/3.10/distutils/introduction.html"
+  },
+  {
+    "source_id": "py310_b39089bf596ad774",
+    "source_version": "3.10",
+    "module": "distutils.examples",
+    "url": "https://docs.python.org/3.10/distutils/examples.html"
+  },
+  {
+    "source_id": "py310_b45e16589918e338",
+    "source_version": "3.10",
+    "module": "pickle",
+    "url": "https://docs.python.org/3.10/library/pickle.html"
+  },
+  {
+    "source_id": "py310_b52472bbe1f94a07",
+    "source_version": "3.10",
+    "module": "crypto",
+    "url": "https://docs.python.org/3.10/library/crypto.html"
+  },
+  {
+    "source_id": "py310_b5d575f4f56a2ee8",
+    "source_version": "3.10",
+    "module": "c-api.objbuffer",
+    "url": "https://docs.python.org/3.10/c-api/objbuffer.html"
+  },
+  {
+    "source_id": "py310_b629953f5a50bcd2",
+    "source_version": "3.10",
+    "module": "turtle",
+    "url": "https://docs.python.org/3.10/library/turtle.html"
+  },
+  {
+    "source_id": "py310_b6bcb3a5c802e873",
+    "source_version": "3.10",
+    "module": "c-api.exceptions",
+    "url": "https://docs.python.org/3.10/c-api/exceptions.html"
+  },
+  {
+    "source_id": "py310_b6f4f78dc2e3c845",
+    "source_version": "3.10",
+    "module": "sys",
+    "url": "https://docs.python.org/3.10/library/sys.html"
+  },
+  {
+    "source_id": "py310_b6f87e6b747ea0b5",
+    "source_version": "3.10",
+    "module": "code",
+    "url": "https://docs.python.org/3.10/library/code.html"
+  },
+  {
+    "source_id": "py310_b77cadb38ffb4177",
+    "source_version": "3.10",
+    "module": "tkinter.font",
+    "url": "https://docs.python.org/3.10/library/tkinter.font.html"
+  },
+  {
+    "source_id": "py310_b77f5a8f552370f4",
+    "source_version": "3.10",
+    "module": "asyncio-subprocess",
+    "url": "https://docs.python.org/3.10/library/asyncio-subprocess.html"
+  },
+  {
+    "source_id": "py310_b783abe1711f59c4",
+    "source_version": "3.10",
+    "module": "c-api.sequence",
+    "url": "https://docs.python.org/3.10/c-api/sequence.html"
+  },
+  {
+    "source_id": "py310_b7a7a7b8cfb5ec2c",
+    "source_version": "3.10",
+    "module": "howto.instrumentation",
+    "url": "https://docs.python.org/3.10/howto/instrumentation.html"
+  },
+  {
+    "source_id": "py310_b813acc5b013f2c5",
+    "source_version": "3.10",
+    "module": "c-api.apiabiversion",
+    "url": "https://docs.python.org/3.10/c-api/apiabiversion.html"
+  },
+  {
+    "source_id": "py310_b823eb1d92404792",
+    "source_version": "3.10",
+    "module": "faq.library",
+    "url": "https://docs.python.org/3.10/faq/library.html"
+  },
+  {
+    "source_id": "py310_b8f6d1d71be7f4ff",
+    "source_version": "3.10",
+    "module": "c-api.bool",
+    "url": "https://docs.python.org/3.10/c-api/bool.html"
+  },
+  {
+    "source_id": "py310_b94f3aca51c477c8",
+    "source_version": "3.10",
+    "module": "errno",
+    "url": "https://docs.python.org/3.10/library/errno.html"
+  },
+  {
+    "source_id": "py310_b9de19a99d3f62b0",
+    "source_version": "3.10",
+    "module": "html",
+    "url": "https://docs.python.org/3.10/library/html.html"
+  },
+  {
+    "source_id": "py310_bb23eb6c68191939",
+    "source_version": "3.10",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.10/library/constants.html"
+  },
+  {
+    "source_id": "py310_bb66aee53eb5e923",
+    "source_version": "3.10",
+    "module": "howto.ipaddress",
+    "url": "https://docs.python.org/3.10/howto/ipaddress.html"
+  },
+  {
+    "source_id": "py310_bbf45c7232cb9c2f",
+    "source_version": "3.10",
+    "module": "asyncio-exceptions",
+    "url": "https://docs.python.org/3.10/library/asyncio-exceptions.html"
+  },
+  {
+    "source_id": "py310_bc99e5ea7f21bbfc",
+    "source_version": "3.10",
+    "module": "asyncio-platforms",
+    "url": "https://docs.python.org/3.10/library/asyncio-platforms.html"
+  },
+  {
+    "source_id": "py310_bccaa5a717e0da6e",
+    "source_version": "3.10",
+    "module": "xmlrpc.client",
+    "url": "https://docs.python.org/3.10/library/xmlrpc.client.html"
+  },
+  {
+    "source_id": "py310_bcd1b9a0afa409a3",
+    "source_version": "3.10",
+    "module": "sysconfig",
+    "url": "https://docs.python.org/3.10/library/sysconfig.html"
+  },
+  {
+    "source_id": "py310_bcfa72df251438ed",
+    "source_version": "3.10",
+    "module": "howto.index",
+    "url": "https://docs.python.org/3.10/howto/index.html"
+  },
+  {
+    "source_id": "py310_bd287c0f02c8077e",
+    "source_version": "3.10",
+    "module": "c-api.type",
+    "url": "https://docs.python.org/3.10/c-api/type.html"
+  },
+  {
+    "source_id": "py310_bdc9523140b531af",
+    "source_version": "3.10",
+    "module": "cgitb",
+    "url": "https://docs.python.org/3.10/library/cgitb.html"
+  },
+  {
+    "source_id": "py310_c0553ec1eaf00354",
+    "source_version": "3.10",
+    "module": "c-api.abstract",
+    "url": "https://docs.python.org/3.10/c-api/abstract.html"
+  },
+  {
+    "source_id": "py310_c09b61c792b82938",
+    "source_version": "3.10",
+    "module": "reference.lexical_analysis",
+    "url": "https://docs.python.org/3.10/reference/lexical_analysis.html"
+  },
+  {
+    "source_id": "py310_c0befd3053e1718e",
+    "source_version": "3.10",
+    "module": "bisect",
+    "url": "https://docs.python.org/3.10/library/bisect.html"
+  },
+  {
+    "source_id": "py310_c23940f5e82bdb56",
+    "source_version": "3.10",
+    "module": "pyexpat",
+    "url": "https://docs.python.org/3.10/library/pyexpat.html"
+  },
+  {
+    "source_id": "py310_c29535667298299c",
+    "source_version": "3.10",
+    "module": "fnmatch",
+    "url": "https://docs.python.org/3.10/library/fnmatch.html"
+  },
+  {
+    "source_id": "py310_c30668f53dba77fa",
+    "source_version": "3.10",
+    "module": "asyncio-dev",
+    "url": "https://docs.python.org/3.10/library/asyncio-dev.html"
+  },
+  {
+    "source_id": "py310_c3257dae1a38c274",
+    "source_version": "3.10",
+    "module": "tty",
+    "url": "https://docs.python.org/3.10/library/tty.html"
+  },
+  {
+    "source_id": "py310_c34760613382ee6b",
+    "source_version": "3.10",
+    "module": "c-api.refcounting",
+    "url": "https://docs.python.org/3.10/c-api/refcounting.html"
+  },
+  {
+    "source_id": "py310_c38d08737bfd20ff",
+    "source_version": "3.10",
+    "module": "c-api.file",
+    "url": "https://docs.python.org/3.10/c-api/file.html"
+  },
+  {
+    "source_id": "py310_c4dba964a135b77b",
+    "source_version": "3.10",
+    "module": "concurrent",
+    "url": "https://docs.python.org/3.10/library/concurrent.html"
+  },
+  {
+    "source_id": "py310_c55a68cdc8dee868",
+    "source_version": "3.10",
+    "module": "reference.index",
+    "url": "https://docs.python.org/3.10/reference/index.html"
+  },
+  {
+    "source_id": "py310_c62d7bcedebf4659",
+    "source_version": "3.10",
+    "module": "binhex",
+    "url": "https://docs.python.org/3.10/library/binhex.html"
+  },
+  {
+    "source_id": "py310_c6f62505c29dd966",
+    "source_version": "3.10",
+    "module": "distutils.apiref",
+    "url": "https://docs.python.org/3.10/distutils/apiref.html"
+  },
+  {
+    "source_id": "py310_c7b670b05f14e09e",
+    "source_version": "3.10",
+    "module": "abc",
+    "url": "https://docs.python.org/3.10/library/abc.html"
+  },
+  {
+    "source_id": "py310_c7f1000bf2bc50d7",
+    "source_version": "3.10",
+    "module": "archiving",
+    "url": "https://docs.python.org/3.10/library/archiving.html"
+  },
+  {
+    "source_id": "py310_c9dc8fb29d082544",
+    "source_version": "3.10",
+    "module": "binary",
+    "url": "https://docs.python.org/3.10/library/binary.html"
+  },
+  {
+    "source_id": "py310_ca16fbb583a06b08",
+    "source_version": "3.10",
+    "module": "unix",
+    "url": "https://docs.python.org/3.10/library/unix.html"
+  },
+  {
+    "source_id": "py310_cc079c85aad9a185",
+    "source_version": "3.10",
+    "module": "array",
+    "url": "https://docs.python.org/3.10/library/array.html"
+  },
+  {
+    "source_id": "py310_cc2c5c6a18a35dcc",
+    "source_version": "3.10",
+    "module": "weakref",
+    "url": "https://docs.python.org/3.10/library/weakref.html"
+  },
+  {
+    "source_id": "py310_ce053a2ade0a366b",
+    "source_version": "3.10",
+    "module": "token",
+    "url": "https://docs.python.org/3.10/library/token.html"
+  },
+  {
+    "source_id": "py310_ce7d7c0d9a5bbab8",
+    "source_version": "3.10",
+    "module": "email.charset",
+    "url": "https://docs.python.org/3.10/library/email.charset.html"
+  },
+  {
+    "source_id": "py310_ceaa3d9189fc91e3",
+    "source_version": "3.10",
+    "module": "msilib",
+    "url": "https://docs.python.org/3.10/library/msilib.html"
+  },
+  {
+    "source_id": "py310_ced6aa757825812f",
+    "source_version": "3.10",
+    "module": "__main__",
+    "url": "https://docs.python.org/3.10/library/__main__.html"
+  },
+  {
+    "source_id": "py310_cf874663a426e586",
+    "source_version": "3.10",
+    "module": "decimal",
+    "url": "https://docs.python.org/3.10/library/decimal.html"
+  },
+  {
+    "source_id": "py310_cfebce0d3f27a825",
+    "source_version": "3.10",
+    "module": "reference.toplevel_components",
+    "url": "https://docs.python.org/3.10/reference/toplevel_components.html"
+  },
+  {
+    "source_id": "py310_d0a7460dbeda730d",
+    "source_version": "3.10",
+    "module": "howto.functional",
+    "url": "https://docs.python.org/3.10/howto/functional.html"
+  },
+  {
+    "source_id": "py310_d0b2d9d734209957",
+    "source_version": "3.10",
+    "module": "persistence",
+    "url": "https://docs.python.org/3.10/library/persistence.html"
+  },
+  {
+    "source_id": "py310_d13eec655896ccd2",
+    "source_version": "3.10",
+    "module": "xml.sax.utils",
+    "url": "https://docs.python.org/3.10/library/xml.sax.utils.html"
+  },
+  {
+    "source_id": "py310_d1c19e3e8edcdadb",
+    "source_version": "3.10",
+    "module": "xdrlib",
+    "url": "https://docs.python.org/3.10/library/xdrlib.html"
+  },
+  {
+    "source_id": "py310_d20d4990e9039d05",
+    "source_version": "3.10",
+    "module": "smtpd",
+    "url": "https://docs.python.org/3.10/library/smtpd.html"
+  },
+  {
+    "source_id": "py310_d22e3813d0f70a7c",
+    "source_version": "3.10",
+    "module": "c-api.import",
+    "url": "https://docs.python.org/3.10/c-api/import.html"
+  },
+  {
+    "source_id": "py310_d235b2897880ef57",
+    "source_version": "3.10",
+    "module": "tutorial.appendix",
+    "url": "https://docs.python.org/3.10/tutorial/appendix.html"
+  },
+  {
+    "source_id": "py310_d25000d3e4ffbd3e",
+    "source_version": "3.10",
+    "module": "extending.index",
+    "url": "https://docs.python.org/3.10/extending/index.html"
+  },
+  {
+    "source_id": "py310_d278f438de251739",
+    "source_version": "3.10",
+    "module": "concurrency",
+    "url": "https://docs.python.org/3.10/library/concurrency.html"
+  },
+  {
+    "source_id": "py310_d31e61a266a1cec8",
+    "source_version": "3.10",
+    "module": "reprlib",
+    "url": "https://docs.python.org/3.10/library/reprlib.html"
+  },
+  {
+    "source_id": "py310_d336add9e34cd86f",
+    "source_version": "3.10",
+    "module": "reference.datamodel",
+    "url": "https://docs.python.org/3.10/reference/datamodel.html"
+  },
+  {
+    "source_id": "py310_d3b1e4e57971e67f",
+    "source_version": "3.10",
+    "module": "contextlib",
+    "url": "https://docs.python.org/3.10/library/contextlib.html"
+  },
+  {
+    "source_id": "py310_d5ff4277dc46a723",
+    "source_version": "3.10",
+    "module": "c-api.init",
+    "url": "https://docs.python.org/3.10/c-api/init.html"
+  },
+  {
+    "source_id": "py310_d69b9bc5f5565332",
+    "source_version": "3.10",
+    "module": "copy",
+    "url": "https://docs.python.org/3.10/library/copy.html"
+  },
+  {
+    "source_id": "py310_d7c8517479ba6a53",
+    "source_version": "3.10",
+    "module": "tkinter.colorchooser",
+    "url": "https://docs.python.org/3.10/library/tkinter.colorchooser.html"
+  },
+  {
+    "source_id": "py310_d827067f068dfb30",
+    "source_version": "3.10",
+    "module": "py_compile",
+    "url": "https://docs.python.org/3.10/library/py_compile.html"
+  },
+  {
+    "source_id": "py310_d8491564dc6bfefb",
+    "source_version": "3.10",
+    "module": "howto.logging",
+    "url": "https://docs.python.org/3.10/howto/logging.html"
+  },
+  {
+    "source_id": "py310_d8cd43a03b690d46",
+    "source_version": "3.10",
+    "module": "tutorial.appetite",
+    "url": "https://docs.python.org/3.10/tutorial/appetite.html"
+  },
+  {
+    "source_id": "py310_d99d045962dbdc75",
+    "source_version": "3.10",
+    "module": "tutorial.floatingpoint",
+    "url": "https://docs.python.org/3.10/tutorial/floatingpoint.html"
+  },
+  {
+    "source_id": "py310_d9f8b784f8c91976",
+    "source_version": "3.10",
+    "module": "tutorial.classes",
+    "url": "https://docs.python.org/3.10/tutorial/classes.html"
+  },
+  {
+    "source_id": "py310_da463d9cdf83ebe5",
+    "source_version": "3.10",
+    "module": "keyword",
+    "url": "https://docs.python.org/3.10/library/keyword.html"
+  },
+  {
+    "source_id": "py310_da494b4329f7e350",
+    "source_version": "3.10",
+    "module": "heapq",
+    "url": "https://docs.python.org/3.10/library/heapq.html"
+  },
+  {
+    "source_id": "py310_da9d283d894bc36d",
+    "source_version": "3.10",
+    "module": "mmap",
+    "url": "https://docs.python.org/3.10/library/mmap.html"
+  },
+  {
+    "source_id": "py310_db3216dec01d241e",
+    "source_version": "3.10",
+    "module": "asyncio-api-index",
+    "url": "https://docs.python.org/3.10/library/asyncio-api-index.html"
+  },
+  {
+    "source_id": "py310_dbca22464a4b25d6",
+    "source_version": "3.10",
+    "module": "index",
+    "url": "https://docs.python.org/3.10/library/index.html"
+  },
+  {
+    "source_id": "py310_dc6fd1d6d8f00a8c",
+    "source_version": "3.10",
+    "module": "tutorial.interactive",
+    "url": "https://docs.python.org/3.10/tutorial/interactive.html"
+  },
+  {
+    "source_id": "py310_dc8fde8c89a85a70",
+    "source_version": "3.10",
+    "module": "text",
+    "url": "https://docs.python.org/3.10/library/text.html"
+  },
+  {
+    "source_id": "py310_dcb83863f9342d60",
+    "source_version": "3.10",
+    "module": "os",
+    "url": "https://docs.python.org/3.10/library/os.html"
+  },
+  {
+    "source_id": "py310_dcea249f8b0c09a5",
+    "source_version": "3.10",
+    "module": "unittest.mock-examples",
+    "url": "https://docs.python.org/3.10/library/unittest.mock-examples.html"
+  },
+  {
+    "source_id": "py310_dd2813ba468a5258",
+    "source_version": "3.10",
+    "module": "sndhdr",
+    "url": "https://docs.python.org/3.10/library/sndhdr.html"
+  },
+  {
+    "source_id": "py310_dde7530901a8f96e",
+    "source_version": "3.10",
+    "module": "wsgiref",
+    "url": "https://docs.python.org/3.10/library/wsgiref.html"
+  },
+  {
+    "source_id": "py310_deea86c06496e56f",
+    "source_version": "3.10",
+    "module": "numeric",
+    "url": "https://docs.python.org/3.10/library/numeric.html"
+  },
+  {
+    "source_id": "py310_e022cfef995b275a",
+    "source_version": "3.10",
+    "module": "c-api.stable",
+    "url": "https://docs.python.org/3.10/c-api/stable.html"
+  },
+  {
+    "source_id": "py310_e1d69cc6f55b23f8",
+    "source_version": "3.10",
+    "module": "shelve",
+    "url": "https://docs.python.org/3.10/library/shelve.html"
+  },
+  {
+    "source_id": "py310_e325e89381073fd0",
+    "source_version": "3.10",
+    "module": "fileformats",
+    "url": "https://docs.python.org/3.10/library/fileformats.html"
+  },
+  {
+    "source_id": "py310_e380a7e55c660acb",
+    "source_version": "3.10",
+    "module": "faq.installed",
+    "url": "https://docs.python.org/3.10/faq/installed.html"
+  },
+  {
+    "source_id": "py310_e3ec14e4e521db4a",
+    "source_version": "3.10",
+    "module": "superseded",
+    "url": "https://docs.python.org/3.10/library/superseded.html"
+  },
+  {
+    "source_id": "py310_e3f30ce33e2c2d2e",
+    "source_version": "3.10",
+    "module": "tkinter.tix",
+    "url": "https://docs.python.org/3.10/library/tkinter.tix.html"
+  },
+  {
+    "source_id": "py310_e5b5c14d9776f3fd",
+    "source_version": "3.10",
+    "module": "c-api.index",
+    "url": "https://docs.python.org/3.10/c-api/index.html"
+  },
+  {
+    "source_id": "py310_e6c4cc2e5a84b34f",
+    "source_version": "3.10",
+    "module": "distutils.configfile",
+    "url": "https://docs.python.org/3.10/distutils/configfile.html"
+  },
+  {
+    "source_id": "py310_e7cfbfddbd4a07e7",
+    "source_version": "3.10",
+    "module": "functools",
+    "url": "https://docs.python.org/3.10/library/functools.html"
+  },
+  {
+    "source_id": "py310_e83b4e4703cbea42",
+    "source_version": "3.10",
+    "module": "sunau",
+    "url": "https://docs.python.org/3.10/library/sunau.html"
+  },
+  {
+    "source_id": "py310_e88f7a1d41d02516",
+    "source_version": "3.10",
+    "module": "asynchat",
+    "url": "https://docs.python.org/3.10/library/asynchat.html"
+  },
+  {
+    "source_id": "py310_e909181c1c2de3eb",
+    "source_version": "3.10",
+    "module": "uu",
+    "url": "https://docs.python.org/3.10/library/uu.html"
+  },
+  {
+    "source_id": "py310_e98cb52f7115b59d",
+    "source_version": "3.10",
+    "module": "c-api.conversion",
+    "url": "https://docs.python.org/3.10/c-api/conversion.html"
+  },
+  {
+    "source_id": "py310_ea17ce8edc39e5eb",
+    "source_version": "3.10",
+    "module": "distutils.packageindex",
+    "url": "https://docs.python.org/3.10/distutils/packageindex.html"
+  },
+  {
+    "source_id": "py310_ea341e20f481fe39",
+    "source_version": "3.10",
+    "module": "stat",
+    "url": "https://docs.python.org/3.10/library/stat.html"
+  },
+  {
+    "source_id": "py310_ea5cd05007f16021",
+    "source_version": "3.10",
+    "module": "pydoc",
+    "url": "https://docs.python.org/3.10/library/pydoc.html"
+  },
+  {
+    "source_id": "py310_eb633b19cfac81f8",
+    "source_version": "3.10",
+    "module": "sqlite3",
+    "url": "https://docs.python.org/3.10/library/sqlite3.html"
+  },
+  {
+    "source_id": "py310_eb7cf55df2890f2f",
+    "source_version": "3.10",
+    "module": "locale",
+    "url": "https://docs.python.org/3.10/library/locale.html"
+  },
+  {
+    "source_id": "py310_ec0d4b9c33dd339b",
+    "source_version": "3.10",
+    "module": "c-api.intro",
+    "url": "https://docs.python.org/3.10/c-api/intro.html"
+  },
+  {
+    "source_id": "py310_ec11464ec92642fc",
+    "source_version": "3.10",
+    "module": "reference.executionmodel",
+    "url": "https://docs.python.org/3.10/reference/executionmodel.html"
+  },
+  {
+    "source_id": "py310_ec232d69c09cdfaf",
+    "source_version": "3.10",
+    "module": "mm",
+    "url": "https://docs.python.org/3.10/library/mm.html"
+  },
+  {
+    "source_id": "py310_eccabcb3672f562d",
+    "source_version": "3.10",
+    "module": "hmac",
+    "url": "https://docs.python.org/3.10/library/hmac.html"
+  },
+  {
+    "source_id": "py310_ed0af6138972bf9a",
+    "source_version": "3.10",
+    "module": "python",
+    "url": "https://docs.python.org/3.10/library/python.html"
+  },
+  {
+    "source_id": "py310_edd887f7987886d4",
+    "source_version": "3.10",
+    "module": "compileall",
+    "url": "https://docs.python.org/3.10/library/compileall.html"
+  },
+  {
+    "source_id": "py310_eeb1d96d869b372a",
+    "source_version": "3.10",
+    "module": "zoneinfo",
+    "url": "https://docs.python.org/3.10/library/zoneinfo.html"
+  },
+  {
+    "source_id": "py310_f285b218b94fbc7a",
+    "source_version": "3.10",
+    "module": "ast",
+    "url": "https://docs.python.org/3.10/library/ast.html"
+  },
+  {
+    "source_id": "py310_f30f9acb6da2fab0",
+    "source_version": "3.10",
+    "module": "pyclbr",
+    "url": "https://docs.python.org/3.10/library/pyclbr.html"
+  },
+  {
+    "source_id": "py310_f31bef944afcd5d2",
+    "source_version": "3.10",
+    "module": "c-api.unicode",
+    "url": "https://docs.python.org/3.10/c-api/unicode.html"
+  },
+  {
+    "source_id": "py310_f37c3311b13cad21",
+    "source_version": "3.10",
+    "module": "ossaudiodev",
+    "url": "https://docs.python.org/3.10/library/ossaudiodev.html"
+  },
+  {
+    "source_id": "py310_f3aa37ea2bfd0cea",
+    "source_version": "3.10",
+    "module": "xmlrpc",
+    "url": "https://docs.python.org/3.10/library/xmlrpc.html"
+  },
+  {
+    "source_id": "py310_f400205ff37a715f",
+    "source_version": "3.10",
+    "module": "howto.regex",
+    "url": "https://docs.python.org/3.10/howto/regex.html"
+  },
+  {
+    "source_id": "py310_f4b420c8bff60909",
+    "source_version": "3.10",
+    "module": "extending.windows",
+    "url": "https://docs.python.org/3.10/extending/windows.html"
+  },
+  {
+    "source_id": "py310_f4ecaa9d6358cce6",
+    "source_version": "3.10",
+    "module": "c-api.weakref",
+    "url": "https://docs.python.org/3.10/c-api/weakref.html"
+  },
+  {
+    "source_id": "py310_f549cbb946e32978",
+    "source_version": "3.10",
+    "module": "quopri",
+    "url": "https://docs.python.org/3.10/library/quopri.html"
+  },
+  {
+    "source_id": "py310_f5808d6c60fa6d9d",
+    "source_version": "3.10",
+    "module": "email.message",
+    "url": "https://docs.python.org/3.10/library/email.message.html"
+  },
+  {
+    "source_id": "py310_f58dd5feb07f77c0",
+    "source_version": "3.10",
+    "module": "extending.building",
+    "url": "https://docs.python.org/3.10/extending/building.html"
+  },
+  {
+    "source_id": "py310_f5a3c139400db054",
+    "source_version": "3.10",
+    "module": "2to3",
+    "url": "https://docs.python.org/3.10/library/2to3.html"
+  },
+  {
+    "source_id": "py310_f5e384c68aea0680",
+    "source_version": "3.10",
+    "module": "c-api.typehints",
+    "url": "https://docs.python.org/3.10/c-api/typehints.html"
+  },
+  {
+    "source_id": "py310_f605193b8529eec0",
+    "source_version": "3.10",
+    "module": "cgi",
+    "url": "https://docs.python.org/3.10/library/cgi.html"
+  },
+  {
+    "source_id": "py310_f609bccaba54b93a",
+    "source_version": "3.10",
+    "module": "c-api.descriptor",
+    "url": "https://docs.python.org/3.10/c-api/descriptor.html"
+  },
+  {
+    "source_id": "py310_f62c3edfb0b11fb4",
+    "source_version": "3.10",
+    "module": "asyncio-future",
+    "url": "https://docs.python.org/3.10/library/asyncio-future.html"
+  },
+  {
+    "source_id": "py310_f6aea40fcde10c33",
+    "source_version": "3.10",
+    "module": "custominterp",
+    "url": "https://docs.python.org/3.10/library/custominterp.html"
+  },
+  {
+    "source_id": "py310_f836d74564d046a3",
+    "source_version": "3.10",
+    "module": "intro",
+    "url": "https://docs.python.org/3.10/library/intro.html"
+  },
+  {
+    "source_id": "py310_f8a3463dbaf6e544",
+    "source_version": "3.10",
+    "module": "ensurepip",
+    "url": "https://docs.python.org/3.10/library/ensurepip.html"
+  },
+  {
+    "source_id": "py310_f8d02d869c718381",
+    "source_version": "3.10",
+    "module": "random",
+    "url": "https://docs.python.org/3.10/library/random.html"
+  },
+  {
+    "source_id": "py310_f9633cdf8c6ef364",
+    "source_version": "3.10",
+    "module": "faq.design",
+    "url": "https://docs.python.org/3.10/faq/design.html"
+  },
+  {
+    "source_id": "py310_f97fec4181fdf728",
+    "source_version": "3.10",
+    "module": "using.windows",
+    "url": "https://docs.python.org/3.10/using/windows.html"
+  },
+  {
+    "source_id": "py310_fa439b43bb6676a8",
+    "source_version": "3.10",
+    "module": "io",
+    "url": "https://docs.python.org/3.10/library/io.html"
+  },
+  {
+    "source_id": "py310_fa5b7519ea9f2fc8",
+    "source_version": "3.10",
+    "module": "howto.pyporting",
+    "url": "https://docs.python.org/3.10/howto/pyporting.html"
+  },
+  {
+    "source_id": "py310_fac9815159b23f0e",
+    "source_version": "3.10",
+    "module": "audioop",
+    "url": "https://docs.python.org/3.10/library/audioop.html"
+  },
+  {
+    "source_id": "py310_fbde791bc93626f2",
+    "source_version": "3.10",
+    "module": "c-api.codec",
+    "url": "https://docs.python.org/3.10/c-api/codec.html"
+  },
+  {
+    "source_id": "py310_fd14df0c81957001",
+    "source_version": "3.10",
+    "module": "doctest",
+    "url": "https://docs.python.org/3.10/library/doctest.html"
+  },
+  {
+    "source_id": "py310_fe0d226fce9ef3e9",
+    "source_version": "3.10",
+    "module": "c-api.none",
+    "url": "https://docs.python.org/3.10/c-api/none.html"
+  },
+  {
+    "source_id": "py310_fe3811d3975af5ee",
+    "source_version": "3.10",
+    "module": "optparse",
+    "url": "https://docs.python.org/3.10/library/optparse.html"
+  },
+  {
+    "source_id": "py310_fea9b2ed36f05f5a",
+    "source_version": "3.10",
+    "module": "string",
+    "url": "https://docs.python.org/3.10/library/string.html"
+  },
+  {
+    "source_id": "py310_ff851b1ccf41f76d",
+    "source_version": "3.10",
+    "module": "email.contentmanager",
+    "url": "https://docs.python.org/3.10/library/email.contentmanager.html"
+  },
+  {
+    "source_id": "py310_whatsnew",
+    "source_version": "3.10",
+    "module": "whatsnew",
+    "url": "https://docs.python.org/3.10/whatsnew/3.10.html"
+  },
+  {
+    "source_id": "py311_002db7deb92168d1",
+    "source_version": "3.11",
+    "module": "email.headerregistry",
+    "url": "https://docs.python.org/3.11/library/email.headerregistry.html"
+  },
+  {
+    "source_id": "py311_003e261fb0a62ee2",
+    "source_version": "3.11",
+    "module": "c-api.utilities",
+    "url": "https://docs.python.org/3.11/c-api/utilities.html"
+  },
+  {
+    "source_id": "py311_00736f07f6fd3beb",
+    "source_version": "3.11",
+    "module": "logging.handlers",
+    "url": "https://docs.python.org/3.11/library/logging.handlers.html"
+  },
+  {
+    "source_id": "py311_01b4f55aeb582ae3",
+    "source_version": "3.11",
+    "module": "faulthandler",
+    "url": "https://docs.python.org/3.11/library/faulthandler.html"
+  },
+  {
+    "source_id": "py311_02a1991e290890ab",
+    "source_version": "3.11",
+    "module": "urllib.request",
+    "url": "https://docs.python.org/3.11/library/urllib.request.html"
+  },
+  {
+    "source_id": "py311_035385b483641ee1",
+    "source_version": "3.11",
+    "module": "urllib",
+    "url": "https://docs.python.org/3.11/library/urllib.html"
+  },
+  {
+    "source_id": "py311_0391dad29ea2bb0d",
+    "source_version": "3.11",
+    "module": "email.encoders",
+    "url": "https://docs.python.org/3.11/library/email.encoders.html"
+  },
+  {
+    "source_id": "py311_057d5f611b091fac",
+    "source_version": "3.11",
+    "module": "operator",
+    "url": "https://docs.python.org/3.11/library/operator.html"
+  },
+  {
+    "source_id": "py311_06c12e94d0d852c0",
+    "source_version": "3.11",
+    "module": "xml.sax.handler",
+    "url": "https://docs.python.org/3.11/library/xml.sax.handler.html"
+  },
+  {
+    "source_id": "py311_0713d65b985fa4e3",
+    "source_version": "3.11",
+    "module": "xml.sax",
+    "url": "https://docs.python.org/3.11/library/xml.sax.html"
+  },
+  {
+    "source_id": "py311_07297275a4621836",
+    "source_version": "3.11",
+    "module": "c-api.buffer",
+    "url": "https://docs.python.org/3.11/c-api/buffer.html"
+  },
+  {
+    "source_id": "py311_07af094976c7dc8b",
+    "source_version": "3.11",
+    "module": "test",
+    "url": "https://docs.python.org/3.11/library/test.html"
+  },
+  {
+    "source_id": "py311_07d173ca6c625f9b",
+    "source_version": "3.11",
+    "module": "c-api.iterator",
+    "url": "https://docs.python.org/3.11/c-api/iterator.html"
+  },
+  {
+    "source_id": "py311_081637217caec00c",
+    "source_version": "3.11",
+    "module": "distutils.setupscript",
+    "url": "https://docs.python.org/3.11/distutils/setupscript.html"
+  },
+  {
+    "source_id": "py311_088ab05c2110bae6",
+    "source_version": "3.11",
+    "module": "smtplib",
+    "url": "https://docs.python.org/3.11/library/smtplib.html"
+  },
+  {
+    "source_id": "py311_08bf7c33357580cb",
+    "source_version": "3.11",
+    "module": "tutorial.modules",
+    "url": "https://docs.python.org/3.11/tutorial/modules.html"
+  },
+  {
+    "source_id": "py311_08e8de01ff3b3294",
+    "source_version": "3.11",
+    "module": "tkinter.ttk",
+    "url": "https://docs.python.org/3.11/library/tkinter.ttk.html"
+  },
+  {
+    "source_id": "py311_094bc159f7a38fda",
+    "source_version": "3.11",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.11/library/functions.html"
+  },
+  {
+    "source_id": "py311_09dfccef618848cb",
+    "source_version": "3.11",
+    "module": "tutorial.introduction",
+    "url": "https://docs.python.org/3.11/tutorial/introduction.html"
+  },
+  {
+    "source_id": "py311_0accda9d009486d3",
+    "source_version": "3.11",
+    "module": "__future__",
+    "url": "https://docs.python.org/3.11/library/__future__.html"
+  },
+  {
+    "source_id": "py311_0cd6e6cd9add7a62",
+    "source_version": "3.11",
+    "module": "bz2",
+    "url": "https://docs.python.org/3.11/library/bz2.html"
+  },
+  {
+    "source_id": "py311_0d0b2aa6fa03dbcf",
+    "source_version": "3.11",
+    "module": "re",
+    "url": "https://docs.python.org/3.11/library/re.html"
+  },
+  {
+    "source_id": "py311_0d40735dd39e316f",
+    "source_version": "3.11",
+    "module": "c-api.gen",
+    "url": "https://docs.python.org/3.11/c-api/gen.html"
+  },
+  {
+    "source_id": "py311_0f5dbca1060af986",
+    "source_version": "3.11",
+    "module": "distutils.extending",
+    "url": "https://docs.python.org/3.11/distutils/extending.html"
+  },
+  {
+    "source_id": "py311_103fe987aa81c6c2",
+    "source_version": "3.11",
+    "module": "shlex",
+    "url": "https://docs.python.org/3.11/library/shlex.html"
+  },
+  {
+    "source_id": "py311_114867f2ecd88a45",
+    "source_version": "3.11",
+    "module": "tutorial.stdlib2",
+    "url": "https://docs.python.org/3.11/tutorial/stdlib2.html"
+  },
+  {
+    "source_id": "py311_12306db91666ce7a",
+    "source_version": "3.11",
+    "module": "tkinter",
+    "url": "https://docs.python.org/3.11/library/tkinter.html"
+  },
+  {
+    "source_id": "py311_13e096c93f66dd8d",
+    "source_version": "3.11",
+    "module": "unittest",
+    "url": "https://docs.python.org/3.11/library/unittest.html"
+  },
+  {
+    "source_id": "py311_148bcc6e6034b995",
+    "source_version": "3.11",
+    "module": "curses",
+    "url": "https://docs.python.org/3.11/library/curses.html"
+  },
+  {
+    "source_id": "py311_150819d3243e460d",
+    "source_version": "3.11",
+    "module": "tabnanny",
+    "url": "https://docs.python.org/3.11/library/tabnanny.html"
+  },
+  {
+    "source_id": "py311_15694ef0b778b21d",
+    "source_version": "3.11",
+    "module": "mailcap",
+    "url": "https://docs.python.org/3.11/library/mailcap.html"
+  },
+  {
+    "source_id": "py311_15dae8f554f19010",
+    "source_version": "3.11",
+    "module": "tutorial.stdlib",
+    "url": "https://docs.python.org/3.11/tutorial/stdlib.html"
+  },
+  {
+    "source_id": "py311_166bcf8e5375ef07",
+    "source_version": "3.11",
+    "module": "c-api.frame",
+    "url": "https://docs.python.org/3.11/c-api/frame.html"
+  },
+  {
+    "source_id": "py311_1782bdfcb33926f2",
+    "source_version": "3.11",
+    "module": "codecs",
+    "url": "https://docs.python.org/3.11/library/codecs.html"
+  },
+  {
+    "source_id": "py311_1783c4f018a7cbe4",
+    "source_version": "3.11",
+    "module": "email.examples",
+    "url": "https://docs.python.org/3.11/library/email.examples.html"
+  },
+  {
+    "source_id": "py311_17f5cb652b359455",
+    "source_version": "3.11",
+    "module": "shutil",
+    "url": "https://docs.python.org/3.11/library/shutil.html"
+  },
+  {
+    "source_id": "py311_18c1508ff331867b",
+    "source_version": "3.11",
+    "module": "c-api.float",
+    "url": "https://docs.python.org/3.11/c-api/float.html"
+  },
+  {
+    "source_id": "py311_19399fb8225b7fcd",
+    "source_version": "3.11",
+    "module": "struct",
+    "url": "https://docs.python.org/3.11/library/struct.html"
+  },
+  {
+    "source_id": "py311_1943a6c6788dfbec",
+    "source_version": "3.11",
+    "module": "c-api.object",
+    "url": "https://docs.python.org/3.11/c-api/object.html"
+  },
+  {
+    "source_id": "py311_1a48724a4841cbe5",
+    "source_version": "3.11",
+    "module": "howto.descriptor",
+    "url": "https://docs.python.org/3.11/howto/descriptor.html"
+  },
+  {
+    "source_id": "py311_1a6f29c4447947ab",
+    "source_version": "3.11",
+    "module": "functional",
+    "url": "https://docs.python.org/3.11/library/functional.html"
+  },
+  {
+    "source_id": "py311_1bf812e15cd370bf",
+    "source_version": "3.11",
+    "module": "netrc",
+    "url": "https://docs.python.org/3.11/library/netrc.html"
+  },
+  {
+    "source_id": "py311_1c916effcba75f93",
+    "source_version": "3.11",
+    "module": "collections.abc",
+    "url": "https://docs.python.org/3.11/library/collections.abc.html"
+  },
+  {
+    "source_id": "py311_1d44eab2560ba49a",
+    "source_version": "3.11",
+    "module": "c-api.long",
+    "url": "https://docs.python.org/3.11/c-api/long.html"
+  },
+  {
+    "source_id": "py311_1e6f133ebf78719f",
+    "source_version": "3.11",
+    "module": "urllib.error",
+    "url": "https://docs.python.org/3.11/library/urllib.error.html"
+  },
+  {
+    "source_id": "py311_1f8e831ecc07a2b1",
+    "source_version": "3.11",
+    "module": "tutorial.whatnow",
+    "url": "https://docs.python.org/3.11/tutorial/whatnow.html"
+  },
+  {
+    "source_id": "py311_1fa3e28077480008",
+    "source_version": "3.11",
+    "module": "html.parser",
+    "url": "https://docs.python.org/3.11/library/html.parser.html"
+  },
+  {
+    "source_id": "py311_2057974d0fda74f0",
+    "source_version": "3.11",
+    "module": "rlcompleter",
+    "url": "https://docs.python.org/3.11/library/rlcompleter.html"
+  },
+  {
+    "source_id": "py311_219a5fa50ae6561d",
+    "source_version": "3.11",
+    "module": "c-api.structures",
+    "url": "https://docs.python.org/3.11/c-api/structures.html"
+  },
+  {
+    "source_id": "py311_21cfd8609689a21c",
+    "source_version": "3.11",
+    "module": "uuid",
+    "url": "https://docs.python.org/3.11/library/uuid.html"
+  },
+  {
+    "source_id": "py311_21ee9102a14820f2",
+    "source_version": "3.11",
+    "module": "dbm",
+    "url": "https://docs.python.org/3.11/library/dbm.html"
+  },
+  {
+    "source_id": "py311_227a450a6916e8c4",
+    "source_version": "3.11",
+    "module": "howto.cporting",
+    "url": "https://docs.python.org/3.11/howto/cporting.html"
+  },
+  {
+    "source_id": "py311_228cd3fd8f38e1c2",
+    "source_version": "3.11",
+    "module": "graphlib",
+    "url": "https://docs.python.org/3.11/library/graphlib.html"
+  },
+  {
+    "source_id": "py311_246cab78c296eef3",
+    "source_version": "3.11",
+    "module": "sys_path_init",
+    "url": "https://docs.python.org/3.11/library/sys_path_init.html"
+  },
+  {
+    "source_id": "py311_250b12bd020bfa4c",
+    "source_version": "3.11",
+    "module": "pipes",
+    "url": "https://docs.python.org/3.11/library/pipes.html"
+  },
+  {
+    "source_id": "py311_25c429bbe9043c58",
+    "source_version": "3.11",
+    "module": "using.mac",
+    "url": "https://docs.python.org/3.11/using/mac.html"
+  },
+  {
+    "source_id": "py311_25edc28e6d810403",
+    "source_version": "3.11",
+    "module": "using.editors",
+    "url": "https://docs.python.org/3.11/using/editors.html"
+  },
+  {
+    "source_id": "py311_2619a1c6a9e30426",
+    "source_version": "3.11",
+    "module": "profile",
+    "url": "https://docs.python.org/3.11/library/profile.html"
+  },
+  {
+    "source_id": "py311_2751c8de9992e23e",
+    "source_version": "3.11",
+    "module": "c-api.bytearray",
+    "url": "https://docs.python.org/3.11/c-api/bytearray.html"
+  },
+  {
+    "source_id": "py311_27b2e2249197047f",
+    "source_version": "3.11",
+    "module": "pty",
+    "url": "https://docs.python.org/3.11/library/pty.html"
+  },
+  {
+    "source_id": "py311_2830146415a8d595",
+    "source_version": "3.11",
+    "module": "asyncio-sync",
+    "url": "https://docs.python.org/3.11/library/asyncio-sync.html"
+  },
+  {
+    "source_id": "py311_2832854b02fac18a",
+    "source_version": "3.11",
+    "module": "base64",
+    "url": "https://docs.python.org/3.11/library/base64.html"
+  },
+  {
+    "source_id": "py311_283adbd07157d1a8",
+    "source_version": "3.11",
+    "module": "c-api.code",
+    "url": "https://docs.python.org/3.11/c-api/code.html"
+  },
+  {
+    "source_id": "py311_2897e3a29dd8d02a",
+    "source_version": "3.11",
+    "module": "language",
+    "url": "https://docs.python.org/3.11/library/language.html"
+  },
+  {
+    "source_id": "py311_28d891a2f92b720b",
+    "source_version": "3.11",
+    "module": "xml.dom.minidom",
+    "url": "https://docs.python.org/3.11/library/xml.dom.minidom.html"
+  },
+  {
+    "source_id": "py311_28ec32821f7abf81",
+    "source_version": "3.11",
+    "module": "math",
+    "url": "https://docs.python.org/3.11/library/math.html"
+  },
+  {
+    "source_id": "py311_29a70bfde611d1ea",
+    "source_version": "3.11",
+    "module": "tutorial.venv",
+    "url": "https://docs.python.org/3.11/tutorial/venv.html"
+  },
+  {
+    "source_id": "py311_29bab9add94390f5",
+    "source_version": "3.11",
+    "module": "c-api.coro",
+    "url": "https://docs.python.org/3.11/c-api/coro.html"
+  },
+  {
+    "source_id": "py311_2a359e8ab6829afd",
+    "source_version": "3.11",
+    "module": "reference.expressions",
+    "url": "https://docs.python.org/3.11/reference/expressions.html"
+  },
+  {
+    "source_id": "py311_2b09f608b2136b98",
+    "source_version": "3.11",
+    "module": "wave",
+    "url": "https://docs.python.org/3.11/library/wave.html"
+  },
+  {
+    "source_id": "py311_2b8d69d62c362e46",
+    "source_version": "3.11",
+    "module": "statistics",
+    "url": "https://docs.python.org/3.11/library/statistics.html"
+  },
+  {
+    "source_id": "py311_2c3b7bda183667b0",
+    "source_version": "3.11",
+    "module": "using.configure",
+    "url": "https://docs.python.org/3.11/using/configure.html"
+  },
+  {
+    "source_id": "py311_2cb0570b1a077ca0",
+    "source_version": "3.11",
+    "module": "internet",
+    "url": "https://docs.python.org/3.11/library/internet.html"
+  },
+  {
+    "source_id": "py311_2d6aa80ac1d8f30d",
+    "source_version": "3.11",
+    "module": "unicodedata",
+    "url": "https://docs.python.org/3.11/library/unicodedata.html"
+  },
+  {
+    "source_id": "py311_2da2264d036cab84",
+    "source_version": "3.11",
+    "module": "cmd",
+    "url": "https://docs.python.org/3.11/library/cmd.html"
+  },
+  {
+    "source_id": "py311_2e31c67fce555546",
+    "source_version": "3.11",
+    "module": "http.cookiejar",
+    "url": "https://docs.python.org/3.11/library/http.cookiejar.html"
+  },
+  {
+    "source_id": "py311_2e4f043b672b3b18",
+    "source_version": "3.11",
+    "module": "cmdline",
+    "url": "https://docs.python.org/3.11/library/cmdline.html"
+  },
+  {
+    "source_id": "py311_2eaf9017785a087d",
+    "source_version": "3.11",
+    "module": "c-api.tuple",
+    "url": "https://docs.python.org/3.11/c-api/tuple.html"
+  },
+  {
+    "source_id": "py311_2ebb281e1759b3e4",
+    "source_version": "3.11",
+    "module": "howto.enum",
+    "url": "https://docs.python.org/3.11/howto/enum.html"
+  },
+  {
+    "source_id": "py311_2f22c1a958348eed",
+    "source_version": "3.11",
+    "module": "contextvars",
+    "url": "https://docs.python.org/3.11/library/contextvars.html"
+  },
+  {
+    "source_id": "py311_2f32545427155882",
+    "source_version": "3.11",
+    "module": "tutorial.errors",
+    "url": "https://docs.python.org/3.11/tutorial/errors.html"
+  },
+  {
+    "source_id": "py311_31037658e147d8a5",
+    "source_version": "3.11",
+    "module": "c-api.list",
+    "url": "https://docs.python.org/3.11/c-api/list.html"
+  },
+  {
+    "source_id": "py311_3125d08044210960",
+    "source_version": "3.11",
+    "module": "importlib",
+    "url": "https://docs.python.org/3.11/library/importlib.html"
+  },
+  {
+    "source_id": "py311_312793a3e2948762",
+    "source_version": "3.11",
+    "module": "asyncio-extending",
+    "url": "https://docs.python.org/3.11/library/asyncio-extending.html"
+  },
+  {
+    "source_id": "py311_3267e2ec7de999c8",
+    "source_version": "3.11",
+    "module": "secrets",
+    "url": "https://docs.python.org/3.11/library/secrets.html"
+  },
+  {
+    "source_id": "py311_3292f086901bee86",
+    "source_version": "3.11",
+    "module": "pdb",
+    "url": "https://docs.python.org/3.11/library/pdb.html"
+  },
+  {
+    "source_id": "py311_3440616c683bcd57",
+    "source_version": "3.11",
+    "module": "json",
+    "url": "https://docs.python.org/3.11/library/json.html"
+  },
+  {
+    "source_id": "py311_3452fc0c51ce1e4a",
+    "source_version": "3.11",
+    "module": "zipapp",
+    "url": "https://docs.python.org/3.11/library/zipapp.html"
+  },
+  {
+    "source_id": "py311_3499c7c456d05a68",
+    "source_version": "3.11",
+    "module": "curses.ascii",
+    "url": "https://docs.python.org/3.11/library/curses.ascii.html"
+  },
+  {
+    "source_id": "py311_35addf770079d044",
+    "source_version": "3.11",
+    "module": "reference.introduction",
+    "url": "https://docs.python.org/3.11/reference/introduction.html"
+  },
+  {
+    "source_id": "py311_36432b93e6123b37",
+    "source_version": "3.11",
+    "module": "modulefinder",
+    "url": "https://docs.python.org/3.11/library/modulefinder.html"
+  },
+  {
+    "source_id": "py311_3688cab944f9c95d",
+    "source_version": "3.11",
+    "module": "calendar",
+    "url": "https://docs.python.org/3.11/library/calendar.html"
+  },
+  {
+    "source_id": "py311_371dbaa709353407",
+    "source_version": "3.11",
+    "module": "tutorial.inputoutput",
+    "url": "https://docs.python.org/3.11/tutorial/inputoutput.html"
+  },
+  {
+    "source_id": "py311_377058dfc9cce31e",
+    "source_version": "3.11",
+    "module": "email.header",
+    "url": "https://docs.python.org/3.11/library/email.header.html"
+  },
+  {
+    "source_id": "py311_37ffde1b5d4cb8d1",
+    "source_version": "3.11",
+    "module": "tutorial.datastructures",
+    "url": "https://docs.python.org/3.11/tutorial/datastructures.html"
+  },
+  {
+    "source_id": "py311_381a409ca7c5e2eb",
+    "source_version": "3.11",
+    "module": "markup",
+    "url": "https://docs.python.org/3.11/library/markup.html"
+  },
+  {
+    "source_id": "py311_3844dd21e77cfa51",
+    "source_version": "3.11",
+    "module": "c-api.capsule",
+    "url": "https://docs.python.org/3.11/c-api/capsule.html"
+  },
+  {
+    "source_id": "py311_384f906aea392747",
+    "source_version": "3.11",
+    "module": "c-api.dict",
+    "url": "https://docs.python.org/3.11/c-api/dict.html"
+  },
+  {
+    "source_id": "py311_38512a7af9a866ed",
+    "source_version": "3.11",
+    "module": "winreg",
+    "url": "https://docs.python.org/3.11/library/winreg.html"
+  },
+  {
+    "source_id": "py311_3922da22ef71ce49",
+    "source_version": "3.11",
+    "module": "selectors",
+    "url": "https://docs.python.org/3.11/library/selectors.html"
+  },
+  {
+    "source_id": "py311_39ac87f9bf64a9e1",
+    "source_version": "3.11",
+    "module": "howto.annotations",
+    "url": "https://docs.python.org/3.11/howto/annotations.html"
+  },
+  {
+    "source_id": "py311_3b8f7f0bb7a30524",
+    "source_version": "3.11",
+    "module": "c-api.arg",
+    "url": "https://docs.python.org/3.11/c-api/arg.html"
+  },
+  {
+    "source_id": "py311_3bf4d0a4a71953ad",
+    "source_version": "3.11",
+    "module": "mailbox",
+    "url": "https://docs.python.org/3.11/library/mailbox.html"
+  },
+  {
+    "source_id": "py311_3c0b50b0f0a12dbf",
+    "source_version": "3.11",
+    "module": "c-api.datetime",
+    "url": "https://docs.python.org/3.11/c-api/datetime.html"
+  },
+  {
+    "source_id": "py311_3c8cb14f54bb1dd8",
+    "source_version": "3.11",
+    "module": "itertools",
+    "url": "https://docs.python.org/3.11/library/itertools.html"
+  },
+  {
+    "source_id": "py311_3ce88c79aeb235ee",
+    "source_version": "3.11",
+    "module": "pathlib",
+    "url": "https://docs.python.org/3.11/library/pathlib.html"
+  },
+  {
+    "source_id": "py311_3d836a47f25e5ea7",
+    "source_version": "3.11",
+    "module": "c-api.number",
+    "url": "https://docs.python.org/3.11/c-api/number.html"
+  },
+  {
+    "source_id": "py311_3da087a74b948cae",
+    "source_version": "3.11",
+    "module": "telnetlib",
+    "url": "https://docs.python.org/3.11/library/telnetlib.html"
+  },
+  {
+    "source_id": "py311_3e4b4702de07323b",
+    "source_version": "3.11",
+    "module": "tkinter.messagebox",
+    "url": "https://docs.python.org/3.11/library/tkinter.messagebox.html"
+  },
+  {
+    "source_id": "py311_3ec2b6fb4122ada8",
+    "source_version": "3.11",
+    "module": "msvcrt",
+    "url": "https://docs.python.org/3.11/library/msvcrt.html"
+  },
+  {
+    "source_id": "py311_3eeb9819e3243b10",
+    "source_version": "3.11",
+    "module": "extending.newtypes_tutorial",
+    "url": "https://docs.python.org/3.11/extending/newtypes_tutorial.html"
+  },
+  {
+    "source_id": "py311_4033cc101e7b5ee5",
+    "source_version": "3.11",
+    "module": "configparser",
+    "url": "https://docs.python.org/3.11/library/configparser.html"
+  },
+  {
+    "source_id": "py311_407a99e8bafa8032",
+    "source_version": "3.11",
+    "module": "atexit",
+    "url": "https://docs.python.org/3.11/library/atexit.html"
+  },
+  {
+    "source_id": "py311_40b675f9d408a47f",
+    "source_version": "3.11",
+    "module": "traceback",
+    "url": "https://docs.python.org/3.11/library/traceback.html"
+  },
+  {
+    "source_id": "py311_414377359a6fdd21",
+    "source_version": "3.11",
+    "module": "ipc",
+    "url": "https://docs.python.org/3.11/library/ipc.html"
+  },
+  {
+    "source_id": "py311_42210273f124f4ed",
+    "source_version": "3.11",
+    "module": "installing.index",
+    "url": "https://docs.python.org/3.11/installing/index.html"
+  },
+  {
+    "source_id": "py311_440013131ba9fddc",
+    "source_version": "3.11",
+    "module": "development",
+    "url": "https://docs.python.org/3.11/library/development.html"
+  },
+  {
+    "source_id": "py311_444b0efadb35548e",
+    "source_version": "3.11",
+    "module": "using.unix",
+    "url": "https://docs.python.org/3.11/using/unix.html"
+  },
+  {
+    "source_id": "py311_44d23bdf3cd0de46",
+    "source_version": "3.11",
+    "module": "subprocess",
+    "url": "https://docs.python.org/3.11/library/subprocess.html"
+  },
+  {
+    "source_id": "py311_453e075feeedd43e",
+    "source_version": "3.11",
+    "module": "tkinter.scrolledtext",
+    "url": "https://docs.python.org/3.11/library/tkinter.scrolledtext.html"
+  },
+  {
+    "source_id": "py311_45b4c3f5489f2819",
+    "source_version": "3.11",
+    "module": "extending.embedding",
+    "url": "https://docs.python.org/3.11/extending/embedding.html"
+  },
+  {
+    "source_id": "py311_463a427f8aa6210f",
+    "source_version": "3.11",
+    "module": "reference.compound_stmts",
+    "url": "https://docs.python.org/3.11/reference/compound_stmts.html"
+  },
+  {
+    "source_id": "py311_46988d9c06b2b8e4",
+    "source_version": "3.11",
+    "module": "windows",
+    "url": "https://docs.python.org/3.11/library/windows.html"
+  },
+  {
+    "source_id": "py311_46c4fd912c9f6e52",
+    "source_version": "3.11",
+    "module": "importlib.metadata",
+    "url": "https://docs.python.org/3.11/library/importlib.metadata.html"
+  },
+  {
+    "source_id": "py311_4775a44de41106bf",
+    "source_version": "3.11",
+    "module": "lzma",
+    "url": "https://docs.python.org/3.11/library/lzma.html"
+  },
+  {
+    "source_id": "py311_47d6d2c474769398",
+    "source_version": "3.11",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.11/library/builtins.html"
+  },
+  {
+    "source_id": "py311_47fe023d54b8fcb7",
+    "source_version": "3.11",
+    "module": "marshal",
+    "url": "https://docs.python.org/3.11/library/marshal.html"
+  },
+  {
+    "source_id": "py311_48040b693339ea43",
+    "source_version": "3.11",
+    "module": "email.parser",
+    "url": "https://docs.python.org/3.11/library/email.parser.html"
+  },
+  {
+    "source_id": "py311_48714f819294a80a",
+    "source_version": "3.11",
+    "module": "c-api.cell",
+    "url": "https://docs.python.org/3.11/c-api/cell.html"
+  },
+  {
+    "source_id": "py311_48983a26be9eeca8",
+    "source_version": "3.11",
+    "module": "multiprocessing",
+    "url": "https://docs.python.org/3.11/library/multiprocessing.html"
+  },
+  {
+    "source_id": "py311_48da64ce006e2ec2",
+    "source_version": "3.11",
+    "module": "distribution",
+    "url": "https://docs.python.org/3.11/library/distribution.html"
+  },
+  {
+    "source_id": "py311_49ee474daff5b7b9",
+    "source_version": "3.11",
+    "module": "datatypes",
+    "url": "https://docs.python.org/3.11/library/datatypes.html"
+  },
+  {
+    "source_id": "py311_4a83fafdce9e9fc4",
+    "source_version": "3.11",
+    "module": "resource",
+    "url": "https://docs.python.org/3.11/library/resource.html"
+  },
+  {
+    "source_id": "py311_4aa5794bb0a9e341",
+    "source_version": "3.11",
+    "module": "tarfile",
+    "url": "https://docs.python.org/3.11/library/tarfile.html"
+  },
+  {
+    "source_id": "py311_4b61b5b805ab00af",
+    "source_version": "3.11",
+    "module": "c-api.contextvars",
+    "url": "https://docs.python.org/3.11/c-api/contextvars.html"
+  },
+  {
+    "source_id": "py311_4b78e8b534e9ee65",
+    "source_version": "3.11",
+    "module": "threading",
+    "url": "https://docs.python.org/3.11/library/threading.html"
+  },
+  {
+    "source_id": "py311_4bb547e846e4ad6a",
+    "source_version": "3.11",
+    "module": "winsound",
+    "url": "https://docs.python.org/3.11/library/winsound.html"
+  },
+  {
+    "source_id": "py311_4e3de2b763753528",
+    "source_version": "3.11",
+    "module": "asyncio-llapi-index",
+    "url": "https://docs.python.org/3.11/library/asyncio-llapi-index.html"
+  },
+  {
+    "source_id": "py311_4e45b787ad23842d",
+    "source_version": "3.11",
+    "module": "logging",
+    "url": "https://docs.python.org/3.11/library/logging.html"
+  },
+  {
+    "source_id": "py311_4f536fa5ca08122f",
+    "source_version": "3.11",
+    "module": "c-api.memoryview",
+    "url": "https://docs.python.org/3.11/c-api/memoryview.html"
+  },
+  {
+    "source_id": "py311_50a1b96c7c7fe200",
+    "source_version": "3.11",
+    "module": "glossary.glossary",
+    "url": "https://docs.python.org/3.11/glossary.html"
+  },
+  {
+    "source_id": "py311_50a2d36f1dbd6812",
+    "source_version": "3.11",
+    "module": "distutils._setuptools_disclaimer",
+    "url": "https://docs.python.org/3.11/distutils/_setuptools_disclaimer.html"
+  },
+  {
+    "source_id": "py311_50bee195dc47d501",
+    "source_version": "3.11",
+    "module": "email.generator",
+    "url": "https://docs.python.org/3.11/library/email.generator.html"
+  },
+  {
+    "source_id": "py311_5254e2fe56176382",
+    "source_version": "3.11",
+    "module": "queue",
+    "url": "https://docs.python.org/3.11/library/queue.html"
+  },
+  {
+    "source_id": "py311_5281256b73072ac4",
+    "source_version": "3.11",
+    "module": "email",
+    "url": "https://docs.python.org/3.11/library/email.html"
+  },
+  {
+    "source_id": "py311_5296da5b8852e54d",
+    "source_version": "3.11",
+    "module": "debug",
+    "url": "https://docs.python.org/3.11/library/debug.html"
+  },
+  {
+    "source_id": "py311_52f0e77aeddabea0",
+    "source_version": "3.11",
+    "module": "dataclasses",
+    "url": "https://docs.python.org/3.11/library/dataclasses.html"
+  },
+  {
+    "source_id": "py311_53425c8461df3363",
+    "source_version": "3.11",
+    "module": "curses.panel",
+    "url": "https://docs.python.org/3.11/library/curses.panel.html"
+  },
+  {
+    "source_id": "py311_53431db8a724e5da",
+    "source_version": "3.11",
+    "module": "glob",
+    "url": "https://docs.python.org/3.11/library/glob.html"
+  },
+  {
+    "source_id": "py311_542fcc1de718eae7",
+    "source_version": "3.11",
+    "module": "stringprep",
+    "url": "https://docs.python.org/3.11/library/stringprep.html"
+  },
+  {
+    "source_id": "py311_5466337c1707aff1",
+    "source_version": "3.11",
+    "module": "xml.dom",
+    "url": "https://docs.python.org/3.11/library/xml.dom.html"
+  },
+  {
+    "source_id": "py311_5468955dc6cd415a",
+    "source_version": "3.11",
+    "module": "faq.windows",
+    "url": "https://docs.python.org/3.11/faq/windows.html"
+  },
+  {
+    "source_id": "py311_5531a1ebff4c1668",
+    "source_version": "3.11",
+    "module": "enum",
+    "url": "https://docs.python.org/3.11/library/enum.html"
+  },
+  {
+    "source_id": "py311_55759593a5315829",
+    "source_version": "3.11",
+    "module": "importlib.resources",
+    "url": "https://docs.python.org/3.11/library/importlib.resources.html"
+  },
+  {
+    "source_id": "py311_56309b26b89a4802",
+    "source_version": "3.11",
+    "module": "asyncio-eventloop",
+    "url": "https://docs.python.org/3.11/library/asyncio-eventloop.html"
+  },
+  {
+    "source_id": "py311_56af25026180fb16",
+    "source_version": "3.11",
+    "module": "howto.gdb_helpers",
+    "url": "https://docs.python.org/3.11/howto/gdb_helpers.html"
+  },
+  {
+    "source_id": "py311_5774bd7458233bb6",
+    "source_version": "3.11",
+    "module": "types",
+    "url": "https://docs.python.org/3.11/library/types.html"
+  },
+  {
+    "source_id": "py311_57a67fce3c316280",
+    "source_version": "3.11",
+    "module": "ftplib",
+    "url": "https://docs.python.org/3.11/library/ftplib.html"
+  },
+  {
+    "source_id": "py311_57e5201f27849b10",
+    "source_version": "3.11",
+    "module": "fractions",
+    "url": "https://docs.python.org/3.11/library/fractions.html"
+  },
+  {
+    "source_id": "py311_57e9cd20e9288076",
+    "source_version": "3.11",
+    "module": "c-api.sys",
+    "url": "https://docs.python.org/3.11/c-api/sys.html"
+  },
+  {
+    "source_id": "py311_58be45e2fc8094f4",
+    "source_version": "3.11",
+    "module": "textwrap",
+    "url": "https://docs.python.org/3.11/library/textwrap.html"
+  },
+  {
+    "source_id": "py311_58f4d4a7a73407cd",
+    "source_version": "3.11",
+    "module": "http",
+    "url": "https://docs.python.org/3.11/library/http.html"
+  },
+  {
+    "source_id": "py311_59441e8113f905a3",
+    "source_version": "3.11",
+    "module": "extending.newtypes",
+    "url": "https://docs.python.org/3.11/extending/newtypes.html"
+  },
+  {
+    "source_id": "py311_599a226d80820f7c",
+    "source_version": "3.11",
+    "module": "ctypes",
+    "url": "https://docs.python.org/3.11/library/ctypes.html"
+  },
+  {
+    "source_id": "py311_5a0d9c1445ad873a",
+    "source_version": "3.11",
+    "module": "tokenize",
+    "url": "https://docs.python.org/3.11/library/tokenize.html"
+  },
+  {
+    "source_id": "py311_5aa02264fff22bc6",
+    "source_version": "3.11",
+    "module": "ssl",
+    "url": "https://docs.python.org/3.11/library/ssl.html"
+  },
+  {
+    "source_id": "py311_5aa51d4f74197da0",
+    "source_version": "3.11",
+    "module": "venv",
+    "url": "https://docs.python.org/3.11/library/venv.html"
+  },
+  {
+    "source_id": "py311_5be6d0fe158b061f",
+    "source_version": "3.11",
+    "module": "collections",
+    "url": "https://docs.python.org/3.11/library/collections.html"
+  },
+  {
+    "source_id": "py311_5e3308cb4448e373",
+    "source_version": "3.11",
+    "module": "nntplib",
+    "url": "https://docs.python.org/3.11/library/nntplib.html"
+  },
+  {
+    "source_id": "py311_5eceb2f5d74403b2",
+    "source_version": "3.11",
+    "module": "codeop",
+    "url": "https://docs.python.org/3.11/library/codeop.html"
+  },
+  {
+    "source_id": "py311_5eebfbf0e1286907",
+    "source_version": "3.11",
+    "module": "socketserver",
+    "url": "https://docs.python.org/3.11/library/socketserver.html"
+  },
+  {
+    "source_id": "py311_5f1779e21e311939",
+    "source_version": "3.11",
+    "module": "imp",
+    "url": "https://docs.python.org/3.11/library/imp.html"
+  },
+  {
+    "source_id": "py311_60245162dbbbc14a",
+    "source_version": "3.11",
+    "module": "csv",
+    "url": "https://docs.python.org/3.11/library/csv.html"
+  },
+  {
+    "source_id": "py311_6035e057d8c55fcf",
+    "source_version": "3.11",
+    "module": "howto.urllib2",
+    "url": "https://docs.python.org/3.11/howto/urllib2.html"
+  },
+  {
+    "source_id": "py311_60718e59c7950cdf",
+    "source_version": "3.11",
+    "module": "readline",
+    "url": "https://docs.python.org/3.11/library/readline.html"
+  },
+  {
+    "source_id": "py311_62070a29d41d06a5",
+    "source_version": "3.11",
+    "module": "pickletools",
+    "url": "https://docs.python.org/3.11/library/pickletools.html"
+  },
+  {
+    "source_id": "py311_627051ab731e5c77",
+    "source_version": "3.11",
+    "module": "http.client",
+    "url": "https://docs.python.org/3.11/library/http.client.html"
+  },
+  {
+    "source_id": "py311_643197b14c3b7e8a",
+    "source_version": "3.11",
+    "module": "pkgutil",
+    "url": "https://docs.python.org/3.11/library/pkgutil.html"
+  },
+  {
+    "source_id": "py311_6546b81e119ec9a8",
+    "source_version": "3.11",
+    "module": "socket",
+    "url": "https://docs.python.org/3.11/library/socket.html"
+  },
+  {
+    "source_id": "py311_6589c3e6ed10711f",
+    "source_version": "3.11",
+    "module": "fileinput",
+    "url": "https://docs.python.org/3.11/library/fileinput.html"
+  },
+  {
+    "source_id": "py311_678067465365d973",
+    "source_version": "3.11",
+    "module": "colorsys",
+    "url": "https://docs.python.org/3.11/library/colorsys.html"
+  },
+  {
+    "source_id": "py311_67fc7401529e7767",
+    "source_version": "3.11",
+    "module": "faq.programming",
+    "url": "https://docs.python.org/3.11/faq/programming.html"
+  },
+  {
+    "source_id": "py311_68a866709b112bc4",
+    "source_version": "3.11",
+    "module": "datetime",
+    "url": "https://docs.python.org/3.11/library/datetime.html"
+  },
+  {
+    "source_id": "py311_69a9cc57375369cd",
+    "source_version": "3.11",
+    "module": "gettext",
+    "url": "https://docs.python.org/3.11/library/gettext.html"
+  },
+  {
+    "source_id": "py311_6a34e4293a7c3ac5",
+    "source_version": "3.11",
+    "module": "extending.extending",
+    "url": "https://docs.python.org/3.11/extending/extending.html"
+  },
+  {
+    "source_id": "py311_6ac80bbafabe9aa6",
+    "source_version": "3.11",
+    "module": "reference.simple_stmts",
+    "url": "https://docs.python.org/3.11/reference/simple_stmts.html"
+  },
+  {
+    "source_id": "py311_6b0f7842f355976c",
+    "source_version": "3.11",
+    "module": "hashlib",
+    "url": "https://docs.python.org/3.11/library/hashlib.html"
+  },
+  {
+    "source_id": "py311_6c6efb0b1c414efa",
+    "source_version": "3.11",
+    "module": "argparse",
+    "url": "https://docs.python.org/3.11/library/argparse.html"
+  },
+  {
+    "source_id": "py311_6c9b6c8cce54e4ed",
+    "source_version": "3.11",
+    "module": "tkinter.dnd",
+    "url": "https://docs.python.org/3.11/library/tkinter.dnd.html"
+  },
+  {
+    "source_id": "py311_6d31833e6f13381e",
+    "source_version": "3.11",
+    "module": "c-api.call",
+    "url": "https://docs.python.org/3.11/c-api/call.html"
+  },
+  {
+    "source_id": "py311_6d3c68dadac3019c",
+    "source_version": "3.11",
+    "module": "howto.argparse",
+    "url": "https://docs.python.org/3.11/howto/argparse.html"
+  },
+  {
+    "source_id": "py311_6d78d914708dce27",
+    "source_version": "3.11",
+    "module": "howto.isolating-extensions",
+    "url": "https://docs.python.org/3.11/howto/isolating-extensions.html"
+  },
+  {
+    "source_id": "py311_6d93bf542708a89b",
+    "source_version": "3.11",
+    "module": "tutorial.controlflow",
+    "url": "https://docs.python.org/3.11/tutorial/controlflow.html"
+  },
+  {
+    "source_id": "py311_6e3b5c4566d2eeb8",
+    "source_version": "3.11",
+    "module": "email.errors",
+    "url": "https://docs.python.org/3.11/library/email.errors.html"
+  },
+  {
+    "source_id": "py311_6e8a80ec34be27a0",
+    "source_version": "3.11",
+    "module": "symtable",
+    "url": "https://docs.python.org/3.11/library/symtable.html"
+  },
+  {
+    "source_id": "py311_6ffa2aa4ff39aa84",
+    "source_version": "3.11",
+    "module": "distributing.index",
+    "url": "https://docs.python.org/3.11/distributing/index.html"
+  },
+  {
+    "source_id": "py311_7058a9cb9930fc9a",
+    "source_version": "3.11",
+    "module": "platform",
+    "url": "https://docs.python.org/3.11/library/platform.html"
+  },
+  {
+    "source_id": "py311_71ea46c8bf28c6cf",
+    "source_version": "3.11",
+    "module": "faq.gui",
+    "url": "https://docs.python.org/3.11/faq/gui.html"
+  },
+  {
+    "source_id": "py311_721ae6705b3d5234",
+    "source_version": "3.11",
+    "module": "tutorial.index",
+    "url": "https://docs.python.org/3.11/tutorial/index.html"
+  },
+  {
+    "source_id": "py311_72da8f96428d8ec5",
+    "source_version": "3.11",
+    "module": "using.cmdline",
+    "url": "https://docs.python.org/3.11/using/cmdline.html"
+  },
+  {
+    "source_id": "py311_73650a151398f852",
+    "source_version": "3.11",
+    "module": "trace",
+    "url": "https://docs.python.org/3.11/library/trace.html"
+  },
+  {
+    "source_id": "py311_73f03d4bee943de7",
+    "source_version": "3.11",
+    "module": "c-api.method",
+    "url": "https://docs.python.org/3.11/c-api/method.html"
+  },
+  {
+    "source_id": "py311_744e171badb78a62",
+    "source_version": "3.11",
+    "module": "copyreg",
+    "url": "https://docs.python.org/3.11/library/copyreg.html"
+  },
+  {
+    "source_id": "py311_749f65a9b951cc64",
+    "source_version": "3.11",
+    "module": "os.path",
+    "url": "https://docs.python.org/3.11/library/os.path.html"
+  },
+  {
+    "source_id": "py311_7530af8566439cf5",
+    "source_version": "3.11",
+    "module": "modules",
+    "url": "https://docs.python.org/3.11/library/modules.html"
+  },
+  {
+    "source_id": "py311_75b212c2207f3a5f",
+    "source_version": "3.11",
+    "module": "c-api.init_config",
+    "url": "https://docs.python.org/3.11/c-api/init_config.html"
+  },
+  {
+    "source_id": "py311_75b8690cad14555c",
+    "source_version": "3.11",
+    "module": "urllib.robotparser",
+    "url": "https://docs.python.org/3.11/library/urllib.robotparser.html"
+  },
+  {
+    "source_id": "py311_76475d1616c5dad1",
+    "source_version": "3.11",
+    "module": "asyncio",
+    "url": "https://docs.python.org/3.11/library/asyncio.html"
+  },
+  {
+    "source_id": "py311_76c933893f07c2dc",
+    "source_version": "3.11",
+    "module": "c-api.mapping",
+    "url": "https://docs.python.org/3.11/c-api/mapping.html"
+  },
+  {
+    "source_id": "py311_77088ed9d917eb77",
+    "source_version": "3.11",
+    "module": "http.cookies",
+    "url": "https://docs.python.org/3.11/library/http.cookies.html"
+  },
+  {
+    "source_id": "py311_7849ff52b47b98eb",
+    "source_version": "3.11",
+    "module": "howto.curses",
+    "url": "https://docs.python.org/3.11/howto/curses.html"
+  },
+  {
+    "source_id": "py311_78d6a6b6e8751e60",
+    "source_version": "3.11",
+    "module": "c-api.gcsupport",
+    "url": "https://docs.python.org/3.11/c-api/gcsupport.html"
+  },
+  {
+    "source_id": "py311_78d80ba861488e61",
+    "source_version": "3.11",
+    "module": "dis",
+    "url": "https://docs.python.org/3.11/library/dis.html"
+  },
+  {
+    "source_id": "py311_793ad2cc9cbbc6be",
+    "source_version": "3.11",
+    "module": "grp",
+    "url": "https://docs.python.org/3.11/library/grp.html"
+  },
+  {
+    "source_id": "py311_793f0e0a83e47bbd",
+    "source_version": "3.11",
+    "module": "distutils.builtdist",
+    "url": "https://docs.python.org/3.11/distutils/builtdist.html"
+  },
+  {
+    "source_id": "py311_79727aadfe9c2f2e",
+    "source_version": "3.11",
+    "module": "urllib.parse",
+    "url": "https://docs.python.org/3.11/library/urllib.parse.html"
+  },
+  {
+    "source_id": "py311_7a045437f4388087",
+    "source_version": "3.11",
+    "module": "faq.general",
+    "url": "https://docs.python.org/3.11/faq/general.html"
+  },
+  {
+    "source_id": "py311_7a8176631dc6eae8",
+    "source_version": "3.11",
+    "module": "tutorial.interpreter",
+    "url": "https://docs.python.org/3.11/tutorial/interpreter.html"
+  },
+  {
+    "source_id": "py311_7b2d0627c7fd2e35",
+    "source_version": "3.11",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.11/library/exceptions.html"
+  },
+  {
+    "source_id": "py311_7bafe6e3df60500b",
+    "source_version": "3.11",
+    "module": "xml.etree.elementtree",
+    "url": "https://docs.python.org/3.11/library/xml.etree.elementtree.html"
+  },
+  {
+    "source_id": "py311_7bbd619818bd2ada",
+    "source_version": "3.11",
+    "module": "c-api.reflection",
+    "url": "https://docs.python.org/3.11/c-api/reflection.html"
+  },
+  {
+    "source_id": "py311_7bff921705f4026a",
+    "source_version": "3.11",
+    "module": "netdata",
+    "url": "https://docs.python.org/3.11/library/netdata.html"
+  },
+  {
+    "source_id": "py311_7c3f58a813898c43",
+    "source_version": "3.11",
+    "module": "posix",
+    "url": "https://docs.python.org/3.11/library/posix.html"
+  },
+  {
+    "source_id": "py311_7ce0c7472a9caffd",
+    "source_version": "3.11",
+    "module": "logging.config",
+    "url": "https://docs.python.org/3.11/library/logging.config.html"
+  },
+  {
+    "source_id": "py311_7d056c44c5b7d36c",
+    "source_version": "3.11",
+    "module": "asyncore",
+    "url": "https://docs.python.org/3.11/library/asyncore.html"
+  },
+  {
+    "source_id": "py311_7d1fc37c8a819a50",
+    "source_version": "3.11",
+    "module": "c-api.marshal",
+    "url": "https://docs.python.org/3.11/c-api/marshal.html"
+  },
+  {
+    "source_id": "py311_7d74793f38ad7b28",
+    "source_version": "3.11",
+    "module": "runpy",
+    "url": "https://docs.python.org/3.11/library/runpy.html"
+  },
+  {
+    "source_id": "py311_7e480266699acc69",
+    "source_version": "3.11",
+    "module": "c-api.veryhigh",
+    "url": "https://docs.python.org/3.11/c-api/veryhigh.html"
+  },
+  {
+    "source_id": "py311_8013ac902d59814c",
+    "source_version": "3.11",
+    "module": "concurrent.futures",
+    "url": "https://docs.python.org/3.11/library/concurrent.futures.html"
+  },
+  {
+    "source_id": "py311_806f72be2b8b6fec",
+    "source_version": "3.11",
+    "module": "numbers",
+    "url": "https://docs.python.org/3.11/library/numbers.html"
+  },
+  {
+    "source_id": "py311_80a32df878b9e87a",
+    "source_version": "3.11",
+    "module": "plistlib",
+    "url": "https://docs.python.org/3.11/library/plistlib.html"
+  },
+  {
+    "source_id": "py311_8146de2edecf60a6",
+    "source_version": "3.11",
+    "module": "reference.grammar",
+    "url": "https://docs.python.org/3.11/reference/grammar.html"
+  },
+  {
+    "source_id": "py311_81b3500191154266",
+    "source_version": "3.11",
+    "module": "pwd",
+    "url": "https://docs.python.org/3.11/library/pwd.html"
+  },
+  {
+    "source_id": "py311_81e3bca2b7ffa597",
+    "source_version": "3.11",
+    "module": "c-api.allocation",
+    "url": "https://docs.python.org/3.11/c-api/allocation.html"
+  },
+  {
+    "source_id": "py311_825befa390c676d2",
+    "source_version": "3.11",
+    "module": "howto.sorting",
+    "url": "https://docs.python.org/3.11/howto/sorting.html"
+  },
+  {
+    "source_id": "py311_829c497a81decca2",
+    "source_version": "3.11",
+    "module": "poplib",
+    "url": "https://docs.python.org/3.11/library/poplib.html"
+  },
+  {
+    "source_id": "py311_829ecc4f5dea9ce0",
+    "source_version": "3.11",
+    "module": "timeit",
+    "url": "https://docs.python.org/3.11/library/timeit.html"
+  },
+  {
+    "source_id": "py311_82cd031f9860a49f",
+    "source_version": "3.11",
+    "module": "c-api.set",
+    "url": "https://docs.python.org/3.11/c-api/set.html"
+  },
+  {
+    "source_id": "py311_83afb70db690307f",
+    "source_version": "3.11",
+    "module": "c-api.concrete",
+    "url": "https://docs.python.org/3.11/c-api/concrete.html"
+  },
+  {
+    "source_id": "py311_83f6c34c64dd94cb",
+    "source_version": "3.11",
+    "module": "dialog",
+    "url": "https://docs.python.org/3.11/library/dialog.html"
+  },
+  {
+    "source_id": "py311_8416226af3bf2e96",
+    "source_version": "3.11",
+    "module": "email.policy",
+    "url": "https://docs.python.org/3.11/library/email.policy.html"
+  },
+  {
+    "source_id": "py311_84e155cdf3d4d605",
+    "source_version": "3.11",
+    "module": "filecmp",
+    "url": "https://docs.python.org/3.11/library/filecmp.html"
+  },
+  {
+    "source_id": "py311_853331277b01fab2",
+    "source_version": "3.11",
+    "module": "c-api.bytes",
+    "url": "https://docs.python.org/3.11/c-api/bytes.html"
+  },
+  {
+    "source_id": "py311_862271ff3b5a7d61",
+    "source_version": "3.11",
+    "module": "c-api.typeobj",
+    "url": "https://docs.python.org/3.11/c-api/typeobj.html"
+  },
+  {
+    "source_id": "py311_8705a0dd68b98379",
+    "source_version": "3.11",
+    "module": "pprint",
+    "url": "https://docs.python.org/3.11/library/pprint.html"
+  },
+  {
+    "source_id": "py311_8728b19de3cd1aa6",
+    "source_version": "3.11",
+    "module": "faq.index",
+    "url": "https://docs.python.org/3.11/faq/index.html"
+  },
+  {
+    "source_id": "py311_874a45b23ab1f55e",
+    "source_version": "3.11",
+    "module": "distutils.commandref",
+    "url": "https://docs.python.org/3.11/distutils/commandref.html"
+  },
+  {
+    "source_id": "py311_874f4301a5c1215c",
+    "source_version": "3.11",
+    "module": "email.mime",
+    "url": "https://docs.python.org/3.11/library/email.mime.html"
+  },
+  {
+    "source_id": "py311_882c2265b69d82f5",
+    "source_version": "3.11",
+    "module": "spwd",
+    "url": "https://docs.python.org/3.11/library/spwd.html"
+  },
+  {
+    "source_id": "py311_888fc9ad8d38fd4b",
+    "source_version": "3.11",
+    "module": "unittest.mock",
+    "url": "https://docs.python.org/3.11/library/unittest.mock.html"
+  },
+  {
+    "source_id": "py311_889bd163570d14de",
+    "source_version": "3.11",
+    "module": "email.iterators",
+    "url": "https://docs.python.org/3.11/library/email.iterators.html"
+  },
+  {
+    "source_id": "py311_89c3ea6899f8b70b",
+    "source_version": "3.11",
+    "module": "imaplib",
+    "url": "https://docs.python.org/3.11/library/imaplib.html"
+  },
+  {
+    "source_id": "py311_8a5d7f0e1488693d",
+    "source_version": "3.11",
+    "module": "bdb",
+    "url": "https://docs.python.org/3.11/library/bdb.html"
+  },
+  {
+    "source_id": "py311_8d2534d286d8d89a",
+    "source_version": "3.11",
+    "module": "xml",
+    "url": "https://docs.python.org/3.11/library/xml.html"
+  },
+  {
+    "source_id": "py311_8d8e610c2e7c0756",
+    "source_version": "3.11",
+    "module": "http.server",
+    "url": "https://docs.python.org/3.11/library/http.server.html"
+  },
+  {
+    "source_id": "py311_8dd82499e372dbba",
+    "source_version": "3.11",
+    "module": "asyncio-policy",
+    "url": "https://docs.python.org/3.11/library/asyncio-policy.html"
+  },
+  {
+    "source_id": "py311_8e017b66033083d8",
+    "source_version": "3.11",
+    "module": "fcntl",
+    "url": "https://docs.python.org/3.11/library/fcntl.html"
+  },
+  {
+    "source_id": "py311_8fdbff8f0308512d",
+    "source_version": "3.11",
+    "module": "ipaddress",
+    "url": "https://docs.python.org/3.11/library/ipaddress.html"
+  },
+  {
+    "source_id": "py311_8ff25ce9decf737e",
+    "source_version": "3.11",
+    "module": "reference.import",
+    "url": "https://docs.python.org/3.11/reference/import.html"
+  },
+  {
+    "source_id": "py311_90070b5f56b3ed8d",
+    "source_version": "3.11",
+    "module": "html.entities",
+    "url": "https://docs.python.org/3.11/library/html.entities.html"
+  },
+  {
+    "source_id": "py311_901d55dd6c1808a2",
+    "source_version": "3.11",
+    "module": "signal",
+    "url": "https://docs.python.org/3.11/library/signal.html"
+  },
+  {
+    "source_id": "py311_90eae0b3344a0498",
+    "source_version": "3.11",
+    "module": "tempfile",
+    "url": "https://docs.python.org/3.11/library/tempfile.html"
+  },
+  {
+    "source_id": "py311_916dddafedeb2d22",
+    "source_version": "3.11",
+    "module": "distutils",
+    "url": "https://docs.python.org/3.11/library/distutils.html"
+  },
+  {
+    "source_id": "py311_9185bd1ccb67f240",
+    "source_version": "3.11",
+    "module": "howto.unicode",
+    "url": "https://docs.python.org/3.11/howto/unicode.html"
+  },
+  {
+    "source_id": "py311_91dd813744c68821",
+    "source_version": "3.11",
+    "module": "sched",
+    "url": "https://docs.python.org/3.11/library/sched.html"
+  },
+  {
+    "source_id": "py311_91ee17b42ee5f55a",
+    "source_version": "3.11",
+    "module": "termios",
+    "url": "https://docs.python.org/3.11/library/termios.html"
+  },
+  {
+    "source_id": "py311_9319330b84cd2835",
+    "source_version": "3.11",
+    "module": "email.utils",
+    "url": "https://docs.python.org/3.11/library/email.utils.html"
+  },
+  {
+    "source_id": "py311_934edafe49b39a54",
+    "source_version": "3.11",
+    "module": "tracemalloc",
+    "url": "https://docs.python.org/3.11/library/tracemalloc.html"
+  },
+  {
+    "source_id": "py311_938a07d6a8bc0abc",
+    "source_version": "3.11",
+    "module": "distutils.sourcedist",
+    "url": "https://docs.python.org/3.11/distutils/sourcedist.html"
+  },
+  {
+    "source_id": "py311_93ad0868273041ec",
+    "source_version": "3.11",
+    "module": "webbrowser",
+    "url": "https://docs.python.org/3.11/library/webbrowser.html"
+  },
+  {
+    "source_id": "py311_949a6997071b3c20",
+    "source_version": "3.11",
+    "module": "typing",
+    "url": "https://docs.python.org/3.11/library/typing.html"
+  },
+  {
+    "source_id": "py311_953713392f06d6a0",
+    "source_version": "3.11",
+    "module": "c-api.memory",
+    "url": "https://docs.python.org/3.11/c-api/memory.html"
+  },
+  {
+    "source_id": "py311_9691a88b29dce0e5",
+    "source_version": "3.11",
+    "module": "audit_events",
+    "url": "https://docs.python.org/3.11/library/audit_events.html"
+  },
+  {
+    "source_id": "py311_96a2149b2ecb3814",
+    "source_version": "3.11",
+    "module": "c-api.objimpl",
+    "url": "https://docs.python.org/3.11/c-api/objimpl.html"
+  },
+  {
+    "source_id": "py311_96eee7ecde3475bc",
+    "source_version": "3.11",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.11/library/stdtypes.html"
+  },
+  {
+    "source_id": "py311_97a8d279118760fa",
+    "source_version": "3.11",
+    "module": "inspect",
+    "url": "https://docs.python.org/3.11/library/inspect.html"
+  },
+  {
+    "source_id": "py311_97af7444c3f24f48",
+    "source_version": "3.11",
+    "module": "time",
+    "url": "https://docs.python.org/3.11/library/time.html"
+  },
+  {
+    "source_id": "py311_99c609fd7dae228a",
+    "source_version": "3.11",
+    "module": "xml.sax.reader",
+    "url": "https://docs.python.org/3.11/library/xml.sax.reader.html"
+  },
+  {
+    "source_id": "py311_9add5b1a05922303",
+    "source_version": "3.11",
+    "module": "faq.extending",
+    "url": "https://docs.python.org/3.11/faq/extending.html"
+  },
+  {
+    "source_id": "py311_9b9c609a99455be3",
+    "source_version": "3.11",
+    "module": "_thread",
+    "url": "https://docs.python.org/3.11/library/_thread.html"
+  },
+  {
+    "source_id": "py311_9be76aefe9a7c588",
+    "source_version": "3.11",
+    "module": "idle",
+    "url": "https://docs.python.org/3.11/library/idle.html"
+  },
+  {
+    "source_id": "py311_9c3ca397686e9426",
+    "source_version": "3.11",
+    "module": "zlib",
+    "url": "https://docs.python.org/3.11/library/zlib.html"
+  },
+  {
+    "source_id": "py311_9cb6d4e66c7014b6",
+    "source_version": "3.11",
+    "module": "chunk",
+    "url": "https://docs.python.org/3.11/library/chunk.html"
+  },
+  {
+    "source_id": "py311_9d613c0b78fe4b1e",
+    "source_version": "3.11",
+    "module": "site",
+    "url": "https://docs.python.org/3.11/library/site.html"
+  },
+  {
+    "source_id": "py311_9e35039bfc1e8461",
+    "source_version": "3.11",
+    "module": "tk",
+    "url": "https://docs.python.org/3.11/library/tk.html"
+  },
+  {
+    "source_id": "py311_9e3ddf4d28907c32",
+    "source_version": "3.11",
+    "module": "howto.sockets",
+    "url": "https://docs.python.org/3.11/howto/sockets.html"
+  },
+  {
+    "source_id": "py311_9fc059b8c94fa165",
+    "source_version": "3.11",
+    "module": "asyncio-queue",
+    "url": "https://docs.python.org/3.11/library/asyncio-queue.html"
+  },
+  {
+    "source_id": "py311_9fe3f15e3bac7fe5",
+    "source_version": "3.11",
+    "module": "asyncio-stream",
+    "url": "https://docs.python.org/3.11/library/asyncio-stream.html"
+  },
+  {
+    "source_id": "py311_a032098a095eb109",
+    "source_version": "3.11",
+    "module": "syslog",
+    "url": "https://docs.python.org/3.11/library/syslog.html"
+  },
+  {
+    "source_id": "py311_a19bd3205f15c11c",
+    "source_version": "3.11",
+    "module": "cmath",
+    "url": "https://docs.python.org/3.11/library/cmath.html"
+  },
+  {
+    "source_id": "py311_a1cbcb2956df7462",
+    "source_version": "3.11",
+    "module": "distutils.index",
+    "url": "https://docs.python.org/3.11/distutils/index.html"
+  },
+  {
+    "source_id": "py311_a1f6ba7d767250e2",
+    "source_version": "3.11",
+    "module": "email.compat32-message",
+    "url": "https://docs.python.org/3.11/library/email.compat32-message.html"
+  },
+  {
+    "source_id": "py311_a26f9dd5fb15432d",
+    "source_version": "3.11",
+    "module": "asyncio-runner",
+    "url": "https://docs.python.org/3.11/library/asyncio-runner.html"
+  },
+  {
+    "source_id": "py311_a28100047d0fbdb9",
+    "source_version": "3.11",
+    "module": "asyncio-protocol",
+    "url": "https://docs.python.org/3.11/library/asyncio-protocol.html"
+  },
+  {
+    "source_id": "py311_a2d11fa7fb10ccb2",
+    "source_version": "3.11",
+    "module": "zipfile",
+    "url": "https://docs.python.org/3.11/library/zipfile.html"
+  },
+  {
+    "source_id": "py311_a2d9df16e40f8b16",
+    "source_version": "3.11",
+    "module": "security_warnings",
+    "url": "https://docs.python.org/3.11/library/security_warnings.html"
+  },
+  {
+    "source_id": "py311_a31167b0d67855dd",
+    "source_version": "3.11",
+    "module": "crypt",
+    "url": "https://docs.python.org/3.11/library/crypt.html"
+  },
+  {
+    "source_id": "py311_a355b10c59426fef",
+    "source_version": "3.11",
+    "module": "frameworks",
+    "url": "https://docs.python.org/3.11/library/frameworks.html"
+  },
+  {
+    "source_id": "py311_a506618030b9e44e",
+    "source_version": "3.11",
+    "module": "difflib",
+    "url": "https://docs.python.org/3.11/library/difflib.html"
+  },
+  {
+    "source_id": "py311_a58a3bf79f080dbb",
+    "source_version": "3.11",
+    "module": "binascii",
+    "url": "https://docs.python.org/3.11/library/binascii.html"
+  },
+  {
+    "source_id": "py311_a66de858fe5e800c",
+    "source_version": "3.11",
+    "module": "getpass",
+    "url": "https://docs.python.org/3.11/library/getpass.html"
+  },
+  {
+    "source_id": "py311_a69fb299853e0a76",
+    "source_version": "3.11",
+    "module": "c-api.module",
+    "url": "https://docs.python.org/3.11/c-api/module.html"
+  },
+  {
+    "source_id": "py311_a7ecbf14d928b489",
+    "source_version": "3.11",
+    "module": "select",
+    "url": "https://docs.python.org/3.11/library/select.html"
+  },
+  {
+    "source_id": "py311_a89ee2309a80fbc0",
+    "source_version": "3.11",
+    "module": "mimetypes",
+    "url": "https://docs.python.org/3.11/library/mimetypes.html"
+  },
+  {
+    "source_id": "py311_a8d8f1f0af41715e",
+    "source_version": "3.11",
+    "module": "i18n",
+    "url": "https://docs.python.org/3.11/library/i18n.html"
+  },
+  {
+    "source_id": "py311_a9295901e2b7eb0f",
+    "source_version": "3.11",
+    "module": "gzip",
+    "url": "https://docs.python.org/3.11/library/gzip.html"
+  },
+  {
+    "source_id": "py311_aa4d5d4ba433483b",
+    "source_version": "3.11",
+    "module": "allos",
+    "url": "https://docs.python.org/3.11/library/allos.html"
+  },
+  {
+    "source_id": "py311_aab60724f538671a",
+    "source_version": "3.11",
+    "module": "c-api.iter",
+    "url": "https://docs.python.org/3.11/c-api/iter.html"
+  },
+  {
+    "source_id": "py311_ab22f8031a1c3e1f",
+    "source_version": "3.11",
+    "module": "getopt",
+    "url": "https://docs.python.org/3.11/library/getopt.html"
+  },
+  {
+    "source_id": "py311_ab5aba92087a3f70",
+    "source_version": "3.11",
+    "module": "distutils.uploading",
+    "url": "https://docs.python.org/3.11/distutils/uploading.html"
+  },
+  {
+    "source_id": "py311_abb03fedf10eba37",
+    "source_version": "3.11",
+    "module": "xmlrpc.server",
+    "url": "https://docs.python.org/3.11/library/xmlrpc.server.html"
+  },
+  {
+    "source_id": "py311_ac0c0d0af25d7fc8",
+    "source_version": "3.11",
+    "module": "devmode",
+    "url": "https://docs.python.org/3.11/library/devmode.html"
+  },
+  {
+    "source_id": "py311_acc75dbc2db13023",
+    "source_version": "3.11",
+    "module": "nis",
+    "url": "https://docs.python.org/3.11/library/nis.html"
+  },
+  {
+    "source_id": "py311_adb25fe607a2eec5",
+    "source_version": "3.11",
+    "module": "filesys",
+    "url": "https://docs.python.org/3.11/library/filesys.html"
+  },
+  {
+    "source_id": "py311_aec7f052c987cfd6",
+    "source_version": "3.11",
+    "module": "howto.clinic",
+    "url": "https://docs.python.org/3.11/howto/clinic.html"
+  },
+  {
+    "source_id": "py311_aee73a5dae68352e",
+    "source_version": "3.11",
+    "module": "howto.logging-cookbook",
+    "url": "https://docs.python.org/3.11/howto/logging-cookbook.html"
+  },
+  {
+    "source_id": "py311_af8d499472043850",
+    "source_version": "3.11",
+    "module": "zipimport",
+    "url": "https://docs.python.org/3.11/library/zipimport.html"
+  },
+  {
+    "source_id": "py311_afba651e671f2fd6",
+    "source_version": "3.11",
+    "module": "xml.dom.pulldom",
+    "url": "https://docs.python.org/3.11/library/xml.dom.pulldom.html"
+  },
+  {
+    "source_id": "py311_asyncio_task",
+    "source_version": "3.11",
+    "module": "asyncio",
+    "url": "https://docs.python.org/3.11/library/asyncio-task.html"
+  },
+  {
+    "source_id": "py311_b00cbfb44c96257b",
+    "source_version": "3.11",
+    "module": "c-api.slice",
+    "url": "https://docs.python.org/3.11/c-api/slice.html"
+  },
+  {
+    "source_id": "py311_b0873a687121fb2a",
+    "source_version": "3.11",
+    "module": "linecache",
+    "url": "https://docs.python.org/3.11/library/linecache.html"
+  },
+  {
+    "source_id": "py311_b09a79f77f70388e",
+    "source_version": "3.11",
+    "module": "gc",
+    "url": "https://docs.python.org/3.11/library/gc.html"
+  },
+  {
+    "source_id": "py311_b0c4577cc467a059",
+    "source_version": "3.11",
+    "module": "using.index",
+    "url": "https://docs.python.org/3.11/using/index.html"
+  },
+  {
+    "source_id": "py311_b0db554b9d1b5473",
+    "source_version": "3.11",
+    "module": "warnings",
+    "url": "https://docs.python.org/3.11/library/warnings.html"
+  },
+  {
+    "source_id": "py311_b15b3bec9ffaad67",
+    "source_version": "3.11",
+    "module": "multiprocessing.shared_memory",
+    "url": "https://docs.python.org/3.11/library/multiprocessing.shared_memory.html"
+  },
+  {
+    "source_id": "py311_b19c29a9a89ff24d",
+    "source_version": "3.11",
+    "module": "imghdr",
+    "url": "https://docs.python.org/3.11/library/imghdr.html"
+  },
+  {
+    "source_id": "py311_b1c36bb0383627cb",
+    "source_version": "3.11",
+    "module": "c-api.complex",
+    "url": "https://docs.python.org/3.11/c-api/complex.html"
+  },
+  {
+    "source_id": "py311_b2037a3de0a11f51",
+    "source_version": "3.11",
+    "module": "aifc",
+    "url": "https://docs.python.org/3.11/library/aifc.html"
+  },
+  {
+    "source_id": "py311_b30fa9bd29ea1a50",
+    "source_version": "3.11",
+    "module": "c-api.function",
+    "url": "https://docs.python.org/3.11/c-api/function.html"
+  },
+  {
+    "source_id": "py311_b357f79c35cd4f37",
+    "source_version": "3.11",
+    "module": "distutils.introduction",
+    "url": "https://docs.python.org/3.11/distutils/introduction.html"
+  },
+  {
+    "source_id": "py311_b39089bf596ad774",
+    "source_version": "3.11",
+    "module": "distutils.examples",
+    "url": "https://docs.python.org/3.11/distutils/examples.html"
+  },
+  {
+    "source_id": "py311_b45e16589918e338",
+    "source_version": "3.11",
+    "module": "pickle",
+    "url": "https://docs.python.org/3.11/library/pickle.html"
+  },
+  {
+    "source_id": "py311_b52472bbe1f94a07",
+    "source_version": "3.11",
+    "module": "crypto",
+    "url": "https://docs.python.org/3.11/library/crypto.html"
+  },
+  {
+    "source_id": "py311_b5d575f4f56a2ee8",
+    "source_version": "3.11",
+    "module": "c-api.objbuffer",
+    "url": "https://docs.python.org/3.11/c-api/objbuffer.html"
+  },
+  {
+    "source_id": "py311_b629953f5a50bcd2",
+    "source_version": "3.11",
+    "module": "turtle",
+    "url": "https://docs.python.org/3.11/library/turtle.html"
+  },
+  {
+    "source_id": "py311_b6bcb3a5c802e873",
+    "source_version": "3.11",
+    "module": "c-api.exceptions",
+    "url": "https://docs.python.org/3.11/c-api/exceptions.html"
+  },
+  {
+    "source_id": "py311_b6f4f78dc2e3c845",
+    "source_version": "3.11",
+    "module": "sys",
+    "url": "https://docs.python.org/3.11/library/sys.html"
+  },
+  {
+    "source_id": "py311_b6f87e6b747ea0b5",
+    "source_version": "3.11",
+    "module": "code",
+    "url": "https://docs.python.org/3.11/library/code.html"
+  },
+  {
+    "source_id": "py311_b77cadb38ffb4177",
+    "source_version": "3.11",
+    "module": "tkinter.font",
+    "url": "https://docs.python.org/3.11/library/tkinter.font.html"
+  },
+  {
+    "source_id": "py311_b77f5a8f552370f4",
+    "source_version": "3.11",
+    "module": "asyncio-subprocess",
+    "url": "https://docs.python.org/3.11/library/asyncio-subprocess.html"
+  },
+  {
+    "source_id": "py311_b783abe1711f59c4",
+    "source_version": "3.11",
+    "module": "c-api.sequence",
+    "url": "https://docs.python.org/3.11/c-api/sequence.html"
+  },
+  {
+    "source_id": "py311_b7a7a7b8cfb5ec2c",
+    "source_version": "3.11",
+    "module": "howto.instrumentation",
+    "url": "https://docs.python.org/3.11/howto/instrumentation.html"
+  },
+  {
+    "source_id": "py311_b813acc5b013f2c5",
+    "source_version": "3.11",
+    "module": "c-api.apiabiversion",
+    "url": "https://docs.python.org/3.11/c-api/apiabiversion.html"
+  },
+  {
+    "source_id": "py311_b823eb1d92404792",
+    "source_version": "3.11",
+    "module": "faq.library",
+    "url": "https://docs.python.org/3.11/faq/library.html"
+  },
+  {
+    "source_id": "py311_b8f6d1d71be7f4ff",
+    "source_version": "3.11",
+    "module": "c-api.bool",
+    "url": "https://docs.python.org/3.11/c-api/bool.html"
+  },
+  {
+    "source_id": "py311_b94f3aca51c477c8",
+    "source_version": "3.11",
+    "module": "errno",
+    "url": "https://docs.python.org/3.11/library/errno.html"
+  },
+  {
+    "source_id": "py311_b9de19a99d3f62b0",
+    "source_version": "3.11",
+    "module": "html",
+    "url": "https://docs.python.org/3.11/library/html.html"
+  },
+  {
+    "source_id": "py311_bb23eb6c68191939",
+    "source_version": "3.11",
+    "module": "builtins",
+    "url": "https://docs.python.org/3.11/library/constants.html"
+  },
+  {
+    "source_id": "py311_bb66aee53eb5e923",
+    "source_version": "3.11",
+    "module": "howto.ipaddress",
+    "url": "https://docs.python.org/3.11/howto/ipaddress.html"
+  },
+  {
+    "source_id": "py311_bbf45c7232cb9c2f",
+    "source_version": "3.11",
+    "module": "asyncio-exceptions",
+    "url": "https://docs.python.org/3.11/library/asyncio-exceptions.html"
+  },
+  {
+    "source_id": "py311_bc99e5ea7f21bbfc",
+    "source_version": "3.11",
+    "module": "asyncio-platforms",
+    "url": "https://docs.python.org/3.11/library/asyncio-platforms.html"
+  },
+  {
+    "source_id": "py311_bccaa5a717e0da6e",
+    "source_version": "3.11",
+    "module": "xmlrpc.client",
+    "url": "https://docs.python.org/3.11/library/xmlrpc.client.html"
+  },
+  {
+    "source_id": "py311_bcd1b9a0afa409a3",
+    "source_version": "3.11",
+    "module": "sysconfig",
+    "url": "https://docs.python.org/3.11/library/sysconfig.html"
+  },
+  {
+    "source_id": "py311_bcfa72df251438ed",
+    "source_version": "3.11",
+    "module": "howto.index",
+    "url": "https://docs.python.org/3.11/howto/index.html"
+  },
+  {
+    "source_id": "py311_bd287c0f02c8077e",
+    "source_version": "3.11",
+    "module": "c-api.type",
+    "url": "https://docs.python.org/3.11/c-api/type.html"
+  },
+  {
+    "source_id": "py311_bdc9523140b531af",
+    "source_version": "3.11",
+    "module": "cgitb",
+    "url": "https://docs.python.org/3.11/library/cgitb.html"
+  },
+  {
+    "source_id": "py311_c0553ec1eaf00354",
+    "source_version": "3.11",
+    "module": "c-api.abstract",
+    "url": "https://docs.python.org/3.11/c-api/abstract.html"
+  },
+  {
+    "source_id": "py311_c09b61c792b82938",
+    "source_version": "3.11",
+    "module": "reference.lexical_analysis",
+    "url": "https://docs.python.org/3.11/reference/lexical_analysis.html"
+  },
+  {
+    "source_id": "py311_c0befd3053e1718e",
+    "source_version": "3.11",
+    "module": "bisect",
+    "url": "https://docs.python.org/3.11/library/bisect.html"
+  },
+  {
+    "source_id": "py311_c23940f5e82bdb56",
+    "source_version": "3.11",
+    "module": "pyexpat",
+    "url": "https://docs.python.org/3.11/library/pyexpat.html"
+  },
+  {
+    "source_id": "py311_c29535667298299c",
+    "source_version": "3.11",
+    "module": "fnmatch",
+    "url": "https://docs.python.org/3.11/library/fnmatch.html"
+  },
+  {
+    "source_id": "py311_c30668f53dba77fa",
+    "source_version": "3.11",
+    "module": "asyncio-dev",
+    "url": "https://docs.python.org/3.11/library/asyncio-dev.html"
+  },
+  {
+    "source_id": "py311_c3257dae1a38c274",
+    "source_version": "3.11",
+    "module": "tty",
+    "url": "https://docs.python.org/3.11/library/tty.html"
+  },
+  {
+    "source_id": "py311_c34760613382ee6b",
+    "source_version": "3.11",
+    "module": "c-api.refcounting",
+    "url": "https://docs.python.org/3.11/c-api/refcounting.html"
+  },
+  {
+    "source_id": "py311_c38d08737bfd20ff",
+    "source_version": "3.11",
+    "module": "c-api.file",
+    "url": "https://docs.python.org/3.11/c-api/file.html"
+  },
+  {
+    "source_id": "py311_c4dba964a135b77b",
+    "source_version": "3.11",
+    "module": "concurrent",
+    "url": "https://docs.python.org/3.11/library/concurrent.html"
+  },
+  {
+    "source_id": "py311_c55a68cdc8dee868",
+    "source_version": "3.11",
+    "module": "reference.index",
+    "url": "https://docs.python.org/3.11/reference/index.html"
+  },
+  {
+    "source_id": "py311_c6f62505c29dd966",
+    "source_version": "3.11",
+    "module": "distutils.apiref",
+    "url": "https://docs.python.org/3.11/distutils/apiref.html"
+  },
+  {
+    "source_id": "py311_c7b670b05f14e09e",
+    "source_version": "3.11",
+    "module": "abc",
+    "url": "https://docs.python.org/3.11/library/abc.html"
+  },
+  {
+    "source_id": "py311_c7f1000bf2bc50d7",
+    "source_version": "3.11",
+    "module": "archiving",
+    "url": "https://docs.python.org/3.11/library/archiving.html"
+  },
+  {
+    "source_id": "py311_c9dc8fb29d082544",
+    "source_version": "3.11",
+    "module": "binary",
+    "url": "https://docs.python.org/3.11/library/binary.html"
+  },
+  {
+    "source_id": "py311_ca16fbb583a06b08",
+    "source_version": "3.11",
+    "module": "unix",
+    "url": "https://docs.python.org/3.11/library/unix.html"
+  },
+  {
+    "source_id": "py311_cc079c85aad9a185",
+    "source_version": "3.11",
+    "module": "array",
+    "url": "https://docs.python.org/3.11/library/array.html"
+  },
+  {
+    "source_id": "py311_cc2c5c6a18a35dcc",
+    "source_version": "3.11",
+    "module": "weakref",
+    "url": "https://docs.python.org/3.11/library/weakref.html"
+  },
+  {
+    "source_id": "py311_ce053a2ade0a366b",
+    "source_version": "3.11",
+    "module": "token",
+    "url": "https://docs.python.org/3.11/library/token.html"
+  },
+  {
+    "source_id": "py311_ce7d7c0d9a5bbab8",
+    "source_version": "3.11",
+    "module": "email.charset",
+    "url": "https://docs.python.org/3.11/library/email.charset.html"
+  },
+  {
+    "source_id": "py311_ceaa3d9189fc91e3",
+    "source_version": "3.11",
+    "module": "msilib",
+    "url": "https://docs.python.org/3.11/library/msilib.html"
+  },
+  {
+    "source_id": "py311_ced6aa757825812f",
+    "source_version": "3.11",
+    "module": "__main__",
+    "url": "https://docs.python.org/3.11/library/__main__.html"
+  },
+  {
+    "source_id": "py311_cf874663a426e586",
+    "source_version": "3.11",
+    "module": "decimal",
+    "url": "https://docs.python.org/3.11/library/decimal.html"
+  },
+  {
+    "source_id": "py311_cfebce0d3f27a825",
+    "source_version": "3.11",
+    "module": "reference.toplevel_components",
+    "url": "https://docs.python.org/3.11/reference/toplevel_components.html"
+  },
+  {
+    "source_id": "py311_d0a7460dbeda730d",
+    "source_version": "3.11",
+    "module": "howto.functional",
+    "url": "https://docs.python.org/3.11/howto/functional.html"
+  },
+  {
+    "source_id": "py311_d0b2d9d734209957",
+    "source_version": "3.11",
+    "module": "persistence",
+    "url": "https://docs.python.org/3.11/library/persistence.html"
+  },
+  {
+    "source_id": "py311_d13eec655896ccd2",
+    "source_version": "3.11",
+    "module": "xml.sax.utils",
+    "url": "https://docs.python.org/3.11/library/xml.sax.utils.html"
+  },
+  {
+    "source_id": "py311_d1c19e3e8edcdadb",
+    "source_version": "3.11",
+    "module": "xdrlib",
+    "url": "https://docs.python.org/3.11/library/xdrlib.html"
+  },
+  {
+    "source_id": "py311_d20d4990e9039d05",
+    "source_version": "3.11",
+    "module": "smtpd",
+    "url": "https://docs.python.org/3.11/library/smtpd.html"
+  },
+  {
+    "source_id": "py311_d22e3813d0f70a7c",
+    "source_version": "3.11",
+    "module": "c-api.import",
+    "url": "https://docs.python.org/3.11/c-api/import.html"
+  },
+  {
+    "source_id": "py311_d235b2897880ef57",
+    "source_version": "3.11",
+    "module": "tutorial.appendix",
+    "url": "https://docs.python.org/3.11/tutorial/appendix.html"
+  },
+  {
+    "source_id": "py311_d25000d3e4ffbd3e",
+    "source_version": "3.11",
+    "module": "extending.index",
+    "url": "https://docs.python.org/3.11/extending/index.html"
+  },
+  {
+    "source_id": "py311_d278f438de251739",
+    "source_version": "3.11",
+    "module": "concurrency",
+    "url": "https://docs.python.org/3.11/library/concurrency.html"
+  },
+  {
+    "source_id": "py311_d31e61a266a1cec8",
+    "source_version": "3.11",
+    "module": "reprlib",
+    "url": "https://docs.python.org/3.11/library/reprlib.html"
+  },
+  {
+    "source_id": "py311_d336add9e34cd86f",
+    "source_version": "3.11",
+    "module": "reference.datamodel",
+    "url": "https://docs.python.org/3.11/reference/datamodel.html"
+  },
+  {
+    "source_id": "py311_d3b1e4e57971e67f",
+    "source_version": "3.11",
+    "module": "contextlib",
+    "url": "https://docs.python.org/3.11/library/contextlib.html"
+  },
+  {
+    "source_id": "py311_d5ff4277dc46a723",
+    "source_version": "3.11",
+    "module": "c-api.init",
+    "url": "https://docs.python.org/3.11/c-api/init.html"
+  },
+  {
+    "source_id": "py311_d69b9bc5f5565332",
+    "source_version": "3.11",
+    "module": "copy",
+    "url": "https://docs.python.org/3.11/library/copy.html"
+  },
+  {
+    "source_id": "py311_d7c8517479ba6a53",
+    "source_version": "3.11",
+    "module": "tkinter.colorchooser",
+    "url": "https://docs.python.org/3.11/library/tkinter.colorchooser.html"
+  },
+  {
+    "source_id": "py311_d827067f068dfb30",
+    "source_version": "3.11",
+    "module": "py_compile",
+    "url": "https://docs.python.org/3.11/library/py_compile.html"
+  },
+  {
+    "source_id": "py311_d8491564dc6bfefb",
+    "source_version": "3.11",
+    "module": "howto.logging",
+    "url": "https://docs.python.org/3.11/howto/logging.html"
+  },
+  {
+    "source_id": "py311_d851b4b142d45bc2",
+    "source_version": "3.11",
+    "module": "importlib.resources.abc",
+    "url": "https://docs.python.org/3.11/library/importlib.resources.abc.html"
+  },
+  {
+    "source_id": "py311_d8cd43a03b690d46",
+    "source_version": "3.11",
+    "module": "tutorial.appetite",
+    "url": "https://docs.python.org/3.11/tutorial/appetite.html"
+  },
+  {
+    "source_id": "py311_d99d045962dbdc75",
+    "source_version": "3.11",
+    "module": "tutorial.floatingpoint",
+    "url": "https://docs.python.org/3.11/tutorial/floatingpoint.html"
+  },
+  {
+    "source_id": "py311_d9f8b784f8c91976",
+    "source_version": "3.11",
+    "module": "tutorial.classes",
+    "url": "https://docs.python.org/3.11/tutorial/classes.html"
+  },
+  {
+    "source_id": "py311_da463d9cdf83ebe5",
+    "source_version": "3.11",
+    "module": "keyword",
+    "url": "https://docs.python.org/3.11/library/keyword.html"
+  },
+  {
+    "source_id": "py311_da494b4329f7e350",
+    "source_version": "3.11",
+    "module": "heapq",
+    "url": "https://docs.python.org/3.11/library/heapq.html"
+  },
+  {
+    "source_id": "py311_da9d283d894bc36d",
+    "source_version": "3.11",
+    "module": "mmap",
+    "url": "https://docs.python.org/3.11/library/mmap.html"
+  },
+  {
+    "source_id": "py311_db3216dec01d241e",
+    "source_version": "3.11",
+    "module": "asyncio-api-index",
+    "url": "https://docs.python.org/3.11/library/asyncio-api-index.html"
+  },
+  {
+    "source_id": "py311_dbca22464a4b25d6",
+    "source_version": "3.11",
+    "module": "index",
+    "url": "https://docs.python.org/3.11/library/index.html"
+  },
+  {
+    "source_id": "py311_dc6fd1d6d8f00a8c",
+    "source_version": "3.11",
+    "module": "tutorial.interactive",
+    "url": "https://docs.python.org/3.11/tutorial/interactive.html"
+  },
+  {
+    "source_id": "py311_dc8fde8c89a85a70",
+    "source_version": "3.11",
+    "module": "text",
+    "url": "https://docs.python.org/3.11/library/text.html"
+  },
+  {
+    "source_id": "py311_dcb83863f9342d60",
+    "source_version": "3.11",
+    "module": "os",
+    "url": "https://docs.python.org/3.11/library/os.html"
+  },
+  {
+    "source_id": "py311_dcea249f8b0c09a5",
+    "source_version": "3.11",
+    "module": "unittest.mock-examples",
+    "url": "https://docs.python.org/3.11/library/unittest.mock-examples.html"
+  },
+  {
+    "source_id": "py311_dd2813ba468a5258",
+    "source_version": "3.11",
+    "module": "sndhdr",
+    "url": "https://docs.python.org/3.11/library/sndhdr.html"
+  },
+  {
+    "source_id": "py311_dde7530901a8f96e",
+    "source_version": "3.11",
+    "module": "wsgiref",
+    "url": "https://docs.python.org/3.11/library/wsgiref.html"
+  },
+  {
+    "source_id": "py311_deea86c06496e56f",
+    "source_version": "3.11",
+    "module": "numeric",
+    "url": "https://docs.python.org/3.11/library/numeric.html"
+  },
+  {
+    "source_id": "py311_e022cfef995b275a",
+    "source_version": "3.11",
+    "module": "c-api.stable",
+    "url": "https://docs.python.org/3.11/c-api/stable.html"
+  },
+  {
+    "source_id": "py311_e1d69cc6f55b23f8",
+    "source_version": "3.11",
+    "module": "shelve",
+    "url": "https://docs.python.org/3.11/library/shelve.html"
+  },
+  {
+    "source_id": "py311_e20e3fc1cc0d7a03",
+    "source_version": "3.11",
+    "module": "c-api.hash",
+    "url": "https://docs.python.org/3.11/c-api/hash.html"
+  },
+  {
+    "source_id": "py311_e325e89381073fd0",
+    "source_version": "3.11",
+    "module": "fileformats",
+    "url": "https://docs.python.org/3.11/library/fileformats.html"
+  },
+  {
+    "source_id": "py311_e380a7e55c660acb",
+    "source_version": "3.11",
+    "module": "faq.installed",
+    "url": "https://docs.python.org/3.11/faq/installed.html"
+  },
+  {
+    "source_id": "py311_e3ec14e4e521db4a",
+    "source_version": "3.11",
+    "module": "superseded",
+    "url": "https://docs.python.org/3.11/library/superseded.html"
+  },
+  {
+    "source_id": "py311_e3f30ce33e2c2d2e",
+    "source_version": "3.11",
+    "module": "tkinter.tix",
+    "url": "https://docs.python.org/3.11/library/tkinter.tix.html"
+  },
+  {
+    "source_id": "py311_e5b5c14d9776f3fd",
+    "source_version": "3.11",
+    "module": "c-api.index",
+    "url": "https://docs.python.org/3.11/c-api/index.html"
+  },
+  {
+    "source_id": "py311_e6c4cc2e5a84b34f",
+    "source_version": "3.11",
+    "module": "distutils.configfile",
+    "url": "https://docs.python.org/3.11/distutils/configfile.html"
+  },
+  {
+    "source_id": "py311_e7cfbfddbd4a07e7",
+    "source_version": "3.11",
+    "module": "functools",
+    "url": "https://docs.python.org/3.11/library/functools.html"
+  },
+  {
+    "source_id": "py311_e83b4e4703cbea42",
+    "source_version": "3.11",
+    "module": "sunau",
+    "url": "https://docs.python.org/3.11/library/sunau.html"
+  },
+  {
+    "source_id": "py311_e88f7a1d41d02516",
+    "source_version": "3.11",
+    "module": "asynchat",
+    "url": "https://docs.python.org/3.11/library/asynchat.html"
+  },
+  {
+    "source_id": "py311_e909181c1c2de3eb",
+    "source_version": "3.11",
+    "module": "uu",
+    "url": "https://docs.python.org/3.11/library/uu.html"
+  },
+  {
+    "source_id": "py311_e98cb52f7115b59d",
+    "source_version": "3.11",
+    "module": "c-api.conversion",
+    "url": "https://docs.python.org/3.11/c-api/conversion.html"
+  },
+  {
+    "source_id": "py311_ea17ce8edc39e5eb",
+    "source_version": "3.11",
+    "module": "distutils.packageindex",
+    "url": "https://docs.python.org/3.11/distutils/packageindex.html"
+  },
+  {
+    "source_id": "py311_ea341e20f481fe39",
+    "source_version": "3.11",
+    "module": "stat",
+    "url": "https://docs.python.org/3.11/library/stat.html"
+  },
+  {
+    "source_id": "py311_ea5cd05007f16021",
+    "source_version": "3.11",
+    "module": "pydoc",
+    "url": "https://docs.python.org/3.11/library/pydoc.html"
+  },
+  {
+    "source_id": "py311_eb633b19cfac81f8",
+    "source_version": "3.11",
+    "module": "sqlite3",
+    "url": "https://docs.python.org/3.11/library/sqlite3.html"
+  },
+  {
+    "source_id": "py311_eb7cf55df2890f2f",
+    "source_version": "3.11",
+    "module": "locale",
+    "url": "https://docs.python.org/3.11/library/locale.html"
+  },
+  {
+    "source_id": "py311_ec0d4b9c33dd339b",
+    "source_version": "3.11",
+    "module": "c-api.intro",
+    "url": "https://docs.python.org/3.11/c-api/intro.html"
+  },
+  {
+    "source_id": "py311_ec11464ec92642fc",
+    "source_version": "3.11",
+    "module": "reference.executionmodel",
+    "url": "https://docs.python.org/3.11/reference/executionmodel.html"
+  },
+  {
+    "source_id": "py311_ec232d69c09cdfaf",
+    "source_version": "3.11",
+    "module": "mm",
+    "url": "https://docs.python.org/3.11/library/mm.html"
+  },
+  {
+    "source_id": "py311_eccabcb3672f562d",
+    "source_version": "3.11",
+    "module": "hmac",
+    "url": "https://docs.python.org/3.11/library/hmac.html"
+  },
+  {
+    "source_id": "py311_ed0af6138972bf9a",
+    "source_version": "3.11",
+    "module": "python",
+    "url": "https://docs.python.org/3.11/library/python.html"
+  },
+  {
+    "source_id": "py311_edd887f7987886d4",
+    "source_version": "3.11",
+    "module": "compileall",
+    "url": "https://docs.python.org/3.11/library/compileall.html"
+  },
+  {
+    "source_id": "py311_eeb1d96d869b372a",
+    "source_version": "3.11",
+    "module": "zoneinfo",
+    "url": "https://docs.python.org/3.11/library/zoneinfo.html"
+  },
+  {
+    "source_id": "py311_f285b218b94fbc7a",
+    "source_version": "3.11",
+    "module": "ast",
+    "url": "https://docs.python.org/3.11/library/ast.html"
+  },
+  {
+    "source_id": "py311_f30f9acb6da2fab0",
+    "source_version": "3.11",
+    "module": "pyclbr",
+    "url": "https://docs.python.org/3.11/library/pyclbr.html"
+  },
+  {
+    "source_id": "py311_f31bef944afcd5d2",
+    "source_version": "3.11",
+    "module": "c-api.unicode",
+    "url": "https://docs.python.org/3.11/c-api/unicode.html"
+  },
+  {
+    "source_id": "py311_f37c3311b13cad21",
+    "source_version": "3.11",
+    "module": "ossaudiodev",
+    "url": "https://docs.python.org/3.11/library/ossaudiodev.html"
+  },
+  {
+    "source_id": "py311_f3aa37ea2bfd0cea",
+    "source_version": "3.11",
+    "module": "xmlrpc",
+    "url": "https://docs.python.org/3.11/library/xmlrpc.html"
+  },
+  {
+    "source_id": "py311_f400205ff37a715f",
+    "source_version": "3.11",
+    "module": "howto.regex",
+    "url": "https://docs.python.org/3.11/howto/regex.html"
+  },
+  {
+    "source_id": "py311_f4b420c8bff60909",
+    "source_version": "3.11",
+    "module": "extending.windows",
+    "url": "https://docs.python.org/3.11/extending/windows.html"
+  },
+  {
+    "source_id": "py311_f4ecaa9d6358cce6",
+    "source_version": "3.11",
+    "module": "c-api.weakref",
+    "url": "https://docs.python.org/3.11/c-api/weakref.html"
+  },
+  {
+    "source_id": "py311_f549cbb946e32978",
+    "source_version": "3.11",
+    "module": "quopri",
+    "url": "https://docs.python.org/3.11/library/quopri.html"
+  },
+  {
+    "source_id": "py311_f5808d6c60fa6d9d",
+    "source_version": "3.11",
+    "module": "email.message",
+    "url": "https://docs.python.org/3.11/library/email.message.html"
+  },
+  {
+    "source_id": "py311_f58dd5feb07f77c0",
+    "source_version": "3.11",
+    "module": "extending.building",
+    "url": "https://docs.python.org/3.11/extending/building.html"
+  },
+  {
+    "source_id": "py311_f5a3c139400db054",
+    "source_version": "3.11",
+    "module": "2to3",
+    "url": "https://docs.python.org/3.11/library/2to3.html"
+  },
+  {
+    "source_id": "py311_f5e384c68aea0680",
+    "source_version": "3.11",
+    "module": "c-api.typehints",
+    "url": "https://docs.python.org/3.11/c-api/typehints.html"
+  },
+  {
+    "source_id": "py311_f605193b8529eec0",
+    "source_version": "3.11",
+    "module": "cgi",
+    "url": "https://docs.python.org/3.11/library/cgi.html"
+  },
+  {
+    "source_id": "py311_f609bccaba54b93a",
+    "source_version": "3.11",
+    "module": "c-api.descriptor",
+    "url": "https://docs.python.org/3.11/c-api/descriptor.html"
+  },
+  {
+    "source_id": "py311_f62c3edfb0b11fb4",
+    "source_version": "3.11",
+    "module": "asyncio-future",
+    "url": "https://docs.python.org/3.11/library/asyncio-future.html"
+  },
+  {
+    "source_id": "py311_f6aea40fcde10c33",
+    "source_version": "3.11",
+    "module": "custominterp",
+    "url": "https://docs.python.org/3.11/library/custominterp.html"
+  },
+  {
+    "source_id": "py311_f836d74564d046a3",
+    "source_version": "3.11",
+    "module": "intro",
+    "url": "https://docs.python.org/3.11/library/intro.html"
+  },
+  {
+    "source_id": "py311_f8a3463dbaf6e544",
+    "source_version": "3.11",
+    "module": "ensurepip",
+    "url": "https://docs.python.org/3.11/library/ensurepip.html"
+  },
+  {
+    "source_id": "py311_f8d02d869c718381",
+    "source_version": "3.11",
+    "module": "random",
+    "url": "https://docs.python.org/3.11/library/random.html"
+  },
+  {
+    "source_id": "py311_f9633cdf8c6ef364",
+    "source_version": "3.11",
+    "module": "faq.design",
+    "url": "https://docs.python.org/3.11/faq/design.html"
+  },
+  {
+    "source_id": "py311_f97fec4181fdf728",
+    "source_version": "3.11",
+    "module": "using.windows",
+    "url": "https://docs.python.org/3.11/using/windows.html"
+  },
+  {
+    "source_id": "py311_fa439b43bb6676a8",
+    "source_version": "3.11",
+    "module": "io",
+    "url": "https://docs.python.org/3.11/library/io.html"
+  },
+  {
+    "source_id": "py311_fa5b7519ea9f2fc8",
+    "source_version": "3.11",
+    "module": "howto.pyporting",
+    "url": "https://docs.python.org/3.11/howto/pyporting.html"
+  },
+  {
+    "source_id": "py311_fac9815159b23f0e",
+    "source_version": "3.11",
+    "module": "audioop",
+    "url": "https://docs.python.org/3.11/library/audioop.html"
+  },
+  {
+    "source_id": "py311_fbde791bc93626f2",
+    "source_version": "3.11",
+    "module": "c-api.codec",
+    "url": "https://docs.python.org/3.11/c-api/codec.html"
+  },
+  {
+    "source_id": "py311_fd14df0c81957001",
+    "source_version": "3.11",
+    "module": "doctest",
+    "url": "https://docs.python.org/3.11/library/doctest.html"
+  },
+  {
+    "source_id": "py311_fe0d226fce9ef3e9",
+    "source_version": "3.11",
+    "module": "c-api.none",
+    "url": "https://docs.python.org/3.11/c-api/none.html"
+  },
+  {
+    "source_id": "py311_fe3811d3975af5ee",
+    "source_version": "3.11",
+    "module": "optparse",
+    "url": "https://docs.python.org/3.11/library/optparse.html"
+  },
+  {
+    "source_id": "py311_fea9b2ed36f05f5a",
+    "source_version": "3.11",
+    "module": "string",
+    "url": "https://docs.python.org/3.11/library/string.html"
+  },
+  {
+    "source_id": "py311_ff851b1ccf41f76d",
+    "source_version": "3.11",
+    "module": "email.contentmanager",
+    "url": "https://docs.python.org/3.11/library/email.contentmanager.html"
+  },
+  {
+    "source_id": "py311_tomllib",
+    "source_version": "3.11",
+    "module": "tomllib",
+    "url": "https://docs.python.org/3.11/library/tomllib.html"
+  },
+  {
+    "source_id": "py311_whatsnew",
+    "source_version": "3.11",
+    "module": "whatsnew",
+    "url": "https://docs.python.org/3.11/whatsnew/3.11.html"
+  }
+]

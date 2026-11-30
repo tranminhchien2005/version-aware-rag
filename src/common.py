@@ -29,7 +29,8 @@ def digest(value):
 
 
 def file_hash(path):
-    return digest(Path(path).read_bytes())
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def read_json(path):

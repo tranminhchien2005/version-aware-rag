@@ -39,6 +39,16 @@ Với đầu ra không phải `answer`, không cần gán điểm chất lượn
 
 Nguồn history_note có URL phiên bản mới vẫn có thể hợp lệ với một claim về lịch sử của phiên bản cũ. Đối chiếu `history_targets`, chủ thể và sự kiện cụ thể; không đánh sai chỉ vì URL khác phiên bản. Ngược lại, ghi chú lịch sử không chứng minh mọi hướng dẫn khác trên cùng trang.
 
+## Quy ước nhãn kiểm chứng trong phát triển ngày 29/11
+
+Đối chiếu đúng các nguồn được từng claim dẫn, với cùng đầu vào, điều kiện và phiên bản. `supported` cần đủ căn cứ cho toàn bộ claim; `contradicted` cần căn cứ phản bác, còn `insufficient` dùng khi nguồn chưa chứng minh hay phản bác đủ. Thiếu chứng minh không tự đồng nghĩa với sai. Trạng thái C từ chối đúng cũng chưa có nghĩa nhãn từng claim đã đúng.
+
+Với nguồn cùng phiên bản nói ngoại lệ cho điều kiện X “will be changed from A to B”, A là ngoại lệ trước thay đổi tương lai, B là ngoại lệ dự kiến. Claim hiện gây B cho đúng X bị phản bác; claim hiện gây A phải được xét cùng các ý khác trong claim. Không loại bỏ mô tả này chỉ vì nó nằm trong khối Deprecated. Ngược lại, nếu nguồn chỉ nói “will raise B” hoặc chỉ có mốc deprecated mà không nêu trạng thái trước thay đổi, chưa đủ để xác định ngoại lệ hiện tại.
+
+Trong ca randrange, không gộp đầu vào float nguyên 10.0 với float không nguyên 10.5 hoặc chuỗi '10'. Cũng không coi tên lớp ngoại lệ khác nhau là luôn mâu thuẫn: lớp con vẫn thuộc lớp cha. Kiểm tra điều kiện, quan hệ kiểu và phạm vi thời gian trước khi chốt nhãn. Nguồn khác API/phiên bản hoặc ghi chú chưa đủ phạm vi không được dùng để lấp thiếu bằng chứng.
+
+Đây là quy ước phát triển do Codex đối chiếu nguồn, chưa phải xác nhận của người chấm độc lập. Các phiếu/gold và điểm đã đóng băng giữ nguyên; kết quả sửa C và các lần lặp trên B đã biết phải được lưu riêng với nguồn, prompt và phiên bản mã của lượt đó.
+
 ## Các mẫu số đã chọn
 
 Các chỉ số dưới đây áp dụng cho từng cấu hình và từng nhóm. Nếu có nhiều lần lặp, mỗi lượt câu hỏi là một quan sát; script báo số lượng quan sát. Lỗi dịch vụ giữ trong các mẫu số đầu cuối. Mẫu số 0 trả N/A. Chưa chấm đủ thì chỉ số cần chấm cũng là N/A kèm `pending_review`.

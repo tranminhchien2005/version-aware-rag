@@ -1,8 +1,11 @@
 import importlib.util
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
 from src.common import ROOT
+from src.runtime import index_files
 from tests.fixtures import CONFIG, chunk, retriever
 
 
@@ -87,10 +90,21 @@ class SourceLookupUiTests(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
 
         searcher = retriever([api_chunk("f1", "demo.find"), api_chunk("f2", "demo.find")])
-        with patch("src.runtime.make_retriever", return_value=searcher), patch("src.runtime.make_pipeline") as pipeline:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        with (patch("src.runtime.index_files", side_effect=lambda _: index_files(root)),
+              patch("src.runtime.make_retriever", return_value=searcher) as factory,
+              patch("src.runtime.make_pipeline") as pipeline):
             app = AppTest.from_file(str(ROOT / "app.py")).run()
             app.radio[0].set_value("Tra cứu nguồn").run()
             app.text_area[0].set_value("demo.find trong Python 3.11")
+            app.button[0].click().run()
+            self.assertIn("Chưa có corpus/chỉ mục", app.error[0].value)
+            factory.assert_not_called()
+            (root / "data/index").mkdir(parents=True)
+            for name in ("chunks.jsonl", "index/meta.json", "index/vectors.npy"):
+                (root / "data" / name).write_bytes(b"source-lookup fixture")
             app.button[0].click().run()
             self.assertFalse(app.exception)
             self.assertEqual(len(app.expander), 2)

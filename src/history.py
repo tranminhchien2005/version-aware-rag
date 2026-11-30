@@ -108,10 +108,15 @@ def group_records(records):
         group.update(created_at=record["created_at"], position=position)
     for group in groups.values():
         latest = {r["mode"]: r for r in group["attempts"]}
-        group["pending_verification"] = ("B" in latest and "C" in latest
-                                          and latest["C"].get("paired_b_run_id") != latest["B"]["run_id"])
+        # Older journals only recorded the executed steps. A lone B is ambiguous.
+        mode = next((r["requested_mode"] for r in group["attempts"] if r.get("requested_mode") in ("C", "ABC")), None)
+        if mode is None:
+            mode = "ABC" if {"A", "B"} <= latest.keys() else next(m for m in "CBA" if m in latest)
+        group["requested_mode"] = mode
+        group["pending_verification"] = ("B" in latest and mode in ("C", "ABC")
+                                          and latest.get("C", {}).get("paired_b_run_id") != latest["B"]["run_id"])
         if group["pending_verification"]:
-            latest.pop("C")
+            latest.pop("C", None)
         group["records"] = [latest[mode] for mode in "ABC" if mode in latest]
     return sorted(groups.values(), key=lambda entry: entry["position"], reverse=True)
 

@@ -19,7 +19,7 @@ $taskRequirements = if (Test-Path -LiteralPath 'requirements.lock.txt') { 'requi
 if ($LASTEXITCODE -ne 0) { throw 'Cài thư viện chưa hoàn tất.' }
 & .\.venv\Scripts\python.exe -m pip check
 if ($LASTEXITCODE -ne 0) { throw 'Các thư viện chưa tương thích.' }
-& .\.venv\Scripts\python.exe -m pip freeze | Set-Content -Encoding utf8 requirements.lock.txt
 if (-not (Test-Path -LiteralPath '.env')) { Copy-Item -LiteralPath '.env.example' -Destination '.env' }
 Write-Host 'Đã cài môi trường. Điền .env trên máy; không chia sẻ API key.'
 & .\.venv\Scripts\python.exe -m scripts.check_environment
+exit $LASTEXITCODE

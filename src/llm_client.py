@@ -97,9 +97,11 @@ def retry_delay(error, attempt):
                 hints.append(float(match[1]))
     message = getattr(error, "message", None)
     if isinstance(message, str):
-        match = re.search(r"\bretry in (\d+(?:\.\d+)?)s\b", message, re.IGNORECASE)
+        match = re.search(r"\bretry in\s+(?=\d)(?:(\d+)h)?(?:(\d+)m)?(?:(\d+(?:\.\d+)?)s)?(?!\w)",
+                          message, re.IGNORECASE)
         if match:
-            hints.append(float(match[1]))
+            hours, minutes, seconds = match.groups()
+            hints.append(float(hours or 0) * 3600 + float(minutes or 0) * 60 + float(seconds or 0))
     for seconds in hints:
         if math.isfinite(seconds):
             delay = max(delay, seconds)

@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-27T14:34:58.364854+00:00",
+  "tests_run": 277,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "elapsed_seconds": 18.831903899997997,
+  "source_code": {
+    "src/verify.py": "56f5b950ccfa9fb9b7afb9fcaea74e8d158f2159e9674359c4b16d21e306d606",
+    "src/pipeline.py": "d23a3c4c44ead1299646a7ef79987b770ee63b49508d9f433bdfba5294c8a295",
+    "tests/test_proposition_verification.py": "52943491cd8270ac3c4ada8a09b3f3be6ee04e99b33263f6c374b2b2af65b45d"
+  }
+}

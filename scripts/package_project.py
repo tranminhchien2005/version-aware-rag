@@ -53,6 +53,7 @@ def main():
     for folder, directories, names in os.walk(ROOT):
         relative = Path(folder).relative_to(ROOT)
         directories[:] = [d for d in directories if d not in {".venv", ".cache", ".git", "__pycache__"}
+                          and not (relative == Path("data") and d == "corpora")
                           and not (relative == Path("results") and d in {"runs", "frozen"})
                           and (relative != Path(".") or d in allowed_roots)]
         for name in names:

@@ -18,6 +18,7 @@ data/manifest.json
 data/history_candidates.jsonl
 data/chunk_meta.json
 data/index/
+data/corpora/
 data/dev_evidence_candidates.jsonl
 data/history_review_draft.json
 

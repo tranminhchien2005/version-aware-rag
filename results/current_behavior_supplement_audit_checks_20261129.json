@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-29T04:29:55.351063+00:00",
+  "provider_calls": 0,
+  "passed": 4,
+  "checks": [
+    {
+      "scenario": "changed_prompt",
+      "rejected": true
+    },
+    {
+      "scenario": "changed_B_input",
+      "rejected": true
+    },
+    {
+      "scenario": "retry_already_successful_case",
+      "rejected": true
+    },
+    {
+      "scenario": "original_503_not_marked_complete_without_retry",
+      "rejected": true
+    }
+  ],
+  "successful_pair_verified": true,
+  "physical_calls_across_live_attempts": 3,
+  "sealed_code_unchanged": true,
+  "reviewer_sha256": "4125914da54dbda1cae399de5e219aff55c642691932d9cf42c71014e784a392",
+  "retry_runner_sha256": "183485f1643fcb399a53047b5fa9f4bc6ba42d6b89226b9d8d835fc1265f504b"
+}

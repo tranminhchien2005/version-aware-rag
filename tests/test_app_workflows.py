@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from src.common import ROOT, DataError, empty_usage, read_jsonl
+from src.history_actions import retry_saved_result
 from src.llm_client import LLMError
 from src.pipeline import Pipeline
 from tests.fixtures import CONFIG, QueueClient, chunk, draft, retriever, verification, verdict
@@ -128,6 +129,17 @@ class AppWorkflowTests(unittest.TestCase):
         next(b for b in self.app.button if b.label == "Thử lại tạo câu trả lời").click().run()
         self.assertFalse(self.app.exception)
         return self.app.session_state["records"]
+
+    def test_stale_form_does_not_repeat_retry_completed_from_history(self):
+        self.client.model_id = "test-model"
+        self.client.responses.extend([LLMError("busy", code=503, retryable=True), draft()])
+        failed = self.submit("q", mode="B")[0]
+        recovered = retry_saved_result(self.log, failed["run_id"])[0]
+        self.assertEqual(recovered["status"], "answer")
+        self.generation_retry()
+        self.assertTrue(any("lịch sử" in e.value for e in self.app.error))
+        self.assertEqual(len(self.client.calls), 2)
+        self.assertEqual(len(read_jsonl(self.log)), 2)
 
     def test_individual_generation_retries_keep_the_submitted_question_and_sources(self):
         for mode in "AB":

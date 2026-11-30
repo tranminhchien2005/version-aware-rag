@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-28T03:57:56.434595+00:00",
+  "tests_run": 290,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "elapsed_seconds": 19.19170380000014,
+  "source_code": {
+    "src/verify.py": "860a8bdcd1704892ced74de6e245de46201fd98a5e197d6b1510ba59248b1ccd",
+    "src/pipeline.py": "e58210adfafbe6dae2d0eb4a8ae3a7babe7832821fc5c07647ec966a60b7c86c",
+    "tests/test_current_behavior_coverage.py": "72a77fb2aee5a3d712eb617248d7f8e29a9088ed47985650de7f0f544a37dc5f"
+  }
+}

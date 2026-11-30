@@ -102,6 +102,27 @@ class EvaluationCliTests(unittest.TestCase):
         report(args)
         self.assertEqual(read_json(args.out)["all"]["C"]["requests"], 1)
 
+    def test_changed_question_text_is_rejected_before_scoring(self):
+        args = self.frozen_report()
+        records = read_jsonl(self.runs)
+        for modes in ("A", "B", "C", "ABC"):
+            with self.subTest(modes=modes):
+                write_jsonl(self.runs, [dict(r, question="Another question") if r["mode"] in modes else r
+                                        for r in records])
+                with self.assertRaisesRegex(DataError, records[0]["question_id"]):
+                    report(args)
+                self.assertFalse(args.out.exists())
+                self.assertFalse(args.out.with_suffix(".md").exists())
+
+    def test_template_rejects_mismatched_question_in_last_record(self):
+        records = read_jsonl(self.runs)
+        records[-1]["question"] = "Another question"
+        write_jsonl(self.runs, records)
+        target = self.folder / "template.jsonl"
+        with self.assertRaisesRegex(DataError, records[-1]["question_id"]):
+            template(Namespace(runs=self.runs, questions=self.questions, out=target))
+        self.assertFalse(target.exists())
+
     def test_verifier_replay_requires_matching_complete_pairs(self):
         self.frozen_report()
         snapshot = read_json(self.folder / "freeze.json")

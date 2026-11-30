@@ -79,6 +79,20 @@ class TransportTests(unittest.TestCase):
         c.pacer.defer.assert_called_once_with(60)
         self.assertEqual(caught.exception.usage["calls"], 1)
 
+    def test_long_text_quota_hints_defer_the_pacer_without_a_second_call(self):
+        for duration, seconds in (("3h56m46.625772895s", 14206.625772895),
+                                  ("1h", 3600), ("7m", 420), ("5m12.5s", 312.5)):
+            with self.subTest(duration=duration):
+                error = ServiceError(429)
+                error.message = f"Please retry in {duration}."
+                error.response = SimpleNamespace(headers={"Retry-After": "5"})
+                c = client([error, response()])
+                with self.assertRaises(LLMError) as caught:
+                    c.complete("sys", {}, {}, "generate")
+                c.pacer.defer.assert_called_once_with(seconds)
+                self.assertEqual(caught.exception.usage["calls"], 1)
+                c.client.models.generate_content.assert_called_once()
+
     def test_successive_calls_use_the_shared_schedule(self):
         elapsed = [0.0]
         pacer = RequestPacer()

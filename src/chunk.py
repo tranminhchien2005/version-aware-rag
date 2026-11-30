@@ -9,7 +9,8 @@ from .common import ROOT, DataError, digest, file_hash, load_config, read_json, 
 from .version_policy import validate_chunk
 
 
-def extract_units(content, source):
+def document_blocks(content, source):
+    """Yield rendered blocks and DOM ownership using the stable corpus layout."""
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(content, "html.parser")
     main = soup.select_one('div.body[role="main"]') or soup.select_one("main")
@@ -17,7 +18,6 @@ def extract_units(content, source):
         raise DataError("Không thấy body tài liệu")
     for unwanted in main.select(".headerlink, script, style, nav"):
         unwanted.decompose()
-    units = {}
     for tag in main.find_all(["p", "pre", "li", "tr", "dt"]):
         # The outer block already includes these descendants; don't duplicate them.
         if tag.find_parent(["p", "pre", "li", "tr", "dt"]) is not None:
@@ -27,7 +27,6 @@ def extract_units(content, source):
         heading = owner.find(re.compile(r"^h[1-6]$"), recursive=False)
         anchor = (signature.get("id") if signature else owner.get("id")) or "introduction"
         section = re.sub(r"\s+", " ", signature.get_text("", strip=False)).strip() if signature else (heading.get_text(" ", strip=True) if heading else source["module"])
-        unit = units.setdefault(anchor, {"section": section, "anchor": anchor, "blocks": [], "notes": []})
         if tag.name == "pre":
             # Never strip/normalize leading whitespace in code.
             text = "```python\n" + tag.get_text("", strip=False).rstrip("\n") + "\n```"
@@ -44,12 +43,23 @@ def extract_units(content, source):
             text = html_fragment.get_text(" ", strip=True)
         if not text.strip():
             continue
-        unit["blocks"].append(text)
+        notes = []
         for modified in tag.select(".versionmodified"):
             # A list item may contain prose, code and a tiny version note. Only
             # that note is history evidence, never the whole surrounding example.
             note_block = modified.find_parent("p") or modified.parent
             note = note_block.get_text(" ", strip=True)
+            if note not in notes:
+                notes.append(note)
+        yield {"section": section, "anchor": anchor, "text": text, "notes": notes, "tag": tag}
+
+
+def extract_units(content, source):
+    units = {}
+    for block in document_blocks(content, source):
+        unit = units.setdefault(block["anchor"], {"section": block["section"], "anchor": block["anchor"], "blocks": [], "notes": []})
+        unit["blocks"].append(block["text"])
+        for note in block["notes"]:
             if note not in unit["notes"]:
                 unit["notes"].append(note)
     return list(units.values())
@@ -81,7 +91,11 @@ def split_exact(text, prefix, count, limit):
             if boundaries:
                 cut = boundaries[-1]
                 break
-        if cut < 1 or count(prefix + remaining[:cut]) > limit:
+        # Token counts can rise when a preferred word/sentence boundary removes
+        # a suffix that formerly merged with the preceding subword.
+        while cut > 0 and count(prefix + remaining[:cut]) > limit:
+            cut -= 1
+        if cut < 1:
             raise DataError("Không thể chia đoạn theo tokenizer")
         parts.append(remaining[:cut])
         remaining = remaining[cut:]
@@ -90,7 +104,7 @@ def split_exact(text, prefix, count, limit):
     return parts
 
 
-def build_chunks(root, embedder, config):
+def build_chunks(root, embedder, config, progress=None):
     root = Path(root)
     manifest = read_json(root / "data/manifest.json")
     if not manifest:
@@ -101,7 +115,7 @@ def build_chunks(root, embedder, config):
         raise DataError("Trùng review lịch sử")
     limit = min(config["chunk_tokens"], embedder.max_seq_length)
     chunks, parents, candidates, used_reviews = [], [], [], set()
-    for source in manifest:
+    for source_number, source in enumerate(manifest, 1):
         raw_path = root / source["local_path"]
         if file_hash(raw_path) != source["sha256"]:
             raise DataError("HTML không khớp manifest")
@@ -115,6 +129,12 @@ def build_chunks(root, embedder, config):
             # notes of a long API (e.g. gather) can itself exceed MiniLM's window.
             # The dedicated ordinary note chunks remain searchable in both A/B.
             prefix = unit["section"] + "\n"
+            if embedder.token_count(prefix) >= limit - 8:
+                # Retain the full signature in metadata and the exact parent
+                # text; use its API anchor as the embedding prefix if needed.
+                prefix = unit["anchor"] + "\n"
+                if embedder.token_count(prefix) >= limit - 8:
+                    prefix = source["module"] + "\n"
             notes_prefix = prefix + ("\n".join(unit["notes"]) + "\n" if unit["notes"] else "")
             if embedder.token_count(notes_prefix) < limit // 2:
                 prefix = notes_prefix
@@ -130,16 +150,27 @@ def build_chunks(root, embedder, config):
             for note in unit["notes"]:
                 text = unit["section"] + "\n" + note
                 note_tokens = embedder.token_count(text)
-                if note_tokens > embedder.max_seq_length:
-                    raise DataError("Một ghi chú phiên bản vượt cửa sổ mô hình; cần chọn embedding dài hơn, không cắt ghi chú")
-                chunks.append(dict(source_metadata, chunk_id="note_" + digest([parent_id, text])[:20],
-                                   parent_id=parent_id, evidence_role="ordinary", history_targets=[], text=text,
-                                   source_sha256=source["sha256"], token_count=note_tokens, atomic_version_note=True))
                 candidate_id = "hist_" + digest([source["sha256"], unit["anchor"], text])[:20]
+                review = reviews_by_candidate.get(candidate_id)
+                if note_tokens > embedder.max_seq_length:
+                    if review and review.get("review_status") == "human_reviewed":
+                        raise DataError("Ghi chú lịch sử đã duyệt vượt cửa sổ mô hình; cần embedding dài hơn")
+                    note_offset = 0
+                    for part in split_exact(note, prefix, embedder.token_count, limit):
+                        part_text = prefix + part
+                        chunks.append(dict(source_metadata, chunk_id="note_" + digest([parent_id, candidate_id, note_offset, part_text])[:20],
+                                           parent_id=parent_id, evidence_role="ordinary", history_targets=[], text=part_text,
+                                           source_sha256=source["sha256"], token_count=embedder.token_count(part_text),
+                                           atomic_version_note=False, version_note_id=candidate_id,
+                                           note_start=note_offset, note_end=note_offset + len(part)))
+                        note_offset += len(part)
+                else:
+                    chunks.append(dict(source_metadata, chunk_id="note_" + digest([parent_id, text])[:20],
+                                       parent_id=parent_id, evidence_role="ordinary", history_targets=[], text=text,
+                                       source_sha256=source["sha256"], token_count=note_tokens, atomic_version_note=True))
                 candidate = dict(source_metadata, candidate_id=candidate_id, text=text, source_sha256=source["sha256"],
                                  history_targets=[], review_status="needs_human_review", reviewer="", reviewed_at="")
                 candidates.append(candidate)
-                review = reviews_by_candidate.get(candidate_id)
                 if not review:
                     continue
                 used_reviews.add(candidate_id)
@@ -154,6 +185,8 @@ def build_chunks(root, embedder, config):
                                **{k: review.get(k) for k in ("history_targets", "review_status", "reviewer", "reviewed_at")})
                 validate_chunk(history)
                 chunks.append(history)
+        if progress:
+            progress(source_number, len(manifest), len(chunks))
     if set(reviews_by_candidate) - used_reviews:
         raise DataError("Review tham chiếu ghi chú không còn trong snapshot; rà soát lại")
     if not chunks or len({c["chunk_id"] for c in chunks}) != len(chunks):

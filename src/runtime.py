@@ -4,9 +4,15 @@ from .llm_client import GeminiClient
 from .pipeline import Pipeline
 
 
-def make_retriever(config, root=ROOT):
-    if any(not (root / name).is_file() for name in ("data/chunks.jsonl", "data/index/meta.json", "data/index/vectors.npy")):
+def index_files(root):
+    paths = tuple(root / name for name in ("data/chunks.jsonl", "data/index/vectors.npy", "data/index/meta.json"))
+    if any(not path.is_file() for path in paths):
         raise DataError("Chưa có corpus/chỉ mục. Chạy src.collect, src.chunk và src.retrieve theo README trước.")
+    return paths
+
+
+def make_retriever(config, root=ROOT):
+    index_files(root)
     from .embedding import SentenceEmbedder
     from .retrieve import Retriever
     return Retriever.load(root, SentenceEmbedder(config), config)

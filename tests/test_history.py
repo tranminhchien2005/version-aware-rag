@@ -50,6 +50,17 @@ class HistoryTests(HistoryFixture, unittest.TestCase):
         self.assertEqual(entries[0]["records"], rows[1:])
         self.assertEqual(entries[1]["records"], rows[:1])
 
+    def test_legacy_mode_recovery_uses_only_completed_steps(self):
+        pipeline = self.pipeline([draft(), verification(verdict())], "legacy")
+        b, c = pipeline.run_verified("q", ["3.11"])
+        self.log.unlink()
+        for row in (b, c):
+            row.pop("requested_mode")
+            self.append(row)
+            entry, = load_history(self.log)["entries"]
+            self.assertEqual(entry["requested_mode"], row["mode"])
+            self.assertFalse(entry["pending_verification"])
+
     def test_same_interaction_id_never_merges_different_questions(self):
         pipeline = self.pipeline([draft(), draft()], "same-id")
         pipeline.run("first question", ["3.11"])
@@ -244,6 +255,16 @@ class HistoryUiTests(HistoryFixture, unittest.TestCase):
             self.assertEqual(app.text_area[0].value, "find first question")
             self.assertEqual(app.selectbox[0].value, "3.11")
             self.assertFalse(app.subheader)
+            factory.assert_not_called()
+
+    def test_reopening_verified_question_selects_c_without_submitting(self):
+        self.pipeline([draft(), verification(verdict())], "saved-c").run("q", ["3.11"], "C")
+        with patch("src.runtime.make_pipeline") as factory:
+            app = self.new_app()
+            next(button for button in app.button if button.label == "Đưa câu hỏi vào biểu mẫu").click().run()
+            self.assertFalse(app.exception)
+            self.assertEqual(app.selectbox[1].value, "C — Lọc và kiểm chứng")
+            self.assertFalse(app.checkbox[0].value)
             factory.assert_not_called()
 
     def test_empty_corrupt_and_unreadable_history_do_not_crash_or_show_old_answers(self):

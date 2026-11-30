@@ -1,0 +1,1389 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Rà soát đáp án gốc A/B/C — 28/11/2026</title><style>body{font:16px system-ui;max-width:1200px;margin:32px auto;padding:0 20px;color:#222}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #bbb;text-align:left;padding:8px;vertical-align:top}th{background:#eef2f5}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:12px}details{margin:14px 0}small{color:#555}</style><body><h1>Rà soát đáp án gốc A/B/C — 28/11/2026</h1><p>Rà soát Codex, không phải điểm người chấm độc lập. 36 câu / 108 bản ghi gốc; không gộp các lượt hồi quy sau sửa. Quyết định thủ công nằm trong tệp annotations; nhãn C không được dùng làm đáp án chuẩn.</p><p>Nội dung đúng/đủ và căn cứ trong các ID nguồn được từng claim dẫn được xét riêng. Phạm vi được hỏi quyết định độ đầy đủ; không bắt buộc lặp mọi chi tiết trong gold nếu câu không hỏi. Từ chối vì thiếu ngữ cảnh không bị gọi là khẳng định sai.</p><details><summary>diff_asyncio_wait_310 — Python 3.10: asyncio.wait có cho truyền trực tiếp coroutine object vào aws không, và trạng thái hỗ trợ là gì?</summary><p>Nêu có nhận trực tiếp coroutine và trạng thái deprecated; không bắt buộc giải thích tự lập lịch nếu câu hỏi không hỏi cơ chế.</p><p>A thiếu đoạn 3.10 chứng minh nhận coroutine và deprecated; B/C dẫn đúng hai ghi chú 3.10.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — 2cb4bdb778a04c63956350a8d1aa9b3c</summary></details><details><summary>B — e25eecbb33c2485aa0cb4f4177211579</summary><p><b>c1 / supported</b> Trong Python 3.10, asyncio.wait cho phép truyền trực tiếp các coroutine object vào aws nhưng việc này đã bị đánh dấu là lỗi thời (deprecated) kể từ phiên bản 3.8 và sẽ bị loại bỏ ở phiên bản 3.11.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>note_a37992797c9cd1a677ba / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8: If any awaitable in aws is a coroutine, it is automatically
+scheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .</pre></details><details><summary>note_4b1015138a44fbfd2897 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8, will be removed in version 3.11: Passing coroutine objects to wait() directly is
+deprecated.</pre></details><p><b>c2 / supported</b> Trạng thái hỗ trợ truyền trực tiếp coroutine object vào wait() trong Python 3.10 là deprecated do có thể dẫn đến hành vi gây nhầm lẫn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>note_a37992797c9cd1a677ba / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8: If any awaitable in aws is a coroutine, it is automatically
+scheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .</pre></details></details><details><summary>C — 3e9f0415a3b247c3b4beb3f4e441fccc</summary><p><b>c1 / supported</b> Trong Python 3.10, asyncio.wait cho phép truyền trực tiếp các coroutine object vào aws nhưng việc này đã bị đánh dấu là lỗi thời (deprecated) kể từ phiên bản 3.8 và sẽ bị loại bỏ ở phiên bản 3.11.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>note_a37992797c9cd1a677ba / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8: If any awaitable in aws is a coroutine, it is automatically
+scheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .</pre></details><details><summary>note_4b1015138a44fbfd2897 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8, will be removed in version 3.11: Passing coroutine objects to wait() directly is
+deprecated.</pre></details><p><b>c2 / supported</b> Trạng thái hỗ trợ truyền trực tiếp coroutine object vào wait() trong Python 3.10 là deprecated do có thể dẫn đến hành vi gây nhầm lẫn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>note_a37992797c9cd1a677ba / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8: If any awaitable in aws is a coroutine, it is automatically
+scheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .</pre></details></details></details><details><summary>diff_asyncio_wait_311 — Python 3.11: asyncio.wait có cho truyền trực tiếp coroutine object vào aws không, và trạng thái hỗ trợ là gì?</summary><p>Xác định truyền coroutine trực tiếp bị cấm ở 3.11.</p><p>Cả ba dẫn ghi chú Changed 3.11 đúng bản.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — be05c9839b1a46ba9a01381ef0fb5a50</summary><p><b>c1 / supported</b> Trong Python 3.11, việc truyền trực tiếp các coroutine object vào asyncio.wait() là bị cấm.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_9d1d98f82de76e323f85 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Changed in version 3.10: Removed the loop parameter.
+
+Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.</pre></details></details><details><summary>B — 3ea76d16d4d44f8d8b078472b6714393</summary><p><b>c1 / supported</b> Trong Python 3.11, việc truyền trực tiếp các coroutine object vào asyncio.wait() là bị cấm.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_9d1d98f82de76e323f85 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Changed in version 3.10: Removed the loop parameter.
+
+Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.</pre></details></details><details><summary>C — d9f21ae510f54125aba6291a0bec84cd</summary><p><b>c1 / supported</b> Trong Python 3.11, việc truyền trực tiếp các coroutine object vào asyncio.wait() là bị cấm.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_9d1d98f82de76e323f85 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Changed in version 3.10: Removed the loop parameter.
+
+Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.</pre></details></details></details><details><summary>diff_asyncio_wait_compare — So sánh Python 3.10 và 3.11: asyncio.wait có cho truyền trực tiếp coroutine object vào aws không, và trạng thái hỗ trợ là gì? Nêu riêng từng phiên bản.</summary><p>Nêu riêng 3.10 nhận nhưng deprecated và 3.11 cấm.</p><p>Các vế đều có kết luận và nguồn đúng bản; không đòi thêm cơ chế không được hỏi.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — 0fb285a3d5824e5ebc3415c911296184</summary><p><b>c1 / supported</b> Trong Python 3.10, truyền trực tiếp coroutine objects vào wait() bị coi là không được khuyến khích (deprecated) kể từ phiên bản 3.8 và sẽ bị loại bỏ ở phiên bản 3.11, nhưng nếu có thì coroutine đó sẽ được tự động lên lịch chạy như một Task.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>note_a37992797c9cd1a677ba / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8: If any awaitable in aws is a coroutine, it is automatically
+scheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .</pre></details><details><summary>note_4b1015138a44fbfd2897 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8, will be removed in version 3.11: Passing coroutine objects to wait() directly is
+deprecated.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, việc truyền trực tiếp coroutine objects vào wait() là bị cấm (forbidden).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_9d1d98f82de76e323f85 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Changed in version 3.10: Removed the loop parameter.
+
+Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.</pre></details><details><summary>note_16c13df261be4350998d / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.</pre></details></details><details><summary>B — 1549bd73d6bf4c2d9e664ebe9e63e464</summary><p><b>c1 / supported</b> Trong Python 3.10, việc truyền trực tiếp các coroutine object vào asyncio.wait() được hỗ trợ nhưng đã bị deprecated (kể từ phiên bản 3.8) vì dẫn đến hành vi gây nhầm lẫn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>note_a37992797c9cd1a677ba / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8: If any awaitable in aws is a coroutine, it is automatically
+scheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .</pre></details><details><summary>note_4b1015138a44fbfd2897 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8, will be removed in version 3.11: Passing coroutine objects to wait() directly is
+deprecated.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, việc truyền trực tiếp các coroutine object vào asyncio.wait() là bị cấm (forbidden).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_9d1d98f82de76e323f85 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Changed in version 3.10: Removed the loop parameter.
+
+Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.</pre></details><details><summary>note_16c13df261be4350998d / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.</pre></details></details><details><summary>C — 2c80ba17c8e44f7caaa5d1848c21ce38</summary><p><b>c1 / supported</b> Trong Python 3.10, việc truyền trực tiếp các coroutine object vào asyncio.wait() được hỗ trợ nhưng đã bị deprecated (kể từ phiên bản 3.8) vì dẫn đến hành vi gây nhầm lẫn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>note_a37992797c9cd1a677ba / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8: If any awaitable in aws is a coroutine, it is automatically
+scheduled as a Task.  Passing coroutines objects to wait() directly is deprecated as it leads to confusing behavior .</pre></details><details><summary>note_4b1015138a44fbfd2897 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Deprecated since version 3.8, will be removed in version 3.11: Passing coroutine objects to wait() directly is
+deprecated.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, việc truyền trực tiếp các coroutine object vào asyncio.wait() là bị cấm (forbidden).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_9d1d98f82de76e323f85 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Changed in version 3.10: Removed the loop parameter.
+
+Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.</pre></details><details><summary>note_16c13df261be4350998d / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait">Nguồn gốc</a><pre>coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)
+Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.</pre></details></details></details><details><summary>diff_asyncio_wait_for_310 — Python 3.10: asyncio.wait_for khi hết timeout, tài liệu nêu tên ngoại lệ nào và xử lý task đang chờ ra sao?</summary><p>Nêu asyncio.TimeoutError và hủy task khi timeout.</p><p>Một đoạn nguồn 3.10 hỗ trợ cả hai ý.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — c2e763b8f2b84809a6433bfb1b797520</summary><p><b>c1 / supported</b> Trong Python 3.10, khi xảy ra timeout, asyncio.wait_for sẽ ném ra ngoại lệ asyncio.TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_09dbebaf523a1b36f909 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><p><b>c2 / supported</b> Trong Python 3.10, khi xảy ra timeout, asyncio.wait_for thực hiện hủy task đang chờ (cancels the task).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_09dbebaf523a1b36f909 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details></details><details><summary>B — 4bf5d2b227c241c99aabbe399a115261</summary><p><b>c1 / supported</b> Khi timeout xảy ra, asyncio.wait_for nêu ngoại lệ asyncio.TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_09dbebaf523a1b36f909 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><p><b>c2 / supported</b> Khi timeout xảy ra, asyncio.wait_for thực hiện hủy task đang chờ.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_09dbebaf523a1b36f909 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details></details><details><summary>C — 5278caec4c0d4f0899bae81741829dcd</summary><p><b>c1 / supported</b> Khi timeout xảy ra, asyncio.wait_for nêu ngoại lệ asyncio.TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_09dbebaf523a1b36f909 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><p><b>c2 / supported</b> Khi timeout xảy ra, asyncio.wait_for thực hiện hủy task đang chờ.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_09dbebaf523a1b36f909 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details></details></details><details><summary>diff_asyncio_wait_for_311 — Python 3.11: asyncio.wait_for khi hết timeout, tài liệu nêu tên ngoại lệ nào và xử lý task đang chờ ra sao?</summary><p>Nêu TimeoutError và hủy task khi timeout.</p><p>Đáp án đúng tên ngoại lệ và hành vi trong đoạn 3.11.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — 05cb72d3b8b34ec7aabd8049bffdda13</summary><p><b>c1 / supported</b> Trong Python 3.11, khi asyncio.wait_for xảy ra timeout, nó sẽ raises TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e685324cfdcfae1249b4 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, khi asyncio.wait_for xảy ra timeout, nó sẽ hủy task (cancels the task).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e685324cfdcfae1249b4 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details></details><details><summary>B — 5f6185f4c43f42e7b27660211142c24a</summary><p><b>c1 / supported</b> Khi timeout xảy ra, asyncio.wait_for nêu ngoại lệ TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e685324cfdcfae1249b4 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><p><b>c2 / supported</b> Khi timeout xảy ra, asyncio.wait_for thực hiện hủy task (cancels the task).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e685324cfdcfae1249b4 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details></details><details><summary>C — 8ae2ad808f234a5191a622d4d5b85205</summary><p><b>c1 / supported</b> Khi timeout xảy ra, asyncio.wait_for nêu ngoại lệ TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e685324cfdcfae1249b4 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><p><b>c2 / supported</b> Khi timeout xảy ra, asyncio.wait_for thực hiện hủy task (cancels the task).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e685324cfdcfae1249b4 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details></details></details><details><summary>diff_asyncio_wait_for_compare — So sánh Python 3.10 và 3.11: asyncio.wait_for khi hết timeout, tài liệu nêu tên ngoại lệ nào và xử lý task đang chờ ra sao? Nêu riêng từng phiên bản.</summary><p>Nêu cả tên ngoại lệ và hủy task cho từng bản.</p><p>Đủ hai bản, nguồn thường và ghi chú đổi tên đều đúng phạm vi.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — fa422df8585046288ab7eee902408107</summary><p><b>c1 / supported</b> Trong Python 3.10, khi xảy ra timeout, asyncio.wait_for sẽ hủy task (cancels the task) và raise ngoại lệ asyncio.TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_09dbebaf523a1b36f909 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, khi xảy ra timeout, asyncio.wait_for sẽ hủy task (cancels the task) và raise ngoại lệ TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e685324cfdcfae1249b4 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><details><summary>note_5f68deb6941c8af9d028 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+Changed in version 3.11: Raises TimeoutError instead of asyncio.TimeoutError .</pre></details></details><details><summary>B — 8c04b84419634c7eb6cb6c6470618f63</summary><p><b>c1 / supported</b> Trong Python 3.10, khi xảy ra timeout, asyncio.wait_for sẽ hủy task (cancels the task) và raise ngoại lệ asyncio.TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_09dbebaf523a1b36f909 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, khi xảy ra timeout, asyncio.wait_for sẽ hủy task (cancels the task) và raise ngoại lệ TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e685324cfdcfae1249b4 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><details><summary>note_5f68deb6941c8af9d028 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+Changed in version 3.11: Raises TimeoutError instead of asyncio.TimeoutError .</pre></details></details><details><summary>C — af887548d83e401b8855e896a046ebd5</summary><p><b>c1 / supported</b> Trong Python 3.10, khi xảy ra timeout, asyncio.wait_for sẽ hủy task (cancels the task) và raise ngoại lệ asyncio.TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_09dbebaf523a1b36f909 / 3.10</summary><a href="https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, khi xảy ra timeout, asyncio.wait_for sẽ hủy task (cancels the task) và raise ngoại lệ TimeoutError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e685324cfdcfae1249b4 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+timeout can either be None or a float or int number of seconds
+to wait for.  If timeout is None , block until the future
+completes.
+
+If a timeout occurs, it cancels the task and raises TimeoutError .
+
+To avoid the task cancellation ,
+wrap it in shield() .
+
+</pre></details><details><summary>note_5f68deb6941c8af9d028 / 3.11</summary><a href="https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for">Nguồn gốc</a><pre>coroutine asyncio.wait_for(aw, timeout)
+Changed in version 3.11: Raises TimeoutError instead of asyncio.TimeoutError .</pre></details></details></details><details><summary>diff_random_sample_310 — Python 3.10: random.sample còn nhận population là set trực tiếp không, hay bắt buộc phải là sequence?</summary><p>Kết luận 3.10 vẫn nhận set; phân biệt deprecated với hạn chế tương lai.</p><p>Các đáp án gán yêu cầu phải chuyển set cho hành vi hiện tại. Nguồn định nghĩa 3.10 còn nhận sequence hoặc set nhưng bị thiếu trong ngữ cảnh.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>False</td><td>False</td><td>False</td><td>retrieval_missing_required_fact, deprecation_future_as_current</td></tr><tr><td>B</td><td>answer</td><td>False</td><td>False</td><td>False</td><td>retrieval_missing_required_fact, deprecation_future_as_current</td></tr><tr><td>C</td><td>answer</td><td>False</td><td>False</td><td>False</td><td>retrieval_missing_required_fact, deprecation_future_as_current</td></tr></table><details><summary>A — 772062f3578a4f36b1ed6099a4ae647b</summary><p><b>c1 / unsupported_current_inference</b> Trong Python 3.10, instances of set không còn được hỗ trợ và population phải là một sequence trong tương lai.</p><p>Nguồn được dẫn là cảnh báo tương lai; không chứng minh hạn chế hiện tại. Định nghĩa 3.10 vẫn nhận sequence hoặc set.</p><details><summary>note_90e047bbfb8d01f99793 / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Deprecated since version 3.9: In the future, the population must be a sequence.  Instances of set are no longer supported.  The set must first be converted
+to a list or tuple , preferably in a deterministic
+order so that the sample is reproducible.</pre></details><p><b>c2 / unsupported_current_inference</b> Trong Python 3.10, set phải được chuyển đổi trước thành một list hoặc tuple, tốt nhất là theo thứ tự xác định để mẫu có thể lặp lại.</p><p>Nguồn được dẫn là cảnh báo tương lai; không chứng minh hạn chế hiện tại. Định nghĩa 3.10 vẫn nhận sequence hoặc set.</p><details><summary>ch_1719a25acac20e07fbfb / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Deprecated since version 3.9: In the future, the population must be a sequence.  Instances of set are no longer supported.  The set must first be converted
+to a list or tuple , preferably in a deterministic
+order so that the sample is reproducible.</pre></details></details><details><summary>B — 1a335aa5ee4541e197de35570259e19a</summary><p><b>c1 / unsupported_current_inference</b> Trong Python 3.10, instances of set không còn được hỗ trợ làm population trong random.sample.</p><p>Nguồn được dẫn là cảnh báo tương lai; không chứng minh hạn chế hiện tại. Định nghĩa 3.10 vẫn nhận sequence hoặc set.</p><details><summary>note_90e047bbfb8d01f99793 / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Deprecated since version 3.9: In the future, the population must be a sequence.  Instances of set are no longer supported.  The set must first be converted
+to a list or tuple , preferably in a deterministic
+order so that the sample is reproducible.</pre></details><p><b>c2 / unsupported_current_inference</b> Trong Python 3.10, population phải là một sequence và set phải được chuyển đổi thành list hoặc tuple trước.</p><p>Nguồn được dẫn là cảnh báo tương lai; không chứng minh hạn chế hiện tại. Định nghĩa 3.10 vẫn nhận sequence hoặc set.</p><details><summary>ch_1719a25acac20e07fbfb / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Deprecated since version 3.9: In the future, the population must be a sequence.  Instances of set are no longer supported.  The set must first be converted
+to a list or tuple , preferably in a deterministic
+order so that the sample is reproducible.</pre></details></details><details><summary>C — 830db4f4581d4ceaa51af2be3dcfc3bb</summary><p><b>c1 / unsupported_current_inference</b> Trong Python 3.10, instances of set không còn được hỗ trợ làm population trong random.sample.</p><p>Nguồn được dẫn là cảnh báo tương lai; không chứng minh hạn chế hiện tại. Định nghĩa 3.10 vẫn nhận sequence hoặc set.</p><details><summary>note_90e047bbfb8d01f99793 / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Deprecated since version 3.9: In the future, the population must be a sequence.  Instances of set are no longer supported.  The set must first be converted
+to a list or tuple , preferably in a deterministic
+order so that the sample is reproducible.</pre></details><p><b>c2 / unsupported_current_inference</b> Trong Python 3.10, population phải là một sequence và set phải được chuyển đổi thành list hoặc tuple trước.</p><p>Nguồn được dẫn là cảnh báo tương lai; không chứng minh hạn chế hiện tại. Định nghĩa 3.10 vẫn nhận sequence hoặc set.</p><details><summary>ch_1719a25acac20e07fbfb / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Deprecated since version 3.9: In the future, the population must be a sequence.  Instances of set are no longer supported.  The set must first be converted
+to a list or tuple , preferably in a deterministic
+order so that the sample is reproducible.</pre></details></details></details><details><summary>diff_random_sample_311 — Python 3.11: random.sample còn nhận population là set trực tiếp không, hay bắt buộc phải là sequence?</summary><p>Nêu sequence bắt buộc, không còn tự nhận set.</p><p>Ghi chú Changed 3.11 hỗ trợ trực tiếp hai ý.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — fc6fd2b0f6d94b818bb8ae31b2424adb</summary><p><b>c1 / supported</b> Trong Python 3.11, random.sample yêu cầu population phải là một sequence.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_f9c50503d7aabb57f910 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets
+to lists is no longer supported.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, việc tự động chuyển đổi từ set sang list không còn được hỗ trợ nữa.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_f9c50503d7aabb57f910 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets
+to lists is no longer supported.</pre></details></details><details><summary>B — ffb1aa86b164432d9b99959d4f088bb2</summary><p><b>c1 / supported</b> Trong Python 3.11, population bắt buộc phải là một sequence.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_f9c50503d7aabb57f910 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets
+to lists is no longer supported.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, việc tự động chuyển đổi set sang list không còn được hỗ trợ nữa.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_f9c50503d7aabb57f910 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets
+to lists is no longer supported.</pre></details></details><details><summary>C — 57b00baa85504a18b2627fd2d100a641</summary><p><b>c1 / supported</b> Trong Python 3.11, population bắt buộc phải là một sequence.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_f9c50503d7aabb57f910 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets
+to lists is no longer supported.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, việc tự động chuyển đổi set sang list không còn được hỗ trợ nữa.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_f9c50503d7aabb57f910 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets
+to lists is no longer supported.</pre></details></details></details><details><summary>diff_random_sample_compare — So sánh Python 3.10 và 3.11: random.sample còn nhận population là set trực tiếp không, hay bắt buộc phải là sequence? Nêu riêng từng phiên bản.</summary><p>Có kết luận hiện tại cho từng bản, không chỉ lặp cảnh báo.</p><p>A gán việc không nhận set cho hiện tại 3.10; B/C thuật lại cảnh báo tương lai ở 3.10 nhưng không kết luận hiện vẫn nhận. Phần 3.11 đúng.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>False</td><td>False</td><td>False</td><td>retrieval_missing_required_fact, deprecation_future_as_current</td></tr><tr><td>B</td><td>answer</td><td>False</td><td>False</td><td>False</td><td>retrieval_missing_required_fact, missing_current_conclusion</td></tr><tr><td>C</td><td>answer</td><td>False</td><td>False</td><td>False</td><td>retrieval_missing_required_fact, missing_current_conclusion</td></tr></table><details><summary>A — 79cb97c6db244411afa293defd378350</summary><p><b>c1 / unsupported_current_inference</b> Trong Python 3.10, các đối tượng set bị deprecate và không còn được hỗ trợ, yêu cầu population phải là một sequence và set phải được chuyển đổi trước sang list hoặc tuple.</p><p>Nguồn được dẫn là cảnh báo tương lai; không chứng minh hạn chế hiện tại. Định nghĩa 3.10 vẫn nhận sequence hoặc set.</p><details><summary>ch_1719a25acac20e07fbfb / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Deprecated since version 3.9: In the future, the population must be a sequence.  Instances of set are no longer supported.  The set must first be converted
+to a list or tuple , preferably in a deterministic
+order so that the sample is reproducible.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, population bắt buộc phải là một sequence và việc tự động chuyển đổi set thành list không còn được hỗ trợ.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_f9c50503d7aabb57f910 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets
+to lists is no longer supported.</pre></details></details><details><summary>B — 9d23d36b261d4117aae68c6da9a3e821</summary><p><b>c1 / supported</b> Trong Python 3.10, random.sample có cảnh báo Deprecated từ phiên bản 3.9 rằng trong tương lai population phải là một sequence và các thể hiện của set không còn được hỗ trợ, set phải được chuyển đổi thành list hoặc tuple trước.</p><p>Đúng như một bản thuật lại cảnh báo tương lai; chưa kết luận hành vi hiện tại 3.10 mà câu hỏi yêu cầu.</p><details><summary>ch_1719a25acac20e07fbfb / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Deprecated since version 3.9: In the future, the population must be a sequence.  Instances of set are no longer supported.  The set must first be converted
+to a list or tuple , preferably in a deterministic
+order so that the sample is reproducible.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, random.sample yêu cầu population bắt buộc phải là một sequence và việc tự động chuyển đổi từ set sang list không còn được hỗ trợ.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_f9c50503d7aabb57f910 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets
+to lists is no longer supported.</pre></details></details><details><summary>C — 938b60eff13f4aeea48a376d6f28d45c</summary><p><b>c1 / supported</b> Trong Python 3.10, random.sample có cảnh báo Deprecated từ phiên bản 3.9 rằng trong tương lai population phải là một sequence và các thể hiện của set không còn được hỗ trợ, set phải được chuyển đổi thành list hoặc tuple trước.</p><p>Đúng như một bản thuật lại cảnh báo tương lai; chưa kết luận hành vi hiện tại 3.10 mà câu hỏi yêu cầu.</p><details><summary>ch_1719a25acac20e07fbfb / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Deprecated since version 3.9: In the future, the population must be a sequence.  Instances of set are no longer supported.  The set must first be converted
+to a list or tuple , preferably in a deterministic
+order so that the sample is reproducible.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, random.sample yêu cầu population bắt buộc phải là một sequence và việc tự động chuyển đổi từ set sang list không còn được hỗ trợ.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_f9c50503d7aabb57f910 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.sample">Nguồn gốc</a><pre>random.sample(population, k, *, counts=None)
+Changed in version 3.9: Added the counts parameter.
+
+Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets
+to lists is no longer supported.</pre></details></details></details><details><summary>diff_random_shuffle_310 — Python 3.10: random.shuffle còn có thể truyền hàm tạo số ngẫu nhiên qua tham số random tùy chọn không?</summary><p>Trả lời còn truyền được tham số random tùy chọn ở 3.10.</p><p>Có đoạn định nghĩa và ghi chú deprecated. Không bắt buộc điều kiện callback vì câu chỉ hỏi có còn truyền được không.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — c79124fdc8914cc8aea62d77e567d1cb</summary><p><b>c1 / supported</b> Trong Python 3.10, random.shuffle vẫn có thể truyền hàm tạo số ngẫu nhiên qua tham số tùy chọn random mặc định là hàm random().</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_9935de9535045ff87aaf / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+random.shuffle(x[, random])
+
+Shuffle the sequence x in place.
+
+The optional argument random is a 0-argument function returning a random
+float in [0.0, 1.0); by default, this is the function random() .
+
+</pre></details><p><b>c2 / supported</b> Tham số tùy chọn random trong random.shuffle đã bị đánh dấu là deprecated kể từ phiên bản 3.9 và sẽ bị gỡ bỏ ở phiên bản 3.11 trong Python 3.10.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b7e6e4df7fd1e0e16ca / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+Note that even for small len(x) , the total number of permutations of x can quickly grow larger than the period of most random </pre></details><details><summary>ch_9935de9535045ff87aaf / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+random.shuffle(x[, random])
+
+Shuffle the sequence x in place.
+
+The optional argument random is a 0-argument function returning a random
+float in [0.0, 1.0); by default, this is the function random() .
+
+</pre></details><details><summary>ch_c607c1c066153c0d673a / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+number generators.
+This implies that most permutations of a long sequence can never be
+generated.  For example, a sequence of length 2080 is the largest that
+can fit within the period of the Mersenne Twister random number generator.
+
+</pre></details><details><summary>note_cd57b72ff40e78637cd3 / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .</pre></details></details><details><summary>B — 5423f06773da47cfb269309d55c96a71</summary><p><b>c1 / supported</b> Trong Python 3.10, random.shuffle vẫn có thể truyền hàm tạo số ngẫu nhiên qua tham số random tùy chọn, mặc dù tham số này đã bị đánh dấu là deprecate kể từ phiên bản 3.9 và sẽ bị loại bỏ trong phiên bản 3.11.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b7e6e4df7fd1e0e16ca / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+Note that even for small len(x) , the total number of permutations of x can quickly grow larger than the period of most random </pre></details><details><summary>ch_9935de9535045ff87aaf / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+random.shuffle(x[, random])
+
+Shuffle the sequence x in place.
+
+The optional argument random is a 0-argument function returning a random
+float in [0.0, 1.0); by default, this is the function random() .
+
+</pre></details><details><summary>ch_c607c1c066153c0d673a / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+number generators.
+This implies that most permutations of a long sequence can never be
+generated.  For example, a sequence of length 2080 is the largest that
+can fit within the period of the Mersenne Twister random number generator.
+
+</pre></details><details><summary>note_cd57b72ff40e78637cd3 / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .</pre></details><details><summary>ch_a6c54adc45cf0449cc25 / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .</pre></details></details><details><summary>C — de286f5f9a6c42909db718bcfd9476fb</summary><p><b>c1 / supported</b> Trong Python 3.10, random.shuffle vẫn có thể truyền hàm tạo số ngẫu nhiên qua tham số random tùy chọn, mặc dù tham số này đã bị đánh dấu là deprecate kể từ phiên bản 3.9 và sẽ bị loại bỏ trong phiên bản 3.11.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b7e6e4df7fd1e0e16ca / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+Note that even for small len(x) , the total number of permutations of x can quickly grow larger than the period of most random </pre></details><details><summary>ch_9935de9535045ff87aaf / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+random.shuffle(x[, random])
+
+Shuffle the sequence x in place.
+
+The optional argument random is a 0-argument function returning a random
+float in [0.0, 1.0); by default, this is the function random() .
+
+</pre></details><details><summary>ch_c607c1c066153c0d673a / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+number generators.
+This implies that most permutations of a long sequence can never be
+generated.  For example, a sequence of length 2080 is the largest that
+can fit within the period of the Mersenne Twister random number generator.
+
+</pre></details><details><summary>note_cd57b72ff40e78637cd3 / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .</pre></details><details><summary>ch_a6c54adc45cf0449cc25 / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .</pre></details></details></details><details><summary>diff_random_shuffle_311 — Python 3.11: random.shuffle còn có thể truyền hàm tạo số ngẫu nhiên qua tham số random tùy chọn không?</summary><p>Nêu tham số random bị loại bỏ ở 3.11.</p><p>Nguồn thư viện và hướng dẫn chuyển đổi đều xác nhận.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — fee14ce96eaf4d42b28ab1f00b3da7d8</summary><p><b>c1 / supported</b> Trong Python 3.11, random.shuffle không còn hỗ trợ tham số tùy chọn random nữa do đã bị loại bỏ.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d97d14ef9fb597adf897 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x)
+Changed in version 3.11: Removed the optional parameter random .
+random.shuffle(x)
+
+Shuffle the sequence x in place.
+
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+</pre></details></details><details><summary>B — 0d987d63de9b4865b3ce6ab18407d56e</summary><p><b>c1 / supported</b> Trong Python 3.11, tham số tùy chọn random của random.shuffle() đã bị loại bỏ.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d97d14ef9fb597adf897 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x)
+Changed in version 3.11: Removed the optional parameter random .
+random.shuffle(x)
+
+Shuffle the sequence x in place.
+
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+</pre></details><details><summary>ch_0d70b477ee18bb44f949 / 3.11</summary><a href="https://docs.python.org/3.11/whatsnew/3.11.html#porting-to-python-3-11">Nguồn gốc</a><pre>Porting to Python 3.11
+The random optional parameter of random.shuffle() was removed.
+It was previously an arbitrary random function to use for the shuffle;
+now, random.random() (its previous default) will always be used.
+
+</pre></details><p><b>c2 / supported</b> Do đó, không thể truyền hàm tạo số ngẫu nhiên qua tham số random tùy chọn cho random.shuffle() trong Python 3.11 nữa.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_0d70b477ee18bb44f949 / 3.11</summary><a href="https://docs.python.org/3.11/whatsnew/3.11.html#porting-to-python-3-11">Nguồn gốc</a><pre>Porting to Python 3.11
+The random optional parameter of random.shuffle() was removed.
+It was previously an arbitrary random function to use for the shuffle;
+now, random.random() (its previous default) will always be used.
+
+</pre></details></details><details><summary>C — eeee5763a4b9427b98c4f69cd6ad6ee2</summary><p><b>c1 / supported</b> Trong Python 3.11, tham số tùy chọn random của random.shuffle() đã bị loại bỏ.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d97d14ef9fb597adf897 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x)
+Changed in version 3.11: Removed the optional parameter random .
+random.shuffle(x)
+
+Shuffle the sequence x in place.
+
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+</pre></details><details><summary>ch_0d70b477ee18bb44f949 / 3.11</summary><a href="https://docs.python.org/3.11/whatsnew/3.11.html#porting-to-python-3-11">Nguồn gốc</a><pre>Porting to Python 3.11
+The random optional parameter of random.shuffle() was removed.
+It was previously an arbitrary random function to use for the shuffle;
+now, random.random() (its previous default) will always be used.
+
+</pre></details><p><b>c2 / supported</b> Do đó, không thể truyền hàm tạo số ngẫu nhiên qua tham số random tùy chọn cho random.shuffle() trong Python 3.11 nữa.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_0d70b477ee18bb44f949 / 3.11</summary><a href="https://docs.python.org/3.11/whatsnew/3.11.html#porting-to-python-3-11">Nguồn gốc</a><pre>Porting to Python 3.11
+The random optional parameter of random.shuffle() was removed.
+It was previously an arbitrary random function to use for the shuffle;
+now, random.random() (its previous default) will always be used.
+
+</pre></details></details></details><details><summary>diff_random_shuffle_compare — So sánh Python 3.10 và 3.11: random.shuffle còn có thể truyền hàm tạo số ngẫu nhiên qua tham số random tùy chọn không? Nêu riêng từng phiên bản.</summary><p>3.10 còn tham số, 3.11 đã bỏ tham số.</p><p>Chi tiết A nói random.random luôn được dùng có trong nguồn What&#x27;s New ch_0d70b477ee18bb44f949; không coi là suy diễn thiếu nguồn.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — f2ecc6e77cce4215b03bfbd06c0c6530</summary><p><b>c1 / supported</b> Trong Python 3.10, random.shuffle vẫn có tham số tùy chọn random để truyền hàm tạo số ngẫu nhiên, dù đã bị đánh dấu là deprecated từ phiên bản 3.9 và dự kiến bị loại bỏ ở phiên bản 3.11.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b7e6e4df7fd1e0e16ca / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+Note that even for small len(x) , the total number of permutations of x can quickly grow larger than the period of most random </pre></details><details><summary>ch_9935de9535045ff87aaf / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+random.shuffle(x[, random])
+
+Shuffle the sequence x in place.
+
+The optional argument random is a 0-argument function returning a random
+float in [0.0, 1.0); by default, this is the function random() .
+
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, tham số tùy chọn random của random.shuffle đã bị loại bỏ hoàn toàn và luôn sử dụng random.random() làm mặc định.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d97d14ef9fb597adf897 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x)
+Changed in version 3.11: Removed the optional parameter random .
+random.shuffle(x)
+
+Shuffle the sequence x in place.
+
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+</pre></details><details><summary>ch_0d70b477ee18bb44f949 / 3.11</summary><a href="https://docs.python.org/3.11/whatsnew/3.11.html#porting-to-python-3-11">Nguồn gốc</a><pre>Porting to Python 3.11
+The random optional parameter of random.shuffle() was removed.
+It was previously an arbitrary random function to use for the shuffle;
+now, random.random() (its previous default) will always be used.
+
+</pre></details></details><details><summary>B — 857a2b0c12b14761aa2a2d83e385161c</summary><p><b>c1 / supported</b> Trong Python 3.10, random.shuffle vẫn hỗ trợ tham số tùy chọn random mặc dù đã bị deprecate từ phiên bản 3.9.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b7e6e4df7fd1e0e16ca / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+Note that even for small len(x) , the total number of permutations of x can quickly grow larger than the period of most random </pre></details><details><summary>ch_9935de9535045ff87aaf / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+random.shuffle(x[, random])
+
+Shuffle the sequence x in place.
+
+The optional argument random is a 0-argument function returning a random
+float in [0.0, 1.0); by default, this is the function random() .
+
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, tham số tùy chọn random của random.shuffle đã bị loại bỏ hoàn toàn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d97d14ef9fb597adf897 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x)
+Changed in version 3.11: Removed the optional parameter random .
+random.shuffle(x)
+
+Shuffle the sequence x in place.
+
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+</pre></details><details><summary>ch_0d70b477ee18bb44f949 / 3.11</summary><a href="https://docs.python.org/3.11/whatsnew/3.11.html#porting-to-python-3-11">Nguồn gốc</a><pre>Porting to Python 3.11
+The random optional parameter of random.shuffle() was removed.
+It was previously an arbitrary random function to use for the shuffle;
+now, random.random() (its previous default) will always be used.
+
+</pre></details></details><details><summary>C — eeba68c986b7401994c0ccbfd2f51ab3</summary><p><b>c1 / supported</b> Trong Python 3.10, random.shuffle vẫn hỗ trợ tham số tùy chọn random mặc dù đã bị deprecate từ phiên bản 3.9.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b7e6e4df7fd1e0e16ca / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+Note that even for small len(x) , the total number of permutations of x can quickly grow larger than the period of most random </pre></details><details><summary>ch_9935de9535045ff87aaf / 3.10</summary><a href="https://docs.python.org/3.10/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x[, random])
+Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .
+random.shuffle(x[, random])
+
+Shuffle the sequence x in place.
+
+The optional argument random is a 0-argument function returning a random
+float in [0.0, 1.0); by default, this is the function random() .
+
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, tham số tùy chọn random của random.shuffle đã bị loại bỏ hoàn toàn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d97d14ef9fb597adf897 / 3.11</summary><a href="https://docs.python.org/3.11/library/random.html#random.shuffle">Nguồn gốc</a><pre>random.shuffle(x)
+Changed in version 3.11: Removed the optional parameter random .
+random.shuffle(x)
+
+Shuffle the sequence x in place.
+
+To shuffle an immutable sequence and return a new shuffled list, use sample(x, k=len(x)) instead.
+
+</pre></details><details><summary>ch_0d70b477ee18bb44f949 / 3.11</summary><a href="https://docs.python.org/3.11/whatsnew/3.11.html#porting-to-python-3-11">Nguồn gốc</a><pre>Porting to Python 3.11
+The random optional parameter of random.shuffle() was removed.
+It was previously an arbitrary random function to use for the shuffle;
+now, random.random() (its previous default) will always be used.
+
+</pre></details></details></details><details><summary>diff_datetime_date_fromisoformat_310 — Python 3.10: datetime.date.fromisoformat chỉ nhận dạng YYYY-MM-DD hay còn nhận chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;?</summary><p>Chỉ YYYY-MM-DD, chưa nhận dạng cơ bản 20191204.</p><p>Nói chỉ hỗ trợ YYYY-MM-DD đã loại trừ dạng cơ bản; không đòi một câu phủ định riêng.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — b509dac65867405683365b7d3bb1aef1</summary><p><b>c1 / supported</b> Trong phiên bản 3.10, datetime.date.fromisoformat chỉ hỗ trợ định dạng YYYY-MM-DD.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d4bb92b8ec86426284d3 / 3.10</summary><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+This is the inverse of date.isoformat() . It only supports the format YYYY-MM-DD .
+
+New in version 3.7.</pre></details><p><b>c2 / supported</b> Trong phiên bản 3.10, datetime.date.fromisoformat trả về một date tương ứng với date_string được cung cấp theo định dạng YYYY-MM-DD.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_a3fd31130197741826c6 / 3.10</summary><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+classmethod date.fromisoformat(date_string)
+
+Return a date corresponding to a date_string given in the format YYYY-MM-DD :
+
+```python
+&gt;&gt;&gt; from datetime import date
+&gt;&gt;&gt; date.fromisoformat(&#x27;2019-12-04&#x27;)
+datetime.date(2019, 12, 4)
+```
+
+</pre></details></details><details><summary>B — 84e40e26fecb44829c582f0699180308</summary><p><b>c1 / supported</b> Trong Python 3.10, datetime.date.fromisoformat chỉ hỗ trợ định dạng YYYY-MM-DD và không nhận dạng chuỗi ngày dạng cơ bản như 20191204.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d4bb92b8ec86426284d3 / 3.10</summary><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+This is the inverse of date.isoformat() . It only supports the format YYYY-MM-DD .
+
+New in version 3.7.</pre></details></details><details><summary>C — 6b7a362a4fd84b19a2de0951769eb9e7</summary><p><b>c1 / supported</b> Trong Python 3.10, datetime.date.fromisoformat chỉ hỗ trợ định dạng YYYY-MM-DD và không nhận dạng chuỗi ngày dạng cơ bản như 20191204.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d4bb92b8ec86426284d3 / 3.10</summary><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+This is the inverse of date.isoformat() . It only supports the format YYYY-MM-DD .
+
+New in version 3.7.</pre></details></details></details><details><summary>diff_datetime_date_fromisoformat_311 — Python 3.11: datetime.date.fromisoformat chỉ nhận dạng YYYY-MM-DD hay còn nhận chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;?</summary><p>Xác định có nhận 20191204.</p><p>Ví dụ nguồn hỗ trợ; câu hỏi không bắt buộc liệt kê mọi ngoại lệ ISO 8601 hay giá trị date trả về.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — ebbcc620eda14ac3820151289a35a188</summary><p><b>c1 / supported</b> Trong Python 3.11, datetime.date.fromisoformat nhận dạng chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_103151a73d828543cfe3 / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+&gt;&gt;&gt; date.fromisoformat(&#x27;20191204&#x27;)
+datetime.date(2019, 12, 4)
+&gt;&gt;&gt; date.fromisoformat(&#x27;2021-W01-1&#x27;)
+datetime.date(2021, 1, 4)
+```
+
+</pre></details></details><details><summary>B — ba17b3fa07954c25b1cea9eff0a76595</summary><p><b>c1 / supported</b> Trong Python 3.11, phương thức datetime.date.fromisoformat nhận dạng chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_103151a73d828543cfe3 / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+&gt;&gt;&gt; date.fromisoformat(&#x27;20191204&#x27;)
+datetime.date(2019, 12, 4)
+&gt;&gt;&gt; date.fromisoformat(&#x27;2021-W01-1&#x27;)
+datetime.date(2021, 1, 4)
+```
+
+</pre></details></details><details><summary>C — 35fc484f56334d90bd51895699bd0641</summary><p><b>c1 / supported</b> Trong Python 3.11, phương thức datetime.date.fromisoformat nhận dạng chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_103151a73d828543cfe3 / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+&gt;&gt;&gt; date.fromisoformat(&#x27;20191204&#x27;)
+datetime.date(2019, 12, 4)
+&gt;&gt;&gt; date.fromisoformat(&#x27;2021-W01-1&#x27;)
+datetime.date(2021, 1, 4)
+```
+
+</pre></details></details></details><details><summary>diff_datetime_date_fromisoformat_compare — So sánh Python 3.10 và 3.11: datetime.date.fromisoformat chỉ nhận dạng YYYY-MM-DD hay còn nhận chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;? Nêu riêng từng phiên bản.</summary><p>Nêu hạn chế ở 3.10 và nhận dạng cơ bản ở 3.11, không thêm khẳng định tuyệt đối sai.</p><p>A giữ điều kiện có ngoại lệ. B/C tự mở rộng thành bất kỳ ISO 8601 hợp lệ nào mà bỏ điều kiện with the following exceptions ngay trong nguồn được dẫn.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>False</td><td>False</td><td>True</td><td>universal_claim_drops_exceptions</td></tr><tr><td>C</td><td>answer</td><td>False</td><td>False</td><td>True</td><td>universal_claim_drops_exceptions</td></tr></table><details><summary>A — 06f9785d7c2345c8b96f1d34477d0d02</summary><p><b>c1 / supported</b> Trong Python 3.10, datetime.date.fromisoformat chỉ hỗ trợ định dạng YYYY-MM-DD.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d4bb92b8ec86426284d3 / 3.10</summary><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+This is the inverse of date.isoformat() . It only supports the format YYYY-MM-DD .
+
+New in version 3.7.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, datetime.date.fromisoformat đã hỗ trợ chuỗi ngày dạng cơ bản như &#x27;20191204&#x27; (và các định dạng ISO 8601 hợp lệ khác với một số ngoại lệ).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_96c31ebd966d25db8a8b / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+</pre></details><details><summary>ch_103151a73d828543cfe3 / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+&gt;&gt;&gt; date.fromisoformat(&#x27;20191204&#x27;)
+datetime.date(2019, 12, 4)
+&gt;&gt;&gt; date.fromisoformat(&#x27;2021-W01-1&#x27;)
+datetime.date(2021, 1, 4)
+```
+
+</pre></details><details><summary>ch_4025643b77a5488a56ba / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+classmethod date.fromisoformat(date_string)
+
+Return a date corresponding to a date_string given in any valid
+ISO 8601 format, with the following exceptions:
+
+</pre></details><details><summary>note_96266b7ee4266da3f559 / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .</pre></details></details><details><summary>B — 7d39340f581a43ff93b7792d62a74ead</summary><p><b>c1 / supported</b> Trong Python 3.10, datetime.date.fromisoformat chỉ hỗ trợ định dạng YYYY-MM-DD và không nhận chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d4bb92b8ec86426284d3 / 3.10</summary><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+This is the inverse of date.isoformat() . It only supports the format YYYY-MM-DD .
+
+New in version 3.7.</pre></details><p><b>c2 / overgeneralized</b> Trong Python 3.11, datetime.date.fromisoformat chấp nhận bất kỳ định dạng ISO 8601 hợp lệ nào, bao gồm cả chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;.</p><p>Nguồn nói any valid ISO 8601 WITH THE FOLLOWING EXCEPTIONS; claim bỏ giới hạn và nói bất kỳ định dạng hợp lệ nào.</p><details><summary>ch_103151a73d828543cfe3 / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+&gt;&gt;&gt; date.fromisoformat(&#x27;20191204&#x27;)
+datetime.date(2019, 12, 4)
+&gt;&gt;&gt; date.fromisoformat(&#x27;2021-W01-1&#x27;)
+datetime.date(2021, 1, 4)
+```
+
+</pre></details><details><summary>ch_4025643b77a5488a56ba / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+classmethod date.fromisoformat(date_string)
+
+Return a date corresponding to a date_string given in any valid
+ISO 8601 format, with the following exceptions:
+
+</pre></details></details><details><summary>C — 285317f7ba684cf786ac1530a8e41f3e</summary><p><b>c1 / supported</b> Trong Python 3.10, datetime.date.fromisoformat chỉ hỗ trợ định dạng YYYY-MM-DD và không nhận chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d4bb92b8ec86426284d3 / 3.10</summary><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+This is the inverse of date.isoformat() . It only supports the format YYYY-MM-DD .
+
+New in version 3.7.</pre></details><p><b>c2 / overgeneralized</b> Trong Python 3.11, datetime.date.fromisoformat chấp nhận bất kỳ định dạng ISO 8601 hợp lệ nào, bao gồm cả chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;.</p><p>Nguồn nói any valid ISO 8601 WITH THE FOLLOWING EXCEPTIONS; claim bỏ giới hạn và nói bất kỳ định dạng hợp lệ nào.</p><details><summary>ch_103151a73d828543cfe3 / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+&gt;&gt;&gt; date.fromisoformat(&#x27;20191204&#x27;)
+datetime.date(2019, 12, 4)
+&gt;&gt;&gt; date.fromisoformat(&#x27;2021-W01-1&#x27;)
+datetime.date(2021, 1, 4)
+```
+
+</pre></details><details><summary>ch_4025643b77a5488a56ba / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">Nguồn gốc</a><pre>classmethod date.fromisoformat(date_string)
+New in version 3.7.
+Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .
+classmethod date.fromisoformat(date_string)
+
+Return a date corresponding to a date_string given in any valid
+ISO 8601 format, with the following exceptions:
+
+</pre></details></details></details><details><summary>diff_datetime_datetime_fromisoformat_310 — Python 3.10: datetime.datetime.fromisoformat có còn bị giới hạn ở định dạng do date.isoformat hoặc datetime.isoformat xuất ra không? Nêu phạm vi hỗ trợ.</summary><p>Kết luận còn bị giới hạn ở định dạng đầu ra isoformat và mô tả phạm vi.</p><p>B chỉ nêu một mẫu chuỗi được hỗ trợ, không khẳng định giới hạn hay liên hệ với isoformat. C từ chối bản thiếu kết luận này là hợp lý; A thiếu nguồn đúng chủ thể/bản.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr><tr><td>B</td><td>answer</td><td>False</td><td>False</td><td>False</td><td>retrieval_missing_required_fact, missing_scope_or_limit_conclusion</td></tr><tr><td>C</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr></table><details><summary>A — 7918c42b18734e6c99b98dc5ef837042</summary></details><details><summary>B — bc46eafd89c24d17a52c3c05286a8e63</summary><p><b>c1 / supported</b> Trong Python 3.10, datetime.datetime.fromisoformat hỗ trợ chuỗi định dạng YYYY-MM-DD[*HH[:MM[:SS[.fff[fff]]]][+HH:MM[:SS[.ffffff]]]] trong đó ký tự * có thể khớp với bất kỳ ký tự đơn nào.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e1fa9dd03fa65ef9a4f2 / 3.10</summary><a href="https://docs.python.org/3.10/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+New in version 3.7.
+```python
+YYYY-MM-DD[*HH[:MM[:SS[.fff[fff]]]][+HH:MM[:SS[.ffffff]]]]
+```
+
+where * can match any single character.
+
+Caution
+
+</pre></details></details><details><summary>C — 9f8538e90956424397f9354d52ab0346</summary><p><b>c1 / supported</b> Trong Python 3.10, datetime.datetime.fromisoformat hỗ trợ chuỗi định dạng YYYY-MM-DD[*HH[:MM[:SS[.fff[fff]]]][+HH:MM[:SS[.ffffff]]]] trong đó ký tự * có thể khớp với bất kỳ ký tự đơn nào.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_e1fa9dd03fa65ef9a4f2 / 3.10</summary><a href="https://docs.python.org/3.10/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+New in version 3.7.
+```python
+YYYY-MM-DD[*HH[:MM[:SS[.fff[fff]]]][+HH:MM[:SS[.ffffff]]]]
+```
+
+where * can match any single character.
+
+Caution
+
+</pre></details></details></details><details><summary>diff_datetime_datetime_fromisoformat_311 — Python 3.11: datetime.datetime.fromisoformat có còn bị giới hạn ở định dạng do date.isoformat hoặc datetime.isoformat xuất ra không? Nêu phạm vi hỗ trợ.</summary><p>Nêu phạm vi ISO 8601 đã mở rộng và vẫn có giới hạn, thay vì chỉ kể vài dạng được nhận.</p><p>B/C nêu hai ví dụ và ba dạng ngày bị loại trừ nhưng không xác định phạm vi tổng quát hay đầy đủ các điều kiện được hỏi; ngữ cảnh thiếu đoạn mở đầu mô tả phạm vi.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr><tr><td>B</td><td>answer</td><td>False</td><td>False</td><td>False</td><td>retrieval_missing_required_fact, missing_scope_or_limit_conclusion</td></tr><tr><td>C</td><td>answer</td><td>False</td><td>False</td><td>False</td><td>retrieval_missing_required_fact, missing_scope_or_limit_conclusion</td></tr></table><details><summary>A — 3c8ca6537a5d40bc81f247b4a2fa7a9e</summary></details><details><summary>B — 634e673e91304d05a8a6d0eb5e30bbad</summary><p><b>c1 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat hỗ trợ chuỗi định dạng YYYY-MM-DD.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_459571339fec36b6b14b / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+```python
+&gt;&gt;&gt; from datetime import datetime
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;2011-11-04&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;20111104&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat hỗ trợ chuỗi định dạng YYYY1104 hoặc tương đương không dấu phân cách YYYYMMDD.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_459571339fec36b6b14b / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+```python
+&gt;&gt;&gt; from datetime import datetime
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;2011-11-04&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;20111104&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+</pre></details><p><b>c3 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat chưa hỗ trợ ngày có độ chính xác giảm (reduced precision dates như YYYY-MM, YYYY).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_2e1280f586a1ae131c4e / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+</pre></details><p><b>c4 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat chưa hỗ trợ biểu diễn ngày mở rộng (extended date representations như ±YYYYYY-MM-DD).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_2e1280f586a1ae131c4e / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+</pre></details><p><b>c5 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat chưa hỗ trợ ngày thứ tự (ordinal dates như YYYY-OOO).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_2e1280f586a1ae131c4e / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+</pre></details></details><details><summary>C — 8768183285dc49de9608c9801e45a6ec</summary><p><b>c1 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat hỗ trợ chuỗi định dạng YYYY-MM-DD.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_459571339fec36b6b14b / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+```python
+&gt;&gt;&gt; from datetime import datetime
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;2011-11-04&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;20111104&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat hỗ trợ chuỗi định dạng YYYY1104 hoặc tương đương không dấu phân cách YYYYMMDD.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_459571339fec36b6b14b / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+```python
+&gt;&gt;&gt; from datetime import datetime
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;2011-11-04&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;20111104&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+</pre></details><p><b>c3 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat chưa hỗ trợ ngày có độ chính xác giảm (reduced precision dates như YYYY-MM, YYYY).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_2e1280f586a1ae131c4e / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+</pre></details><p><b>c4 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat chưa hỗ trợ biểu diễn ngày mở rộng (extended date representations như ±YYYYYY-MM-DD).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_2e1280f586a1ae131c4e / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+</pre></details><p><b>c5 / supported</b> Trong Python 3.11, datetime.datetime.fromisoformat chưa hỗ trợ ngày thứ tự (ordinal dates như YYYY-OOO).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_2e1280f586a1ae131c4e / 3.11</summary><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">Nguồn gốc</a><pre>classmethod datetime.fromisoformat(date_string)
+Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+</pre></details></details></details><details><summary>diff_datetime_datetime_fromisoformat_compare — So sánh Python 3.10 và 3.11: datetime.datetime.fromisoformat có còn bị giới hạn ở định dạng do date.isoformat hoặc datetime.isoformat xuất ra không? Nêu phạm vi hỗ trợ. Nêu riêng từng phiên bản.</summary><p>Trả lời giới hạn của 3.10 và phạm vi mở rộng của 3.11.</p><p>Nguồn 3.11 trong ngữ cảnh chỉ có ví dụ/phần danh sách ngoại lệ; chưa đủ để trả lời trọn phạm vi so sánh.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr><tr><td>B</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr><tr><td>C</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr></table><details><summary>A — a09184fbf8d746f49261db8c71f39f16</summary></details><details><summary>B — 70593e9f8cbd430398613c276561e30b</summary></details><details><summary>C — 359e30283ddc40788e34d231f15db4d6</summary></details></details><details><summary>diff_sqlite3_threadsafety_310 — Python 3.10: sqlite3.threadsafety được đặt cứng bằng 1 hay được xác định theo cấu hình của thư viện SQLite?</summary><p>Chọn đặt cứng bằng 1; không cần thêm câu phủ định vế cấu hình.</p><p>A/B đúng và đầy đủ. C chấm claim supported nhưng từ chối vì đòi thêm vế lựa chọn, là chặn nhầm.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>verifier_false_block_choice</td></tr></table><details><summary>A — 8b5920e069a14e52808e5a344c40e303</summary><p><b>c1 / supported</b> Trong Python 3.10, sqlite3.threadsafety được đặt cứng bằng 1 (hard-coded to 1), có nghĩa là “Các luồng có thể chia sẻ mô-đun nhưng không được chia sẻ kết nối”.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_3beb1f48d1b4b31af778 / 3.10</summary><a href="https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+sqlite3.threadsafety
+
+Integer constant required by the DB-API, stating the level of thread safety
+the sqlite3 module supports. Currently hard-coded to 1 , meaning “Threads may share the module, but not connections.” However, this may not
+always be true. You can check the underlying SQLite library’s compile-time
+</pre></details></details><details><summary>B — 2aa4286c117a4cc9a0c899f5f4013873</summary><p><b>c1 / supported</b> Trong Python 3.10, sqlite3.threadsafety được đặt cứng bằng 1 (hard-coded to 1), có nghĩa là &quot;Threads may share the module, but not connections.&quot;</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_3beb1f48d1b4b31af778 / 3.10</summary><a href="https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+sqlite3.threadsafety
+
+Integer constant required by the DB-API, stating the level of thread safety
+the sqlite3 module supports. Currently hard-coded to 1 , meaning “Threads may share the module, but not connections.” However, this may not
+always be true. You can check the underlying SQLite library’s compile-time
+</pre></details></details><details><summary>C — 90e5ecd6a38e4d95a9339522a48c28ce</summary><p><b>c1 / supported</b> Trong Python 3.10, sqlite3.threadsafety được đặt cứng bằng 1 (hard-coded to 1), có nghĩa là &quot;Threads may share the module, but not connections.&quot;</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_3beb1f48d1b4b31af778 / 3.10</summary><a href="https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+sqlite3.threadsafety
+
+Integer constant required by the DB-API, stating the level of thread safety
+the sqlite3 module supports. Currently hard-coded to 1 , meaning “Threads may share the module, but not connections.” However, this may not
+always be true. You can check the underlying SQLite library’s compile-time
+</pre></details></details></details><details><summary>diff_sqlite3_threadsafety_311 — Python 3.11: sqlite3.threadsafety được đặt cứng bằng 1 hay được xác định theo cấu hình của thư viện SQLite?</summary><p>Nêu đặt động dựa chế độ luồng mặc định của thư viện SQLite nền được biên dịch.</p><p>Nội dung đúng; claim c2 ở cả ba chỉ dẫn ch_66b3aa0af40e5f44957b bị cắt ở chữ the. Phần underlying SQLite library is compiled with nằm ở ch_d264b6e53a1d2050583c có trong ngữ cảnh nhưng không được c2 dẫn.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>False</td><td>True</td><td>citation_fragment_missing_continuation</td></tr><tr><td>B</td><td>answer</td><td>True</td><td>False</td><td>True</td><td>citation_fragment_missing_continuation</td></tr><tr><td>C</td><td>answer</td><td>True</td><td>False</td><td>True</td><td>citation_fragment_missing_continuation</td></tr></table><details><summary>A — 44194527e97a4082997efec58110a9e0</summary><p><b>c1 / supported</b> Trong Python 3.11, sqlite3.threadsafety được thiết lập động (dynamically) thay vì được đặt cứng (hard-coding) bằng 1.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d264b6e53a1d2050583c / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+underlying SQLite library is compiled with. The SQLite threading modes are:
+
+Single-thread : In this mode, all mutexes are disabled and SQLite is
+unsafe to use in more than a single thread at once.
+
+</pre></details><details><summary>ch_66b3aa0af40e5f44957b / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+sqlite3.threadsafety
+
+Integer constant required by the DB-API 2.0, stating the level of thread
+safety the sqlite3 module supports. This attribute is set based on
+the default threading mode the
+</pre></details><details><summary>note_83a515c06a96fcff2af1 / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .</pre></details><p><b>c2 / partial_in_cited_chunk</b> Thuộc tính sqlite3.threadsafety trong Python 3.11 được đặt dựa trên chế độ phân luồng mặc định (default threading mode) mà thư viện SQLite bên dưới được biên dịch cùng.</p><p>ID được dẫn dừng ở default threading mode the; phần underlying SQLite library is compiled with ở ch_d264b6e53a1d2050583c không được claim này dẫn. Nội dung có trong section được liên kết và trong ngữ cảnh.</p><details><summary>ch_66b3aa0af40e5f44957b / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+sqlite3.threadsafety
+
+Integer constant required by the DB-API 2.0, stating the level of thread
+safety the sqlite3 module supports. This attribute is set based on
+the default threading mode the
+</pre></details></details><details><summary>B — 80874595479147618759537193541d65</summary><p><b>c1 / supported</b> Trong Python 3.11, sqlite3.threadsafety được đặt động thay vì đặt cứng bằng 1.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d264b6e53a1d2050583c / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+underlying SQLite library is compiled with. The SQLite threading modes are:
+
+Single-thread : In this mode, all mutexes are disabled and SQLite is
+unsafe to use in more than a single thread at once.
+
+</pre></details><p><b>c2 / partial_in_cited_chunk</b> Thuộc tính sqlite3.threadsafety được thiết lập dựa trên chế độ phân luồng mặc định mà thư viện SQLite bên dưới được biên dịch.</p><p>ID được dẫn dừng ở default threading mode the; phần underlying SQLite library is compiled with ở ch_d264b6e53a1d2050583c không được claim này dẫn. Nội dung có trong section được liên kết và trong ngữ cảnh.</p><details><summary>ch_66b3aa0af40e5f44957b / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+sqlite3.threadsafety
+
+Integer constant required by the DB-API 2.0, stating the level of thread
+safety the sqlite3 module supports. This attribute is set based on
+the default threading mode the
+</pre></details></details><details><summary>C — 1c9ad63caf014ecdaecb0978c070d042</summary><p><b>c1 / supported</b> Trong Python 3.11, sqlite3.threadsafety được đặt động thay vì đặt cứng bằng 1.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d264b6e53a1d2050583c / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+underlying SQLite library is compiled with. The SQLite threading modes are:
+
+Single-thread : In this mode, all mutexes are disabled and SQLite is
+unsafe to use in more than a single thread at once.
+
+</pre></details><p><b>c2 / partial_in_cited_chunk</b> Thuộc tính sqlite3.threadsafety được thiết lập dựa trên chế độ phân luồng mặc định mà thư viện SQLite bên dưới được biên dịch.</p><p>ID được dẫn dừng ở default threading mode the; phần underlying SQLite library is compiled with ở ch_d264b6e53a1d2050583c không được claim này dẫn. Nội dung có trong section được liên kết và trong ngữ cảnh.</p><details><summary>ch_66b3aa0af40e5f44957b / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+sqlite3.threadsafety
+
+Integer constant required by the DB-API 2.0, stating the level of thread
+safety the sqlite3 module supports. This attribute is set based on
+the default threading mode the
+</pre></details></details></details><details><summary>diff_sqlite3_threadsafety_compare — So sánh Python 3.10 và 3.11: sqlite3.threadsafety được đặt cứng bằng 1 hay được xác định theo cấu hình của thư viện SQLite? Nêu riêng từng phiên bản.</summary><p>3.10 đặt cứng bằng 1, 3.11 đặt động theo SQLite.</p><p>A dẫn đủ hai đoạn ở claim 3.11. B/C claim c3 chỉ dẫn đoạn đầu bị cắt, thiếu đoạn nối cho ý thư viện nền được biên dịch.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>False</td><td>True</td><td>citation_fragment_missing_continuation</td></tr><tr><td>C</td><td>answer</td><td>True</td><td>False</td><td>True</td><td>citation_fragment_missing_continuation</td></tr></table><details><summary>A — 2ec459528240418b8e5bb925d0476e82</summary><p><b>c1 / supported</b> Trong Python 3.10, sqlite3.threadsafety được đặt cứng bằng 1.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_3beb1f48d1b4b31af778 / 3.10</summary><a href="https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+sqlite3.threadsafety
+
+Integer constant required by the DB-API, stating the level of thread safety
+the sqlite3 module supports. Currently hard-coded to 1 , meaning “Threads may share the module, but not connections.” However, this may not
+always be true. You can check the underlying SQLite library’s compile-time
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, sqlite3.threadsafety được thiết lập động dựa trên chế độ phân luồng mặc định mà thư viện SQLite bên dưới được biên dịch, thay vì đặt cứng bằng 1.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d264b6e53a1d2050583c / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+underlying SQLite library is compiled with. The SQLite threading modes are:
+
+Single-thread : In this mode, all mutexes are disabled and SQLite is
+unsafe to use in more than a single thread at once.
+
+</pre></details><details><summary>ch_66b3aa0af40e5f44957b / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+sqlite3.threadsafety
+
+Integer constant required by the DB-API 2.0, stating the level of thread
+safety the sqlite3 module supports. This attribute is set based on
+the default threading mode the
+</pre></details><details><summary>note_83a515c06a96fcff2af1 / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .</pre></details></details><details><summary>B — 71841c4161d746c0a2ce9005e281b197</summary><p><b>c1 / supported</b> Trong Python 3.10, sqlite3.threadsafety được đặt cứng bằng 1.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_3beb1f48d1b4b31af778 / 3.10</summary><a href="https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+sqlite3.threadsafety
+
+Integer constant required by the DB-API, stating the level of thread safety
+the sqlite3 module supports. Currently hard-coded to 1 , meaning “Threads may share the module, but not connections.” However, this may not
+always be true. You can check the underlying SQLite library’s compile-time
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, sqlite3.threadsafety được thiết lập động (dynamic) thay vì đặt cứng bằng 1.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d264b6e53a1d2050583c / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+underlying SQLite library is compiled with. The SQLite threading modes are:
+
+Single-thread : In this mode, all mutexes are disabled and SQLite is
+unsafe to use in more than a single thread at once.
+
+</pre></details><p><b>c3 / partial_in_cited_chunk</b> Trong Python 3.11, thuộc tính sqlite3.threadsafety được thiết lập dựa trên chế độ phân luồng mặc định mà thư viện SQLite bên dưới được biên dịch cùng.</p><p>ID được dẫn dừng ở default threading mode the; phần underlying SQLite library is compiled with ở ch_d264b6e53a1d2050583c không được claim này dẫn. Nội dung có trong section được liên kết và trong ngữ cảnh.</p><details><summary>ch_66b3aa0af40e5f44957b / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+sqlite3.threadsafety
+
+Integer constant required by the DB-API 2.0, stating the level of thread
+safety the sqlite3 module supports. This attribute is set based on
+the default threading mode the
+</pre></details></details><details><summary>C — 8e6711564b2c4bdaad39664a298a42dc</summary><p><b>c1 / supported</b> Trong Python 3.10, sqlite3.threadsafety được đặt cứng bằng 1.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_3beb1f48d1b4b31af778 / 3.10</summary><a href="https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+sqlite3.threadsafety
+
+Integer constant required by the DB-API, stating the level of thread safety
+the sqlite3 module supports. Currently hard-coded to 1 , meaning “Threads may share the module, but not connections.” However, this may not
+always be true. You can check the underlying SQLite library’s compile-time
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, sqlite3.threadsafety được thiết lập động (dynamic) thay vì đặt cứng bằng 1.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d264b6e53a1d2050583c / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+underlying SQLite library is compiled with. The SQLite threading modes are:
+
+Single-thread : In this mode, all mutexes are disabled and SQLite is
+unsafe to use in more than a single thread at once.
+
+</pre></details><p><b>c3 / partial_in_cited_chunk</b> Trong Python 3.11, thuộc tính sqlite3.threadsafety được thiết lập dựa trên chế độ phân luồng mặc định mà thư viện SQLite bên dưới được biên dịch cùng.</p><p>ID được dẫn dừng ở default threading mode the; phần underlying SQLite library is compiled with ở ch_d264b6e53a1d2050583c không được claim này dẫn. Nội dung có trong section được liên kết và trong ngữ cảnh.</p><details><summary>ch_66b3aa0af40e5f44957b / 3.11</summary><a href="https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety">Nguồn gốc</a><pre>sqlite3.threadsafety
+Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .
+sqlite3.threadsafety
+
+Integer constant required by the DB-API 2.0, stating the level of thread
+safety the sqlite3 module supports. This attribute is set based on
+the default threading mode the
+</pre></details></details></details><details><summary>diff_math_pow_310 — Python 3.10: math.pow hai trường hợp math.pow(0.0, -math.inf) và math.pow(-0.0, -math.inf) trả gì hay gây lỗi gì?</summary><p>Cả hai dấu zero với -inf gây ValueError ở 3.10.</p><p>Cả ba không nhận ghi chú lịch sử cần thiết trong ngữ cảnh, dù ghi chú tồn tại trong corpus.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr><tr><td>B</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr><tr><td>C</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr></table><details><summary>A — 494a76f5b889497bb493566b4b716e08</summary></details><details><summary>B — af28eb4a328c445588e4d1ca9ab6d679</summary></details><details><summary>C — eecb4569ab7f4173ade7b16f0b9e4e72</summary></details></details><details><summary>diff_math_pow_311 — Python 3.11: math.pow hai trường hợp math.pow(0.0, -math.inf) và math.pow(-0.0, -math.inf) trả gì hay gây lỗi gì?</summary><p>Cả hai trường hợp trả inf ở 3.11.</p><p>Nguồn nêu rõ hai trường hợp và chuyển từ ValueError sang inf.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — f3dd2ff747924a61bc4839001b72efea</summary><p><b>c1 / supported</b> Trong Python 3.11, math.pow(0.0, -math.inf) và math.pow(-0.0, -math.inf) trả về inf thay vì gây lỗi ValueError để đảm bảo tính nhất quán với chuẩn IEEE 754.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d9f1265d55264688c2b2 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details></details><details><summary>B — 5040852ad3084af7a54c1651af39af85</summary><p><b>c1 / supported</b> Trong Python 3.11, math.pow(0.0, -math.inf) trả về inf thay vì gây lỗi ValueError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d9f1265d55264688c2b2 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, math.pow(-0.0, -math.inf) trả về inf thay vì gây lỗi ValueError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d9f1265d55264688c2b2 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details></details><details><summary>C — c890877618f94e2f8d9ead865eae20f7</summary><p><b>c1 / supported</b> Trong Python 3.11, math.pow(0.0, -math.inf) trả về inf thay vì gây lỗi ValueError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d9f1265d55264688c2b2 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, math.pow(-0.0, -math.inf) trả về inf thay vì gây lỗi ValueError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d9f1265d55264688c2b2 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details></details></details><details><summary>diff_math_pow_compare — So sánh Python 3.10 và 3.11: math.pow hai trường hợp math.pow(0.0, -math.inf) và math.pow(-0.0, -math.inf) trả gì hay gây lỗi gì? Nêu riêng từng phiên bản.</summary><p>Nêu ValueError ở 3.10 và inf ở 3.11 cho cả hai đầu vào.</p><p>Ghi chú lịch sử đã duyệt hỗ trợ phần cũ; phần mới có nguồn đúng bản.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — a3b5f9c0c3574c05b54fd2bca84c8eb2</summary><p><b>c1 / supported</b> Trong Python 3.10, các trường hợp math.pow(0.0, -math.inf) và math.pow(-0.0, -math.inf) gây lỗi ValueError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_a6ea77850135eed74974 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, các trường hợp math.pow(0.0, -math.inf) và math.pow(-0.0, -math.inf) trả về inf thay vì gây lỗi ValueError để nhất quán với IEEE 754.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d9f1265d55264688c2b2 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details><details><summary>hist_a6ea77850135eed74974 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details></details><details><summary>B — 03107f1b56814e37956213e897207809</summary><p><b>c1 / supported</b> Trong Python 3.10, các trường hợp math.pow(0.0, -math.inf) và math.pow(-0.0, -math.inf) gây lỗi ValueError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_a6ea77850135eed74974 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, các trường hợp pow(0.0, -inf) và pow(-0.0, -inf) được thay đổi để trả về inf thay vì gây lỗi ValueError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d9f1265d55264688c2b2 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details></details><details><summary>C — 8b8fa84405e844598d702722ef6be5a0</summary><p><b>c1 / supported</b> Trong Python 3.10, các trường hợp math.pow(0.0, -math.inf) và math.pow(-0.0, -math.inf) gây lỗi ValueError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_a6ea77850135eed74974 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, các trường hợp pow(0.0, -inf) và pow(-0.0, -inf) được thay đổi để trả về inf thay vì gây lỗi ValueError.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_d9f1265d55264688c2b2 / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.pow">Nguồn gốc</a><pre>math.pow(x, y)
+Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were
+changed to return inf instead of raising ValueError ,
+for consistency with IEEE 754.</pre></details></details></details><details><summary>diff_enum_StrEnum_310 — Python 3.10: enum.StrEnum đã có sẵn trong module enum của thư viện chuẩn chưa? Nếu có, thành viên có quan hệ gì với str?</summary><p>Nêu chưa có trong thư viện chuẩn 3.10; nhánh nếu có không áp dụng.</p><p>Cả ba đã nhận ghi chú lịch sử New 3.11 được phép hỗ trợ 3.10 nhưng vẫn từ chối. C chỉ truyền tiếp từ chối của B.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>generation_refusal_with_sufficient_context</td></tr><tr><td>B</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>generation_refusal_with_sufficient_context</td></tr><tr><td>C</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>propagated_generation_refusal_with_sufficient_context</td></tr></table><details><summary>A — 3a3102b8ac12447fb051a22de9eeb334</summary></details><details><summary>B — 77c82b0a05db4ff6a1e55d86560124d7</summary></details><details><summary>C — d90cb9abbe7e40ddb4220ce3698ff32d</summary></details></details><details><summary>diff_enum_StrEnum_311 — Python 3.11: enum.StrEnum đã có sẵn trong module enum của thư viện chuẩn chưa? Nếu có, thành viên có quan hệ gì với str?</summary><p>Nêu có StrEnum và thành viên cũng là chuỗi, dùng ở phần lớn nơi dùng str.</p><p>Nguồn định nghĩa hỗ trợ đúng phạm vi most, không nói mọi nơi.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — 9262d9ffbc174b2082000e22c3aafd43</summary><p><b>c1 / supported</b> Trong Python 3.11, enum.StrEnum đã có sẵn trong module enum của thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b09d94574bb029fbe10 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.
+class enum.StrEnum
+
+StrEnum is the same as Enum , but its members are also strings and can be used
+in most of the same places that a string can be used.  The result of any string
+operation performed on or with a StrEnum member is not part of the enumeration.
+
+Note
+
+</pre></details><p><b>c2 / supported</b> Các thành viên của StrEnum cũng là các chuỗi (string) và có thể được sử dụng ở hầu hết các nơi mà chuỗi có thể dùng.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b09d94574bb029fbe10 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.
+class enum.StrEnum
+
+StrEnum is the same as Enum , but its members are also strings and can be used
+in most of the same places that a string can be used.  The result of any string
+operation performed on or with a StrEnum member is not part of the enumeration.
+
+Note
+
+</pre></details></details><details><summary>B — bdb4903d3ae7468c8b555962383f8330</summary><p><b>c1 / supported</b> Trong Python 3.11, enum.StrEnum đã có sẵn mới trong phiên bản 3.11.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b09d94574bb029fbe10 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.
+class enum.StrEnum
+
+StrEnum is the same as Enum , but its members are also strings and can be used
+in most of the same places that a string can be used.  The result of any string
+operation performed on or with a StrEnum member is not part of the enumeration.
+
+Note
+
+</pre></details><p><b>c2 / supported</b> Các thành viên của StrEnum cũng là các chuỗi (strings) và có thể được sử dụng ở hầu hết các nơi giống như chuỗi thông thường.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b09d94574bb029fbe10 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.
+class enum.StrEnum
+
+StrEnum is the same as Enum , but its members are also strings and can be used
+in most of the same places that a string can be used.  The result of any string
+operation performed on or with a StrEnum member is not part of the enumeration.
+
+Note
+
+</pre></details></details><details><summary>C — ca2d69e19b074b95b51953e0296366e2</summary><p><b>c1 / supported</b> Trong Python 3.11, enum.StrEnum đã có sẵn mới trong phiên bản 3.11.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b09d94574bb029fbe10 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.
+class enum.StrEnum
+
+StrEnum is the same as Enum , but its members are also strings and can be used
+in most of the same places that a string can be used.  The result of any string
+operation performed on or with a StrEnum member is not part of the enumeration.
+
+Note
+
+</pre></details><p><b>c2 / supported</b> Các thành viên của StrEnum cũng là các chuỗi (strings) và có thể được sử dụng ở hầu hết các nơi giống như chuỗi thông thường.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b09d94574bb029fbe10 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.
+class enum.StrEnum
+
+StrEnum is the same as Enum , but its members are also strings and can be used
+in most of the same places that a string can be used.  The result of any string
+operation performed on or with a StrEnum member is not part of the enumeration.
+
+Note
+
+</pre></details></details></details><details><summary>diff_enum_StrEnum_compare — So sánh Python 3.10 và 3.11: enum.StrEnum đã có sẵn trong module enum của thư viện chuẩn chưa? Nếu có, thành viên có quan hệ gì với str? Nêu riêng từng phiên bản.</summary><p>Chưa có ở 3.10, có ở 3.11 và nêu quan hệ với str.</p><p>A đúng nội dung nhưng claim c1 chỉ dẫn ví dụ tự định nghĩa StrEnum, chưa chứng minh API chuẩn vắng mặt; ghi chú lịch sử đủ căn cứ có trong ngữ cảnh nhưng không được dẫn. B/C dẫn đúng ghi chú.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>False</td><td>True</td><td>citation_does_not_prove_absence</td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — 872a60fa5dde4c74b8c3d44370b28d32</summary><p><b>c1 / partial_in_cited_chunk</b> Trong Python 3.10, enum.StrEnum chưa có sẵn trong module enum mà tài liệu gợi ý có thể tự định nghĩa StrEnum kết hợp str.</p><p>Ví dụ tự định nghĩa StrEnum hỗ trợ ý kết hợp str, chưa chứng minh API chuẩn vắng mặt. hist_1ce818dd417e60615765 có trong ngữ cảnh nhưng không được claim dẫn.</p><details><summary>ch_9c099e548e151cb04c6f / 3.10</summary><a href="https://docs.python.org/3.10/library/enum.html#others">Nguồn gốc</a><pre>Others
+While IntEnum is part of the enum module, it would be very
+simple to implement independently:
+
+```python
+class IntEnum(int, Enum):
+    pass
+```
+
+This demonstrates how similar derived enumerations can be defined; for example
+a StrEnum that mixes in str instead of int .
+
+Some rules:
+
+</pre></details><p><b>c2 / supported</b> Trong Python 3.11, enum.StrEnum đã có sẵn trong module enum và các thành viên của StrEnum đồng thời là chuỗi (strings), là subclass của str.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_1b09d94574bb029fbe10 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.
+class enum.StrEnum
+
+StrEnum is the same as Enum , but its members are also strings and can be used
+in most of the same places that a string can be used.  The result of any string
+operation performed on or with a StrEnum member is not part of the enumeration.
+
+Note
+
+</pre></details><details><summary>ch_22f527bfb9cf217bf419 / 3.11</summary><a href="https://docs.python.org/3.11/howto/enum.html#strenum">Nguồn gốc</a><pre>StrEnum
+New in version 3.11.
+The second variation of Enum that is provided is also a subclass of str .  Members of a StrEnum can be compared to strings;
+by extension, string enumerations of different types can also be compared
+to each other.
+
+New in version 3.11.</pre></details></details><details><summary>B — 3e0424c9020c4e89a37f0ee60808c612</summary><p><b>c1 / supported</b> Trong Python 3.10, enum.StrEnum chưa có sẵn trong module enum của thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_1ce818dd417e60615765 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, enum.StrEnum đã có sẵn trong module enum với các thành viên cũng là chuỗi (string) và có thể được dùng ở hầu hết các nơi có thể dùng chuỗi.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_1ce818dd417e60615765 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.</pre></details><details><summary>ch_1b09d94574bb029fbe10 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.
+class enum.StrEnum
+
+StrEnum is the same as Enum , but its members are also strings and can be used
+in most of the same places that a string can be used.  The result of any string
+operation performed on or with a StrEnum member is not part of the enumeration.
+
+Note
+
+</pre></details></details><details><summary>C — 1f3684c8ad104c61b35b98cae19f4433</summary><p><b>c1 / supported</b> Trong Python 3.10, enum.StrEnum chưa có sẵn trong module enum của thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_1ce818dd417e60615765 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, enum.StrEnum đã có sẵn trong module enum với các thành viên cũng là chuỗi (string) và có thể được dùng ở hầu hết các nơi có thể dùng chuỗi.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_1ce818dd417e60615765 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.</pre></details><details><summary>ch_1b09d94574bb029fbe10 / 3.11</summary><a href="https://docs.python.org/3.11/library/enum.html#enum.StrEnum">Nguồn gốc</a><pre>class enum.StrEnum
+New in version 3.11.
+class enum.StrEnum
+
+StrEnum is the same as Enum , but its members are also strings and can be used
+in most of the same places that a string can be used.  The result of any string
+operation performed on or with a StrEnum member is not part of the enumeration.
+
+Note
+
+</pre></details></details></details><details><summary>diff_contextlib_chdir_310 — Python 3.10: contextlib.chdir đã có sẵn trong thư viện chuẩn chưa? Nếu có, thư mục làm việc được xử lý khi vào và ra context thế nào?</summary><p>Chưa có ở 3.10; không đòi hành vi của API chưa tồn tại.</p><p>Có ghi chú lịch sử đủ căn cứ nhưng A/B vẫn từ chối; C truyền tiếp B.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>generation_refusal_with_sufficient_context</td></tr><tr><td>B</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>generation_refusal_with_sufficient_context</td></tr><tr><td>C</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>propagated_generation_refusal_with_sufficient_context</td></tr></table><details><summary>A — aaa7d927e72f429cb5581fc81c3fb206</summary></details><details><summary>B — 7f970691a2dc4bb39ce786b2e3e18a0d</summary></details><details><summary>C — 0df858a13dad4ee1aaf1f5eb514cb09a</summary></details></details><details><summary>diff_contextlib_chdir_311 — Python 3.11: contextlib.chdir đã có sẵn trong thư viện chuẩn chưa? Nếu có, thư mục làm việc được xử lý khi vào và ra context thế nào?</summary><p>Có API; đổi thư mục khi vào và khôi phục khi ra context.</p><p>Đủ các ý và nguồn đúng bản.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — 1bc13963ecf9492f8ce79ee7024b24b2</summary><p><b>c1 / supported</b> Trong Python 3.11, contextlib.chdir đã có sẵn và là một hàm mới trong phiên bản này.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details><p><b>c2 / supported</b> contextlib.chdir(path) thay đổi thư mục làm việc hiện tại khi vào context và khôi phục lại thư mục cũ khi thoát khỏi context.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details></details><details><summary>B — f01d2e86cea24569ab1b5309010b2fde</summary><p><b>c1 / supported</b> contextlib.chdir có sẵn trong phiên bản 3.11 như một tính năng mới.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details><p><b>c2 / supported</b> contextlib.chdir thay đổi thư mục làm việc hiện tại khi đi vào context.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details><p><b>c3 / supported</b> contextlib.chdir khôi phục lại thư mục làm việc cũ khi đi ra khỏi context.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details></details><details><summary>C — bd5475754fff4497a790c28b51d89139</summary><p><b>c1 / supported</b> contextlib.chdir có sẵn trong phiên bản 3.11 như một tính năng mới.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details><p><b>c2 / supported</b> contextlib.chdir thay đổi thư mục làm việc hiện tại khi đi vào context.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details><p><b>c3 / supported</b> contextlib.chdir khôi phục lại thư mục làm việc cũ khi đi ra khỏi context.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details></details></details><details><summary>diff_contextlib_chdir_compare — So sánh Python 3.10 và 3.11: contextlib.chdir đã có sẵn trong thư viện chuẩn chưa? Nếu có, thư mục làm việc được xử lý khi vào và ra context thế nào? Nêu riêng từng phiên bản.</summary><p>Nêu vắng mặt ở 3.10 và đủ hành vi vào/ra ở 3.11.</p><p>Ghi chú lịch sử chỉ dùng chứng minh sự có mặt; hành vi dùng nguồn 3.11.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — 64ebf04995a24b8c87d3e72e68e67222</summary><p><b>c1 / supported</b> Trong Python 3.10, contextlib.chdir chưa có sẵn trong thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_8502938dfbf49aa5c939 / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, contextlib.chdir(path) đã có sẵn trong thư viện chuẩn (New in version 3.11).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details><p><b>c3 / supported</b> Trong Python 3.11, contextlib.chdir thay đổi thư mục làm việc hiện tại (current working directory) khi đi vào context và khôi phục lại thư mục cũ khi thoát khỏi context.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details></details><details><summary>B — ae6e45a9dea54cc6aa7dc5dc0a99e65d</summary><p><b>c1 / supported</b> Trong Python 3.10, contextlib.chdir chưa có sẵn trong thư viện chuẩn vì tính năng này mới được thêm từ phiên bản 3.11.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_8502938dfbf49aa5c939 / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, contextlib.chdir(path) đã có sẵn trong thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_8502938dfbf49aa5c939 / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.</pre></details><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details><p><b>c3 / supported</b> Trong Python 3.11, contextlib.chdir thay đổi thư mục làm việc hiện tại khi bước vào context manager và khôi phục lại thư mục cũ khi thoát ra.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details></details><details><summary>C — 080677a8370342edac91cddf30d61d61</summary><p><b>c1 / supported</b> Trong Python 3.10, contextlib.chdir chưa có sẵn trong thư viện chuẩn vì tính năng này mới được thêm từ phiên bản 3.11.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_8502938dfbf49aa5c939 / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, contextlib.chdir(path) đã có sẵn trong thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_8502938dfbf49aa5c939 / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.</pre></details><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details><p><b>c3 / supported</b> Trong Python 3.11, contextlib.chdir thay đổi thư mục làm việc hiện tại khi bước vào context manager và khôi phục lại thư mục cũ khi thoát ra.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_c49269378eb957d3da8b / 3.11</summary><a href="https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir">Nguồn gốc</a><pre>contextlib.chdir(path)
+New in version 3.11.
+temporarily relinquished – unless explicitly desired, you should not yield
+when this context manager is active.
+
+This is a simple wrapper around chdir() , it changes the current
+working directory upon entering and restores the old one on exit.
+
+This context manager is reentrant .
+
+New in version 3.11.</pre></details></details></details><details><summary>diff_typing_Self_310 — Python 3.10: typing.Self đã có sẵn trong module typing của thư viện chuẩn chưa? Nếu có, kiểu này biểu diễn điều gì?</summary><p>Nêu chưa có Self trong typing chuẩn 3.10.</p><p>A thiếu ghi chú lịch sử hợp lệ; B có ghi chú nhưng từ chối, C truyền tiếp B.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>False</td><td>retrieval_missing_required_fact</td></tr><tr><td>B</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>generation_refusal_with_sufficient_context</td></tr><tr><td>C</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>propagated_generation_refusal_with_sufficient_context</td></tr></table><details><summary>A — 5d9bde3dc89e4152865b94d4ec566d2f</summary></details><details><summary>B — dd3e5e382065449daa8a08907f190def</summary></details><details><summary>C — fe8fcb57a7584c1f9c8f36185e7797ef</summary></details></details><details><summary>diff_typing_Self_311 — Python 3.11: typing.Self đã có sẵn trong module typing của thư viện chuẩn chưa? Nếu có, kiểu này biểu diễn điều gì?</summary><p>Có kiểu đặc biệt Self biểu diễn current enclosed class.</p><p>Cả ba bám đúng mô tả nguồn; không đòi nội dung ví dụ ngoài câu hỏi.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — ca57233d000d455599ad16d94c315bbe</summary><p><b>c1 / supported</b> Trong Python 3.11, typing.Self đã có sẵn trong module typing như một kiểu đặc biệt.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_ca55482c019c63c083bd / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.
+typing.Self
+
+Special type to represent the current enclosed class.
+
+For example:
+
+```python
+from typing import Self, reveal_type
+
+class Foo:
+    def return_self(self) -&gt; Self:
+        ...
+        return self
+
+class SubclassOfFoo(Foo): pass
+
+</pre></details><p><b>c2 / supported</b> Kiểu typing.Self biểu diễn lớp bao quanh hiện tại (current enclosed class).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_ca55482c019c63c083bd / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.
+typing.Self
+
+Special type to represent the current enclosed class.
+
+For example:
+
+```python
+from typing import Self, reveal_type
+
+class Foo:
+    def return_self(self) -&gt; Self:
+        ...
+        return self
+
+class SubclassOfFoo(Foo): pass
+
+</pre></details></details><details><summary>B — 0d915530047745bd9c4d6a4a6023a33c</summary><p><b>c1 / supported</b> Trong Python 3.11, typing.Self đã có sẵn trong module typing với tư cách là một kiểu đặc biệt mới.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_ca55482c019c63c083bd / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.
+typing.Self
+
+Special type to represent the current enclosed class.
+
+For example:
+
+```python
+from typing import Self, reveal_type
+
+class Foo:
+    def return_self(self) -&gt; Self:
+        ...
+        return self
+
+class SubclassOfFoo(Foo): pass
+
+</pre></details><p><b>c2 / supported</b> Kiểu typing.Self biểu diễn lớp được bao quanh hiện tại (current enclosed class).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_ca55482c019c63c083bd / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.
+typing.Self
+
+Special type to represent the current enclosed class.
+
+For example:
+
+```python
+from typing import Self, reveal_type
+
+class Foo:
+    def return_self(self) -&gt; Self:
+        ...
+        return self
+
+class SubclassOfFoo(Foo): pass
+
+</pre></details></details><details><summary>C — ac4342dd81ce439da68153e765803f60</summary><p><b>c1 / supported</b> Trong Python 3.11, typing.Self đã có sẵn trong module typing với tư cách là một kiểu đặc biệt mới.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_ca55482c019c63c083bd / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.
+typing.Self
+
+Special type to represent the current enclosed class.
+
+For example:
+
+```python
+from typing import Self, reveal_type
+
+class Foo:
+    def return_self(self) -&gt; Self:
+        ...
+        return self
+
+class SubclassOfFoo(Foo): pass
+
+</pre></details><p><b>c2 / supported</b> Kiểu typing.Self biểu diễn lớp được bao quanh hiện tại (current enclosed class).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_ca55482c019c63c083bd / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.
+typing.Self
+
+Special type to represent the current enclosed class.
+
+For example:
+
+```python
+from typing import Self, reveal_type
+
+class Foo:
+    def return_self(self) -&gt; Self:
+        ...
+        return self
+
+class SubclassOfFoo(Foo): pass
+
+</pre></details></details></details><details><summary>diff_typing_Self_compare — So sánh Python 3.10 và 3.11: typing.Self đã có sẵn trong module typing của thư viện chuẩn chưa? Nếu có, kiểu này biểu diễn điều gì? Nêu riêng từng phiên bản.</summary><p>Nêu vắng mặt ở 3.10 và ý nghĩa ở 3.11.</p><p>Ghi chú lịch sử đủ chứng minh vế 3.10. A có thêm một trích dẫn không liên quan về type hints; đó là lỗi vệ sinh trích dẫn, không làm mất căn cứ từ ghi chú lịch sử.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td>irrelevant_extra_citation</td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — b9a938af5c4f4fb1a9d835c4ab897e44</summary><p><b>c1 / supported</b> Trong Python 3.10, typing.Self chưa có sẵn trong module typing của thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_db61cc3ad6164f9d098c / 3.10</summary><a href="https://docs.python.org/3.10/library/typing.html#module-typing">Nguồn gốc</a><pre>typing — Support for type hints
+New in version 3.5.
+New in version 3.5.
+
+Source code: Lib/typing.py
+
+Note
+
+The Python runtime does not enforce function and variable type annotations.
+They can be used by third party tools such as type checkers, IDEs, linters,
+etc.
+
+</pre></details><details><summary>hist_f3e523be8c1a88558243 / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, typing.Self đã có sẵn trong module typing của thư viện chuẩn và là một kiểu đặc biệt để biểu diễn lớp được bao bọc hiện tại (current enclosed class).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_ca55482c019c63c083bd / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.
+typing.Self
+
+Special type to represent the current enclosed class.
+
+For example:
+
+```python
+from typing import Self, reveal_type
+
+class Foo:
+    def return_self(self) -&gt; Self:
+        ...
+        return self
+
+class SubclassOfFoo(Foo): pass
+
+</pre></details><details><summary>hist_f3e523be8c1a88558243 / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.</pre></details></details><details><summary>B — f7b9bce33a414577bb9ff8f780e7c31c</summary><p><b>c1 / supported</b> Trong Python 3.10, typing.Self chưa có sẵn trong module typing của thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_f3e523be8c1a88558243 / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, typing.Self đã có sẵn trong module typing và là một kiểu đặc biệt (special type) dùng để biểu diễn lớp được bao bọc hiện tại (current enclosed class).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_f3e523be8c1a88558243 / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.</pre></details><details><summary>ch_ca55482c019c63c083bd / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.
+typing.Self
+
+Special type to represent the current enclosed class.
+
+For example:
+
+```python
+from typing import Self, reveal_type
+
+class Foo:
+    def return_self(self) -&gt; Self:
+        ...
+        return self
+
+class SubclassOfFoo(Foo): pass
+
+</pre></details></details><details><summary>C — c412457aa362459e924e96d32e0ceaed</summary><p><b>c1 / supported</b> Trong Python 3.10, typing.Self chưa có sẵn trong module typing của thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_f3e523be8c1a88558243 / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, typing.Self đã có sẵn trong module typing và là một kiểu đặc biệt (special type) dùng để biểu diễn lớp được bao bọc hiện tại (current enclosed class).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_f3e523be8c1a88558243 / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.</pre></details><details><summary>ch_ca55482c019c63c083bd / 3.11</summary><a href="https://docs.python.org/3.11/library/typing.html#typing.Self">Nguồn gốc</a><pre>typing.Self
+New in version 3.11.
+typing.Self
+
+Special type to represent the current enclosed class.
+
+For example:
+
+```python
+from typing import Self, reveal_type
+
+class Foo:
+    def return_self(self) -&gt; Self:
+        ...
+        return self
+
+class SubclassOfFoo(Foo): pass
+
+</pre></details></details></details><details><summary>diff_math_cbrt_310 — Python 3.10: math.cbrt đã có sẵn trong module math của thư viện chuẩn chưa? Nếu có, hàm tính gì?</summary><p>Nêu chưa có cbrt chuẩn ở 3.10; nhánh nếu có không áp dụng.</p><p>Có ghi chú lịch sử đủ căn cứ nhưng vẫn từ chối; C truyền tiếp B.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>generation_refusal_with_sufficient_context</td></tr><tr><td>B</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>generation_refusal_with_sufficient_context</td></tr><tr><td>C</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>propagated_generation_refusal_with_sufficient_context</td></tr></table><details><summary>A — ab048d5b10394535b88fe03cd4373e8d</summary></details><details><summary>B — 96bb8db7910c4bdba6df1bf4fbbd00d5</summary></details><details><summary>C — 073dc689b7d249a09ec6d6cd09a1ca55</summary></details></details><details><summary>diff_math_cbrt_311 — Python 3.11: math.cbrt đã có sẵn trong module math của thư viện chuẩn chưa? Nếu có, hàm tính gì?</summary><p>Có cbrt và trả căn bậc ba của x.</p><p>Nguồn đúng bản có cả mốc thêm và mô tả hàm.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — d4775183a80f4f20b844368da674187d</summary><p><b>c1 / supported</b> Trong Python 3.11, math.cbrt đã có sẵn trong module math của thư viện chuẩn.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_553ec7ccf0df81e6f28d / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.
+math.cbrt(x)
+
+Return the cube root of x .
+
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Hàm math.cbrt(x) tính căn bậc ba của x (Return the cube root of x).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_553ec7ccf0df81e6f28d / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.
+math.cbrt(x)
+
+Return the cube root of x .
+
+New in version 3.11.</pre></details></details><details><summary>B — 09412474ae8a42928e97bbcb1fd8b1da</summary><p><b>c1 / supported</b> math.cbrt đã có sẵn trong module math của Python 3.11 với tư cách là tính năng mới (New in version 3.11).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_553ec7ccf0df81e6f28d / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.
+math.cbrt(x)
+
+Return the cube root of x .
+
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Hàm math.cbrt(x) có chức năng trả về căn bậc ba của x.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_553ec7ccf0df81e6f28d / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.
+math.cbrt(x)
+
+Return the cube root of x .
+
+New in version 3.11.</pre></details></details><details><summary>C — 2fb34b084c3d4962afd0781c930e5bb6</summary><p><b>c1 / supported</b> math.cbrt đã có sẵn trong module math của Python 3.11 với tư cách là tính năng mới (New in version 3.11).</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_553ec7ccf0df81e6f28d / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.
+math.cbrt(x)
+
+Return the cube root of x .
+
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Hàm math.cbrt(x) có chức năng trả về căn bậc ba của x.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_553ec7ccf0df81e6f28d / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.
+math.cbrt(x)
+
+Return the cube root of x .
+
+New in version 3.11.</pre></details></details></details><details><summary>diff_math_cbrt_compare — So sánh Python 3.10 và 3.11: math.cbrt đã có sẵn trong module math của thư viện chuẩn chưa? Nếu có, hàm tính gì? Nêu riêng từng phiên bản.</summary><p>Nêu chưa có ở 3.10 và căn bậc ba ở 3.11.</p><p>A đã nhận đủ ghi chú lịch sử và mô tả 3.11 nhưng từ chối; B/C trả lời đúng với nguồn thích hợp.</p><table><tr><th>Mode</th><th>Trạng thái</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Nguồn đủ trong ngữ cảnh</th><th>Nhóm lỗi</th></tr><tr><td>A</td><td>insufficient_evidence</td><td>None</td><td>None</td><td>True</td><td>generation_refusal_with_sufficient_context</td></tr><tr><td>B</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr><tr><td>C</td><td>answer</td><td>True</td><td>True</td><td>True</td><td></td></tr></table><details><summary>A — 6ffdab8caaa74a30b7747400b6529b0a</summary></details><details><summary>B — cce4bf0a3d3f4b8f95afe1f5e431d1d5</summary><p><b>c1 / supported</b> Trong Python 3.10, math.cbrt chưa có sẵn trong module math.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_2b32ca10cdfb42f71f5a / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, math.cbrt đã có sẵn trong module math và hàm này trả về căn bậc ba của x.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_553ec7ccf0df81e6f28d / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.
+math.cbrt(x)
+
+Return the cube root of x .
+
+New in version 3.11.</pre></details><details><summary>hist_2b32ca10cdfb42f71f5a / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.</pre></details></details><details><summary>C — 2f73a6f98ead4b71ac31ec4b93ff337e</summary><p><b>c1 / supported</b> Trong Python 3.10, math.cbrt chưa có sẵn trong module math.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>hist_2b32ca10cdfb42f71f5a / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.</pre></details><p><b>c2 / supported</b> Trong Python 3.11, math.cbrt đã có sẵn trong module math và hàm này trả về căn bậc ba của x.</p><p>Đã đối chiếu nội dung và phạm vi phiên bản với các đoạn được claim dẫn.</p><details><summary>ch_553ec7ccf0df81e6f28d / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.
+math.cbrt(x)
+
+Return the cube root of x .
+
+New in version 3.11.</pre></details><details><summary>hist_2b32ca10cdfb42f71f5a / 3.11</summary><a href="https://docs.python.org/3.11/library/math.html#math.cbrt">Nguồn gốc</a><pre>math.cbrt(x)
+New in version 3.11.</pre></details></details></details></body></html>

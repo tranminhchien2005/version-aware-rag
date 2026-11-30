@@ -1,0 +1,932 @@
+{
+  "created_at": "2026-11-28T04:35:58.545545+00:00",
+  "kind": "codex_error_analysis_not_official_accuracy",
+  "human_reviewed": false,
+  "independent_benchmark": false,
+  "source_review_sha256": "9211441d6856e86dd3417915c7cc2e958920992512dddca35b243b63418460d3",
+  "metrics": {
+    "all": {
+      "A": {
+        "questions": 36,
+        "answered": 26,
+        "content_correct_complete": 24,
+        "citation_bound_complete": 22,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 6,
+        "unjustified_refusals": 4
+      },
+      "B": {
+        "questions": 36,
+        "answered": 30,
+        "content_correct_complete": 25,
+        "citation_bound_complete": 23,
+        "incorrect_or_incomplete_answers": 5,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 2,
+        "unjustified_refusals": 4
+      },
+      "C": {
+        "questions": 36,
+        "answered": 28,
+        "content_correct_complete": 24,
+        "citation_bound_complete": 22,
+        "incorrect_or_incomplete_answers": 4,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 3,
+        "unjustified_refusals": 5
+      }
+    },
+    "dev": {
+      "A": {
+        "questions": 12,
+        "answered": 11,
+        "content_correct_complete": 9,
+        "citation_bound_complete": 9,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 0,
+        "justified_refusals": 1,
+        "unjustified_refusals": 0
+      },
+      "B": {
+        "questions": 12,
+        "answered": 12,
+        "content_correct_complete": 10,
+        "citation_bound_complete": 10,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 0,
+        "justified_refusals": 0,
+        "unjustified_refusals": 0
+      },
+      "C": {
+        "questions": 12,
+        "answered": 12,
+        "content_correct_complete": 10,
+        "citation_bound_complete": 10,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 0,
+        "justified_refusals": 0,
+        "unjustified_refusals": 0
+      }
+    },
+    "test": {
+      "A": {
+        "questions": 24,
+        "answered": 15,
+        "content_correct_complete": 15,
+        "citation_bound_complete": 13,
+        "incorrect_or_incomplete_answers": 0,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 5,
+        "unjustified_refusals": 4
+      },
+      "B": {
+        "questions": 24,
+        "answered": 18,
+        "content_correct_complete": 15,
+        "citation_bound_complete": 13,
+        "incorrect_or_incomplete_answers": 3,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 2,
+        "unjustified_refusals": 4
+      },
+      "C": {
+        "questions": 24,
+        "answered": 16,
+        "content_correct_complete": 14,
+        "citation_bound_complete": 12,
+        "incorrect_or_incomplete_answers": 2,
+        "correct_content_but_incomplete_citations": 2,
+        "justified_refusals": 3,
+        "unjustified_refusals": 5
+      }
+    }
+  },
+  "paired_C": {
+    "kept_correct_B": 24,
+    "kept_incorrect_or_incomplete_B": 4,
+    "blocked_correct_B": 1,
+    "propagated_B_refusal": 6,
+    "blocked_incorrect_or_incomplete_B": 1
+  },
+  "paired_rows": [
+    {
+      "question_id": "diff_asyncio_wait_310",
+      "b_run_id": "e25eecbb33c2485aa0cb4f4177211579",
+      "c_run_id": "3e9f0415a3b247c3b4beb3f4e441fccc",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_random_sample_310",
+      "b_run_id": "1a335aa5ee4541e197de35570259e19a",
+      "c_run_id": "830db4f4581d4ceaa51af2be3dcfc3bb",
+      "outcome": "kept_incorrect_or_incomplete_B"
+    },
+    {
+      "question_id": "diff_asyncio_wait_compare",
+      "b_run_id": "1549bd73d6bf4c2d9e664ebe9e63e464",
+      "c_run_id": "2c80ba17c8e44f7caaa5d1848c21ce38",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_asyncio_wait_for_310",
+      "b_run_id": "4bf5d2b227c241c99aabbe399a115261",
+      "c_run_id": "5278caec4c0d4f0899bae81741829dcd",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_random_shuffle_311",
+      "b_run_id": "0d987d63de9b4865b3ce6ab18407d56e",
+      "c_run_id": "eeee5763a4b9427b98c4f69cd6ad6ee2",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_asyncio_wait_for_311",
+      "b_run_id": "5f6185f4c43f42e7b27660211142c24a",
+      "c_run_id": "8ae2ad808f234a5191a622d4d5b85205",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_random_sample_311",
+      "b_run_id": "ffb1aa86b164432d9b99959d4f088bb2",
+      "c_run_id": "57b00baa85504a18b2627fd2d100a641",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_random_shuffle_compare",
+      "b_run_id": "857a2b0c12b14761aa2a2d83e385161c",
+      "c_run_id": "eeba68c986b7401994c0ccbfd2f51ab3",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_random_shuffle_310",
+      "b_run_id": "5423f06773da47cfb269309d55c96a71",
+      "c_run_id": "de286f5f9a6c42909db718bcfd9476fb",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_random_sample_compare",
+      "b_run_id": "9d23d36b261d4117aae68c6da9a3e821",
+      "c_run_id": "938b60eff13f4aeea48a376d6f28d45c",
+      "outcome": "kept_incorrect_or_incomplete_B"
+    },
+    {
+      "question_id": "diff_asyncio_wait_for_compare",
+      "b_run_id": "8c04b84419634c7eb6cb6c6470618f63",
+      "c_run_id": "af887548d83e401b8855e896a046ebd5",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_asyncio_wait_311",
+      "b_run_id": "3ea76d16d4d44f8d8b078472b6714393",
+      "c_run_id": "d9f21ae510f54125aba6291a0bec84cd",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_datetime_datetime_fromisoformat_311",
+      "b_run_id": "634e673e91304d05a8a6d0eb5e30bbad",
+      "c_run_id": "8768183285dc49de9608c9801e45a6ec",
+      "outcome": "kept_incorrect_or_incomplete_B"
+    },
+    {
+      "question_id": "diff_math_pow_compare",
+      "b_run_id": "03107f1b56814e37956213e897207809",
+      "c_run_id": "8b8fa84405e844598d702722ef6be5a0",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_310",
+      "b_run_id": "2aa4286c117a4cc9a0c899f5f4013873",
+      "c_run_id": "90e5ecd6a38e4d95a9339522a48c28ce",
+      "outcome": "blocked_correct_B"
+    },
+    {
+      "question_id": "diff_datetime_datetime_fromisoformat_compare",
+      "b_run_id": "70593e9f8cbd430398613c276561e30b",
+      "c_run_id": "359e30283ddc40788e34d231f15db4d6",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_math_cbrt_311",
+      "b_run_id": "09412474ae8a42928e97bbcb1fd8b1da",
+      "c_run_id": "2fb34b084c3d4962afd0781c930e5bb6",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_typing_Self_compare",
+      "b_run_id": "f7b9bce33a414577bb9ff8f780e7c31c",
+      "c_run_id": "c412457aa362459e924e96d32e0ceaed",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_datetime_date_fromisoformat_compare",
+      "b_run_id": "7d39340f581a43ff93b7792d62a74ead",
+      "c_run_id": "285317f7ba684cf786ac1530a8e41f3e",
+      "outcome": "kept_incorrect_or_incomplete_B"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_compare",
+      "b_run_id": "71841c4161d746c0a2ce9005e281b197",
+      "c_run_id": "8e6711564b2c4bdaad39664a298a42dc",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_datetime_date_fromisoformat_311",
+      "b_run_id": "ba17b3fa07954c25b1cea9eff0a76595",
+      "c_run_id": "35fc484f56334d90bd51895699bd0641",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_datetime_date_fromisoformat_310",
+      "b_run_id": "84e40e26fecb44829c582f0699180308",
+      "c_run_id": "6b7a362a4fd84b19a2de0951769eb9e7",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_typing_Self_311",
+      "b_run_id": "0d915530047745bd9c4d6a4a6023a33c",
+      "c_run_id": "ac4342dd81ce439da68153e765803f60",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_typing_Self_310",
+      "b_run_id": "dd3e5e382065449daa8a08907f190def",
+      "c_run_id": "fe8fcb57a7584c1f9c8f36185e7797ef",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_math_pow_310",
+      "b_run_id": "af28eb4a328c445588e4d1ca9ab6d679",
+      "c_run_id": "eecb4569ab7f4173ade7b16f0b9e4e72",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_enum_StrEnum_compare",
+      "b_run_id": "3e0424c9020c4e89a37f0ee60808c612",
+      "c_run_id": "1f3684c8ad104c61b35b98cae19f4433",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_enum_StrEnum_310",
+      "b_run_id": "77c82b0a05db4ff6a1e55d86560124d7",
+      "c_run_id": "d90cb9abbe7e40ddb4220ce3698ff32d",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_contextlib_chdir_310",
+      "b_run_id": "7f970691a2dc4bb39ce786b2e3e18a0d",
+      "c_run_id": "0df858a13dad4ee1aaf1f5eb514cb09a",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_enum_StrEnum_311",
+      "b_run_id": "bdb4903d3ae7468c8b555962383f8330",
+      "c_run_id": "ca2d69e19b074b95b51953e0296366e2",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_contextlib_chdir_compare",
+      "b_run_id": "ae6e45a9dea54cc6aa7dc5dc0a99e65d",
+      "c_run_id": "080677a8370342edac91cddf30d61d61",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_311",
+      "b_run_id": "80874595479147618759537193541d65",
+      "c_run_id": "1c9ad63caf014ecdaecb0978c070d042",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_math_cbrt_compare",
+      "b_run_id": "cce4bf0a3d3f4b8f95afe1f5e431d1d5",
+      "c_run_id": "2f73a6f98ead4b71ac31ec4b93ff337e",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_math_cbrt_310",
+      "b_run_id": "96bb8db7910c4bdba6df1bf4fbbd00d5",
+      "c_run_id": "073dc689b7d249a09ec6d6cd09a1ca55",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_contextlib_chdir_311",
+      "b_run_id": "f01d2e86cea24569ab1b5309010b2fde",
+      "c_run_id": "bd5475754fff4497a790c28b51d89139",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_math_pow_311",
+      "b_run_id": "5040852ad3084af7a54c1651af39af85",
+      "c_run_id": "c890877618f94e2f8d9ead865eae20f7",
+      "outcome": "kept_correct_B"
+    },
+    {
+      "question_id": "diff_datetime_datetime_fromisoformat_310",
+      "b_run_id": "bc46eafd89c24d17a52c3c05286a8e63",
+      "c_run_id": "9f8538e90956424397f9354d52ab0346",
+      "outcome": "blocked_incorrect_or_incomplete_B"
+    }
+  ],
+  "paired_C_by_citation_bound": {
+    "kept_fully_supported_B": 22,
+    "kept_B_without_complete_cited_proof": 6,
+    "blocked_fully_supported_B": 1,
+    "propagated_B_refusal": 6,
+    "blocked_B_without_complete_cited_proof": 1
+  },
+  "citation_paired_rows": [
+    {
+      "question_id": "diff_asyncio_wait_310",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_random_sample_310",
+      "outcome": "kept_B_without_complete_cited_proof"
+    },
+    {
+      "question_id": "diff_asyncio_wait_compare",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_asyncio_wait_for_310",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_random_shuffle_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_asyncio_wait_for_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_random_sample_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_random_shuffle_compare",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_random_shuffle_310",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_random_sample_compare",
+      "outcome": "kept_B_without_complete_cited_proof"
+    },
+    {
+      "question_id": "diff_asyncio_wait_for_compare",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_asyncio_wait_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_datetime_datetime_fromisoformat_311",
+      "outcome": "kept_B_without_complete_cited_proof"
+    },
+    {
+      "question_id": "diff_math_pow_compare",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_310",
+      "outcome": "blocked_fully_supported_B"
+    },
+    {
+      "question_id": "diff_datetime_datetime_fromisoformat_compare",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_math_cbrt_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_typing_Self_compare",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_datetime_date_fromisoformat_compare",
+      "outcome": "kept_B_without_complete_cited_proof"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_compare",
+      "outcome": "kept_B_without_complete_cited_proof"
+    },
+    {
+      "question_id": "diff_datetime_date_fromisoformat_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_datetime_date_fromisoformat_310",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_typing_Self_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_typing_Self_310",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_math_pow_310",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_enum_StrEnum_compare",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_enum_StrEnum_310",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_contextlib_chdir_310",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_enum_StrEnum_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_contextlib_chdir_compare",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_311",
+      "outcome": "kept_B_without_complete_cited_proof"
+    },
+    {
+      "question_id": "diff_math_cbrt_compare",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_math_cbrt_310",
+      "outcome": "propagated_B_refusal"
+    },
+    {
+      "question_id": "diff_contextlib_chdir_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_math_pow_311",
+      "outcome": "kept_fully_supported_B"
+    },
+    {
+      "question_id": "diff_datetime_datetime_fromisoformat_310",
+      "outcome": "blocked_B_without_complete_cited_proof"
+    }
+  ],
+  "taxonomy": [
+    {
+      "tag": "citation_does_not_prove_absence",
+      "modes": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      },
+      "unique_questions": 1,
+      "records": [
+        {
+          "run_id": "872a60fa5dde4c74b8c3d44370b28d32",
+          "question_id": "diff_enum_StrEnum_compare",
+          "mode": "A"
+        }
+      ]
+    },
+    {
+      "tag": "citation_fragment_missing_continuation",
+      "modes": {
+        "A": 1,
+        "B": 2,
+        "C": 2
+      },
+      "unique_questions": 2,
+      "records": [
+        {
+          "run_id": "71841c4161d746c0a2ce9005e281b197",
+          "question_id": "diff_sqlite3_threadsafety_compare",
+          "mode": "B"
+        },
+        {
+          "run_id": "8e6711564b2c4bdaad39664a298a42dc",
+          "question_id": "diff_sqlite3_threadsafety_compare",
+          "mode": "C"
+        },
+        {
+          "run_id": "44194527e97a4082997efec58110a9e0",
+          "question_id": "diff_sqlite3_threadsafety_311",
+          "mode": "A"
+        },
+        {
+          "run_id": "80874595479147618759537193541d65",
+          "question_id": "diff_sqlite3_threadsafety_311",
+          "mode": "B"
+        },
+        {
+          "run_id": "1c9ad63caf014ecdaecb0978c070d042",
+          "question_id": "diff_sqlite3_threadsafety_311",
+          "mode": "C"
+        }
+      ]
+    },
+    {
+      "tag": "deprecation_future_as_current",
+      "modes": {
+        "A": 2,
+        "B": 1,
+        "C": 1
+      },
+      "unique_questions": 2,
+      "records": [
+        {
+          "run_id": "772062f3578a4f36b1ed6099a4ae647b",
+          "question_id": "diff_random_sample_310",
+          "mode": "A"
+        },
+        {
+          "run_id": "1a335aa5ee4541e197de35570259e19a",
+          "question_id": "diff_random_sample_310",
+          "mode": "B"
+        },
+        {
+          "run_id": "830db4f4581d4ceaa51af2be3dcfc3bb",
+          "question_id": "diff_random_sample_310",
+          "mode": "C"
+        },
+        {
+          "run_id": "79cb97c6db244411afa293defd378350",
+          "question_id": "diff_random_sample_compare",
+          "mode": "A"
+        }
+      ]
+    },
+    {
+      "tag": "generation_refusal_with_sufficient_context",
+      "modes": {
+        "A": 4,
+        "B": 4,
+        "C": 0
+      },
+      "unique_questions": 5,
+      "records": [
+        {
+          "run_id": "dd3e5e382065449daa8a08907f190def",
+          "question_id": "diff_typing_Self_310",
+          "mode": "B"
+        },
+        {
+          "run_id": "3a3102b8ac12447fb051a22de9eeb334",
+          "question_id": "diff_enum_StrEnum_310",
+          "mode": "A"
+        },
+        {
+          "run_id": "77c82b0a05db4ff6a1e55d86560124d7",
+          "question_id": "diff_enum_StrEnum_310",
+          "mode": "B"
+        },
+        {
+          "run_id": "aaa7d927e72f429cb5581fc81c3fb206",
+          "question_id": "diff_contextlib_chdir_310",
+          "mode": "A"
+        },
+        {
+          "run_id": "7f970691a2dc4bb39ce786b2e3e18a0d",
+          "question_id": "diff_contextlib_chdir_310",
+          "mode": "B"
+        },
+        {
+          "run_id": "6ffdab8caaa74a30b7747400b6529b0a",
+          "question_id": "diff_math_cbrt_compare",
+          "mode": "A"
+        },
+        {
+          "run_id": "ab048d5b10394535b88fe03cd4373e8d",
+          "question_id": "diff_math_cbrt_310",
+          "mode": "A"
+        },
+        {
+          "run_id": "96bb8db7910c4bdba6df1bf4fbbd00d5",
+          "question_id": "diff_math_cbrt_310",
+          "mode": "B"
+        }
+      ]
+    },
+    {
+      "tag": "irrelevant_extra_citation",
+      "modes": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      },
+      "unique_questions": 1,
+      "records": [
+        {
+          "run_id": "b9a938af5c4f4fb1a9d835c4ab897e44",
+          "question_id": "diff_typing_Self_compare",
+          "mode": "A"
+        }
+      ]
+    },
+    {
+      "tag": "missing_current_conclusion",
+      "modes": {
+        "A": 0,
+        "B": 1,
+        "C": 1
+      },
+      "unique_questions": 1,
+      "records": [
+        {
+          "run_id": "9d23d36b261d4117aae68c6da9a3e821",
+          "question_id": "diff_random_sample_compare",
+          "mode": "B"
+        },
+        {
+          "run_id": "938b60eff13f4aeea48a376d6f28d45c",
+          "question_id": "diff_random_sample_compare",
+          "mode": "C"
+        }
+      ]
+    },
+    {
+      "tag": "missing_scope_or_limit_conclusion",
+      "modes": {
+        "A": 0,
+        "B": 2,
+        "C": 1
+      },
+      "unique_questions": 2,
+      "records": [
+        {
+          "run_id": "634e673e91304d05a8a6d0eb5e30bbad",
+          "question_id": "diff_datetime_datetime_fromisoformat_311",
+          "mode": "B"
+        },
+        {
+          "run_id": "8768183285dc49de9608c9801e45a6ec",
+          "question_id": "diff_datetime_datetime_fromisoformat_311",
+          "mode": "C"
+        },
+        {
+          "run_id": "bc46eafd89c24d17a52c3c05286a8e63",
+          "question_id": "diff_datetime_datetime_fromisoformat_310",
+          "mode": "B"
+        }
+      ]
+    },
+    {
+      "tag": "propagated_generation_refusal_with_sufficient_context",
+      "modes": {
+        "A": 0,
+        "B": 0,
+        "C": 4
+      },
+      "unique_questions": 4,
+      "records": [
+        {
+          "run_id": "fe8fcb57a7584c1f9c8f36185e7797ef",
+          "question_id": "diff_typing_Self_310",
+          "mode": "C"
+        },
+        {
+          "run_id": "d90cb9abbe7e40ddb4220ce3698ff32d",
+          "question_id": "diff_enum_StrEnum_310",
+          "mode": "C"
+        },
+        {
+          "run_id": "0df858a13dad4ee1aaf1f5eb514cb09a",
+          "question_id": "diff_contextlib_chdir_310",
+          "mode": "C"
+        },
+        {
+          "run_id": "073dc689b7d249a09ec6d6cd09a1ca55",
+          "question_id": "diff_math_cbrt_310",
+          "mode": "C"
+        }
+      ]
+    },
+    {
+      "tag": "retrieval_missing_required_fact",
+      "modes": {
+        "A": 8,
+        "B": 6,
+        "C": 6
+      },
+      "unique_questions": 8,
+      "records": [
+        {
+          "run_id": "2cb4bdb778a04c63956350a8d1aa9b3c",
+          "question_id": "diff_asyncio_wait_310",
+          "mode": "A"
+        },
+        {
+          "run_id": "772062f3578a4f36b1ed6099a4ae647b",
+          "question_id": "diff_random_sample_310",
+          "mode": "A"
+        },
+        {
+          "run_id": "1a335aa5ee4541e197de35570259e19a",
+          "question_id": "diff_random_sample_310",
+          "mode": "B"
+        },
+        {
+          "run_id": "830db4f4581d4ceaa51af2be3dcfc3bb",
+          "question_id": "diff_random_sample_310",
+          "mode": "C"
+        },
+        {
+          "run_id": "79cb97c6db244411afa293defd378350",
+          "question_id": "diff_random_sample_compare",
+          "mode": "A"
+        },
+        {
+          "run_id": "9d23d36b261d4117aae68c6da9a3e821",
+          "question_id": "diff_random_sample_compare",
+          "mode": "B"
+        },
+        {
+          "run_id": "938b60eff13f4aeea48a376d6f28d45c",
+          "question_id": "diff_random_sample_compare",
+          "mode": "C"
+        },
+        {
+          "run_id": "3c8ca6537a5d40bc81f247b4a2fa7a9e",
+          "question_id": "diff_datetime_datetime_fromisoformat_311",
+          "mode": "A"
+        },
+        {
+          "run_id": "634e673e91304d05a8a6d0eb5e30bbad",
+          "question_id": "diff_datetime_datetime_fromisoformat_311",
+          "mode": "B"
+        },
+        {
+          "run_id": "8768183285dc49de9608c9801e45a6ec",
+          "question_id": "diff_datetime_datetime_fromisoformat_311",
+          "mode": "C"
+        },
+        {
+          "run_id": "a09184fbf8d746f49261db8c71f39f16",
+          "question_id": "diff_datetime_datetime_fromisoformat_compare",
+          "mode": "A"
+        },
+        {
+          "run_id": "70593e9f8cbd430398613c276561e30b",
+          "question_id": "diff_datetime_datetime_fromisoformat_compare",
+          "mode": "B"
+        },
+        {
+          "run_id": "359e30283ddc40788e34d231f15db4d6",
+          "question_id": "diff_datetime_datetime_fromisoformat_compare",
+          "mode": "C"
+        },
+        {
+          "run_id": "5d9bde3dc89e4152865b94d4ec566d2f",
+          "question_id": "diff_typing_Self_310",
+          "mode": "A"
+        },
+        {
+          "run_id": "494a76f5b889497bb493566b4b716e08",
+          "question_id": "diff_math_pow_310",
+          "mode": "A"
+        },
+        {
+          "run_id": "af28eb4a328c445588e4d1ca9ab6d679",
+          "question_id": "diff_math_pow_310",
+          "mode": "B"
+        },
+        {
+          "run_id": "eecb4569ab7f4173ade7b16f0b9e4e72",
+          "question_id": "diff_math_pow_310",
+          "mode": "C"
+        },
+        {
+          "run_id": "7918c42b18734e6c99b98dc5ef837042",
+          "question_id": "diff_datetime_datetime_fromisoformat_310",
+          "mode": "A"
+        },
+        {
+          "run_id": "bc46eafd89c24d17a52c3c05286a8e63",
+          "question_id": "diff_datetime_datetime_fromisoformat_310",
+          "mode": "B"
+        },
+        {
+          "run_id": "9f8538e90956424397f9354d52ab0346",
+          "question_id": "diff_datetime_datetime_fromisoformat_310",
+          "mode": "C"
+        }
+      ]
+    },
+    {
+      "tag": "universal_claim_drops_exceptions",
+      "modes": {
+        "A": 0,
+        "B": 1,
+        "C": 1
+      },
+      "unique_questions": 1,
+      "records": [
+        {
+          "run_id": "7d39340f581a43ff93b7792d62a74ead",
+          "question_id": "diff_datetime_date_fromisoformat_compare",
+          "mode": "B"
+        },
+        {
+          "run_id": "285317f7ba684cf786ac1530a8e41f3e",
+          "question_id": "diff_datetime_date_fromisoformat_compare",
+          "mode": "C"
+        }
+      ]
+    },
+    {
+      "tag": "verifier_false_block_choice",
+      "modes": {
+        "A": 0,
+        "B": 0,
+        "C": 1
+      },
+      "unique_questions": 1,
+      "records": [
+        {
+          "run_id": "90e5ecd6a38e4d95a9339522a48c28ce",
+          "question_id": "diff_sqlite3_threadsafety_310",
+          "mode": "C"
+        }
+      ]
+    }
+  ],
+  "priorities": [
+    {
+      "priority": "P0",
+      "issue": "universal_claim_drops_exceptions",
+      "evidence": [
+        "diff_datetime_date_fromisoformat_compare"
+      ],
+      "next_action": "Create source-qualified universal-claim contrasts and check C keeps the with-exceptions qualifier. Do not edit sealed C before its scheduled run."
+    },
+    {
+      "priority": "P1",
+      "issue": "citation_fragment_missing_continuation",
+      "evidence": [
+        "diff_sqlite3_threadsafety_311",
+        "diff_sqlite3_threadsafety_compare"
+      ],
+      "next_action": "Require the claim to cite both the opening and its continuation; content correctness is separate from chunk-bound citation completeness."
+    },
+    {
+      "priority": "P1",
+      "issue": "missing_scope_or_limit_conclusion",
+      "evidence": [
+        "diff_datetime_datetime_fromisoformat_310",
+        "diff_datetime_datetime_fromisoformat_311"
+      ],
+      "next_action": "Retrieve the actual scope/caution opening rather than only examples; verify explicit scope conclusions, not literal gold wording."
+    },
+    {
+      "priority": "P1",
+      "issue": "citation_does_not_prove_absence",
+      "evidence": [
+        "diff_enum_StrEnum_compare"
+      ],
+      "next_action": "Select the eligible history note already present in A context instead of a DIY example as proof of standard-library absence."
+    }
+  ],
+  "followup_evidence": [
+    {
+      "issue": "history_refusal_and_selection",
+      "report": "results/history_answer_fix_20261127.json",
+      "scope": "Fixed in targeted development runs, not a replacement score for the original 108."
+    },
+    {
+      "issue": "choice_false_block",
+      "report": "results/choice_coverage_20261127.json",
+      "scope": "Targeted fix and remaining compound-claim failure retained."
+    },
+    {
+      "issue": "compound_claim",
+      "report": "results/proposition_verification_20261127.json",
+      "scope": "Later proposition-unit regression only."
+    },
+    {
+      "issue": "deprecation_scope",
+      "report": "results/deprecation_scope_20261127.json",
+      "scope": "New B/C answers fixed; old comparison completeness control retained."
+    },
+    {
+      "issue": "missing_current_conclusion",
+      "report": "results/current_behavior_coverage_20261128.json",
+      "scope": "Live target checks plus distinct offline replay; delayed supplement is not scored as completed."
+    }
+  ],
+  "limitations": [
+    "All 108 records are one historical frozen experiment (36 related questions), not 108 independent samples.",
+    "Correctness judgments are Codex source review, not human approval or an independent model judge.",
+    "Content success is correct complete published answers / all gold-answerable questions. Conditional success uses only answered records.",
+    "Citation-bound completeness requires support within the IDs cited by each claim; a linked full section may contain the missing text.",
+    "Error categories overlap, include citation hygiene on otherwise correct answers, and must not be summed into an accuracy denominator.",
+    "Later fixes were not rerun as a new 108-record experiment. Original scores/results and approved historical scores stay unchanged."
+  ]
+}

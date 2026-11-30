@@ -113,8 +113,10 @@ class Pipeline:
                             error={"type": "LogError", "message": "Không lưu được JSONL"})
         return safe
 
-    def _draft(self, question, versions, mode, question_id):
+    def _draft(self, question, versions, mode, question_id, requested_mode=None):
         record = self._new(question, versions, mode, question_id)
+        if requested_mode is not None:
+            record["requested_mode"] = requested_mode
         started = time.perf_counter()
         try:
             request = prepare(question, versions, mode)
@@ -150,8 +152,9 @@ class Pipeline:
                            previous["mode"], previous.get("question_id"))
         for field in ("corpus_version", "evidence", "retrieved_ids"):
             record[field] = copy.deepcopy(previous[field])
-        if "interaction_id" in previous:
-            record["interaction_id"] = previous["interaction_id"]
+        for field in ("interaction_id", "requested_mode"):
+            if field in previous:
+                record[field] = previous[field]
         record.update(generation_retry_of=previous["run_id"],
                       generation_attempt=previous.get("generation_attempt", 1) + 1)
         started = time.perf_counter()
@@ -198,17 +201,39 @@ class Pipeline:
         try:
             if b_record["status"] == "answer":
                 rules = verify.rule_check(b_record["draft_claims"], b_record["evidence"])
-                payload = {"question": b_record["question"], "claims": b_record["draft_claims"], "requested_versions": b_record["requested_versions"],
-                           "evidence": generate.evidence_for_prompt(b_record["evidence"])}
-                data = self._call(c_record, "verify", verify.SYSTEM, payload, verify.SCHEMA)
-                verdicts, coverage = verify.validate_verification(data, b_record["draft_claims"], b_record["evidence"], rules)
+                recursion_gap = verify.recursion_coverage(b_record["question"], b_record["requested_versions"],
+                                                         b_record["draft_claims"], b_record["evidence"])
+                if recursion_gap:
+                    # A known missing requirement is enough to refuse the draft.
+                    # No semantic verdicts are fabricated for unexamined claims.
+                    verdicts, coverage = [], recursion_gap
+                else:
+                    units, parents = verify.proposition_units(b_record["draft_claims"])
+                    c_record["verification_units"] = copy.deepcopy(units)
+                    unit_rules = verify.rule_check(units, b_record["evidence"])
+                    payload = {"question": b_record["question"], "claims": units, "requested_versions": b_record["requested_versions"],
+                               "evidence": generate.evidence_for_prompt(b_record["evidence"])}
+                    data = self._call(c_record, "verify", verify.SYSTEM, payload, verify.SCHEMA)
+                    unit_verdicts, coverage = verify.validate_verification(data, units, b_record["evidence"], unit_rules)
+                    verdicts = verify.aggregate_propositions(b_record["draft_claims"], units, parents, unit_verdicts)
                 c_record.update(verification=verdicts, question_coverage=coverage)
+                current_gap = verify.current_behavior_coverage(b_record["question"], b_record["requested_versions"],
+                                                                b_record["draft_claims"])
+                if current_gap and not recursion_gap:
+                    c_record["semantic_question_coverage"] = copy.deepcopy(coverage)
+                    coverage = current_gap
+                    c_record["question_coverage"] = coverage
                 covered = {version for claim in b_record["draft_claims"] for version in claim["applies_to"]}
                 missing = sorted(set(b_record["requested_versions"]) - covered)
                 if missing:
                     c_record["missing_versions"] = missing
                     coverage = dict(complete=False, rule_override=True,
                                     reason="Bản nháp thiếu nhận định cho Python " + ", ".join(missing) + ".")
+                    c_record["question_coverage"] = coverage
+                if recursion_gap:
+                    coverage = dict(recursion_gap)
+                    if missing:
+                        coverage["reason"] = c_record["question_coverage"]["reason"] + " " + coverage["reason"]
                     c_record["question_coverage"] = coverage
                 if not coverage["complete"] or any(verdict["label"] != "supported" for verdict in verdicts):
                     self._set_insufficient_evidence(c_record)
@@ -232,15 +257,19 @@ class Pipeline:
             c_record["latency_ms"] = previous_c["latency_ms"] + c_record["verification_ms"]
         return self._save(c_record)
 
+    def run_verified(self, question, requested_versions, question_id=None):
+        """Persist the requested C mode before verification can be interrupted."""
+        b_record = self._save(self._draft(question, requested_versions, "B", question_id, requested_mode="C"))
+        return b_record, self.verify_b(b_record)
+
     def run(self, question, requested_versions, mode="B", question_id=None):
         if mode == "C":
-            b_record = self._save(self._draft(question, requested_versions, "B", question_id))
-            return self.verify_b(b_record)
+            return self.run_verified(question, requested_versions, question_id)[1]
         return self._save(self._draft(question, requested_versions, mode, question_id))
 
     def run_paired(self, question, requested_versions, question_id=None, order="AB"):
         records = {}
         for mode in order:
-            records[mode] = self.run(question, requested_versions, mode, question_id)
+            records[mode] = self._save(self._draft(question, requested_versions, mode, question_id, requested_mode="ABC"))
         records["C"] = self.verify_b(records["B"])
         return [records[mode] for mode in "ABC"]

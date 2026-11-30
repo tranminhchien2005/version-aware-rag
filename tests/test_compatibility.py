@@ -43,6 +43,24 @@ root.rglob("*", case_sensitive=True)
         with self.assertRaises(SyntaxError):
             scan_rglob("if:", "3.12")
 
+    def test_comprehension_targets_do_not_shadow_the_outer_path(self):
+        call = 'root.rglob("*", case_sensitive=True)'
+        for expression in (f"[{call} for root in {call}]",
+                           f"{{{call} for root in {call}}}",
+                           f"{{root: {call} for root in {call}}}",
+                           f"({call} for root in {call})"):
+            with self.subTest(expression=expression):
+                source = f"from pathlib import Path\nroot = Path('.')\n{expression}\n{call}"
+                self.assertEqual(scan_rglob(source, "3.11"), [(3, call), (4, call)])
+                self.assertEqual(scan_rglob(source, "3.12"), [])
+
+    def test_shadowing_in_filters_and_later_generators_stays_local(self):
+        call = 'root.rglob("*", case_sensitive=True)'
+        source = (f"from pathlib import Path\nroot = Path('.')\n"
+                  f"[item for (root, _) in pairs if {call} for item in {call}]\n"
+                  f"{call}\n[(root := item) for item in values]\n{call}")
+        self.assertEqual(scan_rglob(source, "3.10"), [(4, call)])
+
     @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit chưa được cài")
     def test_scanner_ui(self):
         from streamlit.testing.v1 import AppTest

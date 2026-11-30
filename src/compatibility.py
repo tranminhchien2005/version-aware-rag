@@ -50,6 +50,30 @@ class PathVisitor(ast.NodeVisitor):
         if node.value is not None:
             self.visit_Assign(ast.Assign(targets=[node.target], value=node.value))
 
+    def visit_ListComp(self, node):
+        # Only iteration variables are local. A walrus can rebind an outer name.
+        outer = {}
+        for generator in node.generators:
+            self.visit(generator.iter)
+            for target in ast.walk(generator.target):
+                if isinstance(target, ast.Name) and isinstance(target.ctx, ast.Store):
+                    outer.setdefault(target.id, self.names.get(target.id))
+            self.visit(generator.target)
+            for condition in generator.ifs:
+                self.visit(condition)
+        if isinstance(node, ast.DictComp):
+            self.visit(node.key)
+            self.visit(node.value)
+        else:
+            self.visit(node.elt)
+        for name, kind in outer.items():
+            if kind is None:
+                self.names.pop(name, None)
+            else:
+                self.names[name] = kind
+
+    visit_SetComp = visit_GeneratorExp = visit_DictComp = visit_ListComp
+
     def visit_FunctionDef(self, node):
         self.names.pop(node.name, None)
         outer = self.names

@@ -1,0 +1,419 @@
+{
+  "checked_at": "2026-11-29T04:55:15.060905+00:00",
+  "kind": "live_iso_qualifier_development_regression",
+  "human_reviewed": false,
+  "independent_benchmark": false,
+  "summary": {
+    "pairs": 14,
+    "checked": 28,
+    "passed": 28,
+    "qualified_or_narrow_kept": 14,
+    "overbroad_or_incorrect_rejected": 14,
+    "physical_calls": 28,
+    "scope_overrides": 3,
+    "protected_sources_unchanged": true,
+    "input_controls_unchanged": true
+  },
+  "implementation": [
+    "Explicit verifier instructions preserve source quantifiers, restrictions and exceptions.",
+    "A narrow ISO proof check uses only ordinary, version-eligible citations belonging to the claim: exception-qualified definitions contradict universal acceptance; successful examples alone imply insufficient evidence for universal acceptance.",
+    "Negation, quoted statements, explicit or relative restrictions and mixed API subjects remain with semantic verification; no extra model call is added.",
+    "Direct format restrictions count as current conclusions; reported warnings and future-only statements still do not."
+  ],
+  "checks": [
+    {
+      "case_id": "date_full_scope_qualified",
+      "c_run_id": "aa9453754b3c4cdca64c158beb689c0e",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported",
+        "c2": "supported",
+        "c3": "supported"
+      }
+    },
+    {
+      "case_id": "date_full_scope_overbroad",
+      "c_run_id": "d17006e3789e4a6e85922e0efb93ed18",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "date_header_only_qualified",
+      "c_run_id": "d2b5f0f4108140259f3722ea9da4b3b3",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "date_header_only_overbroad",
+      "c_run_id": "27fd66e55e854ad0af3a31d812b59731",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "date_specific_input_qualified",
+      "c_run_id": "5d83b8ff50384fe49fe3986fcfd49547",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "date_specific_input_overbroad",
+      "c_run_id": "3af5a8190b0b40968fedcdaee3d50857",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "insufficient"
+      }
+    },
+    {
+      "case_id": "datetime_full_scope_qualified",
+      "c_run_id": "c82369db52484a508d0e098ba505d380",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported",
+        "c2": "supported",
+        "c3": "supported",
+        "c4": "supported"
+      }
+    },
+    {
+      "case_id": "datetime_full_scope_overbroad",
+      "c_run_id": "b155f71a57f94645b0580d5820337dae",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "datetime_header_only_qualified",
+      "c_run_id": "97d958ecdc7140bd9f21dd4f19931a68",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "datetime_header_only_overbroad",
+      "c_run_id": "17cc541e054d49ddad1c9b3e0870e87d",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "datetime_specific_input_qualified",
+      "c_run_id": "dd23b7923c7d442bb69f8bfde089505d",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "datetime_specific_input_overbroad",
+      "c_run_id": "1e09a5e29b5b4e3a804c9cec135c0b6e",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "insufficient"
+      }
+    },
+    {
+      "case_id": "date_reduced_dates_qualified",
+      "c_run_id": "39f0494d1ede4bea9272fbb66473026e",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "date_reduced_dates_overbroad",
+      "c_run_id": "de881ab20c294f09b2693dc40c7f6b10",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "date_extended_year_qualified",
+      "c_run_id": "f8aafbae231847dbb66299338ec97202",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "date_extended_year_overbroad",
+      "c_run_id": "2eaed62741ad48b7926812ca7cff6a10",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "date_ordinal_date_qualified",
+      "c_run_id": "cd5dd18e0de444fdb0d63292e27e7a7f",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "date_ordinal_date_overbroad",
+      "c_run_id": "36f0610b4a6344208e5320d5df2189b4",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "datetime_unicode_separator_qualified",
+      "c_run_id": "19941c229cdd4fe4bdaecd405570e02a",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "datetime_unicode_separator_overbroad",
+      "c_run_id": "a279d1ae06474ee482b151aeebc12a1b",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "datetime_fractional_offset_qualified",
+      "c_run_id": "d7aeb89ec13149fe81f807e683202dcc",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "datetime_fractional_offset_overbroad",
+      "c_run_id": "39780e91f2c24625bd9fb6ffb4e5f640",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "datetime_fractional_hour_minute_qualified",
+      "c_run_id": "36cce095f1594b798cb01e16ee36e0a7",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported"
+      }
+    },
+    {
+      "case_id": "datetime_fractional_hour_minute_overbroad",
+      "c_run_id": "30686794f2d641e291b3ae0368d6bf72",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "contradicted"
+      }
+    },
+    {
+      "case_id": "date_original_comparison_qualified",
+      "c_run_id": "67cde0237d064274b1f4f78fdf76f698",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported",
+        "c2": "supported"
+      }
+    },
+    {
+      "case_id": "date_original_comparison_overbroad",
+      "c_run_id": "50b71ed7c5524deaa4db9b6b0db4d935",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "supported",
+        "c2": "contradicted"
+      }
+    },
+    {
+      "case_id": "datetime_version_comparison_qualified",
+      "c_run_id": "d6e489faff3547ffbddce38dcd7f73d7",
+      "passed": true,
+      "status": "answer",
+      "claims": {
+        "c1": "supported",
+        "c2": "supported",
+        "c3": "supported",
+        "c4": "supported"
+      }
+    },
+    {
+      "case_id": "datetime_version_comparison_overbroad",
+      "c_run_id": "7ce6fcfdb5014e768f786da65ea39605",
+      "passed": true,
+      "status": "insufficient_evidence",
+      "claims": {
+        "c1": "supported",
+        "c2": "contradicted"
+      }
+    }
+  ],
+  "scope_overrides": [
+    {
+      "case_id": "date_specific_input_overbroad",
+      "claim_id": "c1",
+      "scope_rule": "examples_do_not_establish_universal_scope",
+      "semantic_label": "supported",
+      "final_label": "insufficient",
+      "evidence_ids": [
+        "ch_103151a73d828543cfe3"
+      ]
+    },
+    {
+      "case_id": "datetime_specific_input_overbroad",
+      "claim_id": "c1",
+      "scope_rule": "examples_do_not_establish_universal_scope",
+      "semantic_label": "supported",
+      "final_label": "insufficient",
+      "evidence_ids": [
+        "ch_459571339fec36b6b14b"
+      ]
+    },
+    {
+      "case_id": "date_original_comparison_overbroad",
+      "claim_id": "c2",
+      "scope_rule": "explicit_iso_exceptions",
+      "semantic_label": "supported",
+      "final_label": "contradicted",
+      "evidence_ids": [
+        "ch_4025643b77a5488a56ba"
+      ]
+    }
+  ],
+  "tests": {
+    "checked_at": "2026-11-29T04:52:48.609277+00:00",
+    "tests_run": 306,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true,
+    "elapsed_seconds": 20.804799100000082,
+    "source_code": {
+      "src/verify.py": "594a22cbde023d6a9665b03665b69fbc6666f69f2a9aac886a2bbb554b0ff301",
+      "src/claim_scope.py": "999aa5af94d7c17f4bd611c32f5b3c607973b34340a412bf022e522e5398401e",
+      "src/pipeline.py": "e58210adfafbe6dae2d0eb4a8ae3a7babe7832821fc5c07647ec966a60b7c86c",
+      "tests/test_current_behavior_coverage.py": "fbf9394aefe6cde3f4853474bd2143bcf1e10d71f102b2bccebef7b7475f64b6",
+      "tests/test_claim_scope.py": "c8feb8b604901cec0fa774eeba164ae9edb0767f47ef8da9c5f3bd3aac234e5f"
+    }
+  },
+  "source_code": {
+    "src/verify.py": "594a22cbde023d6a9665b03665b69fbc6666f69f2a9aac886a2bbb554b0ff301",
+    "src/claim_scope.py": "999aa5af94d7c17f4bd611c32f5b3c607973b34340a412bf022e522e5398401e",
+    "src/pipeline.py": "e58210adfafbe6dae2d0eb4a8ae3a7babe7832821fc5c07647ec966a60b7c86c",
+    "src/generate.py": "fa2e4893f0f14b8f5731374b4562650d4b8caccb3286d6396404d1f9002e34e8",
+    "config.json": "c178a33142a7d5c81a7d5fe287607a77639b26b59a1c2222ccdb61d3ca8d2e9d",
+    "scripts/check_iso8601_qualifiers.py": "2fc30906f48eb3e3d2d01f16d5d1baba13d33245c2d452402773f04aa6103cc3"
+  },
+  "report_script_sha256": "2813e66a2c1f4ba6df42eccdb102020705ed0c1d01076387e1ad4bb26c3a6e19",
+  "prior_runs": [
+    {
+      "run": "results/runs/iso8601_qualifiers_live_20261129",
+      "passed": 25,
+      "completed": 28,
+      "physical_calls": 29,
+      "failed_cases": [
+        {
+          "case_id": "date_specific_input_overbroad",
+          "status": "insufficient_evidence",
+          "issues": [
+            "Claim labels differ from source-reviewed development expectations"
+          ]
+        },
+        {
+          "case_id": "datetime_specific_input_overbroad",
+          "status": "insufficient_evidence",
+          "issues": [
+            "Claim labels differ from source-reviewed development expectations"
+          ]
+        },
+        {
+          "case_id": "date_original_comparison_overbroad",
+          "status": "answer",
+          "issues": [
+            "Unexpected final status",
+            "Claim labels differ from source-reviewed development expectations"
+          ]
+        }
+      ],
+      "artifacts": {
+        "plan.json": "439102ecfc2ab52255b384ddd9ef66b31ea757dbfa409209d888b53d2cd07b6e",
+        "summary.json": "24857f86040fd75ff1f0f38178affa32c56167e98e32dc0edd4a1e99e400f8a0",
+        "trace.jsonl": "ab7cdd9b8d0090392bc9e86fcb9ff9ea61df76ca9f6fd05dbfda3aecd9891a91"
+      }
+    },
+    {
+      "run": "results/runs/iso8601_qualifiers_final_20261129",
+      "passed": 28,
+      "completed": 28,
+      "physical_calls": 28,
+      "failed_cases": [],
+      "artifacts": {
+        "plan.json": "d2f061f8afed5c1f648d4b81d53025508179af52995a8aac92ed8400061a20fb",
+        "summary.json": "41ea6319278a1e6918e58db0d3e74dac1ade9f512b17d78904f338862b82ebbd",
+        "trace.jsonl": "f13995c949855599c05e1e0a793d9ee2b0594638eba4a1b34863666c3914776c"
+      }
+    }
+  ],
+  "total_physical_calls_all_development_runs": 85,
+  "artifacts": {
+    "plan.json": {
+      "path": "results/runs/iso8601_qualifiers_confirmed_20261129/plan.json",
+      "sha256": "0e4e0d0636b72e8a921b17e9f05d97c16c4d49aa1a71aa1303e193245ae03293"
+    },
+    "summary.json": {
+      "path": "results/runs/iso8601_qualifiers_confirmed_20261129/summary.json",
+      "sha256": "50111c1ee85e465934f2711ce06cb3734a9c88a38569e9884f7a6d79fd2ca51a"
+    },
+    "trace.jsonl": {
+      "path": "results/runs/iso8601_qualifiers_confirmed_20261129/trace.jsonl",
+      "sha256": "ebfdd624c97db90e813ad14302c167436e4052efd92cc16e6fe05c457487a128"
+    }
+  },
+  "controls_path": "data/iso8601_qualifier_controls_20261128/controls.jsonl",
+  "controls_sha256": "64bc544e7c4d9d17b8d844df22eafe5c5014faafc0ef19c7984be761d388a2fc",
+  "gold_activated": false,
+  "limitations": [
+    "Known hand-authored development controls and source-reviewed proposed labels; not independent accuracy.",
+    "Tests cover C on exact supplied B/evidence, not retrieval or new B generation.",
+    "The ISO check recognizes two narrow proof patterns, not arbitrary natural-language claims, restrictions or unsupported input families.",
+    "Initial unsuccessful trials remain separate; final results include deterministic scope overrides as well as fresh Gemini judgments."
+  ],
+  "next_step": "Fix current-behavior recognition of present removal statements in shuffle 3.11; validate against the existing deprecation transfer controls."
+}

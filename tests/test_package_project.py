@@ -11,6 +11,20 @@ from tests.fixtures import CONFIG
 
 
 class PackageTests(unittest.TestCase):
+    def test_staging_and_baseline_corpus_snapshots_are_not_duplicated_in_bundle(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "app"
+            snapshot = root / "data/corpora/full/data/raw/private.html"
+            snapshot.parent.mkdir(parents=True)
+            snapshot.write_text("SNAPSHOT_NOT_ACTIVE_DATA", encoding="utf-8")
+            (root / "data/chunks.jsonl").write_text("active corpus", encoding="utf-8")
+            target = Path(temporary) / "bundle.zip"
+            with patch("scripts.package_project.ROOT", root), patch("sys.argv", ["package_project", "--out", str(target)]):
+                main()
+            with ZipFile(target) as archive:
+                self.assertIn("app/data/chunks.jsonl", archive.namelist())
+                self.assertFalse(any("/data/corpora/" in name for name in archive.namelist()))
+
     def test_private_application_history_is_excluded_from_bundle(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "app"
