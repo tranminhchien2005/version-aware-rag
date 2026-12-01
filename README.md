@@ -4,6 +4,8 @@
 
 ## Mở demo bảo vệ
 
+Bản Streamlit Community Cloud tải chỉ mục 933 trang từ GitHub Releases khi có lượt tra cứu đầu tiên. Ứng dụng kiểm tra SHA-256 trong `cloud_corpus.json`, lưu chỉ mục vào cache và tải đúng phiên bản mô hình embedding ghi trong `config.json`. Chủ app điền `GEMINI_API_KEY` và `LLM_MODEL` ở cấp gốc trong **Settings → Secrets** để bật sinh câu trả lời. Chế độ **Tra cứu nguồn** chỉ cần chỉ mục và mô hình embedding. Đặt `RAG_CLOUD_CORPUS="1"` để bật cách tải này trên đường dẫn triển khai tùy chọn. Lịch sử hỏi đáp trên bản công khai chỉ tồn tại trong phiên của người dùng.
+
 Chạy `run_app.cmd` rồi mở Local URL trong trình duyệt. Ở thanh bên chọn **Ket qua thuc nghiem** để xem 24 câu A/B/C đã chấm. Trang mở sẵn test05. Chọn **Đáp án đã duyệt**, rồi mở **Mã lượt và bằng chứng** dưới B và C để giải thích câu so sánh thiếu Python 3.10. Có thể chọn test07 để minh họa lỗi dịch vụ. Trang này đọc trực tiếp gói trên máy sau khi cài môi trường. [Kịch bản 7 phút và 8 câu phản biện](notes/DIEN_TAP_BAO_VE.md) · [Báo cáo Word](notes/Bao_cao_thuc_nghiem.docx)
 
 ## Demo kiểm tra tương thích mã Python

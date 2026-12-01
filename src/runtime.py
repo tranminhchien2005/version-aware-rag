@@ -3,23 +3,26 @@ from .common import ROOT, DataError, load_config, load_environment
 from .llm_client import GeminiClient
 from .pipeline import Pipeline
 
+INDEX_FILES = ("data/chunks.jsonl", "data/index/vectors.npy", "data/index/meta.json")
+
 
 def index_files(root):
-    paths = tuple(root / name for name in ("data/chunks.jsonl", "data/index/vectors.npy", "data/index/meta.json"))
+    paths = tuple(root / name for name in INDEX_FILES)
     if any(not path.is_file() for path in paths):
         raise DataError("Chưa có corpus/chỉ mục. Chạy src.collect, src.chunk và src.retrieve theo README trước.")
     return paths
 
 
-def make_retriever(config, root=ROOT):
+def make_retriever(config, root=ROOT, *, allow_model_download=False):
     index_files(root)
     from .embedding import SentenceEmbedder
     from .retrieve import Retriever
-    return Retriever.load(root, SentenceEmbedder(config), config)
+    return Retriever.load(root, SentenceEmbedder(config, allow_download=allow_model_download), config)
 
 
-def make_pipeline(root=ROOT, retriever_factory=None, log_path=None, interaction_id=None):
+def make_pipeline(root=ROOT, retriever_factory=None, log_path=None, interaction_id=None, *, save_history=True):
     load_environment(root)
     config = load_config(root)
+    history_path = (log_path or root / "results/runs/application.jsonl") if save_history else None
     return Pipeline(retriever_factory or (lambda: make_retriever(config, root)), lambda: GeminiClient(config), config,
-                    log_path=log_path or root / "results/runs/application.jsonl", interaction_id=interaction_id)
+                    log_path=history_path, interaction_id=interaction_id)

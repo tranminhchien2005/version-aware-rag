@@ -117,7 +117,7 @@ class GeminiClient:
         self.model_id = os.environ.get("LLM_MODEL", "").strip()
         api_key = os.environ.get("GEMINI_API_KEY", "").strip()
         if not api_key or not self.model_id:
-            raise DataError("Điền GEMINI_API_KEY và LLM_MODEL trong .env trên máy rồi chạy lại.")
+            raise DataError("Cần cấu hình GEMINI_API_KEY và LLM_MODEL trong Streamlit Secrets hoặc .env trên máy.")
         try:
             from google import genai
             from google.genai import types

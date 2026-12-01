@@ -1,9 +1,11 @@
 """Vietnamese local UI. Run: python -m streamlit run app.py"""
 import json
 import uuid
+from contextlib import nullcontext
 
 import streamlit as st
 
+from src.cloud_corpus import cloud_corpus_enabled, provision_cloud_corpus
 from src.common import ROOT, file_hash, load_config, redact
 from src.compatibility_ui import show_scanner
 from src.history_actions import claim_retry
@@ -12,17 +14,21 @@ from src.retrieve import lookup_sources
 from src.runtime import index_files, make_pipeline, make_retriever
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
+uses_cloud_corpus = cloud_corpus_enabled(ROOT)
 view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Kiểm tra tương thích", "Tra cứu nguồn", "Lịch sử hỏi đáp"], key="app_view")
 if view == "Lịch sử hỏi đáp":
-    from src.history_ui import show_history
-    show_history()
+    if uses_cloud_corpus:
+        st.info("Bản demo công khai giữ kết quả trong phiên hiện tại. Các lượt thực nghiệm đã lưu nằm ở trang Kết quả thực nghiệm.")
+    else:
+        from src.history_ui import show_history
+        show_history()
     st.stop()
 if view == "Kiểm tra tương thích":
     show_scanner()
     st.stop()
 sources_only = view == "Tra cứu nguồn"
 st.title("Tra cứu nguồn" if sources_only else "Hỏi đáp tài liệu Python")
-st.caption("Tìm đoạn tài liệu theo phiên bản trong chỉ mục cục bộ." if sources_only
+st.caption("Tìm đoạn tài liệu theo phiên bản." if sources_only
            else "Tra cứu Python 3.10 và 3.11 • Câu trả lời kèm bằng chứng gốc")
 
 
@@ -32,10 +38,19 @@ def cached_retriever(config_json, chunks_hash, vectors_hash, meta_hash, symbols_
     return make_retriever(json.loads(config_json))
 
 
+@st.cache_resource
+def cached_cloud_retriever(config_json, manifest_text):
+    root = provision_cloud_corpus(ROOT)
+    return make_retriever(json.loads(config_json), root=root, allow_model_download=True)
+
+
 def get_retriever():
+    config_json = json.dumps(load_config(), sort_keys=True)
+    if uses_cloud_corpus:
+        return cached_cloud_retriever(config_json, (ROOT / "cloud_corpus.json").read_text(encoding="utf-8"))
     symbols_path = ROOT / "data/index/api_symbols.json"
     hashes = [file_hash(path) for path in index_files(ROOT)]
-    return cached_retriever(json.dumps(load_config(), sort_keys=True), *hashes,
+    return cached_retriever(config_json, *hashes,
                             symbols_hash=file_hash(symbols_path) if symbols_path.is_file() else None)
 
 
@@ -88,7 +103,8 @@ if submitted:
     mode = mode_label[0]
     pipeline = None
     try:
-        pipeline = make_pipeline(retriever_factory=get_retriever, interaction_id=uuid.uuid4().hex)
+        pipeline = make_pipeline(retriever_factory=get_retriever, interaction_id=uuid.uuid4().hex,
+                                 save_history=not uses_cloud_corpus)
         with st.spinner("Đang tìm bằng chứng và xử lý câu hỏi..."):
             if not compare and mode == "C":
                 b_record, c_record = pipeline.run_verified(question, versions)
@@ -122,8 +138,9 @@ for record in st.session_state.get("records", []):
         if failed_generation and st.button("Thử lại tạo câu trả lời", key="generate_retry_" + record["run_id"]):
             pipeline = None
             try:
-                pipeline = make_pipeline()
-                with claim_retry(pipeline.log_path, failed_generation["run_id"]), st.spinner("Đang thử lại với các đoạn nguồn đã lấy..."):
+                pipeline = make_pipeline(save_history=not uses_cloud_corpus)
+                guard = nullcontext() if uses_cloud_corpus else claim_retry(pipeline.log_path, failed_generation["run_id"])
+                with guard, st.spinner("Đang thử lại với các đoạn nguồn đã lấy..."):
                     retry_generation(pipeline, failed_generation)
                 st.rerun()
             except Exception as exc:
@@ -136,8 +153,9 @@ for record in st.session_state.get("records", []):
             if st.button("Thử lại kiểm chứng", key="retry_" + record["run_id"]):
                 pipeline = None
                 try:
-                    pipeline = make_pipeline()
-                    with claim_retry(pipeline.log_path, record["run_id"]), st.spinner("Đang kiểm chứng lại câu trả lời đã lưu..."):
+                    pipeline = make_pipeline(save_history=not uses_cloud_corpus)
+                    guard = nullcontext() if uses_cloud_corpus else claim_retry(pipeline.log_path, record["run_id"])
+                    with guard, st.spinner("Đang kiểm chứng lại câu trả lời đã lưu..."):
                         retried = pipeline.verify_b(b_record, previous_c=record)
                     st.session_state["records"] = [
                         retried if r["run_id"] == record["run_id"] else r for r in st.session_state["records"]]
