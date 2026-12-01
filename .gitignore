@@ -35,7 +35,6 @@ tmp/
 !/results/acceptance_ui_20261126.json
 !/results/choice_coverage_20261127.json
 !/results/clean_install_20261126.json
-!/results/clean_install_tests_20261126.txt
 !/results/corpus_expansion_20261126.json
 !/results/current_behavior_coverage_20261128.json
 !/results/current_behavior_supplement_job_20261128.json
@@ -54,7 +53,6 @@ tmp/
 !/results/gemini_stability_20261125.json
 !/results/history_answer_fix_20261127.json
 !/results/history_answer_fix_runs_20261127.jsonl
-!/results/iso8601_qualifier_controls_20261128.json
 !/results/iso8601_qualifier_fix_20261129.json
 !/results/iso8601_qualifier_tests_20261129.json
 !/results/live_smoke.json
@@ -65,7 +63,6 @@ tmp/
 !/results/test24_final_20261125_scored.json
 !/results/test24_frozen_retrieval_20261124.json
 !/results/test24_gemini_scored_20261124.zip
-!/results/test24_metrics_final.json
 !/results/test24_metrics_final.md
 !/results/version_diff_annotations_20261128.json
 !/results/version_diff_review_summary_20261128.json
@@ -94,7 +91,9 @@ tmp/
 /data/sources_extended.json
 /data/test_review_proposal.jsonl
 /notes/BAN_GIAO.md
+/notes/DIEN_TAP_BAO_VE.md
 /notes/EXPANDED_EVALUATION_20261126.md
+/notes/HOC_MA_NGUON.md
 /notes/KHUNG_BAO_CAO.md
 /notes/RA_SOAT_VA_KE_HOACH_3_TUAN_20261129.md
 /notes/REFACTOR.md

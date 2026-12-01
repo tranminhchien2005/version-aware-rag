@@ -79,7 +79,7 @@ Nhật ký ghi 51 yêu cầu mô hình và tổng cộng 71 lần gửi khi tín
 
 Trên 20 câu có đáp án, B trả lời đúng thêm một câu so với A (35% so với 30%). Trong 9 bản nháp B đã trả lời, người duyệt chấm 7 bản đúng và 2 bản thiếu ý. C công bố 6 bản đúng, từ chối 1 bản thiếu ý (test05) và gặp lỗi dịch vụ ở 2 bản còn lại (test07 đúng, test14 thiếu ý). Vì vậy C đạt 6/6 trên phần công bố và 6/20 trên toàn bộ câu có đáp án.
 
-Ở test05, liên kết chứng minh đúng nhận định về Python 3.11 nhưng câu hỏi yêu cầu so sánh với 3.10. Điểm cho nguồn và điểm đủ ý được chấm riêng. Ở test14, B nêu hậu quả task có thể biến mất nhưng bỏ sót cơ chế tham chiếu yếu. Ở test17, A mô tả kết quả “sớm nhất” nhưng thiếu ý “tiếp theo trong các awaitable còn lại”, và đoạn minh họa chưa đủ chứng minh quy tắc đó. Các trường hợp này giải thích vì sao điểm trích dẫn và độ đúng đầu cuối có thể khác nhau. [Điểm theo cấu hình và nhóm câu](../results/test24_metrics_final.json)
+Ở test05, liên kết chứng minh đúng nhận định về Python 3.11 nhưng câu hỏi yêu cầu so sánh với 3.10. Điểm cho nguồn và điểm đủ ý được chấm riêng. Ở test14, B nêu hậu quả task có thể biến mất nhưng bỏ sót cơ chế tham chiếu yếu. Ở test17, A mô tả kết quả “sớm nhất” nhưng thiếu ý “tiếp theo trong các awaitable còn lại”, và đoạn minh họa chưa đủ chứng minh quy tắc đó. Các trường hợp này giải thích vì sao điểm trích dẫn và độ đúng đầu cuối có thể khác nhau. Điểm theo cấu hình và nhóm câu nằm trong `metrics_final.json`. [Gói kết quả đã chấm](../results/test24_gemini_scored_20261124.zip)
 
 ## Giới hạn và kết luận
 
