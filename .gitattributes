@@ -12,3 +12,6 @@
 *.npy binary
 *.zip binary
 *.png binary
+
+# Keep the exact bytes used by the saved demo's SHA-256 check.
+results/dev_retrieval_scope_fix_20261124.jsonl -text whitespace=cr-at-eol

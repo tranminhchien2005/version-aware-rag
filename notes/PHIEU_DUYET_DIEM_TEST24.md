@@ -18,7 +18,7 @@ Không ghi nhận trường hợp nào gán một nhận định đã viết cho
 
 ## Đối chiếu từng mục
 
-Mỗi dòng dẫn nguồn dưới nhận định cho biết ID đoạn trích, phiên bản và kết luận đề xuất. Đọc nguyên văn các đoạn đã cấp trong [phiếu của lượt chạy](../results/frozen/test24_20261124/review.jsonl).
+Mỗi dòng dẫn nguồn dưới nhận định cho biết ID đoạn trích, phiên bản và kết luận đề xuất. Đọc nguyên văn các đoạn đã cấp trong `review.jsonl` trong [gói của lượt chạy](../results/test24_gemini_scored_20261124.zip).
 
 ### test01 · A
 

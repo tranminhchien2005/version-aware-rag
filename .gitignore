@@ -22,14 +22,80 @@ data/corpora/
 data/dev_evidence_candidates.jsonl
 data/history_review_draft.json
 
-# Local run logs and account-specific model discovery
-results/runs/
-results/frozen/
-results/available_models.json
-
 # Temporary files and handover archives
 tmp/
 *.tmp
 *.log
 *.zip
-!results/test24_gemini_scored_20261124.zip
+
+# Keep generated research outputs local by default. List public reports and
+# fixtures explicitly so demo pages, evaluation scripts and published results
+# can still use them after a fresh clone.
+/results/*
+!/results/acceptance_ui_20261126.json
+!/results/choice_coverage_20261127.json
+!/results/clean_install_20261126.json
+!/results/clean_install_tests_20261126.txt
+!/results/corpus_expansion_20261126.json
+!/results/current_behavior_coverage_20261128.json
+!/results/current_behavior_supplement_job_20261128.json
+!/results/current_behavior_supplement_review_20261128.json
+!/results/deprecation_runs_20261127.jsonl
+!/results/deprecation_scope_20261127.json
+!/results/deprecation_transfer_20261128.json
+!/results/dev_retrieval_scope_fix_20261124.jsonl
+!/results/dev_reviewed_retrieval_20261124.json
+!/results/dev_version_diagnostics_20261124.json
+!/results/exception_transition_20261129.json
+!/results/expanded28_20261126.json
+!/results/expanded28_20261126.md
+!/results/expanded28_codex_scores_20261126.jsonl
+!/results/expanded28_runs_20261126.jsonl
+!/results/gemini_stability_20261125.json
+!/results/history_answer_fix_20261127.json
+!/results/history_answer_fix_runs_20261127.jsonl
+!/results/iso8601_qualifier_controls_20261128.json
+!/results/iso8601_qualifier_fix_20261129.json
+!/results/iso8601_qualifier_tests_20261129.json
+!/results/live_smoke.json
+!/results/multifact_20261127.json
+!/results/proposition_verification_20261127.json
+!/results/removal_coverage_20261129.json
+!/results/symbol_map_final_20261127.json
+!/results/test24_final_20261125_scored.json
+!/results/test24_frozen_retrieval_20261124.json
+!/results/test24_gemini_scored_20261124.zip
+!/results/test24_metrics_final.json
+!/results/test24_metrics_final.md
+!/results/version_diff_annotations_20261128.json
+!/results/version_diff_review_summary_20261128.json
+!/results/version_differences_20261127.json
+!/results/version_differences_run_20261127.json
+!/results/version_differences_runs_20261127.jsonl
+
+# Saved review of the 108 version-difference answers
+!/results/reviews/
+/results/reviews/*
+!/results/reviews/version_diff_20261128_final/
+/results/reviews/version_diff_20261128_final/*
+!/results/reviews/version_diff_20261128_final/answer_review.html
+!/results/reviews/version_diff_20261128_final/cited_sources.jsonl
+!/results/reviews/version_diff_20261128_final/codex_reviews.jsonl
+!/results/reviews/version_diff_20261128_final/error_matrix.html
+!/results/reviews/version_diff_20261128_final/error_matrix.json
+!/results/reviews/version_diff_20261128_final/reference_sections_not_original_context.jsonl
+!/results/reviews/version_diff_20261128_final/review_manifest.json
+
+# Local research drafts and superseded files
+/data/local/
+/notes/local/
+/NEXT_STEPS.md
+/data/dev_review_proposal.jsonl
+/data/sources_extended.json
+/data/test_review_proposal.jsonl
+/notes/BAN_GIAO.md
+/notes/EXPANDED_EVALUATION_20261126.md
+/notes/KHUNG_BAO_CAO.md
+/notes/RA_SOAT_VA_KE_HOACH_3_TUAN_20261129.md
+/notes/REFACTOR.md
+/notes/Version_Aware_RAG_tien_do.pptx

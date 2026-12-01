@@ -20,7 +20,7 @@ Chủ dự án đã duyệt toàn bộ 12 câu dev trên snapshot này. Ghi chú
 | dev11 | Thiếu bằng chứng | Tìm tên hàm nội bộ `cong_ty_sync` trên 368 đoạn được 0 kết quả. Kho thiếu tài liệu mô tả hàm. |
 | dev12 | Trả lời | TOML sai cú pháp có thể gây `tomllib.TOMLDecodeError`. Đã tái hiện với cả `load` và `loads`. Mỗi đoạn nêu điều kiện này đều đủ làm bằng chứng. |
 
-Đã ghi quyết định chung cho bảy mục vào bộ dev. [Biên bản kiểm tra offline](../results/batch_review_dev_test_20261124.json)
+Đã ghi quyết định chung cho bảy mục vào bộ dev. [Bộ dev đã duyệt](../data/dev.jsonl)
 
 ### dev01 · Python 3.11 có tomllib trong thư viện chuẩn không?
 

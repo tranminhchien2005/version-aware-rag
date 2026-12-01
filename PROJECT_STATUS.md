@@ -36,38 +36,30 @@ Bản phát hành `release-2026-11-25` ở commit `69e9a30`. Tài liệu và bi�
 | Sửa C giữ phạm vi ISO 8601 ngày 29/11 | Hướng dẫn giữ lượng từ/điều kiện và kiểm tra hai mẫu chứng minh trên nguồn claim dẫn. Mã cuối đạt 28/28 bằng Gemini thật: giữ 14 đáp án đúng/có phạm vi phù hợp, chặn 14 đáp án sai hoặc quá rộng; 28 lần gọi, 3 nhãn được điều chỉnh bằng nguồn và giữ nhãn ngữ nghĩa gốc. [Biên bản](results/iso8601_qualifier_fix_20261129.json). | Lượt chỉ sửa prompt đạt 25/28 và lượt trung gian giữ riêng; tổng 85 lần gọi phát triển. Kiểm tra nguồn có phạm vi hẹp; câu có miền giới hạn/điều kiện chưa nhận diện được vẫn thuộc bộ chấm ngữ nghĩa. Không đổi B/nguồn/gold/frozen. Hồi quy phát triển, không phải điểm độc lập hoặc phép đo truy xuất. |
 | Nhận diện kết luận loại bỏ ngày 29/11 | Shuffle đạt 7/7 ca bằng Gemini, gồm bản so sánh trước đây bị từ chối nhầm; 9/9 tham chiếu và hai đối chứng cảnh báo cũ đạt. C coi đã bị loại bỏ là kết luận hiện tại, vẫn kiểm chứng độ đúng bằng nguồn. [Biên bản](results/removal_coverage_20261129.json). | 23/23 trạng thái đúng nhưng 22/23 đủ tiêu chí: một ca randrange 3.11 có nhãn insufficient thay vì contradicted đề xuất. Tổng 25 lần gọi. Phát lại ISO 28/28 dùng đúng phản hồi cũ, 0 lời gọi mới. Không đổi B/nguồn/gold; hồi quy phát triển, chưa phải điểm độc lập. |
 | Chuẩn hóa nhãn ngoại lệ tương lai ngày 29/11 | Bộ randrange/shuffle và cảnh báo cũ đạt 23/23, ca đích cùng B đạt 3/3, ISO gọi mới đạt 28/28: tổng 53/53 lượt C với 55 lần gọi. Hướng dẫn và kiểm tra nguồn phân biệt chuyển đổi từ A sang B với cảnh báo không nêu trạng thái cũ. [Biên bản](results/exception_transition_20261129.json). | Một lần Gemini vẫn chấm insufficient, kiểm tra nguồn điều chỉnh thành contradicted và giữ nhãn gốc. Quy tắc chỉ nhận mẫu hẹp, đúng input/API/phiên bản, không tự chấm supported. Hồi quy phát triển có lặp, không phải 53 câu độc lập; không đổi kết quả cũ/gold/frozen. |
-| Kiểm thử mã hiện tại | 351/351 kiểm thử đạt, gồm các ca khôi phục corpus, retry đồng thời, trích dẫn, lịch sử C và phạm vi biến khi quét mã. [Kết quả rà soát](notes/RA_SOAT_VA_KE_HOACH_3_TUAN_20261129.md) | Lượt ngày 30/11 kiểm tra phần mềm và phát lại kết quả đã lưu. Chất lượng câu trả lời trên câu hỏi mới cần được đánh giá riêng. |
+| Kiểm thử mã hiện tại | 351/351 kiểm thử đạt, gồm các ca khôi phục corpus, retry đồng thời, trích dẫn, lịch sử C và phạm vi biến khi quét mã. | Lượt ngày 30/11 kiểm tra phần mềm và phát lại kết quả đã lưu. Chất lượng câu trả lời trên câu hỏi mới cần được đánh giá riêng. |
 | Giao diện | Bản giải nén đạt 7 luồng AppTest, tra cứu offline 10 đoạn cho hai phiên bản; Streamlit trả HTTP 200. | Chưa kiểm tra hiển thị bằng trình duyệt trực quan. |
 | Gói ứng dụng | ZIP ngày 25/11 gồm 150 tệp, 416,24 MiB; có corpus gốc, chỉ mục và snapshot embedding cố định, không kèm khóa API. | Gói cũ chưa chứa lịch sử hỏi đáp và corpus mới; mã đóng gói hiện loại snapshot phụ, chỉ kèm dữ liệu đang hoạt động. |
 | Báo cáo và slide | Có báo cáo thực nghiệm Word 5 trang, kịch bản demo, câu hỏi phản biện và 8 slide bảo vệ, dùng điểm đã duyệt 24/11. | Đối chiếu mẫu trình bày của khoa; muốn dùng điểm hồi quy mới cần người chấm xác nhận riêng. |
 
-[Cài mới và khởi động](results/clean_install_20261126.json) · [Nhật ký 136 kiểm thử](results/clean_install_tests_20261126.txt) · [Hồi quy 24 câu](results/test24_final_20261125_scored.json) · [Đo Gemini](results/gemini_stability_20261125.json) · [Gói ứng dụng](results/release_check_20261125.json)
+[Cài mới và khởi động](results/clean_install_20261126.json) · [Nhật ký 136 kiểm thử](results/clean_install_tests_20261126.txt) · [Hồi quy 24 câu](results/test24_final_20261125_scored.json) · [Đo Gemini](results/gemini_stability_20261125.json)
 
-[Hồi quy thử lại A/B: 147 kiểm thử](results/generation_retry_20261126.json) · [Nhật ký 147 kiểm thử](results/generation_retry_tests_20261126.txt)
+Các mốc kiểm thử ngày 26/11 lần lượt đạt 147 ca sau khi thêm thử lại A/B, 167 ca sau khi thêm lịch sử, 182 ca với thử lại từ lịch sử, 195 ca với bộ lọc và 205 ca với phân trang.
 
-[Lịch sử: 167 kiểm thử](results/history_20261126.json) · [Nhật ký 167 kiểm thử](results/history_tests_20261126.txt)
+[Mở rộng corpus và kiểm tra dữ liệu thật](results/corpus_expansion_20261126.json). Bộ kiểm thử tại mốc này đạt 215 ca.
 
-[Thử lại từ lịch sử: 182 kiểm thử](results/history_retry_20261126.json) · [Nhật ký 182 kiểm thử](results/history_retry_tests_20261126.txt)
+[Lượt 28 câu trên corpus mới và điểm Codex](results/expanded28_20261126.md)
 
-[Bộ lọc lịch sử: 195 kiểm thử](results/history_filters_20261126.json) · [Nhật ký 195 kiểm thử](results/history_filters_tests_20261126.txt)
+[Hồi quy câu nhiều ý và asdict 27/11](results/multifact_20261127.json). Bộ kiểm thử đạt 231 ca. Lượt Gemini ban đầu dùng 30 HTTP, kiểm chứng cuối trên đúng B đã lưu dùng thêm 10; lỗi kết nối trong sandbox lưu riêng, không tính vào các số này. Lượt chấm chỉ bằng prompt vẫn bỏ sót asdict 3.10 và trả ID dẫn nguồn không hợp lệ ở 3.11; kết quả cuối dùng thêm quy tắc đọc danh sách từ nguồn. Giữ nguyên kết quả đóng băng ngày 26/11.
 
-[Phân trang lịch sử: 205 kiểm thử](results/history_pagination_20261126.json) · [Nhật ký 205 kiểm thử](results/history_pagination_tests_20261126.txt)
+[Ánh xạ ký hiệu và 150 truy vấn nguồn](results/symbol_map_final_20261127.json). Bộ kiểm thử đạt 243 ca. Tập C API mới gồm 24 ký hiệu × 2 phiên bản, tách khỏi 102 truy vấn hồi quy cũ. Không gọi Gemini trong lượt này.
 
-[Mở rộng corpus và kiểm tra dữ liệu thật](results/corpus_expansion_20261126.json) · [Nhật ký 215 kiểm thử](results/corpus_expansion_tests_20261126.txt)
+[Bộ câu hỏi khác biệt và phiếu duyệt](data/version_differences_20261127/REVIEW.md) · [Kiểm tra bộ đề](results/version_differences_20261127.json). Bộ kiểm thử đạt 253 ca. Giữ nguyên 72 tệp corpus/gold/frozen. Nguồn New/Changed 3.11 chỉ được đề xuất cho sự kiện lịch sử cụ thể; đáp án sau duyệt lịch sử nằm riêng trong references.jsonl, không trộn vào gold hiện tại.
 
-[Lượt 28 câu trên corpus mới và điểm Codex](results/expanded28_20261126.md) · [Phiếu chờ người duyệt](results/expanded28_review_20261126.jsonl)
+[Biên bản duyệt và bộ đáp án đã chốt](data/version_differences_approved_20261127/APPROVAL.md) · [Kết quả 108 bản ghi](results/version_differences_run_20261127.json). Bộ kiểm thử đạt 259 ca. Snapshot corpus `data/corpora/version_diff_history_final_20261127`, kết quả đóng băng `results/frozen/version_diff_history_final_20261127/{dev,test}`. Các phiếu chấm đầu ra được lưu riêng cho dev/test; chưa công bố điểm đúng/sai.
 
-[Hồi quy câu nhiều ý và asdict 27/11](results/multifact_20261127.json) · [231 kiểm thử](results/multifact_tests_20261127.json) · [Nhật ký kiểm thử](results/multifact_tests_20261127.txt). Lượt Gemini ban đầu dùng 30 HTTP, kiểm chứng cuối trên đúng B đã lưu dùng thêm 10; lỗi kết nối trong sandbox lưu riêng, không tính vào các số này. Lượt chấm chỉ bằng prompt vẫn bỏ sót asdict 3.10 và trả ID dẫn nguồn không hợp lệ ở 3.11; kết quả cuối dùng thêm quy tắc đọc danh sách từ nguồn. Giữ nguyên kết quả đóng băng ngày 26/11.
+[Hồi quy sửa history_note](results/history_answer_fix_20261127.json) · [Bản ghi B/C mới](results/history_answer_fix_runs_20261127.jsonl). Bộ kiểm thử đạt 270 ca. 44 HTTP, 0 lỗi dịch vụ cuối; 7/7 đối chứng B/C từ chối đúng khi thiếu nguồn hoặc vượt phạm vi. Bốn đối chứng A trả lời với nguồn không hợp lệ được giữ riêng, không tính là kiểm tra B/C đạt. Snapshot, nguồn được duyệt và gold của lượt cũ giữ nguyên.
 
-[Ánh xạ ký hiệu và 150 truy vấn nguồn](results/symbol_map_final_20261127.json) · [243 kiểm thử](results/symbol_map_tests_20261127.json) · [Nhật ký kiểm thử](results/symbol_map_tests_20261127.txt). Tập C API mới gồm 24 ký hiệu × 2 phiên bản, tách khỏi 102 truy vấn hồi quy cũ. Không gọi Gemini trong lượt này.
-
-[Bộ câu hỏi khác biệt và phiếu duyệt](data/version_differences_20261127/REVIEW.md) · [Kiểm tra bộ đề](results/version_differences_20261127.json) · [253 kiểm thử](results/version_differences_tests_20261127.json). Giữ nguyên 72 tệp corpus/gold/frozen. Nguồn New/Changed 3.11 chỉ được đề xuất cho sự kiện lịch sử cụ thể; đáp án sau duyệt lịch sử nằm riêng trong references.jsonl, không trộn vào gold hiện tại.
-
-[Biên bản duyệt và bộ đáp án đã chốt](data/version_differences_approved_20261127/APPROVAL.md) · [Kết quả 108 bản ghi](results/version_differences_run_20261127.json) · [259 kiểm thử](results/history_experiment_tests_20261127.json). Snapshot corpus `data/corpora/version_diff_history_final_20261127`, kết quả đóng băng `results/frozen/version_diff_history_final_20261127/{dev,test}`. Các phiếu chấm đầu ra được lưu riêng cho dev/test; chưa công bố điểm đúng/sai.
-
-[Hồi quy sửa history_note](results/history_answer_fix_20261127.json) · [Bản ghi B/C mới](results/history_answer_fix_runs_20261127.jsonl) · [Các đối chứng](results/history_answer_fix_controls_20261127.jsonl) · [270 kiểm thử](results/history_answer_fix_tests_20261127.json). 44 HTTP, 0 lỗi dịch vụ cuối; 7/7 đối chứng B/C từ chối đúng khi thiếu nguồn hoặc vượt phạm vi. Bốn đối chứng A trả lời với nguồn không hợp lệ được giữ riêng, không tính là kiểm tra B/C đạt. Snapshot, nguồn được duyệt và gold của lượt cũ giữ nguyên.
-
-[Hồi quy lựa chọn và nhiều ý](results/choice_coverage_20261127.json) · [32 bản ghi C](results/choice_coverage_runs_20261127.jsonl) · [270 kiểm thử sau sửa C](results/choice_coverage_current_tests_20261127.json) · [Nhật ký kiểm thử](results/choice_coverage_current_tests_20261127.txt). Lượt cuối 31/32 ca, 29 HTTP; toàn bộ các lần thử/probe dùng 128 HTTP, 0 lỗi dịch vụ cuối. Giữ đủ các lượt chưa đạt và 13 đầu vào đối chứng được đánh dấu synthetic; không dùng probe thành công để thay dòng thất bại. C giữ nguyên bản B và nguồn; nguồn/gold/frozen cũ giữ nguyên hash.
+[Hồi quy lựa chọn và nhiều ý](results/choice_coverage_20261127.json). Bộ kiểm thử đạt 270 ca sau khi sửa C. Lượt cuối 31/32 ca, 29 HTTP; toàn bộ các lần thử/probe dùng 128 HTTP, 0 lỗi dịch vụ cuối. Giữ đủ các lượt chưa đạt và 13 đầu vào đối chứng được đánh dấu synthetic; không dùng probe thành công để thay dòng thất bại. C giữ nguyên bản B và nguồn; nguồn/gold/frozen cũ giữ nguyên hash.
 
 [Nghiệm thu ba luồng với Gemini thật và khởi động lại](results/acceptance_ui_20261126.json)
 
@@ -92,6 +84,6 @@ Bản phát hành `release-2026-11-25` ở commit `69e9a30`. Tài liệu và bi�
 - CLI validate hỗ trợ chọn split. Chế độ yêu cầu duyệt từ chối tập đã chọn rỗng và kiểm tra ID nguồn. Trường hợp tập rỗng đã được kiểm tra trước khi đưa lô test đầu tiên vào.
 - Trang phát lại dùng log lưu, chạy được khi thiếu API. Script đóng gói nhận tên tệp đầu ra và tránh ghi đè gói cũ.
 
-[Kết quả bộ kiểm thử](results/software_tests_scope_fix_20261124.json) · [Số liệu dev](results/dev_retrieval_scope_fix_20261124.jsonl) · [Báo cáo giai đoạn](notes/BAO_CAO_NGHIEN_CUU.md) · [Công việc tiếp theo](NEXT_STEPS.md)
+[Số liệu dev](results/dev_retrieval_scope_fix_20261124.jsonl) · [Báo cáo giai đoạn](notes/BAO_CAO_NGHIEN_CUU.md)
 
-[Kiểm chứng mệnh đề](results/proposition_verification_20261127.json) · [32 bản C mới](results/proposition_runs_20261127.jsonl) · [277 kiểm thử](results/proposition_tests_20261127.json). Lượt đủ 32 ca đạt 32/32, dùng 29 HTTP; probe 3 ca dùng thêm 3 HTTP, không có lỗi dịch vụ cuối. Giữ nguyên báo cáo 31/32 trước đó và toàn bộ nguồn/gold/frozen.
+[Kiểm chứng mệnh đề](results/proposition_verification_20261127.json). Bộ kiểm thử đạt 277 ca. Lượt đủ 32 ca đạt 32/32, dùng 29 HTTP; probe 3 ca dùng thêm 3 HTTP, không có lỗi dịch vụ cuối. Giữ nguyên báo cáo 31/32 trước đó và toàn bộ nguồn/gold/frozen.
