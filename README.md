@@ -4,7 +4,7 @@
 
 ## Kết quả đã xác minh
 
-Ngày **01/12/2026**, bản checkout sạch đạt **352/352 kiểm thử phần mềm** và mở được cả hai trang Streamlit phát lại dữ liệu đã lưu. [Trạng thái dự án](PROJECT_STATUS.md)
+Ngày **01/12/2026**, bản checkout sạch đạt **421/421 kiểm thử phần mềm** và mở được cả hai trang Streamlit phát lại dữ liệu đã lưu. [Trạng thái dự án](PROJECT_STATUS.md)
 
 Lượt **đánh giá đã duyệt ngày 24/11/2026** có 20 câu đủ đáp án chuẩn. A trả lời đúng **6/20**, B **7/20** và C **6/20**. [Bảng điểm](results/test24_metrics_final.md) · [Nhật ký và phiếu chấm](results/test24_gemini_scored_20261124.zip)
 
@@ -18,9 +18,22 @@ Chạy `run_app.cmd` rồi mở Local URL trong trình duyệt. Ở thanh bên c
 
 Mở `run_app.cmd`, chọn **Kiểm tra tương thích** ở thanh bên và chọn Python đích **3.11**. Màn hình nạp sẵn `examples/compatibility/rglob_case.py`. Bạn cũng có thể tải một tệp `.py` từ máy. Trong ví dụ, đổi lời gọi ở dòng 18 từ `root.rglob("*.csv", case_sensitive=False)` thành `root.rglob("*.csv")`, rồi nhấn Ctrl+Enter để quét lại.
 
-Bộ quét phân tích AST cục bộ và đối chiếu quy tắc về tham số `case_sensitive` với [tài liệu Path.rglob](https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.rglob). Quy tắc này hỗ trợ đích 3.10, 3.11 và 3.12, nhận diện tên import, bí danh và phép gán Path đơn giản. Kết quả chỉ áp dụng cho quy tắc này. Có thể chạy trực tiếp tệp mẫu bằng Python 3.11 để đối chiếu lỗi thực tế.
+Bộ quét có **10 quy tắc**, hỗ trợ đích 3.10, 3.11 và 3.12: tham số `case_sensitive` của `Path.glob`/`rglob`, module `tomllib`, `asyncio.TaskGroup`/`timeout`/`timeout_at`/`Runner`, `contextlib.chdir`, `math.cbrt` và `math.exp2`. Các mốc phiên bản và liên kết tài liệu chính thức nằm trong `src/compatibility_rules.py`. Chọn ví dụ `version_changes.py` để thử nhiều API cùng lúc; đổi Python đích để xem kết quả thay đổi. Mỗi phát hiện có dòng/cột, đoạn mã, gợi ý xử lý và nguồn đối chiếu; nút **Tải kết quả JSON** xuất báo cáo của tệp đang mở.
+
+Có thể quét tệp hoặc thư mục bằng CLI, không cần model embedding hay Gemini:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.check_compatibility examples/compatibility --target 3.10
+.\.venv\Scripts\python.exe -m scripts.check_compatibility src --target 3.11 --format json
+```
+
+CLI quét đệ quy, bỏ thư mục môi trường/cache/Git và gộp đường dẫn tệp bị lặp. Mã thoát **0** là không có phát hiện theo các quy tắc, **1** là có phát hiện, **2** là có lỗi đọc hoặc phân tích; báo cáo giữ kết quả các tệp đọc được khi tệp khác lỗi. Tệp Python được đọc theo khai báo bảng mã của chính tệp.
+
+Bộ quét chỉ đọc AST, không thực thi mã. Nó nhận diện import có bí danh, phép gán Path đơn giản và phạm vi tên trong hàm/class/comprehension. Kết quả chỉ áp dụng cho các quy tắc đã công bố; quét cả nhánh điều kiện và import có fallback, chưa suy luận kiểu qua lời gọi hàm, import động hay `**kwargs`. Cú pháp phải được phiên bản Python đang chạy bộ quét phân tích được. Nguồn về tham số Path nằm trong [tài liệu Python 3.12](https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.rglob); nguồn các API thêm ở 3.11 có trong danh sách **Phạm vi kiểm tra và tài liệu** trên giao diện.
 
 ## Trạng thái bàn giao
+
+Ứng viên ngày **30/11/2026** đã được giải nén và cài bằng `setup.ps1` hai lần trong môi trường Python mới trên cùng máy Windows. Có **85/85 gói đúng khóa**, **356/356 test đạt**, truy xuất offline bằng model đóng gói và HTTP 200 khi khởi động Streamlit. Biên bản ghi SHA-256 của ZIP cùng mã băm của từng tệp mã nguồn ứng viên.
 
 Trạng thái cập nhật ngày **26/11/2026**: đã kiểm tra cài mới từ tệp khóa với **85/85 thư viện khớp phiên bản**, **136/136 kiểm thử đạt**, **7 luồng giao diện đạt** trên bản giải nén và Streamlit trả HTTP 200. [Biên bản cài mới](results/clean_install_20261126.json) · [Trạng thái đầy đủ](PROJECT_STATUS.md)
 
@@ -305,6 +318,40 @@ Kết quả gồm JSON theo toàn tập/từng group và bảng Markdown. Nếu 
 Khi chỉ thay bộ kiểm chứng, dùng `python -m scripts.recheck_verifier --frozen <thu_muc_snapshot> --out <thu_muc_moi>`. Lệnh chạy C trên từng bản B của snapshot. Chỉ các bản B có câu trả lời mới cần gọi Gemini. Thư mục kết quả chứa `trace.jsonl` và `summary.json` với quyết định của C trước và sau, mã bản nháp và số lần gọi thêm.
 
 Để thử lại những bản B đã trả lời nhưng bước C gặp lỗi LLM, thêm `--retry-errors-from <thu_muc_kiem_chung_day_du>` và chọn một thư mục mới cho `--out`. Mỗi kết quả thử lại dẫn về mã lượt C đã gặp lỗi.
+
+Để chạy lại **cả hai verifier** trên cùng bản B, dùng `scripts.compare_verifiers`. Lệnh dùng chung pipeline, cấu hình B và model Gemini đang cấu hình. Quy tắc, prompt và schema của verifier cũ lấy từ mốc Git cục bộ đáng tin cậy. Verifier mới lấy từ mã đang làm việc. Ví dụ dưới đây dùng snapshot đã lưu ngày 24/11, có thể lấy bằng cách giải nén `results/test24_gemini_scored_20261124.zip` vào thư mục snapshot nếu chưa có.
+
+```powershell
+$snapshot = "results/frozen/test24_20261124"
+.\.venv\Scripts\python.exe -m scripts.compare_verifiers --frozen $snapshot --baseline-ref 10d05d6 --reviews "$snapshot/review_final.jsonl" --out results/runs/compare_preview
+.\.venv\Scripts\python.exe -m scripts.compare_verifiers --frozen $snapshot --baseline-ref 10d05d6 --reviews "$snapshot/review_final.jsonl" --out results/runs/compare_live --question-id test05 --live
+```
+
+Mặc định chỉ tạo `plan.json` với mã băm dữ liệu và phiên bản verifier. `--live` gọi Gemini và tạo `baseline.jsonl`, `candidate.jsonl`, `summary.json` và bảng `summary.md`. Bỏ `--question-id` để chạy cả snapshot. Phiếu chấm B là tùy chọn. Khi có phiếu đã duyệt, báo cáo tính tỷ lệ chặn B sai, tỷ lệ từ chối B đúng và độ đủ nguồn của các bản nháp được công bố. Báo cáo giữ lỗi API trong nhóm lỗi và đếm token cùng số lần gọi ở bước C.
+
+Bộ [12 ca kiểm chứng đã khóa](data/verifier_cases_20261130.json) gồm 4 cặp cùng câu hỏi và nguồn, mỗi cặp có một bản đúng hai vế và một bản sai một vế. Bốn ca còn lại kiểm tra điều kiện hoặc phủ định, gồm hai bản dự kiến được chấp nhận và hai bản dự kiến bị từ chối. Mỗi ca lưu nguyên đoạn nguồn và lý do đặt kỳ vọng. Đây là các bản B viết tay với nhãn đối chứng từ tài liệu đã lưu, đang chờ chấm độc lập.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.compare_verifiers --cases data/verifier_cases_20261130.json --baseline-ref 10d05d6 --out results/runs/verifier_cases_preview
+```
+
+Chọn một thư mục đầu ra mới và thêm `--live` để chạy đủ hai verifier trên 12 ca. Báo cáo đối chiếu quyết định với kỳ vọng trong mục `control_outcomes`. Lượt chạy có tối đa 24 bước C trước retry ở tầng gọi API.
+
+Bộ [7 ca hồi quy lịch sử](data/verifier_regression_cases_20261130.json) dùng đúng các bản B và đoạn nguồn trong log ngày 27/11. Bộ gồm bốn ca C giữ nội dung sai hoặc thiếu ý, một ca C từ chối bản B đúng và hai ca C giữ bản B dù trích dẫn bị thiếu đoạn nối. Nhãn kỳ vọng dựa trên phiếu rà soát Codex theo nguồn ngày 28/11. Kết quả C đã lưu có mã lượt và mã prompt riêng. `--baseline-ref` chọn mốc mã dùng để chạy lại phép so sánh hiện tại.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.compare_verifiers --cases data/verifier_regression_cases_20261130.json --baseline-ref 10d05d6 --out results/runs/verifier_regressions_preview
+```
+
+Khi chạy với `--live`, bộ hồi quy này có tối đa 14 bước C trước retry.
+
+Để đo riêng ảnh hưởng của prompt sinh B, dùng `scripts.compare_generation` với [hai ca fromisoformat đã khóa nguồn](data/generation_scope_cases_20261201.json). Công cụ dùng cùng câu hỏi, thứ tự nguồn, schema, cấu hình và model cho hai prompt. Kết quả ghi có kết luận chung hay không, kết luận có dẫn đoạn định nghĩa không, và bản B có nêu ngoại lệ dựa trên cùng định nghĩa và phiên bản hay không. Đây là các dấu hiệu tự động để đọc lại bản B theo từng ca.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.compare_generation --cases data/generation_scope_cases_20261201.json --baseline-ref 10d05d6 --out results/runs/generation_scope_preview
+```
+
+Chọn thư mục đầu ra mới và thêm `--live` để chạy Gemini. Bộ này có hai ca và tối đa bốn bước B trước retry. Mỗi prompt có một trace JSONL, và `summary.json` tổng hợp kết quả, lỗi API và token.
 
 ## Tệp nghiên cứu cục bộ
 

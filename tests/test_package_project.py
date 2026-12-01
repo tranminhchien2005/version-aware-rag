@@ -18,11 +18,14 @@ class PackageTests(unittest.TestCase):
             snapshot.parent.mkdir(parents=True)
             snapshot.write_text("SNAPSHOT_NOT_ACTIVE_DATA", encoding="utf-8")
             (root / "data/chunks.jsonl").write_text("active corpus", encoding="utf-8")
+            attributes = b"*.ps1 text eol=crlf\n*.py text eol=lf\n"
+            (root / ".gitattributes").write_bytes(attributes)
             target = Path(temporary) / "bundle.zip"
             with patch("scripts.package_project.ROOT", root), patch("sys.argv", ["package_project", "--out", str(target)]):
                 main()
             with ZipFile(target) as archive:
                 self.assertIn("app/data/chunks.jsonl", archive.namelist())
+                self.assertEqual(archive.read("app/.gitattributes"), attributes)
                 self.assertFalse(any("/data/corpora/" in name for name in archive.namelist()))
 
     def test_private_application_history_is_excluded_from_bundle(self):

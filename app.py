@@ -6,16 +6,19 @@ from contextlib import nullcontext
 import streamlit as st
 
 from src.cloud_corpus import cloud_corpus_enabled, provision_cloud_corpus
-from src.common import ROOT, file_hash, load_config, redact
+from src.common import ROOT, load_config, redact
+from src.file_cache import cached_file_hash
 from src.compatibility_ui import show_scanner
 from src.history_actions import claim_retry
 from src.pipeline import can_retry_generation
 from src.retrieve import lookup_sources
 from src.runtime import index_files, make_pipeline, make_retriever
+from src.source_ui import show_passages
+from src.api_compare_ui import show_api_compare
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 uses_cloud_corpus = cloud_corpus_enabled(ROOT)
-view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Kiểm tra tương thích", "Tra cứu nguồn", "Lịch sử hỏi đáp"], key="app_view")
+view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Kiểm tra tương thích", "Tra cứu nguồn", "So sánh API", "Lịch sử hỏi đáp"], key="app_view")
 if view == "Lịch sử hỏi đáp":
     if uses_cloud_corpus:
         st.info("Bản demo công khai giữ kết quả trong phiên hiện tại. Các lượt thực nghiệm đã lưu nằm ở trang Kết quả thực nghiệm.")
@@ -23,13 +26,7 @@ if view == "Lịch sử hỏi đáp":
         from src.history_ui import show_history
         show_history()
     st.stop()
-if view == "Kiểm tra tương thích":
-    show_scanner()
-    st.stop()
 sources_only = view == "Tra cứu nguồn"
-st.title("Tra cứu nguồn" if sources_only else "Hỏi đáp tài liệu Python")
-st.caption("Tìm đoạn tài liệu theo phiên bản." if sources_only
-           else "Tra cứu Python 3.10 và 3.11 • Câu trả lời kèm bằng chứng gốc")
 
 
 @st.cache_resource
@@ -48,10 +45,11 @@ def get_retriever():
     config_json = json.dumps(load_config(), sort_keys=True)
     if uses_cloud_corpus:
         return cached_cloud_retriever(config_json, (ROOT / "cloud_corpus.json").read_text(encoding="utf-8"))
-    symbols_path = ROOT / "data/index/api_symbols.json"
-    hashes = [file_hash(path) for path in index_files(ROOT)]
+    paths = index_files(ROOT)
+    symbols_path = paths[1].parent / "api_symbols.json"
+    hashes = [cached_file_hash(path) for path in paths]
     return cached_retriever(config_json, *hashes,
-                            symbols_hash=file_hash(symbols_path) if symbols_path.is_file() else None)
+                            symbols_hash=cached_file_hash(symbols_path) if symbols_path.is_file() else None)
 
 
 def retry_generation(pipeline, previous):
@@ -69,6 +67,16 @@ def retry_generation(pipeline, previous):
         st.session_state["b_drafts"] = drafts
 
 
+if view == "Kiểm tra tương thích":
+    show_scanner(get_retriever)
+    st.stop()
+if view == "So sánh API":
+    show_api_compare(get_retriever)
+    st.stop()
+
+st.title("Tra cứu nguồn" if sources_only else "Hỏi đáp tài liệu Python")
+st.caption("Tìm đoạn tài liệu theo phiên bản." if sources_only
+           else "Tra cứu Python 3.10 và 3.11 • Câu trả lời kèm bằng chứng gốc")
 with st.form("question_form"):
     question = st.text_area("Câu hỏi", placeholder="Ví dụ: tomllib trong Python 3.11 có ghi được file TOML không?", key="question_text")
     version_field, mode_field = (st, None) if sources_only else st.columns(2)
@@ -89,14 +97,7 @@ if sources_only:
     result = st.session_state.get("source_lookup")
     if result:
         st.write(result["question"])
-        if result["status"] != "ready":
-            st.info(result["message"])
-        elif not result["evidence"]:
-            st.info("Không tìm được đoạn nguồn phù hợp trong ngân sách ngữ cảnh.")
-        for passage in result["evidence"]:
-            with st.expander(f"Python {passage['source_version']} · {passage['section']} · {passage['chunk_id']}"):
-                st.text(passage["text"])
-                st.link_button("Mở tài liệu gốc", passage["url"])
+        show_passages(result)
     st.stop()
 
 if submitted:

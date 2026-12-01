@@ -15,3 +15,7 @@
 
 # Keep the exact bytes used by the saved demo's SHA-256 check.
 results/dev_retrieval_scope_fix_20261124.jsonl -text whitespace=cr-at-eol
+
+# Keep the exact bytes used by the archived verifier regression suite.
+results/version_differences_runs_20261127.jsonl -text whitespace=cr-at-eol
+results/answer_audits/version_differences_20261128/codex_reviews.jsonl -text whitespace=cr-at-eol

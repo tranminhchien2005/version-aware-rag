@@ -2,7 +2,7 @@
 import copy
 import unittest
 
-from src.claim_scope import iso_scope_issue
+from src.claim_scope import iso_answer_scope_gap, iso_scope_issue
 from src.pipeline import Pipeline
 from src.verify import validate_verdicts
 from tests.fixtures import CONFIG, QueueClient, chunk, retriever, verdict, verification
@@ -121,3 +121,58 @@ class ClaimScopeTests(unittest.TestCase):
         self.assertEqual(b,before)
         self.assertEqual(c['draft_claims'],b['draft_claims'])
         self.assertEqual(c['evidence'],b['evidence'])
+
+    def test_scope_question_distinguishes_examples_from_a_general_conclusion(self):
+        anchor = "datetime.datetime.fromisoformat"
+        question = ("Python 3.11: datetime.datetime.fromisoformat có còn bị giới hạn ở định dạng do "
+                    "date.isoformat hoặc datetime.isoformat xuất ra không? Nêu phạm vi hỗ trợ.")
+        documents = [source(anchor=anchor),
+                     source(">>> datetime.fromisoformat('20111104')\ndatetime.datetime(2011, 11, 4, 0, 0)\n",
+                            cid="example", anchor=anchor),
+                     source("Reduced precision dates are not currently supported.",
+                            cid="exceptions", anchor=anchor)]
+        examples = [claim("Chấp nhận chuỗi '20111104'.", ["example"]),
+                    claim("Không nhận ngày có độ chính xác giảm.", ["exceptions"])]
+        conclusion = claim("datetime.datetime.fromisoformat chấp nhận các định dạng ISO 8601 hợp lệ, có ngoại lệ.")
+        for query, claims, status in (
+            (question, examples, "insufficient_evidence"),
+            (question, [conclusion, *examples], "answer"),
+            ("Python 3.11: datetime.datetime.fromisoformat có nhận chuỗi '20111104' không?", examples[:1], "answer"),
+        ):
+            with self.subTest(query=query, status=status):
+                raw = [{k: v for k, v in entry.items() if k != "claim_id"} for entry in claims]
+                verdicts = [verdict(cid=f"c{i}", eid=entry["evidence_ids"][0])
+                            for i, entry in enumerate(claims, 1)]
+                client = QueueClient([dict(status="answer", claims=raw), verification(*verdicts)])
+                pipe = Pipeline(retriever(documents), client, CONFIG)
+                b, c = pipe.run_verified(query, ["3.11"])
+                self.assertEqual(b["status"], "answer")
+                self.assertEqual(c["status"], status)
+                self.assertEqual(c["paired_b_run_id"], b["run_id"])
+                self.assertEqual(c["evidence"], b["evidence"])
+                self.assertEqual([call["purpose"] for call in client.calls], ["generate", "verify"])
+                if status == "insufficient_evidence":
+                    self.assertTrue(c["semantic_question_coverage"]["complete"])
+                    self.assertEqual(c["question_coverage"]["missing_input_scope_versions"], ["3.11"])
+                    self.assertEqual([v["label"] for v in c["verification"]], ["supported", "supported"])
+                else:
+                    self.assertEqual(c["claims"], b["claims"])
+
+    def test_scope_conclusion_requires_applicable_definition_and_citation(self):
+        question = "Phạm vi hỗ trợ của demo.parse trên Python 3.10 và 3.11 là gì?"
+        versions = ["3.10", "3.11"]
+        lead = source()
+        older = source("This parser only understands strings produced by the exporter.", cid="old", version="3.10")
+        unrelated = source(cid="related", anchor="demo.emit")
+        older_claim = dict(claim("Chỉ nhận chuỗi từ bộ xuất.", ["old"]), applies_to=["3.10"])
+        example_claim = claim("Hỗ trợ ví dụ '2011-11-04' theo chuẩn ISO 8601.")
+        gap = iso_answer_scope_gap(question, versions, [older_claim, example_claim], [older, lead, unrelated])
+        self.assertEqual(gap["missing_input_scope_versions"], ["3.11"])
+        conclusion = claim("Các định dạng được hỗ trợ là các chuỗi ISO 8601 hợp lệ, có ngoại lệ.")
+        without_definition = dict(conclusion, evidence_ids=["related"])
+        self.assertEqual(
+            iso_answer_scope_gap(question, versions, [older_claim, without_definition], [older, lead, unrelated]),
+            gap,
+        )
+        self.assertIsNone(iso_answer_scope_gap(question, versions, [older_claim, conclusion], [older, lead]))
+        self.assertIsNone(iso_answer_scope_gap(question, versions, [older_claim, example_claim], [older, unrelated]))

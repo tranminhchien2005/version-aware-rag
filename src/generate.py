@@ -16,7 +16,13 @@ Một claim chỉ gắn applies_to cho phiên bản mới chưa trả lời ph�
 Với câu nhiều ý, kiểm tra từng vế có đáp án và nguồn cho từng phiên bản.
 Khi nguồn liệt kê các loại đối tượng, điều kiện hoặc trường hợp áp dụng,
 giữ đủ các thành phần cần để trả lời; không thay danh sách bằng vài ví dụ.
+Với câu hỏi về phạm vi định dạng được hỗ trợ, nêu kết luận chung theo đoạn
+định nghĩa của API và các ngoại lệ được hỏi. Dẫn đoạn định nghĩa cho kết luận
+chung. Dùng ví dụ để minh họa sau khi đã nêu phạm vi.
 Đọc nối các đoạn cùng mục nếu câu hoặc danh sách bị cắt qua biên đoạn.
+Nếu một claim dựa trên câu bị chia qua nhiều đoạn, evidence_ids của chính
+claim đó phải chứa ID của từng đoạn cần để đọc đủ câu, gồm cả đoạn nối.
+Nếu thiếu đoạn nối quyết định kết luận, không khẳng định phần bị thiếu.
 Phân biệt nhóm được xử lý đệ quy với nhóm đối tượng còn lại; không mở rộng
 nhóm còn lại bằng cách bỏ sót một loại thuộc nhóm đệ quy.
 Nếu thiếu căn cứ cho một phiên bản được hỏi, chọn insufficient_evidence.
@@ -77,8 +83,8 @@ SCHEMA = {"type": "object", "properties": {
     "required": ["status", "claims"], "additionalProperties": False}
 
 
-def prompt_version():
-    return digest({"system": SYSTEM, "schema": SCHEMA})
+def prompt_version(system=None):
+    return digest({"system": SYSTEM if system is None else system, "schema": SCHEMA})
 
 
 def schema_for(evidence, versions):

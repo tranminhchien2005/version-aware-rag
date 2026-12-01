@@ -90,6 +90,73 @@ class MultifactRetrievalTests(unittest.TestCase):
         self.assertIn("lead", ids[:3])
         self.assertNotIn("wrong-parent", ids)
 
+    def test_primary_definition_survives_related_producers_in_scope_question(self):
+        anchor = "datetime.datetime.fromisoformat"
+        lead = dict(api_chunk("definition-311", anchor), parent_id="parser", parent_start=0,
+                    text="Return the parsed date in a supported format, with the following exceptions:")
+        lead["parent_end"] = len(lead["text"])
+        exceptions = dict(lead, chunk_id="exceptions-311", parent_start=lead["parent_end"],
+                          text="Reduced precision dates and ordinal dates are unsupported.")
+        exceptions["parent_end"] = exceptions["parent_start"] + len(exceptions["text"])
+        old = dict(api_chunk("definition-310", anchor, "3.10"), parent_id="parser-old",
+                   parent_start=0, parent_end=10)
+        docs = [
+            exceptions, api_chunk("parser-example", anchor),
+            api_chunk("date-example", "datetime.date.isoformat"),
+            api_chunk("datetime-example", "datetime.datetime.isoformat"),
+            api_chunk("datetime-precision", "datetime.datetime.isoformat"),
+            lead, old,
+        ]
+        index = retriever(docs, [[1., 0.]] * 5 + [[0., 1.], [1., 0.]],
+                          dict(CONFIG, retrieval_ranking="api_anchor_context"))
+        question = ("Python 3.11: `datetime.datetime.fromisoformat` có còn bị giới hạn ở định dạng "
+                    "do date.isoformat hoặc datetime.isoformat xuất ra không? Nêu phạm vi hỗ trợ.")
+        hits = index.search(question, ["3.11"], "B")
+        self.assertEqual(index.search(question, ["3.11"], "C"), hits)
+        self.assertEqual(len(hits), 5)
+        self.assertEqual(hits[0]["chunk_id"], "definition-311")
+        self.assertIn("exceptions-311", [item["chunk_id"] for item in hits])
+        self.assertTrue(all(item["source_version"] == "3.11" for item in hits))
+
+        comparison = index.search("Python 3.11: So sánh datetime.datetime.fromisoformat và datetime.isoformat.",
+                                  ["3.11"], "B")
+        self.assertEqual([item["chunk_id"] for item in comparison[:2]], ["exceptions-311", "datetime-example"])
+
+    def test_scope_question_keeps_restrictions_and_change_note_for_the_primary_api(self):
+        def paragraph(cid, version, text, offset):
+            return dict(api_chunk(cid, "demo.parse", version), text=text, parent_id="parser-" + version,
+                        parent_start=offset, parent_end=offset + len(text))
+
+        examples = [
+            paragraph("example-" + version, version,
+                      "Examples: The string does not support parsing arbitrary values.", 50)
+            for version in ("3.10", "3.11")
+        ]
+        producers = [api_chunk("producer-" + version, "demo.format", version) for version in ("3.10", "3.11")]
+        unrelated = dict(paragraph("other-limits", "3.11", "It only supports digits.", 75), parent_id="other")
+        old = paragraph("old-definition", "3.10", "Return a value parsed from supported formats.", 0)
+        old_limit = paragraph("old-limit", "3.10", "This does not support parsing arbitrary formats.", 175)
+        new = paragraph("new-definition", "3.11", "Accept all standard formats, with the following exceptions.", 0)
+        new_limit = paragraph("new-limit", "3.11", "Reduced precision dates are not currently supported.", 175)
+        change = dict(api_chunk("new-change", "demo.parse", "3.11"), atomic_version_note=True,
+                      text="Changed in version 3.11: Previously, the parser only supported formats emitted by demo.format().")
+        docs = examples + producers + [unrelated, old, old_limit, new, new_limit, change]
+        index = retriever(docs, [[1., 0.]] * 5 + [[0., 1.]] * 5,
+                          dict(CONFIG, retrieval_ranking="api_anchor_context"))
+        question = ("So sánh Python 3.10 và 3.11: demo.parse bị giới hạn ở định dạng do demo.format xuất ra không?"
+                    " Nêu phạm vi hỗ trợ.")
+        hits = index.search(question, ["3.10", "3.11"], "B")
+        self.assertEqual([d["chunk_id"] for d in hits[:6]], [
+            "old-definition", "new-definition", "old-limit", "new-limit", "example-3.10", "new-change",
+        ])
+        self.assertTrue(all(d["source_version"] == "3.10" for d in index.search(question, ["3.10"], "B")))
+        self.assertEqual(index.search(question, ["3.10", "3.11"], "C"), hits)
+        for text in ("demo.parse hỗ trợ những định dạng nào?", "Which input formats does demo.parse accept?"):
+            scoped = index.search(text, ["3.11"], "B")
+            self.assertEqual([d["chunk_id"] for d in scoped[:3]], ["new-definition", "new-limit", "new-change"])
+        narrow = index.search("demo.parse có chấp nhận chuỗi 20111104 không?", ["3.11"], "B")
+        self.assertEqual(narrow[0]["chunk_id"], "example-3.11")
+
 
 if __name__ == "__main__":
     unittest.main()

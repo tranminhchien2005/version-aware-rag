@@ -5,7 +5,7 @@ import re
 from urllib.parse import urlsplit
 
 from .common import DataError, digest
-from .claim_scope import iso_scope_issue
+from .claim_scope import iso_answer_scope_gap, iso_scope_issue
 from .exception_transition import future_exception_issue
 from .evidence import contiguous_passages
 from .version_policy import eligible, validate_chunk
@@ -97,6 +97,8 @@ Chỉ yêu cầu liệt kê ngoại lệ khi câu hỏi yêu cầu phạm vi đ�
 đó. Câu hỏi hẹp về một đầu vào chỉ cần kết luận đúng cho đầu vào ấy; không
 bắt liệt kê mọi giới hạn của API. Câu chỉ hỏi nguồn có cam kết không ngoại lệ
 không có thể được trả lời bằng điều kiện “có ngoại lệ”, không cần đoán danh sách.
+Khi câu hỏi yêu cầu phạm vi định dạng được hỗ trợ, các ví dụ đầu vào hoặc một
+vài ngoại lệ đúng vẫn thiếu ý nếu bản nháp bỏ kết luận chung về phạm vi.
 Phân biệt chuyển đổi đối tượng ngoài cùng với đệ quy vào cấu trúc lồng nhau;
 nêu kiểu kết quả ngoài cùng không thay cho phạm vi đệ quy. Với cách diễn đạt
 “đối tượng khác”, kiểm tra phần bù của nhóm đã nêu: nếu nhóm thiếu một loại
@@ -138,7 +140,7 @@ SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items"
 
 
 def prompt_version():
-    return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_correlative_units_v1_current_acceptance_v3_iso_scope_v1_exception_transition_v1_citation_continuation_v1"})
+    return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_proposition_units_v2_current_acceptance_v3_iso_scope_v1_exception_transition_v1_citation_continuation_v1_iso_answer_scope_v2"})
 
 
 ACCEPTANCE = re.compile(r"\b(?:nhận|chấp nhận|hỗ trợ|bắt buộc|phải là|accept\w*|support\w*|require\w*|reject\w*)\b", re.I)
@@ -204,8 +206,58 @@ def current_behavior_coverage(question, versions, claims):
     return None
 
 
+COORDINATED_SUBJECT = re.compile(
+    r"(?P<prefix>(?:Trong Python 3\.\d+,\s+)?(?:khi [^,;\n]+,\s+)?"
+    r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+\s+)(?P<assertion>.+)", re.IGNORECASE
+)
+AMBIGUOUS_COORDINATION = re.compile(
+    r'''["'“”‘’`\[\]{};:!?\n]|\.(?=\s)|'''
+    r"\b(?:không|chưa|chẳng|chỉ|nếu|khi|trừ|hay|hoặc|trong Python|if|when|unless|or)\b",
+    re.IGNORECASE,
+)
+CONTEXT_ENTRY = re.compile(
+    r"(?:thay đổi|đổi) thư mục làm việc(?: hiện tại)? khi (?:bước )?vào context manager", re.I
+)
+CONTEXT_EXIT = re.compile(
+    r"khôi phục (?:lại )?thư mục (?:làm việc )?cũ khi thoát(?: ra| khỏi context manager)?", re.I
+)
+
+
+def _coordinated_predicates(text):
+    """Recognize explicit pairs of predicates that share a named subject."""
+    match = COORDINATED_SUBJECT.fullmatch(text)
+    if not match:
+        return []
+    prefix, assertion = match.groups()
+    assertion = assertion.rstrip(". ")
+    # Ignore simple parenthetical glosses for locating the conjunction. The
+    # gloss itself stays with the predicate that it describes.
+    masked = re.sub(r"\([^()]*\)", lambda m: " " * len(m[0]), assertion)
+    conjunctions = list(re.finditer(r"(?<=\s)và(?=\s)", masked, re.IGNORECASE))
+    if len(conjunctions) != 1 or "(" in masked or ")" in masked:
+        return []
+    start, end = conjunctions[0].span()
+    first = assertion[:start].rstrip(" ,")
+    second = assertion[end:].lstrip()
+    # Both actions state their own condition, so preserve each one with its action.
+    if CONTEXT_ENTRY.fullmatch(first) and CONTEXT_EXIT.fullmatch(second):
+        return [prefix + first, prefix + second]
+    if AMBIGUOUS_COORDINATION.search(assertion):
+        return []
+    definition = second
+    if re.fullmatch(r"(?:đã\s+)?có sẵn trong module [A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", first, re.I):
+        definition = re.sub(r"^hàm này\s+(?=trả về\s)", "", second, flags=re.I)
+    if (re.match(r"(?:đã\s+)?có sẵn\b", first, re.IGNORECASE)
+            and re.match(r"(?:là|trả về|dùng để)\s+\S", definition, re.IGNORECASE)):
+        return [prefix + first, prefix + definition]
+    cancel = re.match(r"(sẽ\s+)?(?:hủy|huỷ)\s+\S", first, re.IGNORECASE)
+    if cancel and re.match(r"(?:raise|(?:ném|gây)(?: ra)?)\s+ngoại lệ\s+\S", second, re.IGNORECASE):
+        return [prefix + first, prefix + (cancel[1] or "") + second]
+    return []
+
+
 def proposition_units(claims):
-    """Expand explicit shared-subject 'vừa ... vừa ...' assertions.
+    """Expand explicit shared-subject assertions into separately checked units.
 
     Do not split lists at 'và', or distribute a trailing condition across clauses.
     Unrecognized/ambiguous syntax remains subject to whole-claim verification.
@@ -221,9 +273,10 @@ def proposition_units(claims):
                 and not re.search(r"\b(nếu|khi|trừ khi|unless|if|when|hay|hoặc|or)\b", text[marks[0].start():], re.IGNORECASE)):
             parts = [text[m.end():marks[i + 1].start() if i + 1 < len(marks) else len(text)].strip(" ,;.")
                      for i, m in enumerate(marks)]
-        if parts and all(parts):
-            for i, part in enumerate(parts, 1):
-                unit = dict(claim, claim_id=claim["claim_id"] + ".p" + str(i), text=prefix + part + ".")
+        statements = [prefix + part for part in parts] if parts and all(parts) else _coordinated_predicates(text)
+        if statements:
+            for i, statement in enumerate(statements, 1):
+                unit = dict(claim, claim_id=claim["claim_id"] + ".p" + str(i), text=statement + ".")
                 units.append(unit)
                 parents[unit["claim_id"]] = claim["claim_id"]
         else:

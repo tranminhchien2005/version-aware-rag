@@ -1,0 +1,218 @@
+{
+  "format_version": 1,
+  "kind": "frozen_generation_evidence",
+  "frozen_at": "2026-12-01T02:07:51.526557+00:00",
+  "purpose": "Compare B prompts on the reproduced scope failure and a single-input control.",
+  "corpus_version": "2bef020113a2555a811e53beb49a53d3b8cf2048c7f74d5ceededb6cf8985e4d",
+  "config": {
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "embedding_device": "cpu",
+    "chunk_tokens": 100,
+    "context_tokens_single": 1500,
+    "context_tokens_compare": 3000,
+    "top_k": 5,
+    "retrieval_ranking": "api_anchor_context",
+    "llm_max_output_tokens": 4096,
+    "llm_temperature": null,
+    "supported_versions": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  "cases": [
+    {
+      "question_id": "fromisoformat_full_scope",
+      "question": "Python 3.11: datetime.datetime.fromisoformat có còn bị giới hạn ở định dạng do date.isoformat hoặc datetime.isoformat xuất ra không? Nêu phạm vi hỗ trợ.",
+      "requested_versions": [
+        "3.11"
+      ],
+      "scope_definition_ids": [
+        "ch_9af7022a400504a4f531"
+      ],
+      "evidence": [
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "classmethod datetime.fromisoformat(date_string)",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+          "chunk_id": "ch_9af7022a400504a4f531",
+          "parent_id": "p_5b774164f5a6800e04ff",
+          "parent_start": 0,
+          "parent_end": 323,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "classmethod datetime.fromisoformat(date_string)\nclassmethod datetime.fromisoformat(date_string)\n\nReturn a datetime corresponding to a date_string in any valid\nISO 8601 format, with the following exceptions:\n\nTime zone offsets may have fractional seconds.\n\nThe T separator may be replaced by any single unicode character.\n\nFractional hours and minutes are not supported.\n\n",
+          "token_count": 93,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.6916888356208801
+        },
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "classmethod datetime.fromisoformat(date_string)",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+          "chunk_id": "ch_2e1280f586a1ae131c4e",
+          "parent_id": "p_5b774164f5a6800e04ff",
+          "parent_start": 323,
+          "parent_end": 542,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "classmethod datetime.fromisoformat(date_string)\nReduced precision dates are not currently supported ( YYYY-MM , YYYY ).\n\nExtended date representations are not currently supported\n( ±YYYYYY-MM-DD ).\n\nOrdinal dates are not currently supported ( YYYY-OOO ).\n\nExamples:\n\n",
+          "token_count": 82,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.5871556997299194
+        },
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "date.isoformat()",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.date.isoformat",
+          "chunk_id": "ch_6c60d4afaba3ba430e46",
+          "parent_id": "p_cf1a66f66c4b614b9c01",
+          "parent_start": 0,
+          "parent_end": 180,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "date.isoformat()\ndate.isoformat()\n\nReturn a string representing the date in ISO 8601 format, YYYY-MM-DD :\n\n```python\n>>> from datetime import date\n>>> date(2002, 12, 4).isoformat()\n'2002-12-04'\n```",
+          "token_count": 65,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.8012538552284241
+        },
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "datetime.isoformat(sep='T', timespec='auto')",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.isoformat",
+          "chunk_id": "ch_751e7667af42eb900764",
+          "parent_id": "p_a7d688f07c1a6e2d0a91",
+          "parent_start": 651,
+          "parent_end": 826,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "datetime.isoformat(sep='T', timespec='auto')\nChanged in version 3.6: Added the timespec parameter.\n'2019-05-18T15:17:00+00:00'\n```\n\nThe optional argument sep (default 'T' ) is a one-character separator,\nplaced between the date and time portions of the result. For example:\n\n",
+          "token_count": 83,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.6357517242431641
+        },
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "classmethod datetime.fromisoformat(date_string)",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+          "chunk_id": "ch_459571339fec36b6b14b",
+          "parent_id": "p_5b774164f5a6800e04ff",
+          "parent_start": 542,
+          "parent_end": 740,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "classmethod datetime.fromisoformat(date_string)\n```python\n>>> from datetime import datetime\n>>> datetime.fromisoformat('2011-11-04')\ndatetime.datetime(2011, 11, 4, 0, 0)\n>>> datetime.fromisoformat('20111104')\ndatetime.datetime(2011, 11, 4, 0, 0)\n",
+          "token_count": 87,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.8405494093894958
+        }
+      ]
+    },
+    {
+      "question_id": "fromisoformat_narrow_input",
+      "question": "Python 3.11: datetime.datetime.fromisoformat có nhận chuỗi ngày 20111104 không?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "scope_definition_ids": [],
+      "evidence": [
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "classmethod datetime.fromisoformat(date_string)",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+          "chunk_id": "ch_459571339fec36b6b14b",
+          "parent_id": "p_5b774164f5a6800e04ff",
+          "parent_start": 542,
+          "parent_end": 740,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "classmethod datetime.fromisoformat(date_string)\n```python\n>>> from datetime import datetime\n>>> datetime.fromisoformat('2011-11-04')\ndatetime.datetime(2011, 11, 4, 0, 0)\n>>> datetime.fromisoformat('20111104')\ndatetime.datetime(2011, 11, 4, 0, 0)\n",
+          "token_count": 87,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.8548450469970703
+        },
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "classmethod datetime.fromisoformat(date_string)",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+          "chunk_id": "ch_e02794ecaabb13ceab15",
+          "parent_id": "p_5b774164f5a6800e04ff",
+          "parent_start": 882,
+          "parent_end": 1040,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "classmethod datetime.fromisoformat(date_string)\ndatetime.datetime(2011, 11, 4, 0, 5, 23, tzinfo=datetime.timezone.utc)\n>>> datetime.fromisoformat('20111104T000523')\ndatetime.datetime(2011, 11, 4, 0, 5, 23)\n",
+          "token_count": 82,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.7408208847045898
+        },
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "classmethod datetime.fromisoformat(date_string)",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+          "chunk_id": "ch_5c4aab59e81c4fbcce3c",
+          "parent_id": "p_5b774164f5a6800e04ff",
+          "parent_start": 1443,
+          "parent_end": 1713,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "classmethod datetime.fromisoformat(date_string)\ndatetime.datetime(2011, 11, 4, 0, 5, 23,\n    tzinfo=datetime.timezone(datetime.timedelta(seconds=14400)))\n```\n\nNew in version 3.7.\n\nChanged in version 3.11: Previously, this method only supported formats that could be emitted by date.isoformat() or datetime.isoformat() ",
+          "token_count": 100,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.7343041896820068
+        },
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "classmethod datetime.fromisoformat(date_string)",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+          "chunk_id": "ch_31324bbef72365a556fa",
+          "parent_id": "p_5b774164f5a6800e04ff",
+          "parent_start": 740,
+          "parent_end": 882,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "classmethod datetime.fromisoformat(date_string)\n>>> datetime.fromisoformat('2011-11-04T00:05:23')\ndatetime.datetime(2011, 11, 4, 0, 5, 23)\n>>> datetime.fromisoformat('2011-11-04T00:05:23Z')\n",
+          "token_count": 71,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.7326388955116272
+        },
+        {
+          "source_id": "py311_68a866709b112bc4",
+          "source_version": "3.11",
+          "module": "datetime",
+          "section": "classmethod datetime.fromisoformat(date_string)",
+          "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+          "chunk_id": "ch_ac969c65cae1cc76b0fa",
+          "parent_id": "p_5b774164f5a6800e04ff",
+          "parent_start": 1245,
+          "parent_end": 1443,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "classmethod datetime.fromisoformat(date_string)\n>>> datetime.fromisoformat('2011-11-04 00:05:23.283+00:00')\ndatetime.datetime(2011, 11, 4, 0, 5, 23, 283000, tzinfo=datetime.timezone.utc)\n>>> datetime.fromisoformat('2011-11-04T00:05:23+04:00')   \n",
+          "token_count": 91,
+          "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+          "score": 0.7286289930343628
+        }
+      ]
+    }
+  ],
+  "suite_id": "4bde40f575ccaa960c0124ef37225abb0865a8e1f26ac5937119d2448d962397"
+}

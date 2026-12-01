@@ -176,27 +176,43 @@ class SymbolMapIntegrationTests(unittest.TestCase):
 
 class SymbolMapUiTests(unittest.TestCase):
     def test_changed_map_invalidates_the_cached_retriever(self):
+        import os
         from streamlit.testing.v1 import AppTest
         from src.common import ROOT
+        from src.runtime import index_files
+
         first = retriever([api_chunk("before-map-change", "demo.find")])
         second = retriever([api_chunk("after-map-change", "demo.find")])
-        version = ["first"]
-
-        def hash_for(path):
-            return "SYMBOL_CACHE_TEST_ONLY-" + path.name + (version[0] if path.name == "api_symbols.json" else "")
-
-        with patch("src.runtime.make_retriever", side_effect=[first, second]) as factory, patch(
-                "src.common.file_hash", side_effect=hash_for), patch.object(Path, "is_file", return_value=True):
-            app = AppTest.from_file(str(ROOT / "app.py")).run()
-            app.radio[0].set_value("Tra cứu nguồn").run()
-            app.text_area[0].set_value("Python 3.11: demo.find")
-            app.button[0].click().run()
-            self.assertIn("before-map-change", app.expander[0].label)
-            version[0] = "second"
-            app.button[0].click().run()
-            self.assertFalse(app.exception)
-            self.assertIn("after-map-change", app.expander[0].label)
-            self.assertEqual(factory.call_count, 2)
+        without_map = retriever([api_chunk("without-map", "demo.find")])
+        with tempfile.TemporaryDirectory() as temporary, patch(
+                "src.runtime.make_retriever", side_effect=[first, second, without_map]) as factory:
+            root = Path(temporary)
+            (root / "data/index").mkdir(parents=True)
+            for name in ("chunks.jsonl", "index/vectors.npy", "index/meta.json"):
+                (root / "data" / name).write_bytes(b"index fixture")
+            local_symbols = root / "data/index/api_symbols.json"
+            local_symbols.write_bytes(b"before map")
+            before = local_symbols.stat()
+            with patch("src.runtime.index_files", side_effect=lambda _: index_files(root)), patch(
+                    "src.common.load_config", return_value=dict(CONFIG, index_cache_test=str(local_symbols))):
+                app = AppTest.from_file(str(ROOT / "app.py")).run()
+                app.radio[0].set_value("Tra cứu nguồn").run()
+                app.text_area[0].set_value("Python 3.11: demo.find")
+                app.button[0].click().run()
+                self.assertIn("before-map-change", app.expander[0].label)
+                local_symbols.write_bytes(b"after! map")
+                os.utime(local_symbols, ns=(before.st_atime_ns, before.st_mtime_ns))
+                app.button[0].click().run()
+                self.assertFalse(app.exception)
+                self.assertIn("after-map-change", app.expander[0].label)
+                local_symbols.unlink()
+                app.button[0].click().run()
+                self.assertIn("without-map", app.expander[0].label)
+                local_symbols.write_bytes(b"before map")
+                app.button[0].click().run()
+                self.assertIn("before-map-change", app.expander[0].label)
+                self.assertFalse(app.exception)
+                self.assertEqual(factory.call_count, 3)
 
 
 if __name__ == "__main__":

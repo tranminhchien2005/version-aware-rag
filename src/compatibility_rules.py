@@ -1,0 +1,82 @@
+"""Version rules backed by official Python change notes; no network needed."""
+from dataclasses import dataclass
+
+
+TARGETS = ("3.10", "3.11", "3.12")
+
+
+@dataclass(frozen=True)
+class CompatibilityRule:
+    rule_id: str
+    symbol: str
+    minimum_version: str | None
+    documentation_url: str
+    suggestion: str
+    keyword: str | None = None
+    removed_in: str | None = None
+
+    def applies_to(self, target):
+        if self.removed_in:
+            return TARGETS.index(target) >= TARGETS.index(self.removed_in)
+        return TARGETS.index(target) < TARGETS.index(self.minimum_version)
+
+    def message(self, target):
+        if self.removed_in:
+            return f"{self.symbol} đã bị gỡ khỏi thư viện chuẩn từ Python {self.removed_in}."
+        subject = f"{self.symbol} nhận tham số {self.keyword}" if self.keyword else self.symbol
+        return f"{subject} từ Python {self.minimum_version}; chưa có trong Python {target}."
+
+
+RULES = (
+    CompatibilityRule("PY-PATH-RGLOB-CASE", "pathlib.Path.rglob", "3.12",
+                      "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.rglob",
+                      "Dùng Python 3.12 trở lên hoặc tự lọc kết quả theo yêu cầu phân biệt hoa/thường.",
+                      "case_sensitive"),
+    CompatibilityRule("PY-PATH-GLOB-CASE", "pathlib.Path.glob", "3.12",
+                      "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+                      "Dùng Python 3.12 trở lên hoặc tự lọc kết quả theo yêu cầu phân biệt hoa/thường.",
+                      "case_sensitive"),
+    CompatibilityRule("PY-TOMLLIB", "tomllib", "3.11",
+                      "https://docs.python.org/3.11/library/tomllib.html",
+                      "Dùng Python 3.11 trở lên hoặc cấu hình thư viện TOML thay thế cho Python 3.10."),
+    CompatibilityRule("PY-ASYNCIO-TASKGROUP", "asyncio.TaskGroup", "3.11",
+                      "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.TaskGroup",
+                      "Dùng Python 3.11 trở lên hoặc thiết kế lại việc quản lý và hủy nhóm task."),
+    CompatibilityRule("PY-ASYNCIO-TIMEOUT", "asyncio.timeout", "3.11",
+                      "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.timeout",
+                      "Dùng Python 3.11 trở lên; nếu chuyển sang wait_for, cần xét lại phạm vi hủy task."),
+    CompatibilityRule("PY-ASYNCIO-TIMEOUT-AT", "asyncio.timeout_at", "3.11",
+                      "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.timeout_at",
+                      "Dùng Python 3.11 trở lên hoặc xử lý deadline và hủy task bằng API phù hợp."),
+    CompatibilityRule("PY-ASYNCIO-RUNNER", "asyncio.Runner", "3.11",
+                      "https://docs.python.org/3.11/library/asyncio-runner.html#asyncio.Runner",
+                      "Dùng Python 3.11 trở lên hoặc quản lý vòng đời event loop bằng API cũ."),
+    CompatibilityRule("PY-CONTEXTLIB-CHDIR", "contextlib.chdir", "3.11",
+                      "https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir",
+                      "Dùng Python 3.11 trở lên hoặc tự quản lý đổi và khôi phục thư mục làm việc."),
+    CompatibilityRule("PY-MATH-CBRT", "math.cbrt", "3.11",
+                      "https://docs.python.org/3.11/library/math.html#math.cbrt",
+                      "Dùng Python 3.11 trở lên hoặc chọn cách tính căn bậc ba có xử lý số âm và sai số."),
+    CompatibilityRule("PY-MATH-EXP2", "math.exp2", "3.11",
+                      "https://docs.python.org/3.11/library/math.html#math.exp2",
+                      "Dùng Python 3.11 trở lên hoặc đối chiếu yêu cầu số học khi thay bằng lũy thừa cơ số 2."),
+    CompatibilityRule("PY-INSPECT-GETARGSPEC", "inspect.getargspec", None,
+                      "https://docs.python.org/3.11/whatsnew/3.11.html#removed",
+                      "Dùng inspect.signature hoặc chuyển sang cấu trúc kết quả của inspect.getfullargspec.",
+                      removed_in="3.11"),
+    CompatibilityRule("PY-INSPECT-FORMATARGSPEC", "inspect.formatargspec", None,
+                      "https://docs.python.org/3.11/whatsnew/3.11.html#removed",
+                      "Dùng str(inspect.signature(func)) để hiển thị chữ ký của hàm.",
+                      removed_in="3.11"),
+    CompatibilityRule("PY-CONFIGPARSER-SAFE", "configparser.SafeConfigParser", None,
+                      "https://docs.python.org/3.12/whatsnew/3.12.html#configparser",
+                      "Dùng configparser.ConfigParser.", removed_in="3.12"),
+    CompatibilityRule("PY-ASYNCHAT-REMOVED", "asynchat", None,
+                      "https://docs.python.org/3.12/whatsnew/3.12.html#asynchat-and-asyncore",
+                      "Chuyển phần xử lý kết nối sang asyncio.", removed_in="3.12"),
+    CompatibilityRule("PY-ASYNCORE-REMOVED", "asyncore", None,
+                      "https://docs.python.org/3.12/whatsnew/3.12.html#asynchat-and-asyncore",
+                      "Chuyển phần xử lý kết nối sang asyncio.", removed_in="3.12"),
+)
+
+RGLOB_DOC = RULES[0].documentation_url

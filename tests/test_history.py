@@ -1,6 +1,8 @@
 """History survives new app sessions and reads partial logs without API calls."""
 import copy
+from contextlib import redirect_stdout
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -33,6 +35,27 @@ class HistoryFixture:
 
 
 class HistoryTests(HistoryFixture, unittest.TestCase):
+    def test_cli_compare_keeps_each_submission_in_one_history_entry(self):
+        from scripts import ask
+
+        def factory(**kwargs):
+            return Pipeline(None, None, CONFIG, self.log, **kwargs)
+
+        outputs = []
+        with patch.object(ask, "make_pipeline", side_effect=factory), patch.object(
+                sys, "argv", ["ask", "same question", "--compare"]):
+            for _ in range(2):
+                with redirect_stdout(io.StringIO()) as stream:
+                    ask.main()
+                outputs.append(json.loads(stream.getvalue()))
+
+        entries = load_history(self.log)["entries"]
+        self.assertEqual(len(entries), 2)
+        for entry, records in zip(entries, reversed(outputs)):
+            self.assertEqual([r["mode"] for r in records], list("ABC"))
+            self.assertEqual(entry["records"], records)
+            self.assertEqual(records[2]["paired_b_run_id"], records[1]["run_id"])
+
     def test_new_interactions_group_abc_and_repeated_questions_stay_separate(self):
         pipeline = self.pipeline([draft(), draft(), verification(verdict())], "first")
         first = pipeline.run_paired("same question", ["3.11"])

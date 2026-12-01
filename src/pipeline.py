@@ -6,6 +6,7 @@ import time
 import uuid
 
 from . import generate, verify
+from .citation_continuation import complete_citations
 from .common import DataError, add_usage, append_jsonl, digest, empty_usage, redact, utc_now
 from .llm_client import LLMError
 from .version_policy import prepare
@@ -24,10 +25,11 @@ def can_retry_generation(record):
 
 
 class Pipeline:
-    def __init__(self, retriever, client, config, log_path=None, interaction_id=None):
+    def __init__(self, retriever, client, config, log_path=None, interaction_id=None, *, generation_system=None):
         self._retriever, self._client = retriever, client
         self.config, self.log_path = config, log_path
         self.interaction_id = interaction_id
+        self._generation_system = generation_system
 
     def _get_retriever(self):
         if callable(self._retriever):
@@ -50,7 +52,8 @@ class Pipeline:
                 "retrieved_ids": [], "evidence": [], "draft_claims": [], "verification": [],
                 "latency_ms": 0, "stage_ms": {}, "usage": empty_usage(), "llm_calls": [],
                 "config": copy.deepcopy(self.config), "config_version": digest(self.config),
-                "prompt_versions": {"generate": generate.prompt_version(), "verify": verify.prompt_version()},
+                "prompt_versions": {"generate": generate.prompt_version(self._generation_system),
+                                    "verify": verify.prompt_version()},
                 "corpus_version": None, "error": None, "synthetic": False}
         if self.interaction_id is not None:
             record["interaction_id"] = self.interaction_id
@@ -87,10 +90,14 @@ class Pipeline:
                       answer=MESSAGES["insufficient_evidence"])
 
     def _generate(self, record):
-        data = self._call(record, "generate", generate.SYSTEM,
+        system = generate.SYSTEM if self._generation_system is None else self._generation_system
+        data = self._call(record, "generate", system,
                           generate.payload_for(record["question"], record["requested_versions"], record["evidence"]),
                           generate.schema_for(record["evidence"], record["requested_versions"]))
         draft = generate.validate_draft(data, record["evidence"], record["requested_versions"])
+        additions = complete_citations(draft["claims"], record["evidence"])
+        if additions:
+            record["citation_completions"] = additions
         record["draft_claims"] = copy.deepcopy(draft["claims"])
         if draft["status"] == "answer":
             self._set_answer(record, draft["claims"])
@@ -172,14 +179,14 @@ class Pipeline:
     def check_retry_context(self, record):
         """Check compatibility before sending a saved context to a service."""
         if (record.get("config_version") != digest(self.config)
-                or record.get("prompt_versions", {}).get("generate") != generate.prompt_version()):
+                or record.get("prompt_versions", {}).get("generate") != generate.prompt_version(self._generation_system)):
             raise DataError("Cấu hình hoặc prompt đã đổi; cần gửi lại câu hỏi")
         client = self._get_client()
         requested_model = record["llm_calls"][0].get("requested_model_id")
         if requested_model and requested_model != getattr(client, "model_id", None):
             raise DataError("Model đã đổi; cần gửi lại câu hỏi với cấu hình hiện tại")
 
-    def verify_b(self, b_record, previous_c=None):
+    def verify_b(self, b_record, previous_c=None, *, verifier=verify):
         """No new retrieval or generation here. B is never mutated."""
         if b_record.get("mode") != "B" or b_record.get("config_version") != digest(self.config):
             raise DataError("C phải nhận kết quả B cùng cấu hình")
@@ -196,32 +203,36 @@ class Pipeline:
         c_record.update(
             run_id=uuid.uuid4().hex, created_at=utc_now(), mode="C", paired_b_run_id=b_record["run_id"],
             b_draft_sha256=digest({"claims": b_record["draft_claims"], "evidence": b_record["evidence"]}))
-        c_record["prompt_versions"]["verify"] = verify.prompt_version()
+        c_record["prompt_versions"]["verify"] = verifier.prompt_version()
         started = time.perf_counter()
         try:
             if b_record["status"] == "answer":
-                rules = verify.rule_check(b_record["draft_claims"], b_record["evidence"])
-                recursion_gap = verify.recursion_coverage(b_record["question"], b_record["requested_versions"],
+                verifier.rule_check(b_record["draft_claims"], b_record["evidence"])
+                recursion_gap = verifier.recursion_coverage(b_record["question"], b_record["requested_versions"],
                                                          b_record["draft_claims"], b_record["evidence"])
                 if recursion_gap:
                     # A known missing requirement is enough to refuse the draft.
                     # No semantic verdicts are fabricated for unexamined claims.
                     verdicts, coverage = [], recursion_gap
                 else:
-                    units, parents = verify.proposition_units(b_record["draft_claims"])
+                    units, parents = verifier.proposition_units(b_record["draft_claims"])
                     c_record["verification_units"] = copy.deepcopy(units)
-                    unit_rules = verify.rule_check(units, b_record["evidence"])
+                    unit_rules = verifier.rule_check(units, b_record["evidence"])
                     payload = {"question": b_record["question"], "claims": units, "requested_versions": b_record["requested_versions"],
                                "evidence": generate.evidence_for_prompt(b_record["evidence"])}
-                    data = self._call(c_record, "verify", verify.SYSTEM, payload, verify.SCHEMA)
-                    unit_verdicts, coverage = verify.validate_verification(data, units, b_record["evidence"], unit_rules)
-                    verdicts = verify.aggregate_propositions(b_record["draft_claims"], units, parents, unit_verdicts)
+                    data = self._call(c_record, "verify", verifier.SYSTEM, payload, verifier.SCHEMA)
+                    unit_verdicts, coverage = verifier.validate_verification(data, units, b_record["evidence"], unit_rules)
+                    verdicts = verifier.aggregate_propositions(b_record["draft_claims"], units, parents, unit_verdicts)
                 c_record.update(verification=verdicts, question_coverage=coverage)
-                current_gap = verify.current_behavior_coverage(b_record["question"], b_record["requested_versions"],
-                                                                b_record["draft_claims"])
-                if current_gap and not recursion_gap:
+                coverage_gap = verifier.current_behavior_coverage(b_record["question"], b_record["requested_versions"],
+                                                                 b_record["draft_claims"])
+                scope_check = getattr(verifier, "iso_answer_scope_gap", None)
+                if not coverage_gap and not recursion_gap and scope_check is not None:
+                    coverage_gap = scope_check(b_record["question"], b_record["requested_versions"],
+                                               b_record["draft_claims"], b_record["evidence"])
+                if coverage_gap and not recursion_gap:
                     c_record["semantic_question_coverage"] = copy.deepcopy(coverage)
-                    coverage = current_gap
+                    coverage = coverage_gap
                     c_record["question_coverage"] = coverage
                 covered = {version for claim in b_record["draft_claims"] for version in claim["applies_to"]}
                 missing = sorted(set(b_record["requested_versions"]) - covered)

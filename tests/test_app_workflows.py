@@ -232,6 +232,27 @@ class AppWorkflowTests(unittest.TestCase):
         self.assertFalse(any(b.label == "Thử lại kiểm chứng" for b in self.app.button))
         self.assertNotIn(draft()["claims"][0]["text"], [t.value for t in self.app.text])
 
+    def test_scanner_looks_up_one_selected_rule_and_keeps_editor_on_index_error(self):
+        with patch("src.compatibility_ui.lookup_sources") as lookup:
+            self.app.radio[0].set_value("Kiểm tra tương thích").run()
+            self.app.selectbox[0].select("3.10").run()
+            source = "import math\nfrom pathlib import Path\nmath.cbrt(8)\nPath('.').glob('*', case_sensitive=True)"
+            self.app.text_area[0].input(source).run()
+            lookup.assert_not_called()
+            lookup.return_value = {"status": "ready", "evidence": [chunk()]}
+            self.app.button[0].click().run()
+            self.assertEqual(lookup.call_args.args[:3], ("math.cbrt trong Python 3.11", ["3.11"], "B"))
+            self.assertIn(chunk()["text"], [t.value for t in self.app.text])
+            lookup.side_effect = DataError("Chỉ mục bị lỗi")
+            self.app.button[1].click().run()
+            self.assertEqual(lookup.call_args.args[:3], ("pathlib.Path.glob trong Python 3.10", ["3.10"], "B"))
+            self.assertFalse(self.app.exception)
+            self.assertTrue(self.app.error)
+            self.assertNotIn(chunk()["text"], [t.value for t in self.app.text])
+            self.assertEqual(self.app.text_area[0].value, source)
+            self.assertEqual(len(self.app.warning), 2)
+        self.factory.assert_not_called()
+
     def test_source_lookup_failure_clears_the_previous_passages(self):
         self.app.radio[0].set_value("Tra cứu nguồn").run()
         result = {"status": "ready", "versions": ["3.11"], "question": "q", "evidence": [chunk()]}

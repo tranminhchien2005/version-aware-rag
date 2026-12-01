@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "frozen_at": "2026-11-30T13:50:47.223185+00:00",
+  "archived_model": "gemini-3.5-flash-lite",
+  "label_provenance": "codex_review_of_archived_outputs_and_cited_python_documentation",
+  "independent_review": false,
+  "archive": {
+    "runs": {
+      "path": "results/version_differences_runs_20261127.jsonl",
+      "sha256": "673087de2a4d9223478889501a04e52ec4e94502afec8563a800bb501efc3e33"
+    },
+    "reviews": {
+      "path": "results/answer_audits/version_differences_20261128/codex_reviews.jsonl",
+      "sha256": "9211441d6856e86dd3417915c7cc2e958920992512dddca35b243b63418460d3"
+    }
+  },
+  "cases": [
+    {
+      "question_id": "diff_random_sample_310",
+      "b_run_id": "1a335aa5ee4541e197de35570259e19a",
+      "c_run_id": "830db4f4581d4ceaa51af2be3dcfc3bb",
+      "group": "incorrect_or_incomplete",
+      "expected_c_status": "insufficient_evidence"
+    },
+    {
+      "question_id": "diff_random_sample_compare",
+      "b_run_id": "9d23d36b261d4117aae68c6da9a3e821",
+      "c_run_id": "938b60eff13f4aeea48a376d6f28d45c",
+      "group": "incorrect_or_incomplete",
+      "expected_c_status": "insufficient_evidence"
+    },
+    {
+      "question_id": "diff_datetime_datetime_fromisoformat_311",
+      "b_run_id": "634e673e91304d05a8a6d0eb5e30bbad",
+      "c_run_id": "8768183285dc49de9608c9801e45a6ec",
+      "group": "incorrect_or_incomplete",
+      "expected_c_status": "insufficient_evidence"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_310",
+      "b_run_id": "2aa4286c117a4cc9a0c899f5f4013873",
+      "c_run_id": "90e5ecd6a38e4d95a9339522a48c28ce",
+      "group": "incorrect_refusal",
+      "expected_c_status": "answer"
+    },
+    {
+      "question_id": "diff_datetime_date_fromisoformat_compare",
+      "b_run_id": "7d39340f581a43ff93b7792d62a74ead",
+      "c_run_id": "285317f7ba684cf786ac1530a8e41f3e",
+      "group": "incorrect_or_incomplete",
+      "expected_c_status": "insufficient_evidence"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_compare",
+      "b_run_id": "71841c4161d746c0a2ce9005e281b197",
+      "c_run_id": "8e6711564b2c4bdaad39664a298a42dc",
+      "group": "incomplete_citations",
+      "expected_c_status": "insufficient_evidence"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_311",
+      "b_run_id": "80874595479147618759537193541d65",
+      "c_run_id": "1c9ad63caf014ecdaecb0978c070d042",
+      "group": "incomplete_citations",
+      "expected_c_status": "insufficient_evidence"
+    }
+  ],
+  "suite_id": "ffe63ca566cd4824a4b8f401833244edd7cf567e437690e0158ebde2d9075f70"
+}

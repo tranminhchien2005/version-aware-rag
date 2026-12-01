@@ -1,6 +1,7 @@
 import copy
 import unittest
 
+from src.citation_continuation import complete_citations
 from src.pipeline import Pipeline
 from src.verify import rule_check, validate_verification
 from tests.fixtures import CONFIG, QueueClient, chunk, retriever, verdict, verification
@@ -9,6 +10,10 @@ from tests.fixtures import CONFIG, QueueClient, chunk, retriever, verdict, verif
 HEAD = "An integer flag. This attribute is set based on the default threading mode the "
 TAIL = "underlying database library is compiled with."
 CLAIM = "demo.flag được thiết lập dựa trên chế độ phân luồng mặc định khi thư viện được biên dịch."
+SQLITE_HEAD = "This attribute is set based on the default threading mode the "
+SQLITE_TAIL = "underlying SQLite library is compiled with. The SQLite threading modes are:"
+SQLITE_CLAIM = ("Thuộc tính sqlite3.threadsafety được đặt dựa trên chế độ phân luồng mặc định mà "
+                "thư viện SQLite bên dưới được biên dịch.")
 
 
 def source(cid, body, offset=0, version="3.11"):
@@ -77,3 +82,54 @@ class CitationContinuationTests(unittest.TestCase):
                 self.assertEqual(self.check([self.head, other], ["head", "tail"])["label"], "insufficient")
         old = source("old", TAIL, len(HEAD), version="3.10")
         self.assertNotEqual(self.check([self.head, old], ["head", "old"])["label"], "supported")
+
+    def sqlite_spans(self):
+        url = "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety"
+        return [dict(source("head", SQLITE_HEAD), url=url),
+                dict(source("tail", SQLITE_TAIL, len(SQLITE_HEAD)), url=url)]
+
+    def test_generation_completes_sqlite_citation_and_keeps_raw_reply(self):
+        raw = {"status": "answer", "claims": [
+            {"text": SQLITE_CLAIM, "applies_to": ["3.11"], "evidence_ids": ["head"]},
+        ]}
+        semantic = dict(verdict(eid="head"), evidence_ids=["head", "tail"])
+        client = QueueClient([raw, verification(semantic)])
+        pipeline = Pipeline(retriever(self.sqlite_spans()), client, CONFIG)
+        b, c = pipeline.run_verified("SQLite xác định chế độ luồng như thế nào?", ["3.11"])
+        self.assertEqual(b["status"], "answer")
+        self.assertEqual(b["llm_calls"][0]["response"], raw)
+        self.assertEqual(raw["claims"][0]["evidence_ids"], ["head"])
+        self.assertEqual(b["citation_completions"], {"c1": ["tail"]})
+        self.assertEqual(b["claims"][0]["text"], SQLITE_CLAIM)
+        self.assertEqual(b["claims"][0]["evidence_ids"], ["head", "tail"])
+        self.assertEqual({d["chunk_id"] for d in b["citations"]}, {"head", "tail"})
+        self.assertEqual(c["status"], "answer")
+        self.assertEqual(c["claims"], b["claims"])
+        self.assertEqual([call["purpose"] for call in client.calls], ["generate", "verify"])
+
+    def test_completion_requires_a_unique_pair_from_the_same_document(self):
+        head, tail = self.sqlite_spans()
+        cases = ([head], [head, dict(tail, source_sha256="other")],
+                 [head, dict(tail, source_id="other")], [head, dict(tail, parent_id="other")],
+                 [head, dict(tail, parent_start=tail["parent_start"] + 1)],
+                 [head, dict(tail, text=tail["text"].replace("compiled", "configured"))],
+                 [head, tail, dict(tail, chunk_id="another_tail")])
+        for docs in cases:
+            with self.subTest(docs=[d["chunk_id"] for d in docs]):
+                claim = dict(claim_id="c1", text=SQLITE_CLAIM, applies_to=["3.11"], evidence_ids=["head"])
+                self.assertEqual(complete_citations([claim], docs), {})
+                self.assertEqual(claim["evidence_ids"], ["head"])
+
+    def test_completion_leaves_negative_other_version_and_uncited_claims_alone(self):
+        docs = self.sqlite_spans()
+        cases = (
+            (SQLITE_CLAIM.replace("được đặt", "không được đặt"), ["3.11"], ["head"]),
+            (SQLITE_CLAIM, ["3.10"], ["head"]),
+            (SQLITE_CLAIM, ["3.11"], ["different"]),
+            (SQLITE_CLAIM, ["3.11"], ["head", "tail"]),
+        )
+        for text, versions, ids in cases:
+            with self.subTest(text=text, versions=versions, ids=ids):
+                claim = dict(claim_id="c1", text=text, applies_to=versions, evidence_ids=ids)
+                self.assertEqual(complete_citations([claim], docs), {})
+                self.assertEqual(claim["evidence_ids"], ids)

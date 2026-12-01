@@ -19,12 +19,36 @@ from .version_policy import eligible, prepare, validate_chunk
 QUALIFIED_NAME = re.compile(r"\b[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+\b")
 QUERY_SYMBOL = re.compile(r"(?<![\w.])[A-Za-z_]\w*(?:(?:\.[A-Za-z_]\w*)+|(?=\s*\())")
 BARE_SYMBOL = re.compile(r"(?<![\w.])[A-Za-z_]\w*(?![\w.])")
+VERSION_PREFIX = re.compile(
+    r"^(?:So sánh\s+)?Python\s+3\.\d+(?:\s+(?:và|and)\s+(?:Python\s+)?3\.\d+)?\s*:\s*",
+    re.IGNORECASE,
+)
+INPUT_ORIGIN = re.compile(
+    r"\b(?:định dạng|chuỗi|giá trị|đầu ra)\s+do\s+|"
+    r"\b(?:formats?|strings?|values?|output)\s+(?:produced|returned|emitted|generated)\s+by\s+",
+    re.IGNORECASE,
+)
+INPUT_SCOPE_QUESTION = re.compile(
+    r"\b(?:phạm vi (?:hỗ trợ|định dạng|đầu vào)|"
+    r"(?:hỗ trợ|chấp nhận|đọc được) (?:những )?(?:định dạng|kiểu đầu vào) nào|"
+    r"(?:what|which) (?:input )?formats?\b[^?!;]*\b(?:accept|support))\b",
+    re.IGNORECASE,
+)
+INPUT_RESTRICTION = re.compile(
+    r"\b(?:does not support (?:parsing|accepting|reading)|only (?:supports?|accepts?|intended)|"
+    r"(?:is|are) not (?:currently )?supported|(?:is|are) limited to)\b", re.IGNORECASE,
+)
+INPUT_SCOPE_CHANGE = re.compile(
+    r"^Changed in version \d+\.\d+(?:\.\d+)?\s*:\s*Previously,?\s+"
+    r"[^.!?]*\bonly\s+(?:supported|accepted)\b"
+    r"[^.!?]*\b(?:formats?|strings?|values?)\b", re.IGNORECASE,
+)
+EXAMPLE_START = re.compile(r"\bExamples?\s*:|```", re.IGNORECASE)
 
 
 def question_parts(question, names):
     """Separate requested facts without treating the version list as a fact."""
-    body = re.sub(r"^(?:So sánh\s+)?Python\s+3\.\d+(?:\s+(?:và|and)\s+(?:Python\s+)?3\.\d+)?\s*:\s*",
-                  "", question, flags=re.IGNORECASE)
+    body = VERSION_PREFIX.sub("", question)
     body = re.sub(r"Nêu riêng từng phiên bản\.?", "", body, flags=re.IGNORECASE)
     for name in names:
         body = re.sub(r"(?<![\w.])" + re.escape(name) + r"(?![\w.])", "", body)
@@ -35,6 +59,48 @@ def question_parts(question, names):
     # The API is already fixed by the section filter. Repeating its name in
     # every subquery lets shared signatures overwhelm the requested fact.
     return parts[:4] if len(parts) > 1 else []
+
+
+def primary_scope_api(question, names):
+    """Find the subject of a question about the range of accepted inputs."""
+    if not names or not QUALIFIED_NAME.fullmatch(names[0]):
+        return None
+    body = VERSION_PREFIX.sub("", question).strip()
+    clause = re.split(r"[?!;]|\.\s", body, maxsplit=1)[0]
+    if len(names) == 1:
+        return names[0] if INPUT_SCOPE_QUESTION.search(clause) else None
+    subject = re.match(r"(?:với\s+)?`?" + re.escape(names[0]) + r"(?![\w.])", clause)
+    if subject:
+        origin = INPUT_ORIGIN.search(clause, subject.end())
+        if origin and set(QUERY_SYMBOL.findall(clause, origin.end())) & set(names[1:]):
+            return names[0]
+    return None
+
+
+def _scope_passages(chunks, candidates, primary):
+    """Keep the current definition, explicit restrictions and a relevant change note."""
+    matching = [i for i in candidates if (
+        (anchor := urlsplit(chunks[i]["url"]).fragment) == primary or anchor.endswith("." + primary)
+    ) and chunks[i]["evidence_role"] == "ordinary"]
+    lead = next((i for i in matching if chunks[i].get("parent_start") == 0
+                 and not chunks[i].get("atomic_version_note")), None)
+    if lead is None:
+        return []
+    definition = chunks[lead]
+    same_section = [i for i in matching if chunks[i]["url"] == definition["url"]
+                    and chunks[i]["source_id"] == definition["source_id"]
+                    and chunks[i]["source_version"] == definition["source_version"]]
+    in_order = sorted(
+        (i for i in same_section if chunks[i].get("parent_start") is not None
+         and chunks[i].get("parent_id") == definition.get("parent_id")
+         and not chunks[i].get("atomic_version_note") and i != lead),
+        key=lambda i: chunks[i]["parent_start"],
+    )
+    restriction = next((i for i in in_order if INPUT_RESTRICTION.search(
+        EXAMPLE_START.split(chunk_body(chunks[i]), maxsplit=1)[0])), None)
+    change = next((i for i in same_section if chunks[i].get("atomic_version_note")
+                   and INPUT_SCOPE_CHANGE.match(" ".join(chunk_body(chunks[i]).split()))), None)
+    return [i for i in (lead, restriction, change) if i is not None]
 
 
 def api_sections(chunks, symbol_sections=None):
@@ -171,7 +237,8 @@ class Retriever:
         names = dict.fromkeys(names)
         matching_names = [name for name in names if name in self.api_sections]
         matching_sections = [self.api_sections[name] for name in matching_names]
-        parts = question_parts(question, [name for name in names if name in self.api_sections]) if (
+        primary = primary_scope_api(question, matching_names) if self.ranking == "api_anchor_context" else None
+        parts = question_parts(question, matching_names) if (
             self.ranking == "api_anchor_context" and matching_sections) else []
         query_vectors = np.asarray(self.embedder.encode([question] + parts))
         if (query_vectors.shape != (1 + len(parts), self.vectors.shape[1])
@@ -209,6 +276,7 @@ class Retriever:
                         and self.chunks[i].get("parent_start") == 0
                         and self.chunks[i]["evidence_role"] == "ordinary"
                         and not self.chunks[i].get("atomic_version_note"))
+            definition_order = _scope_passages(self.chunks, per_api[0], primary) if primary else []
             # Mapped definitions need their subject/description (or the table's
             # applicability proof), even when signatures and examples score lower.
             focused = [[i for i in sorted(self.symbol_focus.get(name, set())) if i in indices]
@@ -234,7 +302,7 @@ class Retriever:
                     for ordinary in ordinary_sections:
                         if ordinary:
                             seeds.append(max(ordinary, key=fact_score))
-                preferred = list(dict.fromkeys(history_order + lifecycle_order + focus_order + seeds))
+                preferred = list(dict.fromkeys(history_order + lifecycle_order + definition_order + focus_order + seeds))
                 # Keep the beginning of the definition as a fallback for
                 # abstract subquestions whose cross-language scores are weak.
                 # Reserve room for the fact-specific passages within top-k.
@@ -248,7 +316,8 @@ class Retriever:
                 preferred.extend(section[rank] for rank in range(max(map(len, per_api), default=0))
                                  for section in per_api if rank < len(section))
                 return list(dict.fromkeys(preferred + ordered))[:top_k]
-            preferred = history_order + lifecycle_order + focus_order + [section[rank] for rank in range(2) for section in per_api if rank < len(section)]
+            preferred = history_order + lifecycle_order + definition_order + focus_order
+            preferred.extend(section[rank] for rank in range(2) for section in per_api if rank < len(section))
             for section in per_api:
                 if section:
                     for neighbor in (self.preceding.get(section[0]), self.continuations.get(section[0])):
