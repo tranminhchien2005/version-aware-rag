@@ -1,4 +1,4 @@
-# Trạng thái dự án ngày 30/11/2026
+# Trạng thái dự án ngày 01/12/2026
 
 Bản phát hành `release-2026-11-25` ở commit `69e9a30`. Tài liệu và biên bản cài mới ngày 26/11 bổ sung sau mốc phát hành. Biên bản bàn giao tháng 10 và các báo cáo có ngày cụ thể giữ nguyên số liệu lịch sử.
 
@@ -36,12 +36,12 @@ Bản phát hành `release-2026-11-25` ở commit `69e9a30`. Tài liệu và bi�
 | Sửa C giữ phạm vi ISO 8601 ngày 29/11 | Hướng dẫn giữ lượng từ/điều kiện và kiểm tra hai mẫu chứng minh trên nguồn claim dẫn. Mã cuối đạt 28/28 bằng Gemini thật: giữ 14 đáp án đúng/có phạm vi phù hợp, chặn 14 đáp án sai hoặc quá rộng; 28 lần gọi, 3 nhãn được điều chỉnh bằng nguồn và giữ nhãn ngữ nghĩa gốc. [Biên bản](results/iso8601_qualifier_fix_20261129.json). | Lượt chỉ sửa prompt đạt 25/28 và lượt trung gian giữ riêng; tổng 85 lần gọi phát triển. Kiểm tra nguồn có phạm vi hẹp; câu có miền giới hạn/điều kiện chưa nhận diện được vẫn thuộc bộ chấm ngữ nghĩa. Không đổi B/nguồn/gold/frozen. Hồi quy phát triển, không phải điểm độc lập hoặc phép đo truy xuất. |
 | Nhận diện kết luận loại bỏ ngày 29/11 | Shuffle đạt 7/7 ca bằng Gemini, gồm bản so sánh trước đây bị từ chối nhầm; 9/9 tham chiếu và hai đối chứng cảnh báo cũ đạt. C coi đã bị loại bỏ là kết luận hiện tại, vẫn kiểm chứng độ đúng bằng nguồn. [Biên bản](results/removal_coverage_20261129.json). | 23/23 trạng thái đúng nhưng 22/23 đủ tiêu chí: một ca randrange 3.11 có nhãn insufficient thay vì contradicted đề xuất. Tổng 25 lần gọi. Phát lại ISO 28/28 dùng đúng phản hồi cũ, 0 lời gọi mới. Không đổi B/nguồn/gold; hồi quy phát triển, chưa phải điểm độc lập. |
 | Chuẩn hóa nhãn ngoại lệ tương lai ngày 29/11 | Bộ randrange/shuffle và cảnh báo cũ đạt 23/23, ca đích cùng B đạt 3/3, ISO gọi mới đạt 28/28: tổng 53/53 lượt C với 55 lần gọi. Hướng dẫn và kiểm tra nguồn phân biệt chuyển đổi từ A sang B với cảnh báo không nêu trạng thái cũ. [Biên bản](results/exception_transition_20261129.json). | Một lần Gemini vẫn chấm insufficient, kiểm tra nguồn điều chỉnh thành contradicted và giữ nhãn gốc. Quy tắc chỉ nhận mẫu hẹp, đúng input/API/phiên bản, không tự chấm supported. Hồi quy phát triển có lặp, không phải 53 câu độc lập; không đổi kết quả cũ/gold/frozen. |
-| Kiểm thử mã hiện tại | 351/351 kiểm thử đạt, gồm các ca khôi phục corpus, retry đồng thời, trích dẫn, lịch sử C và phạm vi biến khi quét mã. | Lượt ngày 30/11 kiểm tra phần mềm và phát lại kết quả đã lưu. Chất lượng câu trả lời trên câu hỏi mới cần được đánh giá riêng. |
+| Kiểm thử nhánh công bố | 352/352 kiểm thử đạt ngày 01/12 từ checkout sạch. Hai trang Streamlit phát lại dữ liệu đã lưu đều mở được. | Chất lượng câu trả lời trên câu hỏi mới cần được đánh giá riêng. |
 | Giao diện | Bản giải nén đạt 7 luồng AppTest, tra cứu offline 10 đoạn cho hai phiên bản; Streamlit trả HTTP 200. | Chưa kiểm tra hiển thị bằng trình duyệt trực quan. |
 | Gói ứng dụng | ZIP ngày 25/11 gồm 150 tệp, 416,24 MiB; có corpus gốc, chỉ mục và snapshot embedding cố định, không kèm khóa API. | Gói cũ chưa chứa lịch sử hỏi đáp và corpus mới; mã đóng gói hiện loại snapshot phụ, chỉ kèm dữ liệu đang hoạt động. |
-| Báo cáo và slide | Có báo cáo thực nghiệm Word 5 trang và 8 slide bảo vệ, dùng điểm đã duyệt 24/11. | Đối chiếu mẫu trình bày của khoa; muốn dùng điểm hồi quy mới cần người chấm xác nhận riêng. |
+| Kết quả đánh giá đã duyệt | Điểm ngày 24/11 và phiếu chấm được công bố theo từng lượt. | Kết quả phát triển sau đó cần chấm độc lập để công bố như một đánh giá mới. |
 
-[Cài mới và khởi động](results/clean_install_20261126.json) · [Hồi quy 24 câu](results/test24_final_20261125_scored.json) · [Đo Gemini](results/gemini_stability_20261125.json)
+[Cài mới và khởi động](results/clean_install_20261126.json)
 
 Các mốc kiểm thử ngày 26/11 lần lượt đạt 147 ca sau khi thêm thử lại A/B, 167 ca sau khi thêm lịch sử, 182 ca với thử lại từ lịch sử, 195 ca với bộ lọc và 205 ca với phân trang.
 
@@ -65,13 +65,13 @@ Các mốc kiểm thử ngày 26/11 lần lượt đạt 147 ca sau khi thêm th
 
 ## Lịch sử kiểm chứng và điểm đã duyệt ngày 24/11
 
-- Đã đọc 17 nhóm câu trả lời cùng nguồn cho 23 lượt A/B/C có trả lời. Ngày 24/11, chủ dự án duyệt cả 17 mục. A/B/C lần lượt trả lời đúng 6/20, 7/20, 6/20 câu có đáp án. Bốn lượt cần cân nhắc là test05 A và B, test14 B, test17 A. Phiếu duyệt liên kết từng quyết định với mã lượt trong log. [Phiếu duyệt điểm](notes/PHIEU_DUYET_DIEM_TEST24.md)
+- Đã đọc 17 nhóm câu trả lời cùng nguồn cho 23 lượt A/B/C có trả lời. Ngày 24/11, chủ dự án duyệt cả 17 mục. A/B/C lần lượt trả lời đúng 6/20, 7/20, 6/20 câu có đáp án. Bốn lượt cần cân nhắc là test05 A và B, test14 B, test17 A. Phiếu duyệt liên kết từng quyết định với mã lượt trong log. [Phiếu duyệt trong ZIP kết quả](results/test24_gemini_scored_20261124.zip)
 
 - Snapshot test chính thức `6024345a38157f08634537942db4602259e21c2d76a63eda3b1d5f4275e55da3` có 24 câu, seed 2026, một lần lặp. Đã xác minh fingerprint trước và sau khi đo truy xuất offline. A lấy đủ bộ ID nguồn ở 4/20 câu có đáp án và B ở 7/20. Hai cấu hình cùng thiếu nguồn chuẩn ở 13 câu. [Kết quả truy xuất test](results/test24_frozen_retrieval_20261124.json)
 
 - Chủ dự án duyệt lô dev01, dev02 và dev08–12. Đã đồng bộ bộ dev và phiếu đề xuất. Dev12 có hai đoạn thay thế nhau, A và B đều lấy được một đoạn ở hạng 1. Cả hai lô test01–08 và test09–24 đã được duyệt. [Kết quả truy xuất trên dev đã duyệt](results/dev_reviewed_retrieval_20261124.json)
 
-- Chủ dự án đã duyệt dev04 và dev05 sau đối chiếu với tài liệu Python 3.11 và hành vi của Python 3.11.17. Đã đồng bộ hai nhãn ở bộ dev và bản đề xuất, kiểm tra các nguồn đã duyệt theo chính sách phiên bản. [Phiếu đối chiếu](notes/PHIEU_DOI_CHIEU.md)
+- Chủ dự án đã duyệt dev04 và dev05 sau đối chiếu với tài liệu Python 3.11 và hành vi của Python 3.11.17. Đã đồng bộ hai nhãn ở bộ dev và bản đề xuất, kiểm tra các nguồn đã duyệt theo chính sách phiên bản. [Bộ dev đã duyệt](data/dev.jsonl)
 
 - Câu so sánh dạng “Python 3.10 và 3.12” trước đây đi tới truy xuất với riêng 3.10. Sau sửa, danh sách phiên bản có tiền tố Python được đọc tiếp qua các từ nối. Kiểm thử đường chạy A/B/C xác nhận cả ba dừng trước truy xuất và gọi Gemini khi gặp bản ngoài phạm vi.
 - Chạy lại toàn bộ 12 câu dev bằng embedding cục bộ. Chính sách đầu vào và thứ hạng khớp lượt trước cho từng câu. Trong 9 câu tới truy xuất, A đưa vào ngữ cảnh 10/50 lượt đoạn sai phiên bản trên 3 câu, B có 0/50 trên 0 câu. Trang Nhật ký demo hiển thị bảng đếm và đã chạy qua cả 9 lựa chọn bằng AppTest. [Số đếm từng câu](results/dev_version_diagnostics_20261124.json)
@@ -84,6 +84,6 @@ Các mốc kiểm thử ngày 26/11 lần lượt đạt 147 ca sau khi thêm th
 - CLI validate hỗ trợ chọn split. Chế độ yêu cầu duyệt từ chối tập đã chọn rỗng và kiểm tra ID nguồn. Trường hợp tập rỗng đã được kiểm tra trước khi đưa lô test đầu tiên vào.
 - Trang phát lại dùng log lưu, chạy được khi thiếu API. Script đóng gói nhận tên tệp đầu ra và tránh ghi đè gói cũ.
 
-[Số liệu dev](results/dev_retrieval_scope_fix_20261124.jsonl) · [Báo cáo giai đoạn](notes/BAO_CAO_NGHIEN_CUU.md)
+[Số liệu dev](results/dev_retrieval_scope_fix_20261124.jsonl)
 
 [Kiểm chứng mệnh đề](results/proposition_verification_20261127.json). Bộ kiểm thử đạt 277 ca. Lượt đủ 32 ca đạt 32/32, dùng 29 HTTP; probe 3 ca dùng thêm 3 HTTP, không có lỗi dịch vụ cuối. Giữ nguyên báo cáo 31/32 trước đó và toàn bộ nguồn/gold/frozen.

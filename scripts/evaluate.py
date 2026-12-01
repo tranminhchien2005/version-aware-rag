@@ -192,7 +192,7 @@ def template(args):
     if Path(args.out).exists():
         raise DataError("Không ghi đè phiếu chấm đã có")
     write_jsonl(args.out, review_rows)
-    print("Đã tạo phiếu chấm; xem notes/CHAM_DIEM.md")
+    print("Đã tạo phiếu chấm; xem mục Chấm điểm thủ công trong README.md")
 
 
 def report(args):

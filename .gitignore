@@ -50,7 +50,6 @@ tmp/
 !/results/expanded28_20261126.md
 !/results/expanded28_codex_scores_20261126.jsonl
 !/results/expanded28_runs_20261126.jsonl
-!/results/gemini_stability_20261125.json
 !/results/history_answer_fix_20261127.json
 !/results/history_answer_fix_runs_20261127.jsonl
 !/results/iso8601_qualifier_fix_20261129.json
@@ -60,7 +59,6 @@ tmp/
 !/results/proposition_verification_20261127.json
 !/results/removal_coverage_20261129.json
 !/results/symbol_map_final_20261127.json
-!/results/test24_final_20261125_scored.json
 !/results/test24_frozen_retrieval_20261124.json
 !/results/test24_gemini_scored_20261124.zip
 !/results/test24_metrics_final.md
@@ -71,30 +69,22 @@ tmp/
 !/results/version_differences_runs_20261127.jsonl
 
 # Saved review of the 108 version-difference answers
-!/results/reviews/
-/results/reviews/*
-!/results/reviews/version_diff_20261128_final/
-/results/reviews/version_diff_20261128_final/*
-!/results/reviews/version_diff_20261128_final/answer_review.html
-!/results/reviews/version_diff_20261128_final/cited_sources.jsonl
-!/results/reviews/version_diff_20261128_final/codex_reviews.jsonl
-!/results/reviews/version_diff_20261128_final/error_matrix.html
-!/results/reviews/version_diff_20261128_final/error_matrix.json
-!/results/reviews/version_diff_20261128_final/reference_sections_not_original_context.jsonl
-!/results/reviews/version_diff_20261128_final/review_manifest.json
+!/results/answer_audits/
+/results/answer_audits/*
+!/results/answer_audits/version_differences_20261128/
+/results/answer_audits/version_differences_20261128/*
+!/results/answer_audits/version_differences_20261128/answer_review.html
+!/results/answer_audits/version_differences_20261128/cited_sources.jsonl
+!/results/answer_audits/version_differences_20261128/codex_reviews.jsonl
+!/results/answer_audits/version_differences_20261128/error_matrix.html
+!/results/answer_audits/version_differences_20261128/error_matrix.json
+!/results/answer_audits/version_differences_20261128/reference_sections_not_original_context.jsonl
+!/results/answer_audits/version_differences_20261128/review_manifest.json
 
 # Local research drafts and superseded files
 /data/local/
-/notes/local/
+/notes/
 /NEXT_STEPS.md
 /data/dev_review_proposal.jsonl
 /data/sources_extended.json
 /data/test_review_proposal.jsonl
-/notes/BAN_GIAO.md
-/notes/DIEN_TAP_BAO_VE.md
-/notes/EXPANDED_EVALUATION_20261126.md
-/notes/HOC_MA_NGUON.md
-/notes/KHUNG_BAO_CAO.md
-/notes/RA_SOAT_VA_KE_HOACH_3_TUAN_20261129.md
-/notes/REFACTOR.md
-/notes/Version_Aware_RAG_tien_do.pptx

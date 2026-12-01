@@ -161,27 +161,27 @@
   "review_policy": "Correct and complete for the actual question; cited-chunk proof evaluated separately from semantic content and linked full-section contents.",
   "artifacts": {
     "review_manifest.json": {
-      "path": "results/reviews/version_diff_20261128_final/review_manifest.json",
+      "path": "results/answer_audits/version_differences_20261128/review_manifest.json",
       "sha256": "40928369651b3f05ca0ae842e6ab65547ee69d1d5a305907100561c10561bf10"
     },
     "codex_reviews.jsonl": {
-      "path": "results/reviews/version_diff_20261128_final/codex_reviews.jsonl",
+      "path": "results/answer_audits/version_differences_20261128/codex_reviews.jsonl",
       "sha256": "9211441d6856e86dd3417915c7cc2e958920992512dddca35b243b63418460d3"
     },
     "cited_sources.jsonl": {
-      "path": "results/reviews/version_diff_20261128_final/cited_sources.jsonl",
+      "path": "results/answer_audits/version_differences_20261128/cited_sources.jsonl",
       "sha256": "ca685dc4761cf40887bea114e727aa6fe468b103edf2a9aaa6277f03b1d8f20a"
     },
     "answer_review.html": {
-      "path": "results/reviews/version_diff_20261128_final/answer_review.html",
+      "path": "results/answer_audits/version_differences_20261128/answer_review.html",
       "sha256": "5db08aca8c7df952a87a477296e877a94296e5c135609933168df19af08943e0"
     },
     "error_matrix.json": {
-      "path": "results/reviews/version_diff_20261128_final/error_matrix.json",
+      "path": "results/answer_audits/version_differences_20261128/error_matrix.json",
       "sha256": "ecfb33b18e10844bed75bcbec36cd55105df5542d0bf0299ca9109f0fdf44064"
     },
     "error_matrix.html": {
-      "path": "results/reviews/version_diff_20261128_final/error_matrix.html",
+      "path": "results/answer_audits/version_differences_20261128/error_matrix.html",
       "sha256": "eebb5c1985ef94e37f45623096e20686b80ea72cf49e7e9b1cc190baa0f1cdd6"
     }
   }

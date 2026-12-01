@@ -2,11 +2,17 @@
 
 Đồ án RAG hỏi đáp bằng tiếng Việt trên tài liệu Python 3.10 và 3.11. Dự án có ba cấu hình: A tìm trong kho chung, B lọc nguồn theo phiên bản, C kiểm chứng từng nhận định trong đúng bản nháp của B. Tên API và nội dung mã giữ nguyên. Không huấn luyện hay fine-tuning LLM.
 
+## Kết quả đã xác minh
+
+Ngày **01/12/2026**, bản checkout sạch đạt **352/352 kiểm thử phần mềm** và mở được cả hai trang Streamlit phát lại dữ liệu đã lưu. [Trạng thái dự án](PROJECT_STATUS.md)
+
+Lượt **đánh giá đã duyệt ngày 24/11/2026** có 20 câu đủ đáp án chuẩn. A trả lời đúng **6/20**, B **7/20** và C **6/20**. [Bảng điểm](results/test24_metrics_final.md) · [Nhật ký và phiếu chấm](results/test24_gemini_scored_20261124.zip)
+
 ## Mở demo bảo vệ
 
 Bản Streamlit Community Cloud tải chỉ mục 933 trang từ GitHub Releases khi có lượt tra cứu đầu tiên. Ứng dụng kiểm tra SHA-256 trong `cloud_corpus.json`, lưu chỉ mục vào cache và tải đúng phiên bản mô hình embedding ghi trong `config.json`. Chủ app điền `GEMINI_API_KEY` và `LLM_MODEL` ở cấp gốc trong **Settings → Secrets** để bật sinh câu trả lời. Chế độ **Tra cứu nguồn** chỉ cần chỉ mục và mô hình embedding. Đặt `RAG_CLOUD_CORPUS="1"` để bật cách tải này trên đường dẫn triển khai tùy chọn. Lịch sử hỏi đáp trên bản công khai chỉ tồn tại trong phiên của người dùng.
 
-Chạy `run_app.cmd` rồi mở Local URL trong trình duyệt. Ở thanh bên chọn **Ket qua thuc nghiem** để xem 24 câu A/B/C đã chấm. Trang mở sẵn test05. Chọn **Đáp án đã duyệt**, rồi mở **Mã lượt và bằng chứng** dưới B và C để giải thích câu so sánh thiếu Python 3.10. Có thể chọn test07 để minh họa lỗi dịch vụ. Trang này đọc trực tiếp gói trên máy sau khi cài môi trường. [Báo cáo Word](notes/Bao_cao_thuc_nghiem.docx)
+Chạy `run_app.cmd` rồi mở Local URL trong trình duyệt. Ở thanh bên chọn **Ket qua thuc nghiem** để xem 24 câu A/B/C đã chấm. Trang mở sẵn test05. Chọn **Đáp án đã duyệt**, rồi mở **Mã lượt và bằng chứng** dưới B và C để giải thích câu so sánh thiếu Python 3.10. Có thể chọn test07 để minh họa lỗi dịch vụ. Trang này đọc trực tiếp gói trên máy sau khi cài môi trường.
 
 ## Demo kiểm tra tương thích mã Python
 
@@ -18,8 +24,6 @@ Bộ quét phân tích AST cục bộ và đối chiếu quy tắc về tham s�
 
 Trạng thái cập nhật ngày **26/11/2026**: đã kiểm tra cài mới từ tệp khóa với **85/85 thư viện khớp phiên bản**, **136/136 kiểm thử đạt**, **7 luồng giao diện đạt** trên bản giải nén và Streamlit trả HTTP 200. [Biên bản cài mới](results/clean_install_20261126.json) · [Trạng thái đầy đủ](PROJECT_STATUS.md)
 
-Ngày 30/11/2026, mã hiện tại đạt **351/351 kiểm thử**. Các ca hồi quy bao gồm khôi phục corpus, kiểm tra trích dẫn, thử lại từ lịch sử và mở lại câu hỏi đúng chế độ. Bộ 24 câu đã chấm cho cùng chín nhóm chỉ số khi phát lại. [Biên bản mở rộng corpus](results/corpus_expansion_20261126.json)
-
 Đã nghiệm thu ngày 26/11 trên mã `a716831`: hỏi chế độ C bằng Gemini thật, dừng/khởi động lại Streamlit rồi mở đúng kết quả và nguồn đã lưu, kiểm tra bộ lọc cùng 37 mục lịch sử qua 2 trang. Lượt hỏi thật không phát sinh lỗi dịch vụ; để kiểm tra nút thử lại, một lỗi 503 được mô phỏng trong nhật ký riêng rồi phục hồi bằng Gemini thật, giữ nguyên B. Tổng cộng 3 lần gọi HTTP thật, không phát hiện lỗi cần sửa trong các luồng đã chạy. Thao tác giao diện dùng AppTest; chưa kiểm tra hình ảnh qua trình duyệt. [Biên bản nghiệm thu](results/acceptance_ui_20261126.json)
 
 Mã nguồn cho thu thập, chia đoạn, embedding, A/B/C, giao diện, nhật ký, đóng băng và đánh giá đã được triển khai. Bản phát hành `release-2026-11-25` ở commit `69e9a30` đã đóng gói và kiểm tra khởi động từ thư mục giải nén.
@@ -27,12 +31,6 @@ Mã nguồn cho thu thập, chia đoạn, embedding, A/B/C, giao diện, nhật 
 Corpus đang hoạt động gồm **933 trang HTML**, **80.803 chunk**, chỉ mục **384 chiều**: Python 3.10 có 461 trang, Python 3.11 có 472 trang. Ánh xạ bổ sung từ HTML gốc giúp **102/102** truy vấn API mẫu tìm đúng chủ thể, gồm ba ca trước đây thiếu anchor riêng; tập C API mới đạt **48/48** truy vấn có đủ chữ ký và khối mô tả đầu. Bộ 36 câu nhiều ý vẫn lấy đủ nguồn, không đổi chunk/vector hoặc dữ liệu frozen. Đây là kiểm tra truy xuất offline, chưa phải điểm chất lượng đáp án C API. [Biên bản mở rộng](results/corpus_expansion_20261126.json) · [Kiểm tra ánh xạ ký hiệu](results/symbol_map_final_20261127.json)
 
 Bộ gốc **3 trang, 368 chunk** vẫn được giữ nguyên trong snapshot cục bộ và là dữ liệu của các thí nghiệm ngày 24–25/11 cùng gói ngày 25/11. Các bảng điểm cũ không mô tả chất lượng corpus 933 trang.
-
-Điểm **đã được chủ dự án duyệt ngày 24/11** là A **6/20**, B **7/20**, C **6/20**. Trang phát lại, báo cáo và slide hiện dùng lượt này. [Báo cáo](notes/BAO_CAO_NGHIEN_CUU.md) · [Slide bảo vệ](notes/Version_Aware_RAG_bao_ve.pptx) · [Nhật ký và điểm đã duyệt](results/test24_gemini_scored_20261124.zip)
-
-Lượt hồi quy **25/11** chạy đủ 24 câu và 72 bản ghi có điểm do **Codex chấm, chưa được người chấm xác nhận**: A **9/20**, B **15/20**, C **12/20**; lỗi dịch vụ lần lượt 7, 5, 8 lượt. Bộ câu hỏi đã dùng trong phát triển nên kết quả này phản ánh hồi quy. [Bảng điểm hồi quy](results/test24_final_20261125_scored.json)
-
-Đã đo riêng độ ổn định bước C trên ba bản B lưu sẵn, mỗi bản lặp ba lần: **9/9 lượt thành công**, trong đó **3/9 thành công lần đầu**, **6/9 phục hồi sau thử lại**, tổng 18 lần gọi API. Đây là mẫu nhỏ trong một khoảng thời gian; kết quả thử lại được lưu riêng với bảng 24 câu. [Phép đo Gemini](results/gemini_stability_20261125.json)
 
 Bộ dev đã duyệt 12/12 câu. Bộ test đã duyệt 24/24 câu và đã đóng băng cho phép so sánh A/B/C. Đề xuất 100 câu, chia 40/60, là kế hoạch mở rộng. [Trạng thái thực nghiệm](PROJECT_STATUS.md)
 
@@ -68,7 +66,7 @@ Ngày 29/11 đã chạy bổ sung và đối chiếu đủ **2/2 đối chứng 
 
 Trong lúc chờ hạn mức, đã chuẩn bị thêm 9 câu phát triển và 12 claim đối chứng về deprecated ở randrange/shuffle, có nguồn và phiếu duyệt. Truy xuất offline đủ 9/9 bộ nguồn; tại mốc này chưa gọi mô hình hay kích hoạt gold. Chẩn đoán cũ còn bỏ sót kết luận “đã bị loại bỏ” ở shuffle; chẩn đoán được giữ nguyên, kết quả sửa ngày 29/11 ghi riêng bên dưới. [Biên bản offline](results/deprecation_transfer_20261128.json)
 
-Đã rà soát theo nguồn toàn bộ 108 bản ghi gốc và tổng hợp lỗi, không gọi Gemini: nội dung đúng/đủ A/B/C là 24/36, 25/36, 24/36; đủ căn cứ ngay trong ID được mỗi claim dẫn là 22/36, 23/36, 22/36. C giữ 4 B sai/thiếu ý, chặn đúng 1 B thiếu ý và chặn nhầm 1 B đúng. Đây là nhận xét Codex trên tập phát triển đã biết, chưa phải điểm độc lập; kết quả sửa sau và điểm chính thức cũ giữ riêng. [Rà soát đáp án](results/reviews/version_diff_20261128_final/answer_review.html) · [Bảng lỗi A/B/C](results/reviews/version_diff_20261128_final/error_matrix.html) · [Số liệu và giới hạn](results/version_diff_review_summary_20261128.json)
+Đã rà soát theo nguồn toàn bộ 108 bản ghi gốc và tổng hợp lỗi, không gọi Gemini: nội dung đúng/đủ A/B/C là 24/36, 25/36, 24/36; đủ căn cứ ngay trong ID được mỗi claim dẫn là 22/36, 23/36, 22/36. C giữ 4 B sai/thiếu ý, chặn đúng 1 B thiếu ý và chặn nhầm 1 B đúng. Đây là nhận xét Codex trên tập phát triển đã biết, chưa phải điểm độc lập; kết quả sửa sau và điểm chính thức cũ giữ riêng. [Rà soát đáp án](results/answer_audits/version_differences_20261128/answer_review.html) · [Bảng lỗi A/B/C](results/answer_audits/version_differences_20261128/error_matrix.html) · [Số liệu và giới hạn](results/version_diff_review_summary_20261128.json)
 
 Ngày 28/11 đã chuẩn bị 14 cặp / 28 đối chứng cho lỗi khẳng định “mọi ISO 8601” nhưng bỏ ngoại lệ ở date/datetime.fromisoformat, kèm nguồn và 14 phiếu chờ duyệt. Có đối chứng câu hỏi hẹp để tránh bắt liệt kê ngoại lệ không cần thiết; 8 mẫu chạy đúng trên Python 3.11.17. Tại mốc chuẩn bị chưa chạy C/Gemini hay kích hoạt gold, mã niêm phong được giữ nguyên. [Xem từng cặp và nguồn](data/iso8601_qualifier_controls_20261128/preview.html) · [Dữ liệu kiểm chứng](data/iso8601_qualifier_controls_20261128/validation.json)
 
@@ -76,7 +74,7 @@ Ngày 29/11 đã sửa C bằng hướng dẫn giữ lượng từ/điều kiệ
 
 Đã sửa kiểm tra độ đầy đủ để nhận “đã bị loại bỏ” là kết luận hiện tại; cảnh báo, tương lai, trích dẫn và trường hợp giả định/chưa rõ không được tính tương tự. C vẫn phải kiểm chứng việc loại bỏ bằng nguồn. Shuffle đạt **7/7 ca**, gồm bản so sánh từng bị từ chối nhầm; cả 9 tham chiếu được giữ và hai đối chứng cảnh báo cũ vẫn đạt. Lượt này có 23/23 trạng thái đúng nhưng chỉ **22/23 khớp đủ tiêu chí**: một đối chứng randrange 3.11 bị từ chối đúng với nhãn insufficient thay vì contradicted đề xuất. Tổng 25 lần gọi; phát lại đúng phản hồi ngữ nghĩa cũ cho ISO vẫn 28/28, 0 lời gọi mới. B/nguồn/gold giữ nguyên, 312/312 kiểm thử đạt. Lượt này được giữ nguyên để đối chiếu với bước chuẩn hóa bên dưới. [Biên bản lượt sửa loại bỏ](results/removal_coverage_20261129.json)
 
-Đã chuẩn hóa nhãn randrange: nguồn cùng phiên bản nêu ngoại lệ sẽ đổi từ ValueError sang TypeError cho đúng đầu vào thì claim hiện gây TypeError là contradicted; chỉ có cảnh báo tương lai không nêu trạng thái cũ vẫn chưa đủ để suy ra ngoại lệ hiện tại. C có hướng dẫn và kiểm tra hẹp trên nguồn claim dẫn, giữ riêng đánh giá ngữ nghĩa gốc khi điều chỉnh. Bộ 23 ca cũ đạt **23/23**, ca từng lệch nhãn đạt **3/3** trên cùng B, ISO gọi mới đạt **28/28**; tổng **53/53 lượt C**, 55 lần gọi và 325/325 kiểm thử phần mềm. Một lần Gemini vẫn trả insufficient và được điều chỉnh bằng nguồn, không sửa kết quả cũ. Đây là hồi quy phát triển có lặp, không phải 53 câu độc lập; nguồn/gold/frozen giữ nguyên. [Biên bản và giới hạn](results/exception_transition_20261129.json) · [Quy ước chấm](notes/CHAM_DIEM.md)
+Đã chuẩn hóa nhãn randrange: nguồn cùng phiên bản nêu ngoại lệ sẽ đổi từ ValueError sang TypeError cho đúng đầu vào thì claim hiện gây TypeError là contradicted; chỉ có cảnh báo tương lai không nêu trạng thái cũ vẫn chưa đủ để suy ra ngoại lệ hiện tại. C có hướng dẫn và kiểm tra hẹp trên nguồn claim dẫn, giữ riêng đánh giá ngữ nghĩa gốc khi điều chỉnh. Bộ 23 ca cũ đạt **23/23**, ca từng lệch nhãn đạt **3/3** trên cùng B, ISO gọi mới đạt **28/28**; tổng **53/53 lượt C**, 55 lần gọi và 325/325 kiểm thử phần mềm. Một lần Gemini vẫn trả insufficient và được điều chỉnh bằng nguồn, không sửa kết quả cũ. Đây là hồi quy phát triển có lặp, không phải 53 câu độc lập; nguồn/gold/frozen giữ nguyên. [Biên bản và giới hạn](results/exception_transition_20261129.json) [Hướng dẫn chấm](#chấm-điểm-thủ-công)
 
 ## 1 Cài môi trường trên Windows
 
@@ -274,8 +272,6 @@ Kho đầy đủ hiện đã được dựng theo quy trình archive ở mục 4
 
 ## 8 Đóng băng chạy và chấm thủ công
 
-Xem chi tiết mẫu số và hướng dẫn chấm tại [notes/CHAM_DIEM.md](notes/CHAM_DIEM.md).
-
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.evaluate freeze --split test --out results/frozen/test_v1 --repeats 1 --seed 2026
 .\.venv\Scripts\python.exe -m scripts.evaluate run --frozen results/frozen/test_v1
@@ -284,7 +280,21 @@ Xem chi tiết mẫu số và hướng dẫn chấm tại [notes/CHAM_DIEM.md](n
 
 Để diễn tập trên dev, dùng `--split dev --out results/frozen/dev_v1` để tập quy trình. Freeze từ chối tập rỗng, câu chưa được người rà soát hoặc gold thiếu bằng chứng. Nó băm mã nguồn, dữ liệu gốc, câu hỏi, cấu hình, prompt, chỉ mục và ghi phiên bản thư viện/model. Chạy sẽ từ chối nếu những thành phần này thay đổi. Mỗi snapshot chỉ bắt đầu một lần; nếu bị ngắt, giữ log, công bố lần chạy chưa hoàn tất và tạo snapshot/lần chạy mới, không âm thầm ghi đè.
 
-Đọc `reviews.jsonl` cùng log và nguồn, điền các trường chấm, tên/ngày người chấm, chuyển `review_status` sau khi chấm thật. Không sao chép nhãn của verifier vào phiếu chấm. Sau đó:
+### Chấm điểm thủ công
+
+Mở `reviews.jsonl`, đọc câu hỏi, gold và đúng đoạn nguồn mà từng nhận định dẫn. Dùng phán đoán của người chấm dựa trên nguồn gốc. Với lượt trả lời, điền các trường sau.
+
+| Trường | Cách chấm |
+|---|---|
+| `answer_correct` | Đúng khi đủ ý gold, đúng phiên bản và điều kiện, mọi nhận định thêm đều đúng. |
+| `version_error` | Đúng nếu có ít nhất một nhận định gán sai phiên bản. |
+| `citation_links_correct` | Đếm các cặp nhận định và ID nguồn thực sự chứng minh nội dung và phiên bản. |
+| `claims_supported` | Đếm các nhận định có đủ căn cứ từ nguồn hợp lệ. |
+| `retrieval_sufficient` | Để `null` nếu đối chiếu theo bộ nguồn gold. Khi xác nhận bộ nguồn đủ hoặc thiếu khác với gold, ghi lý do trong `notes`. |
+
+Giữ nguyên `citation_links_total` và `claims_total` do script điền. Với lượt từ chối hay lỗi, để trống các trường chất lượng và giữ trạng thái đã ghi. Đối chiếu ghi chú lịch sử theo chủ thể, sự kiện và `history_targets`. Điền `reviewer`, `reviewed_at` và đặt `review_status=human_reviewed` sau khi chấm. Độ chính xác trên gold có đáp án dùng tất cả lượt gold có đáp án làm mẫu số. Độ đúng khi đã trả lời dùng các lượt có `status=answer`. Độ bao phủ dùng số lượt có `status=answer` trên tập đang xét.
+
+Tổng hợp phiếu chấm bằng lệnh sau.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.evaluate summarize --runs results/frozen/test_v1/runs.jsonl --questions results/frozen/test_v1/questions.jsonl --reviews results/frozen/test_v1/reviews.jsonl --out results/frozen/test_v1/metrics.json
@@ -298,7 +308,7 @@ Khi chỉ thay bộ kiểm chứng, dùng `python -m scripts.recheck_verifier --
 
 ## Tệp nghiên cứu cục bộ
 
-Git bỏ qua đầu ra mới trong `results/` theo mặc định. Chỉ thêm ngoại lệ cụ thể trong [.gitignore](.gitignore) cho kết quả công bố hoặc dữ liệu mà demo và công cụ tái lập cần đọc. Lưu bản nháp mới trong `notes/local/` và dữ liệu làm việc mới trong `data/local/`.
+Git bỏ qua đầu ra mới trong `results/` theo mặc định. Chỉ thêm ngoại lệ cụ thể trong [.gitignore](.gitignore) cho kết quả công bố hoặc dữ liệu mà demo và công cụ tái lập cần đọc. Lưu bản nháp mới trong `notes/` và dữ liệu làm việc mới trong `data/local/`.
 
 ## 9 Đóng gói và khởi động bản giải nén
 
@@ -332,7 +342,9 @@ Trang kết quả đã lưu, Nhật ký demo, Kiểm tra tương thích và Tra 
 | `src/history.py`, `src/history_ui.py` | Đọc nhật ký, nhóm lượt hỏi, tìm kiếm và mở lại kết quả đã lưu |
 | `src/history_actions.py` | Kiểm tra bản ghi và thực hiện thử lại lỗi từ lịch sử trên đúng dữ liệu đã lưu |
 | `tests/` | Kiểm thử logic với dữ liệu giả lập |
-| `notes/` | Hướng dẫn đọc mã, chấm điểm, khung báo cáo, bàn giao |
+| `data/` | Danh mục nguồn, bộ câu hỏi và dữ liệu đối chứng |
+| `results/` | Bảng điểm và dữ liệu dùng cho demo, đánh giá, tái lập |
+| `results/answer_audits/` | Rà soát từng đáp án A/B/C, nguồn đã dẫn và bảng lỗi |
 
 ## Nguồn đối chiếu kỹ thuật
 
