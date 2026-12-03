@@ -13,6 +13,7 @@ from scripts.evaluate import freeze, report, retrieval_report, run, template
 from scripts.recheck_verifier import failed_verifications, load_pairs
 from src.verify import prompt_version
 from src.pipeline import Pipeline
+from src.query_terms import QUERY_EXPANSION_CONFIG, VI_API_HINTS
 from tests.fixtures import CONFIG, chunk, retriever
 
 
@@ -65,6 +66,50 @@ class EvaluationCliTests(unittest.TestCase):
             self.assertEqual(data["rows"][1]["modes"][mode]["first_complete_rank"], 2)
             self.assertIsNone(data["rows"][2]["modes"][mode]["first_complete_rank"])
         self.assertFalse(data["rows"][0]["modes"])
+
+    def test_separate_draft_retrieval_keeps_version_validation_and_reports_config(self):
+        base = read_jsonl(self.questions)[0]
+        row = dict(base, split="test", question="Python 3.11: fixture?", requested_versions=["3.11"],
+                   expected_action="answer", gold_claims=["fixture"], acceptable_evidence_sets=[["d311"]],
+                   review_status="codex_source_reviewed")
+        write_jsonl(self.questions, [row])
+        args = Namespace(split="test", ranking=None, out=self.folder / "retrieval.json", questions=self.questions,
+                         allow_draft=False, query_expansion=VI_API_HINTS)
+        with patch("src.runtime.make_retriever", return_value=retriever()) as create:
+            with self.assertRaisesRegex(DataError, "Câu hỏi cần người rà soát"):
+                retrieval_report(args)
+            args.allow_draft = True
+            retrieval_report(args)
+            self.assertEqual(create.call_args.args[0][QUERY_EXPANSION_CONFIG], VI_API_HINTS)
+            data = read_json(args.out)
+            self.assertEqual(data["review_statuses"], ["codex_source_reviewed"])
+            self.assertTrue(data["draft_allowed"])
+            self.assertEqual(data["hits_at_delivered_context"]["B"]["value"], 1)
+            write_jsonl(self.questions, [dict(row, question="fixture?", requested_versions=["3.10"])])
+            with self.assertRaisesRegex(DataError, "không áp dụng"):
+                retrieval_report(args)
+
+    def test_clause_order_scores_only_explicit_pairs_in_delivered_context(self):
+        base = dict(read_jsonl(self.questions)[0], question="Python 3.11: fixture?", requested_versions=["3.11"],
+                    expected_action="answer", gold_claims=["first", "second"])
+        pairs = [["d1", "d2"], ["d1", "d4"], ["d4", "d1"], ["d1", "d6"]]
+        rows = [dict(base, question_id=str(n), acceptable_evidence_sets=[pair], ordered_evidence_ids=pair)
+                for n, pair in enumerate(pairs)]
+        rows.append(dict(base, question_id="unannotated", acceptable_evidence_sets=[pairs[0]]))
+        write_jsonl(self.questions, rows)
+        args = Namespace(split="dev", questions=self.questions, ranking=None, out=self.folder / "order.json")
+        with patch("src.runtime.make_retriever", return_value=retriever([chunk(f"d{i}") for i in range(1, 7)])):
+            retrieval_report(args)
+            data = read_json(args.out)
+            self.assertEqual(data["clause_alignment"]["annotated_questions"], 4)
+            for mode in "AB":
+                self.assertEqual(data["clause_alignment"]["modes"][mode],
+                                 dict(ordered=2, reversed=1, incomplete=1, top_two=1))
+                self.assertEqual(data["rows"][2]["modes"][mode]["clause_alignment"]["ranks"], [4, 1])
+                self.assertNotIn("clause_alignment", data["rows"][4]["modes"][mode])
+            write_jsonl(self.questions, [dict(rows[0], ordered_evidence_ids=["d1", "d1"])])
+            with self.assertRaisesRegex(DataError, "ordered_evidence_ids"):
+                retrieval_report(args)
 
     def test_summarize_accepts_runs_questions_and_reviews_options(self):
         target = self.folder / "metrics.json"

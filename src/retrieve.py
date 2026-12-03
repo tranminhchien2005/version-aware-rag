@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 import re
 from pathlib import Path
@@ -9,14 +10,20 @@ from urllib.parse import urlsplit
 
 import numpy as np
 
-from .common import ROOT, DataError, digest, file_hash, load_config, read_json, read_jsonl, write_json
-from .evidence import chunk_body
+from .common import ROOT, VERSIONS, DataError, digest, file_hash, load_config, read_json, read_jsonl, write_json
+from .document_index import (QUALIFIED_NAME, api_sections, exact_api_name, exact_api_passages, load_document_index,
+                             validate_document_chunks)
+from .evidence import adjacent_passages, chunk_body
 from .generate import evidence_for_prompt
+from .keyword_index import CANDIDATE_COUNT, KeywordIndex, reciprocal_rank_fusion
+from .query_terms import (QUERY_EXPANSION_CONFIG, VI_API_HINTS, VI_HYBRID, VI_HYBRID_CONTEXT, VI_TECHNICAL_TERMS,
+                          VI_DEFINITION_COMPARE, VI_SECTION_COMPARE, clause_api_hints, comparison_clauses,
+                          VI_TYPED_COMPARE, definition_terms, english_keyword_terms, operation_cues,
+                          expand_vietnamese_query, comparison_api_pair, described_section, behavior_phrases,
+                          section_facets)
 from .version_policy import eligible, prepare, validate_chunk
 
 
-# Python documentation uses case-sensitive qualified names as anchor IDs.
-QUALIFIED_NAME = re.compile(r"\b[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+\b")
 QUERY_SYMBOL = re.compile(r"(?<![\w.])[A-Za-z_]\w*(?:(?:\.[A-Za-z_]\w*)+|(?=\s*\())")
 BARE_SYMBOL = re.compile(r"(?<![\w.])[A-Za-z_]\w*(?![\w.])")
 VERSION_PREFIX = re.compile(
@@ -46,14 +53,17 @@ INPUT_SCOPE_CHANGE = re.compile(
 EXAMPLE_START = re.compile(r"\bExamples?\s*:|```", re.IGNORECASE)
 
 
-def question_parts(question, names):
+def question_parts(question, names, *, descriptive=False):
     """Separate requested facts without treating the version list as a fact."""
     body = VERSION_PREFIX.sub("", question)
     body = re.sub(r"Nêu riêng từng phiên bản\.?", "", body, flags=re.IGNORECASE)
     for name in names:
         body = re.sub(r"(?<![\w.])" + re.escape(name) + r"(?![\w.])", "", body)
     body = re.sub(r"^\s*với\s*,?\s*", "", body, flags=re.IGNORECASE)
-    parts = [part.strip(" ,:.?") for part in re.split(r"\s+(?:và|and|còn)\s+|[;?]\s*", body, flags=re.IGNORECASE)]
+    separator = r"\s+(?:và|and|còn)\s+|[;?]\s*"
+    if descriptive:
+        separator += r"|\.\s+"
+    parts = [part.strip(" ,:.?") for part in re.split(separator, body, flags=re.IGNORECASE)]
     parts = list(dict.fromkeys(part for part in parts if len(part.split()) >= 3))
     # A bounded number of local embeddings; no generated query or external call.
     # The API is already fixed by the section filter. Repeating its name in
@@ -103,29 +113,6 @@ def _scope_passages(chunks, candidates, primary):
     return [i for i in (lead, restriction, change) if i is not None]
 
 
-def api_sections(chunks, symbol_sections=None):
-    sections = {}
-    for index, chunk in enumerate(chunks):
-        anchor = urlsplit(chunk["url"]).fragment
-        if QUALIFIED_NAME.fullmatch(anchor) or (chunk["module"] == "builtins" and re.fullmatch(r"[A-Za-z_]\w*", anchor)):
-            sections.setdefault(anchor, set()).add(index)
-            if "." not in anchor:
-                sections.setdefault("builtins." + anchor, set()).add(index)
-    for symbol, indices in (symbol_sections or {}).items():
-        sections.setdefault(symbol, set()).update(indices)
-    # A short spelling such as wait_for() can identify a section only if
-    # all versions that document it use the same fully qualified name.
-    aliases = {}
-    for anchor in sections:
-        parts = anchor.split(".")
-        for start in range(1, len(parts)):
-            aliases.setdefault(".".join(parts[start:]), set()).add(anchor)
-    for alias, anchors in aliases.items():
-        if len(anchors) == 1:
-            sections.setdefault(alias, sections[next(iter(anchors))])
-    return sections
-
-
 def build_index(root, embedder, batch_size=256, progress=None):
     root = Path(root)
     chunks = read_jsonl(root / "data/chunks.jsonl")
@@ -161,22 +148,41 @@ def build_index(root, embedder, batch_size=256, progress=None):
 
 
 def validate_index_data(chunks, vectors, meta):
-    chunk_ids = [chunk["chunk_id"] for chunk in chunks]
-    if (not chunks or len(set(chunk_ids)) != len(chunk_ids) or chunk_ids != meta["chunk_ids"]
-            or vectors.ndim != 2 or vectors.shape[0] != len(chunks)
-            or list(vectors.shape) != meta["shape"]):
+    validate_document_chunks(chunks, meta)
+    if vectors.ndim != 2 or vectors.shape[0] != len(chunks) or list(vectors.shape) != meta["shape"]:
         raise DataError("Lệch ánh xạ vector và chunk_id; dựng lại chỉ mục")
     if not np.all(np.isfinite(vectors)) or not np.allclose(np.linalg.norm(vectors, axis=1), 1, atol=1e-4):
         raise DataError("Vector phải hữu hạn và đã chuẩn hóa")
-    for chunk in chunks:
-        validate_chunk(chunk)
+
+
+def _top_by_similarity(scores, indices, count):
+    if count <= 0:
+        return []
+    if len(indices) > count:
+        candidates = scores[indices]
+        cutoff_position = len(indices) - count
+        cutoff = np.partition(candidates, cutoff_position)[cutoff_position]
+        above = indices[candidates > cutoff]
+        # Indices arrive in corpus order, which is also the tie-break order.
+        tied = indices[candidates == cutoff][:count - len(above)]
+        indices = np.concatenate((above, tied))
+    return sorted(indices.tolist(), key=lambda i: (-float(scores[i]), i))
 
 
 class Retriever:
-    def __init__(self, chunks, vectors, embedder, meta, config, symbol_sections=None, symbol_map_version=None, symbol_focus=None):
+    """Search a validated corpus snapshot. Reload when corpus metadata changes."""
+
+    def __init__(self, chunks, vectors, embedder, meta, config, symbol_sections=None, symbol_map_version=None,
+                 symbol_focus=None, *, section_index=None):
         self.chunks, self.vectors, self.embedder = chunks, np.asarray(vectors), embedder
         self.meta, self.config = meta, config
         validate_index_data(chunks, self.vectors, meta)
+        self.all_indices = np.arange(len(chunks))
+        self.version_masks = {
+            version: np.fromiter((eligible(chunk, version) for chunk in chunks), dtype=bool, count=len(chunks))
+            for version in VERSIONS
+        }
+        self.version_indices = {version: np.flatnonzero(mask) for version, mask in self.version_masks.items()}
         self.corpus_version = meta["corpus_version"]
         self.symbol_map_version = symbol_map_version
         if symbol_map_version:
@@ -184,7 +190,15 @@ class Retriever:
         self.ranking = config.get("retrieval_ranking", "cosine")
         if self.ranking not in ("cosine", "api_anchor", "api_anchor_context"):
             raise DataError("Kiểu xếp hạng truy xuất không hợp lệ")
-        self.api_sections = api_sections(chunks, symbol_sections) if self.ranking != "cosine" else {}
+        self.query_expansion = config.get(QUERY_EXPANSION_CONFIG)
+        self.compare_sections = self.query_expansion in (VI_SECTION_COMPARE, VI_DEFINITION_COMPARE, VI_TYPED_COMPARE)
+        self.with_context = self.query_expansion == VI_HYBRID_CONTEXT or self.compare_sections
+        if not self.with_context and self.query_expansion not in (None, VI_TECHNICAL_TERMS, VI_API_HINTS, VI_HYBRID):
+            raise DataError("Kiểu bổ sung thuật ngữ truy xuất không hợp lệ")
+        self.keyword_index = KeywordIndex(chunks) if self.with_context or self.query_expansion == VI_HYBRID else None
+        self.api_sections = {}
+        if self.ranking != "cosine":
+            self.api_sections = section_index if section_index is not None else api_sections(chunks, symbol_sections)
         self.symbol_focus = {}
         for symbol, indices in (symbol_focus or {}).items():
             parts = symbol.split(".")
@@ -194,10 +208,25 @@ class Retriever:
                     self.symbol_focus.setdefault(alias, set()).update(indices)
         self.continuations = {}
         self.preceding = {}
+        self.parent_sizes = Counter()
+        self.definitions = {}
+        self.definition_leads = {}
+        if self.query_expansion in (VI_DEFINITION_COMPARE, VI_TYPED_COMPARE) and self.ranking == "api_anchor_context":
+            for i, c in enumerate(chunks):
+                if (c.get("parent_start") == 0 and c["evidence_role"] == "ordinary"
+                        and not c.get("atomic_version_note") and QUALIFIED_NAME.fullmatch(urlsplit(c["url"]).fragment)):
+                    body = chunk_body(c).partition("\n\n")[2]
+                    if body.strip():
+                        self.definitions[i] = " " + " ".join(re.findall(r"\w+", body.casefold())) + " "
+                        if self.query_expansion == VI_TYPED_COMPARE:
+                            lead = body.split(".", 1)[0]
+                            self.definition_leads[i] = " ".join(re.findall(r"\w+", lead.casefold()))
         if self.ranking == "api_anchor_context":
             offsets = {(c["url"], c["parent_id"], c["parent_start"]): i for i, c in enumerate(chunks)
                        if c["evidence_role"] == "ordinary" and c.get("parent_start") is not None}
             for i, c in enumerate(chunks):
+                if self.with_context and c.get("parent_start") is not None and not c.get("atomic_version_note"):
+                    self.parent_sizes[c.get("parent_id")] += 1
                 tail = chunk_body(c).rstrip()[-1:]
                 if c["evidence_role"] != "ordinary" or not tail or not (tail.isalnum() or tail in ",:"):
                     continue
@@ -210,51 +239,203 @@ class Retriever:
                         self.preceding[following] = i
 
     @classmethod
-    def load(cls, root, embedder, config):
+    def load(cls, root, embedder, config, *, get_document_index=None):
         root = Path(root)
-        meta = read_json(root / "data/index/meta.json")
-        for path, key in (("data/chunks.jsonl", "chunks_sha256"), ("data/index/vectors.npy", "vectors_sha256")):
-            if file_hash(root / path) != meta[key]:
-                raise DataError("Dữ liệu/chỉ mục đã đổi: " + path)
+        index = load_document_index(root) if get_document_index is None else get_document_index()
+        meta = index.meta
+        path = "data/index/vectors.npy"
+        if file_hash(root / path) != meta["vectors_sha256"]:
+            raise DataError("Dữ liệu/chỉ mục đã đổi: " + path)
         if meta["embedding"] != embedder.identity:
             raise DataError("Mô hình hoặc tokenizer khác lúc lập chỉ mục")
-        if meta["corpus_version"] != digest({k: v for k, v in meta.items() if k != "corpus_version"}):
-            raise DataError("Metadata chỉ mục không nhất quán")
-        chunks = read_jsonl(root / "data/chunks.jsonl")
-        symbols, symbol_version, symbol_focus = None, None, None
-        from .symbols import MAP_PATH, load_symbol_map
-        if (root / MAP_PATH).is_file():
-            symbols, symbol_focus, symbol_version = load_symbol_map(root, chunks, meta)
-        return cls(chunks, np.load(root / "data/index/vectors.npy", allow_pickle=False), embedder, meta, config,
-                   symbol_sections=symbols, symbol_map_version=symbol_version, symbol_focus=symbol_focus)
+        return cls(index.chunks, np.load(root / path, allow_pickle=False), embedder, meta, config,
+                   symbol_map_version=index.symbol_map_version, symbol_focus=index.symbol_focus,
+                   section_index=index.api_sections)
 
     def search(self, question, versions, mode):
-        names = QUERY_SYMBOL.findall(question)
+        explicit_names = QUERY_SYMBOL.findall(question)
+        names = explicit_names
         if not names and self.ranking == "api_anchor_context":
             # Unique short names are indexed by api_sections. Qualified names
             # and explicit calls take precedence over words such as parameters.
             names = BARE_SYMBOL.findall(question)
         names = dict.fromkeys(names)
         matching_names = [name for name in names if name in self.api_sections]
+        clauses = (comparison_clauses(question) if self.compare_sections and self.ranking == "api_anchor_context"
+                   and not explicit_names else [])
+        pair = comparison_api_pair(clauses) if self.query_expansion == VI_TYPED_COMPARE else []
+        conditions = {}
+        if pair:
+            related = {component for name in pair for component in name.split(".")}
+            if "bytes.decode" in pair:
+                related.add("byte")
+            if set(matching_names) <= related and all(name in self.api_sections for name in pair):
+                matching_names = []
+            else:
+                pair = []
+        elif (self.query_expansion == VI_TYPED_COMPARE and self.ranking == "api_anchor_context"
+              and not explicit_names):
+            facets = section_facets(question)
+            # "min" in the loanword "min-heap" describes the heap, not builtins.min.
+            heap_label = ("heapq.heappushpop" in facets and "min-heap" in question.casefold()
+                          and set(matching_names) <= {"min", "heap"})
+            ascii_label = "json.dumps" in facets and set(matching_names) == {"ASCII"}
+            if facets and (not matching_names or heap_label or ascii_label) and all(name in self.api_sections for name in facets):
+                matching_names = list(facets)
+                conditions = facets
+            elif not matching_names:
+                inferred = described_section(question)
+                if inferred in self.api_sections:
+                    matching_names = [inferred]
+                    conditions = {inferred: behavior_phrases(question)}
         matching_sections = [self.api_sections[name] for name in matching_names]
         primary = primary_scope_api(question, matching_names) if self.ranking == "api_anchor_context" else None
         parts = question_parts(question, matching_names) if (
             self.ranking == "api_anchor_context" and matching_sections) else []
-        query_vectors = np.asarray(self.embedder.encode([question] + parts))
-        if (query_vectors.shape != (1 + len(parts), self.vectors.shape[1])
+        supplement, hints = None, ()
+        keywords = ()
+        if self.query_expansion and self.ranking == "api_anchor_context" and not explicit_names and not matching_sections:
+            supplement, hints = expand_vietnamese_query(question, api_hints=self.query_expansion != VI_TECHNICAL_TERMS)
+            if self.keyword_index is not None and not hints:
+                keywords = english_keyword_terms(question)
+                if keywords:
+                    supplement = " ".join(keywords)
+        compare = len(clauses) == 2 and not matching_sections
+        descriptive = (self.with_context and self.ranking == "api_anchor_context"
+                       and not matching_sections and not explicit_names and (compare or not hints))
+        if descriptive:
+            parts = clauses if compare else question_parts(question, (), descriptive=True)
+        clause_hints = [(name,) for name in pair] if pair else [clause_api_hints(p) for p in clauses]
+        clause_sections = [[i for name in hints_for_part for i in self.api_sections.get(name, ())
+                            if self.chunks[i]["evidence_role"] == "ordinary" and not self.chunks[i].get("atomic_version_note")]
+                           for hints_for_part in clause_hints] if compare else []
+        part_terms = [english_keyword_terms(part) for part in parts] if descriptive else []
+        definition_scores = []
+        if compare and self.definitions:
+            for part in parts:
+                terms = definition_terms(part)
+                weights = Counter()
+                for term in terms:
+                    needle = " " + term.casefold() + " "
+                    hits = [i for i, body in self.definitions.items() if needle in body]
+                    weight = np.log1p(len(self.definitions) / max(1, len(hits)))
+                    for i in hits:
+                        weights[i] += weight
+                if self.definition_leads:
+                    phrase, owner = operation_cues(part, question)
+                    if phrase:
+                        # Prefer the stated operation in the definition's first sentence.
+                        # Weight it above incidental mentions in the rest of the passage.
+                        bonus = max(weights.values(), default=0) + 1
+                        for i, lead in self.definition_leads.items():
+                            if " " + phrase + " " not in " " + lead + " ":
+                                continue
+                            family = urlsplit(self.chunks[i]["url"]).fragment.split(".", 1)[0]
+                            exact = lead.removeprefix("return the ").startswith(phrase + " ")
+                            weights[i] += bonus * (1 + int(family == owner) + int(exact))
+                definition_scores.append(weights)
+        hinted_indices = {i for name in hints for i in self.api_sections.get(name, ())
+                          if self.chunks[i]["evidence_role"] == "ordinary"
+                          and not self.chunks[i].get("atomic_version_note")}
+        queries = [question, *parts]
+        if supplement:
+            queries.append(supplement)
+        query_vectors = np.asarray(self.embedder.encode(queries))
+        if (query_vectors.shape != (len(queries), self.vectors.shape[1])
                 or not np.all(np.isfinite(query_vectors))
                 or not np.allclose(np.linalg.norm(query_vectors, axis=1), 1, atol=1e-4)):
             raise DataError("Vector câu hỏi sai số chiều hoặc không chuẩn hóa")
         scores = self.vectors @ query_vectors.T
         similarity_scores = scores[:, 0]
+        if supplement:
+            similarity_scores = (similarity_scores + scores[:, -1]) / 2
 
-        def ranked(indices, top_k):
-            ordered = sorted(indices, key=lambda i: (-float(similarity_scores[i]), i))
+        extra_by_version = []
+
+        def ranked(indices, top_k, mask=None, version=None):
+            def allowed(i):
+                return mask is None or mask[i]
+
             if not matching_sections:
-                return ordered[:top_k]
-            # Reserve up to two passages per named API. Take one from each
-            # section first so a comparison can retrieve both definitions.
-            per_api = [[i for i in ordered if i in section] for section in matching_sections]
+                if descriptive:
+                    def hybrid_order(column, terms):
+                        semantic = _top_by_similarity(column, indices, CANDIDATE_COUNT)
+                        lexical = self.keyword_index.search(terms, version) if terms else []
+                        return reciprocal_rank_fusion(semantic, lexical, CANDIDATE_COUNT) if lexical else semantic
+
+                    whole = hybrid_order(similarity_scores, keywords)
+                    if not whole:
+                        return []
+                    rankings = [hybrid_order(scores[:, n], terms) for n, terms in enumerate(part_terms, 1)]
+                    # Anchor the overall subject, then reserve a passage per clause. Break weak
+                    # cross-language ties using agreement with the whole-question ranking.
+                    seeds = []
+                    for ranking in rankings:
+                        seeds.append(reciprocal_rank_fusion(ranking, whole, 1)[0])
+                    base = whole[:top_k]
+                    if compare:
+                        representatives = []
+                        for n, (ranking, section) in enumerate(zip(rankings, clause_sections), 1):
+                            best = max((i for i in section if allowed(i)), default=None,
+                                       key=lambda i: (self.chunks[i].get("parent_start") == 0, scores[i, n], -i))
+                            if best is None and definition_scores:
+                                weights = definition_scores[n - 1]
+                                # Bytes and text methods often have almost identical definitions.
+                                text_subject = "chuỗi" in question.casefold() and "byte" not in question.casefold()
+                                best = max((i for i in weights if allowed(i)), default=None,
+                                           key=lambda i: (weights[i], text_subject and "#str." in self.chunks[i]["url"],
+                                                          scores[i, n], -i))
+                            if best is None:
+                                best = next((i for i in ranking if self.chunks[i]["evidence_role"] == "ordinary"
+                                             and not self.chunks[i].get("atomic_version_note")
+                                             and QUALIFIED_NAME.fullmatch(urlsplit(self.chunks[i]["url"]).fragment)), None)
+                            if best is not None:
+                                representatives.append(best)
+                        anchors = {urlsplit(self.chunks[i]["url"]).fragment for i in representatives}
+                        if len(anchors) == 2:
+                            base = list(dict.fromkeys(representatives + whole))[:top_k]
+                    extra = [seed for seed in seeds if seed not in base]
+                    completions = []
+                    # Prefer completing a short source section over extending a long one
+                    # where a single extra passage would still leave many gaps.
+                    covered = Counter(self.chunks[i].get("parent_id") for i in set(base + seeds))
+                    def gaps(seed):
+                        parent = self.chunks[seed].get("parent_id")
+                        return self.parent_sizes[parent] - covered[parent]
+
+                    for seed in sorted(dict.fromkeys([*seeds, *base]), key=gaps):
+                        for left, right in ((self.preceding.get(seed), seed), (seed, self.continuations.get(seed))):
+                            if left is None or right is None:
+                                continue
+                            neighbor = left if right == seed else right
+                            if allowed(neighbor) and adjacent_passages(self.chunks[left], self.chunks[right]):
+                                if seed in base and gaps(seed) == 1:
+                                    completions.append(neighbor)
+                                else:
+                                    extra.append(neighbor)
+                    extra_by_version.append(list(dict.fromkeys(i for i in completions + extra if i not in base)))
+                    return base
+                if keywords and (lexical := self.keyword_index.search(keywords, version)):
+                    semantic = _top_by_similarity(similarity_scores, indices, CANDIDATE_COUNT)
+                    return reciprocal_rank_fusion(semantic, lexical, top_k)
+                semantic = _top_by_similarity(similarity_scores, indices, top_k)
+                hinted = max((i for i in hinted_indices if allowed(i)),
+                             key=lambda i: (float(similarity_scores[i]), -i), default=None)
+                if hinted is None:
+                    return semantic
+                # Reserve one slot per ranking pass, even if several API hints match.
+                return [hinted, *(i for i in semantic if i != hinted)][:top_k]
+
+            def fill(preferred):
+                preferred = list(dict.fromkeys(preferred))
+                if len(preferred) < top_k:
+                    preferred.extend(_top_by_similarity(similarity_scores, indices, top_k))
+                    preferred = list(dict.fromkeys(preferred))
+                return preferred[:top_k]
+
+            # Rank the eligible passages for each named API independently.
+            per_api = [sorted((i for i in section if allowed(i)), key=lambda i: (-float(similarity_scores[i]), i))
+                       for section in matching_sections]
             # A reviewed historical event may be the only evidence for the
             # requested older version. Reserve one passage per API before
             # ordinary subquery winners, definitions, and related constants.
@@ -277,9 +458,23 @@ class Retriever:
                         and self.chunks[i]["evidence_role"] == "ordinary"
                         and not self.chunks[i].get("atomic_version_note"))
             definition_order = _scope_passages(self.chunks, per_api[0], primary) if primary else []
+            direct_matches, continuations = [], []
+            for name, section in zip(matching_names, per_api):
+                if not conditions.get(name):
+                    continue
+                ordinary = [i for i in section if self.chunks[i]["evidence_role"] == "ordinary"
+                            and not self.chunks[i].get("atomic_version_note")]
+                for phrase in conditions[name]:
+                    match = next((i for i in ordinary if phrase in " ".join(chunk_body(self.chunks[i]).lower().split())), None)
+                    if match is not None:
+                        direct_matches.append(match)
+                        following = self.continuations.get(match)
+                        if following in ordinary and adjacent_passages(self.chunks[match], self.chunks[following]):
+                            continuations.append(following)
+            definition_order.extend(direct_matches + continuations)
             # Mapped definitions need their subject/description (or the table's
             # applicability proof), even when signatures and examples score lower.
-            focused = [[i for i in sorted(self.symbol_focus.get(name, set())) if i in indices]
+            focused = [[i for i in sorted(self.symbol_focus.get(name, set())) if allowed(i)]
                        for name in matching_names]
             focus_order = [section[rank] for rank in range(max(map(len, focused), default=0))
                            for section in focused if rank < len(section)]
@@ -312,16 +507,16 @@ class Retriever:
                                  for section in leads if rank < len(section))
                 for seed in seeds:
                     preferred.extend(i for i in (self.preceding.get(seed), self.continuations.get(seed))
-                                     if i is not None and i in indices)
+                                     if i is not None and allowed(i))
                 preferred.extend(section[rank] for rank in range(max(map(len, per_api), default=0))
                                  for section in per_api if rank < len(section))
-                return list(dict.fromkeys(preferred + ordered))[:top_k]
+                return fill(preferred)
             preferred = history_order + lifecycle_order + definition_order + focus_order
             preferred.extend(section[rank] for rank in range(2) for section in per_api if rank < len(section))
             for section in per_api:
                 if section:
                     for neighbor in (self.preceding.get(section[0]), self.continuations.get(section[0])):
-                        if neighbor is not None and neighbor in indices:
+                        if neighbor is not None and allowed(neighbor):
                             preferred.append(neighbor)
             if self.ranking == "api_anchor_context":
                 # Fill the remaining slots from the named APIs before unrelated
@@ -329,15 +524,14 @@ class Retriever:
                 remaining = [section[rank] for rank in range(2, max(map(len, per_api), default=0))
                              for section in per_api if rank < len(section)]
                 preferred.extend(remaining)
-            return list(dict.fromkeys(preferred + ordered))[:top_k]
+            return fill(preferred)
 
         if mode == "A":
-            selected_indices = ranked(range(len(self.chunks)), 5 * len(versions))
+            selected_indices = ranked(self.all_indices, 5 * len(versions))
         elif mode in ("B", "C"):
             ranked_by_version = [
-                ranked([chunk_index for chunk_index, chunk in enumerate(self.chunks)
-                        if eligible(chunk, version)], 5)
-                for version in versions
+                ranked(self.version_indices[version], 5, self.version_masks[version], version)
+                for version in versions if version in self.version_indices
             ]
             # Round-robin gives both versions a fair chance under the shared budget.
             selected_indices = []
@@ -347,6 +541,14 @@ class Retriever:
                         selected_indices.append(version_indices[rank])
         else:
             raise DataError("Chế độ truy xuất không hợp lệ")
+        # Admit original hits first under the existing token limit. Interleave extra
+        # passages across versions just as for the original comparison ranking.
+        seen = set(selected_indices)
+        for rank in range(max(map(len, extra_by_version), default=0)):
+            for extra in extra_by_version:
+                if rank < len(extra) and extra[rank] not in seen:
+                    selected_indices.append(extra[rank])
+                    seen.add(extra[rank])
         context_token_limit = self.config["context_tokens_single" if len(versions) == 1 else "context_tokens_compare"]
         evidence = []
         prompt_evidence = []
@@ -362,12 +564,19 @@ class Retriever:
         return evidence
 
 
-def lookup_sources(question, versions, mode, get_retriever):
+def lookup_sources(question, versions, mode, get_retriever, *, get_document_index=None):
     request = prepare(question, versions, mode)
-    evidence = []
-    if request["status"] == "ready":
-        evidence = get_retriever().search(question, request["versions"], mode)
-    return {**request, "question": question, "evidence": evidence}
+    result = {**request, "question": question, "evidence": []}
+    if request["status"] != "ready":
+        return result
+    if mode == "B" and get_document_index is not None and (symbol := exact_api_name(question)):
+        matches = exact_api_passages(get_document_index(), symbol, request["versions"])
+        if matches is not None:
+            result.update(symbol=symbol, missing_versions=[v for v, rows in matches.items() if not rows],
+                          evidence=[chunk for rows in matches.values() for chunk in rows])
+            return result
+    result["evidence"] = get_retriever().search(question, request["versions"], mode)
+    return result
 
 
 def main():

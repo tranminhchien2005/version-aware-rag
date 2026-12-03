@@ -19,3 +19,11 @@ results/dev_retrieval_scope_fix_20261124.jsonl -text whitespace=cr-at-eol
 # Keep the exact bytes used by the archived verifier regression suite.
 results/version_differences_runs_20261127.jsonl -text whitespace=cr-at-eol
 results/answer_audits/version_differences_20261128/codex_reviews.jsonl -text whitespace=cr-at-eol
+
+# Preserve the byte hashes recorded by the Vietnamese retrieval and verifier runs.
+data/vietnamese_holdout_20261202/questions.jsonl -text whitespace=cr-at-eol
+data/vietnamese_hybrid_dev_20261202/questions.jsonl -text whitespace=cr-at-eol
+data/vietnamese_json_split_paraphrases/questions.jsonl -text whitespace=cr-at-eol
+data/verifier_bisect_orientation_20261203.json -text whitespace=cr-at-eol
+data/verifier_bisect_parameters_20261203.json -text whitespace=cr-at-eol
+data/verifier_scenario_transfer_20261203.json -text whitespace=cr-at-eol

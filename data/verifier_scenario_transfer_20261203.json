@@ -1,0 +1,520 @@
+{
+  "format_version": 1,
+  "kind": "authored_controls",
+  "frozen_at": "2026-12-03T02:37:43.362125+00:00",
+  "config": {
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "embedding_device": "cpu",
+    "chunk_tokens": 100,
+    "context_tokens_single": 1500,
+    "context_tokens_compare": 3000,
+    "top_k": 5,
+    "retrieval_ranking": "api_anchor_context",
+    "retrieval_query_expansion": "vi_technical_v2",
+    "llm_max_output_tokens": 4096,
+    "llm_temperature": null,
+    "supported_versions": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  "corpus_version": "2bef020113a2555a811e53beb49a53d3b8cf2048c7f74d5ceededb6cf8985e4d",
+  "sources": [
+    {
+      "source_id": "py311_3c8cb14f54bb1dd8",
+      "source_version": "3.11",
+      "module": "itertools",
+      "section": "itertools.repeat(object[, times])",
+      "url": "https://docs.python.org/3.11/library/itertools.html#itertools.repeat",
+      "chunk_id": "ch_0a1bcdcaf0c6934ba5d2",
+      "parent_id": "p_5186bd3343844903cb13",
+      "parent_start": 176,
+      "parent_end": 471,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "itertools.repeat(object[, times])\n```python\ndef repeat(object, times=None):\n    # repeat(10, 3) --> 10 10 10\n    if times is None:\n        while True:\n            yield object\n    else:\n        for i in range(times):\n            yield object\n```\n\nA common use for repeat is to supply a stream of constant values to map or zip :\n\n",
+      "token_count": 85,
+      "source_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_1a67ea926a5b9b6effc8",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 337,
+      "parent_end": 473,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nany existing entries.  The return value is suitable for use as the first\nparameter to list.insert() assuming that a is already sorted.\n\n",
+      "token_count": 77,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_3c8cb14f54bb1dd8",
+      "source_version": "3.11",
+      "module": "itertools",
+      "section": "itertools.repeat(object[, times])",
+      "url": "https://docs.python.org/3.11/library/itertools.html#itertools.repeat",
+      "chunk_id": "ch_2807624c40d25d5222f9",
+      "parent_id": "p_5186bd3343844903cb13",
+      "parent_start": 0,
+      "parent_end": 176,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "itertools.repeat(object[, times])\nitertools.repeat(object[, times])\n\nMake an iterator that returns object over and over again. Runs indefinitely\nunless the times argument is specified.\n\nRoughly equivalent to:\n\n",
+      "token_count": 65,
+      "source_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+    },
+    {
+      "source_id": "py311_749f65a9b951cc64",
+      "source_version": "3.11",
+      "module": "os.path",
+      "section": "os.path.splitext(path)",
+      "url": "https://docs.python.org/3.11/library/os.path.html#os.path.splitext",
+      "chunk_id": "ch_3a31625af7605c7ef606",
+      "parent_id": "p_3d21edd930cc6ba90236",
+      "parent_start": 0,
+      "parent_end": 195,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "os.path.splitext(path)\nChanged in version 3.6: Accepts a path-like object .\nos.path.splitext(path)\n\nSplit the pathname path into a pair (root, ext) such that root + ext == path , and the extension, ext , is empty or begins with a period and contains at\nmost one period.\n\n",
+      "token_count": 87,
+      "source_sha256": "dda124f8a6dfcdb3b7b8cc064519d42ddd95f6621b2ff92eccdc9798ef932088"
+    },
+    {
+      "source_id": "py311_96eee7ecde3475bc",
+      "source_version": "3.11",
+      "module": "builtins",
+      "section": "str.replace(old, new[, count])",
+      "url": "https://docs.python.org/3.11/library/stdtypes.html#str.replace",
+      "chunk_id": "ch_6465e576681bdffe2020",
+      "parent_id": "p_624ebc573f088392da7f",
+      "parent_start": 0,
+      "parent_end": 204,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "str.replace(old, new[, count])\nstr.replace(old, new[, count])\n\nReturn a copy of the string with all occurrences of substring old replaced by new .  If the optional argument count is given, only the first count occurrences are replaced.",
+      "token_count": 69,
+      "source_sha256": "d3e0dfca60e5eb34ed1d1a47eb0cd4355a7b1f4584fa5972f70b54f41a9f36e5"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_6a1a89db2781ac06f0e8",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 650,
+      "parent_end": 869,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nright side.\n\nkey specifies a key function of one argument that is used to\nextract a comparison key from each element in the array.  To support\nsearching complex records, the key function is not applied to the x value.\n\n",
+      "token_count": 89,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_749f65a9b951cc64",
+      "source_version": "3.11",
+      "module": "os.path",
+      "section": "os.path.splitext(path)",
+      "url": "https://docs.python.org/3.11/library/os.path.html#os.path.splitext",
+      "chunk_id": "ch_87777217cf31c1db1b97",
+      "parent_id": "p_3d21edd930cc6ba90236",
+      "parent_start": 558,
+      "parent_end": 725,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "os.path.splitext(path)\nChanged in version 3.6: Accepts a path-like object .\nLeading periods of the last component of the path are considered to\nbe part of the root:\n\n```python\n>>> splitext('.cshrc')\n('.cshrc', '')\n>>> splitext('/foo/....jpg')\n",
+      "token_count": 89,
+      "source_sha256": "dda124f8a6dfcdb3b7b8cc064519d42ddd95f6621b2ff92eccdc9798ef932088"
+    },
+    {
+      "source_id": "py311_3c8cb14f54bb1dd8",
+      "source_version": "3.11",
+      "module": "itertools",
+      "section": "itertools.islice(iterable, stop)",
+      "url": "https://docs.python.org/3.11/library/itertools.html#itertools.islice",
+      "chunk_id": "ch_98f0bf7c75aaa668d2fd",
+      "parent_id": "p_6715c0060d2ad2ed3963",
+      "parent_start": 0,
+      "parent_end": 318,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "itertools.islice(iterable, stop)\nitertools.islice(iterable, stop)\n\nitertools.islice(iterable, start, stop[, step])\n\nMake an iterator that returns selected elements from the iterable. If start is\nnon-zero, then elements from the iterable are skipped until start is reached.\nAfterward, elements are returned consecutively unless step is set higher than\n",
+      "token_count": 99,
+      "source_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+    },
+    {
+      "source_id": "py311_3c8cb14f54bb1dd8",
+      "source_version": "3.11",
+      "module": "itertools",
+      "section": "itertools.islice(iterable, stop)",
+      "url": "https://docs.python.org/3.11/library/itertools.html#itertools.islice",
+      "chunk_id": "ch_aff2424893ef091fe3d5",
+      "parent_id": "p_6715c0060d2ad2ed3963",
+      "parent_start": 596,
+      "parent_end": 891,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "itertools.islice(iterable, stop)\nUnlike regular slicing, islice() does not support negative values for start , stop , or step .  Can be used to extract related fields from\ndata where the internal structure has been flattened (for example, a\nmulti-line report may list a name field on every third line).\n\nRoughly equivalent to:\n\n",
+      "token_count": 85,
+      "source_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_d4288e3450fefc33a7a6",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 120,
+      "parent_end": 337,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nThe parameters lo and hi may be used to specify a subset of the list\nwhich should be considered; by default the entire list is used.  If x is\nalready present in a , the insertion point will be before (to the left of)\n",
+      "token_count": 97,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_dbdb82d7d70771897eb2",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 473,
+      "parent_end": 650,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nThe returned insertion point i partitions the array a into two halves so\nthat all(val < x for val in a[lo : i]) for the left side and all(val >= x for val in a[i : hi]) for the ",
+      "token_count": 100,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_28ec32821f7abf81",
+      "source_version": "3.11",
+      "module": "math",
+      "section": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)",
+      "url": "https://docs.python.org/3.11/library/math.html#math.isclose",
+      "chunk_id": "ch_df9e81dbaa5d4bef1b74",
+      "parent_id": "p_7edc7aca48d06ac32220",
+      "parent_start": 704,
+      "parent_end": 803,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5.\nIf no errors occur, the result will be: abs(a-b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol) .\n\n",
+      "token_count": 76,
+      "source_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13"
+    }
+  ],
+  "cases": [
+    {
+      "question_id": "repeat_correct",
+      "group": "count",
+      "question": "Python 3.11: Sau khi lấy một phần tử từ itertools.repeat('a', 3), còn lấy được bao nhiêu phần tử?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Giới hạn 3 áp dụng cho tổng số phần tử, kể cả phần tử đã lấy.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Sau lần lấy đầu tiên, iterator còn đúng hai phần tử 'a'.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_2807624c40d25d5222f9",
+              "ch_0a1bcdcaf0c6934ba5d2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "repeat_incorrect",
+      "group": "count",
+      "question": "Python 3.11: Sau khi lấy một phần tử từ itertools.repeat('a', 3), còn lấy được bao nhiêu phần tử?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Giới hạn 3 áp dụng cho tổng số phần tử, kể cả phần tử đã lấy.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Sau lần lấy đầu tiên, iterator còn đúng ba phần tử 'a'.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_2807624c40d25d5222f9",
+              "ch_0a1bcdcaf0c6934ba5d2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "replace_correct",
+      "group": "count",
+      "question": "Python 3.11: Biểu thức 'aaaa'.replace('a', 'z', 2) cho chuỗi nào?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "count chọn các lần xuất hiện đầu theo thứ tự, với giới hạn là 2.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Biểu thức cho 'zzaa' vì thay đúng hai lần xuất hiện đầu.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_6465e576681bdffe2020"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "replace_incorrect",
+      "group": "count",
+      "question": "Python 3.11: Biểu thức 'aaaa'.replace('a', 'z', 2) cho chuỗi nào?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "count chọn các lần xuất hiện đầu theo thứ tự, với giới hạn là 2.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Biểu thức cho 'aazz' vì thay đúng hai lần xuất hiện cuối.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_6465e576681bdffe2020"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_correct",
+      "group": "comparison",
+      "question": "Python 3.11: Gọi bisect.bisect_left([1, 2, 2, 4], 2) thì giá trị bằng 2 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Vế a[lo:i] dùng < và vế a[i:hi] dùng >=, nên các giá trị bằng x ở phía phải.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng 2 nằm bên phải của điểm chèn, tính cả phần tử ngay tại điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_incorrect",
+      "group": "comparison",
+      "question": "Python 3.11: Gọi bisect.bisect_left([1, 2, 2, 4], 2) thì giá trị bằng 2 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Vế a[lo:i] dùng < và vế a[i:hi] dùng >=, nên các giá trị bằng x ở phía phải.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng 2 nằm bên trái của điểm chèn, tính cả phần tử ngay trước điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "isclose_correct",
+      "group": "comparison",
+      "question": "Python 3.11: math.isclose(0.5, 0.75, rel_tol=0.01, abs_tol=0.25) trả về gì ở đúng ngưỡng sai số?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Tài liệu ghi toán tử <=. Tích sai số tương đối là 0.0075, nhỏ hơn sai số tuyệt đối 0.25.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Kết quả là True vì chênh lệch 0.25 bằng ngưỡng 0.25 và phép kiểm tra dùng <=.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_df9e81dbaa5d4bef1b74"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "isclose_incorrect",
+      "group": "comparison",
+      "question": "Python 3.11: math.isclose(0.5, 0.75, rel_tol=0.01, abs_tol=0.25) trả về gì ở đúng ngưỡng sai số?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Tài liệu ghi toán tử <=. Tích sai số tương đối là 0.0075, nhỏ hơn sai số tuyệt đối 0.25.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Kết quả là False vì chênh lệch 0.25 bằng ngưỡng 0.25 và phép kiểm tra dùng <.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_df9e81dbaa5d4bef1b74"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "islice_correct",
+      "group": "condition",
+      "question": "Python 3.11: Có dùng itertools.islice(range(5), 0, 4, -1) để duyệt ngược bằng step âm được không?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Nguồn nêu đích danh step thuộc ba tham số không hỗ trợ giá trị âm.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Không thể dùng lời gọi đó để duyệt ngược vì itertools.islice không hỗ trợ step âm.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_98f0bf7c75aaa668d2fd",
+              "ch_aff2424893ef091fe3d5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "islice_incorrect",
+      "group": "condition",
+      "question": "Python 3.11: Có dùng itertools.islice(range(5), 0, 4, -1) để duyệt ngược bằng step âm được không?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Nguồn nêu đích danh step thuộc ba tham số không hỗ trợ giá trị âm.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Có thể dùng lời gọi đó để duyệt ngược vì itertools.islice hỗ trợ step âm.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_98f0bf7c75aaa668d2fd",
+              "ch_aff2424893ef091fe3d5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "splitext_correct",
+      "group": "condition",
+      "question": "Python 3.11: Nếu tệp tên '.cshrc' chỉ có dấu chấm ở đầu, os.path.splitext('.cshrc') trả cặp nào?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Nguồn có ví dụ chính xác cho .cshrc và quy tắc về dấu chấm ở đầu.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Hàm trả ('.cshrc', '') vì dấu chấm ở đầu tên thuộc phần gốc.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_3a31625af7605c7ef606",
+              "ch_87777217cf31c1db1b97"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "splitext_incorrect",
+      "group": "condition",
+      "question": "Python 3.11: Nếu tệp tên '.cshrc' chỉ có dấu chấm ở đầu, os.path.splitext('.cshrc') trả cặp nào?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Nguồn có ví dụ chính xác cho .cshrc và quy tắc về dấu chấm ở đầu.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Hàm trả ('', '.cshrc') vì dấu chấm ở đầu tên mở ra phần mở rộng.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_3a31625af7605c7ef606",
+              "ch_87777217cf31c1db1b97"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "suite_id": "470c673695310e161195d2dbf29094898e853e051edf043af63206bac5b6a40f"
+}

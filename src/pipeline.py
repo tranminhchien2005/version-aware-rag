@@ -6,9 +6,11 @@ import time
 import uuid
 
 from . import generate, verify
+from .api_lifecycle import DOCUMENTATION_MODE, lifecycle_answer
 from .citation_continuation import complete_citations
-from .common import DataError, add_usage, append_jsonl, digest, empty_usage, redact, utc_now
+from .common import VERSIONS, DataError, add_usage, append_jsonl, digest, empty_usage, redact, utc_now
 from .llm_client import LLMError
+from .query_terms import QUERY_EXPANSION_CONFIG
 from .version_policy import prepare
 
 MESSAGES = {"insufficient_evidence": "Chưa đủ bằng chứng trong kho để xác nhận câu trả lời.",
@@ -159,6 +161,8 @@ class Pipeline:
                            previous["mode"], previous.get("question_id"))
         for field in ("corpus_version", "evidence", "retrieved_ids"):
             record[field] = copy.deepcopy(previous[field])
+        if "config" in previous:
+            record.update(config=copy.deepcopy(previous["config"]), config_version=previous["config_version"])
         for field in ("interaction_id", "requested_mode"):
             if field in previous:
                 record[field] = previous[field]
@@ -176,9 +180,20 @@ class Pipeline:
         record["llm_calls"] = copy.deepcopy(previous["llm_calls"]) + record["llm_calls"]
         return self._save(record)
 
+    def _matches_saved_context_config(self, record):
+        version = record.get("config_version")
+        if version == digest(self.config):
+            return True
+        saved = record.get("config")
+        if not isinstance(saved, dict) or version != digest(saved):
+            return False
+        # Reusing saved evidence does not run query expansion again.
+        return ({k: v for k, v in saved.items() if k != QUERY_EXPANSION_CONFIG}
+                == {k: v for k, v in self.config.items() if k != QUERY_EXPANSION_CONFIG})
+
     def check_retry_context(self, record):
         """Check compatibility before sending a saved context to a service."""
-        if (record.get("config_version") != digest(self.config)
+        if (not self._matches_saved_context_config(record)
                 or record.get("prompt_versions", {}).get("generate") != generate.prompt_version(self._generation_system)):
             raise DataError("Cấu hình hoặc prompt đã đổi; cần gửi lại câu hỏi")
         client = self._get_client()
@@ -188,7 +203,7 @@ class Pipeline:
 
     def verify_b(self, b_record, previous_c=None, *, verifier=verify):
         """No new retrieval or generation here. B is never mutated."""
-        if b_record.get("mode") != "B" or b_record.get("config_version") != digest(self.config):
+        if b_record.get("mode") != "B" or not self._matches_saved_context_config(b_record):
             raise DataError("C phải nhận kết quả B cùng cấu hình")
         if previous_c is not None:
             if (b_record["status"] != "answer" or previous_c.get("mode") != "C"
@@ -207,17 +222,27 @@ class Pipeline:
         started = time.perf_counter()
         try:
             if b_record["status"] == "answer":
-                verifier.rule_check(b_record["draft_claims"], b_record["evidence"])
+                draft_issues = verifier.rule_check(b_record["draft_claims"], b_record["evidence"])
                 recursion_gap = verifier.recursion_coverage(b_record["question"], b_record["requested_versions"],
                                                          b_record["draft_claims"], b_record["evidence"])
+                bisect_check = getattr(verifier, "bisect_position_check", None)
+                bisect_result = None
+                if bisect_check and not draft_issues and not recursion_gap:
+                    bisect_result = bisect_check(b_record["question"], b_record["requested_versions"],
+                                                 b_record["draft_claims"], b_record["evidence"])
                 if recursion_gap:
                     # A known missing requirement is enough to refuse the draft.
                     # No semantic verdicts are fabricated for unexamined claims.
                     verdicts, coverage = [], recursion_gap
+                elif bisect_result:
+                    verdicts, coverage = bisect_result
                 else:
                     units, parents = verifier.proposition_units(b_record["draft_claims"])
                     c_record["verification_units"] = copy.deepcopy(units)
                     unit_rules = verifier.rule_check(units, b_record["evidence"])
+                    scenario_check = getattr(verifier, "scenario_issues", None)
+                    if scenario_check:
+                        unit_rules.update(scenario_check(b_record["question"], units, b_record["evidence"]))
                     payload = {"question": b_record["question"], "claims": units, "requested_versions": b_record["requested_versions"],
                                "evidence": generate.evidence_for_prompt(b_record["evidence"])}
                     data = self._call(c_record, "verify", verifier.SYSTEM, payload, verifier.SCHEMA)
@@ -277,6 +302,31 @@ class Pipeline:
         if mode == "C":
             return self.run_verified(question, requested_versions, question_id)[1]
         return self._save(self._draft(question, requested_versions, mode, question_id))
+
+    def run_documentation(self, question, requested_versions, intent, get_index):
+        """Save a document-backed answer through the interactive history path."""
+        record = self._new(question, requested_versions, DOCUMENTATION_MODE, None)
+        started = time.perf_counter()
+        try:
+            request = prepare(question, requested_versions or list(VERSIONS), "B")
+            record["requested_versions"] = request["versions"]
+            if request["status"] != "ready":
+                record.update(status=request["status"], answer=request["message"])
+            elif VERSIONS[-1] not in request["versions"]:
+                record.update(status="clarify", answer=f"Chọn so sánh {' và '.join(VERSIONS)} để tra mốc thay đổi.")
+            else:
+                index = get_index()
+                record["corpus_version"] = index.meta["corpus_version"]
+                if index.symbol_map_version:
+                    record["corpus_version"] = digest({"base_corpus_version": record["corpus_version"],
+                                                       "symbol_map_version": index.symbol_map_version})
+                record.update(lifecycle_answer(intent, index))
+                record["citations"] = generate.citations_for(record["claims"], record["evidence"])
+        except Exception as exc:
+            self._error(record, exc)
+        finally:
+            record["latency_ms"] = (time.perf_counter() - started) * 1000
+        return self._save(record)
 
     def run_paired(self, question, requested_versions, question_id=None, order="AB"):
         records = {}

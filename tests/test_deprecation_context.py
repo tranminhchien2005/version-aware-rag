@@ -6,11 +6,12 @@ from src.generate import evidence_for_prompt
 
 
 class DeprecationContextTests(unittest.TestCase):
-    def index(self, deprecated=True):
+    def index(self, deprecated=True, *, definition_parent="p", definition_version="3.11"):
         note = dict(api_chunk("note", "demo.sample"), parent_id="p", atomic_version_note=True,
                     text="Deprecated since version 3.9: In the future, only sequences will be accepted." if deprecated else "An ordinary note.")
         docs = [note] + [api_chunk("filler" + str(i), "demo.sample") for i in range(5)]
-        docs += [dict(api_chunk("definition", "demo.sample"), parent_id="p", parent_start=0,
+        docs += [dict(api_chunk("definition", "demo.sample", definition_version),
+                      parent_id=definition_parent, parent_start=0,
                       text="Return values from a sequence or set.")]
         return retriever(docs, [[1., 0.]] * 6 + [[0., 1.]], dict(CONFIG, retrieval_ranking="api_anchor_context"))
 
@@ -20,10 +21,9 @@ class DeprecationContextTests(unittest.TestCase):
         self.assertIn("note", [c["chunk_id"] for c in hits])
 
     def test_unrelated_parent_and_version_do_not_supply_current_behavior(self):
-        for field, value in [("parent_id", "elsewhere"), ("source_version", "3.10")]:
-            with self.subTest(field=field):
-                index = self.index()
-                index.chunks[-1][field] = value
+        for options in ({"definition_parent": "elsewhere"}, {"definition_version": "3.10"}):
+            with self.subTest(**options):
+                index = self.index(**options)
                 ids = [c["chunk_id"] for c in index.search("demo.sample", ["3.11"], "B")]
                 self.assertNotIn("definition", ids)
 

@@ -63,6 +63,13 @@ def validate_dataset(rows, other_rows=(), require_review=True, known_ids=None, *
             raise DataError("acceptable_evidence_sets phải chứa các bộ mã bằng chứng đủ")
         if known_ids is not None and any(evidence_id not in known_ids for evidence_set in evidence_sets for evidence_id in evidence_set):
             raise DataError("Gold có evidence_id ngoài corpus: " + row["question_id"])
+        if "ordered_evidence_ids" in row:
+            pair = row["ordered_evidence_ids"]
+            if (row["expected_action"] != "answer" or len(gold) != 2 or not isinstance(pair, list)
+                    or len(pair) != 2 or not all(isinstance(cid, str) for cid in pair)
+                    or pair[0] == pair[1] or not any(sorted(group) == sorted(pair) for group in evidence_sets)):
+                raise DataError("ordered_evidence_ids cần hai nguồn riêng ứng với hai ý và tạo thành một bộ đủ: "
+                                + row["question_id"])
         if chunks_by_id is not None and row["question_id"] in selected_ids and row["expected_action"] == "answer":
             validate_gold_versions(row, chunks_by_id)
         if require_review and row["question_id"] in selected_ids:

@@ -4,23 +4,20 @@ import streamlit as st
 from .api_compare import compare_api
 from .common import VERSIONS, redact
 from .evidence import chunk_body
+from .source_ui import show_excerpt
 
 
-def show_excerpt(paragraph, urls):
-    st.text(paragraph["text"])
-    st.markdown(" · ".join(f"[{cid}]({urls[cid]})" for cid in paragraph["ids"]))
-
-
-def show_api_compare(get_retriever):
+def show_api_compare(get_index):
     st.title("So sánh API")
     with st.form("compare_api_form"):
-        name = st.text_input("Tên API Python", value="sqlite3.threadsafety")
+        name = st.text_input("Tên API Python", value="sqlite3.threadsafety",
+                             help="Thử math.cbrt hoặc inspect.getargspec để xem mốc thay đổi kèm nguồn.")
         submitted = st.form_submit_button("So sánh 3.10 và 3.11", type="primary")
     if submitted:
         st.session_state.pop("api_comparison", None)
         try:
             with st.spinner("Đang đối chiếu tài liệu…"):
-                st.session_state["api_comparison"] = compare_api(name, get_retriever)
+                st.session_state["api_comparison"] = compare_api(name, get_index)
         except Exception as exc:
             st.error(redact(str(exc)))
     result = st.session_state.get("api_comparison")
@@ -28,6 +25,8 @@ def show_api_compare(get_retriever):
         return
 
     st.subheader(result["symbol"])
+    status = result["status"]
+    lifecycle = result.get("lifecycle")
     changes = result["changes"]
     selected = None
     if changes:
@@ -42,16 +41,28 @@ def show_api_compare(get_retriever):
         selected = st.selectbox("Khác biệt trong văn bản tài liệu", range(len(changes)),
                                 format_func=lambda i: f"Phần {i + 1} / {len(changes)}",
                                 key="api_diff_" + result["symbol"])
-    elif result["status"] == "identical":
+    elif lifecycle:
+        action = "Được thêm từ" if status == "added" else "Đã bị gỡ ở"
+        st.info(f"{action} Python {lifecycle['version']} theo tài liệu chính thức.")
+    elif status == "identical":
         st.info("Văn bản định nghĩa đã đối chiếu giống nhau ở hai phiên bản.")
-    elif result["status"] == "unaligned":
+    elif status == "unaligned":
         st.info("Đã tìm được nguồn ở cả hai bản nhưng chưa ghép được hai phần định nghĩa liền mạch.")
+    else:
+        st.info("Chưa đủ nguồn để kết luận API được thêm hay bị gỡ.")
     for column, version in zip(st.columns(2), VERSIONS):
         with column:
             st.subheader(f"Python {version}")
             sources = result["sources"][version]
+            if lifecycle and version == lifecycle["version"]:
+                st.markdown("**Đoạn tài liệu xác nhận**")
+                for paragraph in lifecycle["evidence"]:
+                    show_excerpt(paragraph, lifecycle["urls"])
             if not sources:
-                st.info(f"Chưa tìm được nguồn cho {result['symbol']} trong chỉ mục Python {version}.")
+                if status == "added":
+                    st.caption(f"API xuất hiện từ Python {lifecycle['version']}.")
+                elif not lifecycle or version != lifecycle["version"]:
+                    st.caption(f"Chưa tìm được đoạn định nghĩa trong chỉ mục Python {version}.")
                 continue
             if selected is not None:
                 excerpts = changes[selected][version]

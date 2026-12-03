@@ -3,9 +3,11 @@ from datetime import datetime
 
 import streamlit as st
 
+from .api_lifecycle import DOCUMENTATION_MODE
 from .common import ROOT, DataError, load_environment, redact
 from .history import COMPARISON_FILTER, UNSPECIFIED_VERSION_FILTER, filter_history, load_history, paginate_history
 from .history_actions import retry_options, retry_saved_result
+from .source_ui import show_documentation_answer, show_retrieved_sources
 
 APPLICATION_LOG = ROOT / "results/runs/application.jsonl"
 LABELS = {"answer": "Có câu trả lời", "error": "Lỗi xử lý", "clarify": "Cần làm rõ",
@@ -25,7 +27,7 @@ def prepare_question(entry):
     if set(versions) == {"3.10", "3.11"}:
         selection = "So sánh 3.10 và 3.11"
     compare = entry["requested_mode"] == "ABC"
-    mode = "B" if compare else entry["requested_mode"]
+    mode = "B" if compare or entry["requested_mode"] == DOCUMENTATION_MODE else entry["requested_mode"]
     labels = {"A": "A — Kho chung", "B": "B — Lọc phiên bản", "C": "C — Lọc và kiểm chứng"}
     st.session_state.update(app_view="Hỏi đáp tài liệu", question_text=entry["question"],
                             requested_version=selection, answer_mode=labels[mode], compare_modes=compare)
@@ -34,17 +36,22 @@ def prepare_question(entry):
 
 
 def show_record(record):
-    st.subheader("Cấu hình " + record["mode"])
+    from_documents = record["mode"] == DOCUMENTATION_MODE
+    st.subheader("Đối chiếu trực tiếp tài liệu" if from_documents else "Cấu hình " + record["mode"])
     st.caption(record_time(record["created_at"]) + " · " + LABELS[record["status"]])
-    st.text(record["answer"])
-    error = record.get("error")
-    if record["status"] == "error" and isinstance(error, dict) and isinstance(error.get("message"), str):
-        st.info(error["message"])
-    if record["status"] == "answer":
-        for citation in record["citations"]:
-            with st.expander(f"{citation['chunk_id']} · Python {citation['source_version']} · {citation['section']}"):
-                st.text(citation["text"])
-                st.link_button("Mở tài liệu gốc", citation["url"])
+    if from_documents:
+        show_documentation_answer(record)
+    else:
+        st.text(record["answer"])
+        error = record.get("error")
+        if record["status"] == "error" and isinstance(error, dict) and isinstance(error.get("message"), str):
+            st.info(error["message"])
+        show_retrieved_sources(record)
+        if record["status"] == "answer":
+            for citation in record["citations"]:
+                with st.expander(f"{citation['chunk_id']} · Python {citation['source_version']} · {citation['section']}"):
+                    st.text(citation["text"])
+                    st.link_button("Mở tài liệu gốc", citation["url"])
     with st.expander("Chi tiết lượt đã lưu"):
         st.json({key: record[key] for key in ("run_id", "paired_b_run_id", "generation_retry_of", "verification_retry_of",
                                             "usage", "verification", "question_coverage") if key in record})
@@ -99,7 +106,7 @@ def show_history():
     version_column, status_column = st.columns(2)
     versions = version_column.multiselect("Phiên bản Python", version_options, key="history_versions")
     statuses = status_column.multiselect("Trạng thái kết quả", list(LABELS.values()), key="history_statuses")
-    st.caption("Để trống để xem tất cả. Trạng thái xét ở kết quả mới nhất của mỗi cấu hình A/B/C.")
+    st.caption("Để trống để xem tất cả. Bộ lọc trạng thái dựa trên kết quả mới nhất của từng cách trả lời.")
     st.button("Xóa bộ lọc", on_click=reset_filters, disabled=not (query.strip() or versions or statuses))
     entries = filter_history(history["entries"], query, versions, [status_keys[label] for label in statuses])
     st.caption(f"Tìm thấy {len(entries)}/{len(history['entries'])} lượt hỏi.")

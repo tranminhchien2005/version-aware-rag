@@ -1,0 +1,422 @@
+{
+  "format_version": 1,
+  "kind": "authored_controls",
+  "frozen_at": "2026-12-03T02:54:17.738555+00:00",
+  "config": {
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "embedding_device": "cpu",
+    "chunk_tokens": 100,
+    "context_tokens_single": 1500,
+    "context_tokens_compare": 3000,
+    "top_k": 5,
+    "retrieval_ranking": "api_anchor_context",
+    "retrieval_query_expansion": "vi_technical_v2",
+    "llm_max_output_tokens": 4096,
+    "llm_temperature": null,
+    "supported_versions": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  "corpus_version": "30e0f5618baf12b72e5231705f32c17fca529cecdec02c53af4762513fa357a8",
+  "sources": [
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_d4288e3450fefc33a7a6",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 120,
+      "parent_end": 337,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nThe parameters lo and hi may be used to specify a subset of the list\nwhich should be considered; by default the entire list is used.  If x is\nalready present in a , the insertion point will be before (to the left of)\n",
+      "token_count": 97,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_dbdb82d7d70771897eb2",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 473,
+      "parent_end": 650,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nThe returned insertion point i partitions the array a into two halves so\nthat all(val < x for val in a[lo : i]) for the left side and all(val >= x for val in a[i : hi]) for the ",
+      "token_count": 100,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_6a1a89db2781ac06f0e8",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 650,
+      "parent_end": 869,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nright side.\n\nkey specifies a key function of one argument that is used to\nextract a comparison key from each element in the array.  To support\nsearching complex records, the key function is not applied to the x value.\n\n",
+      "token_count": 89,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_right",
+      "chunk_id": "ch_4bd3dba8eb54718c57df",
+      "parent_id": "p_06167ac125025a0fd58b",
+      "parent_start": 236,
+      "parent_end": 419,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nThe returned insertion point i partitions the array a into two halves so\nthat all(val <= x for val in a[lo : i]) for the left side and all(val > x for val in a[i : hi]) for the right ",
+      "token_count": 100,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_right",
+      "chunk_id": "ch_8b74649380f694298090",
+      "parent_id": "p_06167ac125025a0fd58b",
+      "parent_start": 419,
+      "parent_end": 632,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nside.\n\nkey specifies a key function of one argument that is used to\nextract a comparison key from each element in the array.  To support\nsearching complex records, the key function is not applied to the x value.\n\n",
+      "token_count": 87,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.insort_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.insort_left",
+      "chunk_id": "ch_4e07d462e62141494d3e",
+      "parent_id": "p_6e1aab9921b1e0a83497",
+      "parent_start": 261,
+      "parent_end": 397,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.insort_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nTo support inserting records in a table, the key function (if any) is\napplied to x for the search step but not for the insertion step.\n\n",
+      "token_count": 76,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    }
+  ],
+  "cases": [
+    {
+      "question_id": "hi_exclusive_correct",
+      "group": "lo_hi",
+      "question": "Python 3.11: Dãy là [1, 3, 5, 7, 9]. Dùng bisect_left để tìm chỗ chèn 9 với lo bằng 1 và hi bằng 4. Phần tử tại vị trí 4 có được đem ra so sánh không?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Phạm vi so sánh là các phần tử ở chỉ số từ lo đến trước hi. Điểm chèn có thể bằng hi.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Phần tử ở chỉ số 4 không nằm trong phần tìm kiếm vì hi là cận trên loại trừ.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "hi_exclusive_incorrect",
+      "group": "lo_hi",
+      "question": "Python 3.11: Dãy là [1, 3, 5, 7, 9]. Dùng bisect_left để tìm chỗ chèn 9 với lo bằng 1 và hi bằng 4. Phần tử tại vị trí 4 có được đem ra so sánh không?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Phạm vi so sánh là các phần tử ở chỉ số từ lo đến trước hi. Điểm chèn có thể bằng hi.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Phần tử ở chỉ số 4 vẫn nằm trong phần tìm kiếm vì hi được tính cả.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "absolute_index_correct",
+      "group": "lo_hi",
+      "question": "Python 3.11: Với dãy [1, 3, 5, 7, 9], tìm chỗ chèn 5 bằng bisect_left khi bắt đầu từ chỉ số 1 và dừng trước chỉ số 4. Chỉ số trả về theo dãy ban đầu hay theo đoạn đang xét?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Các lát cắt a[lo:i] và a[i:hi] dùng chỉ số i trong dãy a.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "bisect_left trả chỉ số 2 theo dãy ban đầu.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "absolute_index_incorrect",
+      "group": "lo_hi",
+      "question": "Python 3.11: Với dãy [1, 3, 5, 7, 9], tìm chỗ chèn 5 bằng bisect_left khi bắt đầu từ chỉ số 1 và dừng trước chỉ số 4. Chỉ số trả về theo dãy ban đầu hay theo đoạn đang xét?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Các lát cắt a[lo:i] và a[i:hi] dùng chỉ số i trong dãy a.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "bisect_left trả chỉ số 1 theo đoạn đang xét.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "duplicates_outside_correct",
+      "group": "lo_hi",
+      "question": "Python 3.11: Trong danh sách [1, 2, 2, 2, 4], chỉ tìm từ đầu dãy đến trước vị trí 3. Nếu dùng bisect_right tìm chỗ chèn 2 thì chỉ số trả về là bao nhiêu?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Cận hi=3 giới hạn lát cắt. Số 2 ở chỉ số 3 không được tính trong phần tìm kiếm.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Chỉ số trả về là 3, ngay sau hai số 2 thuộc đoạn tìm kiếm.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "duplicates_outside_incorrect",
+      "group": "lo_hi",
+      "question": "Python 3.11: Trong danh sách [1, 2, 2, 2, 4], chỉ tìm từ đầu dãy đến trước vị trí 3. Nếu dùng bisect_right tìm chỗ chèn 2 thì chỉ số trả về là bao nhiêu?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Cận hi=3 giới hạn lát cắt. Số 2 ở chỉ số 3 không được tính trong phần tìm kiếm.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Chỉ số trả về là 4, ngay sau toàn bộ các số 2 của danh sách.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "left_key_correct",
+      "group": "key",
+      "question": "Python 3.11: Một danh sách chuỗi đã được sắp theo độ dài. Khi dùng bisect_left với key là len và giá trị tìm kiếm là số nguyên 2, hàm có gọi len trên chính số 2 không?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Tài liệu mô tả key lấy khóa so sánh của phần tử trong dãy, x đã ở dạng đem so sánh.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Hàm len được áp dụng cho phần tử của danh sách và không được áp dụng cho số 2.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "left_key_incorrect",
+      "group": "key",
+      "question": "Python 3.11: Một danh sách chuỗi đã được sắp theo độ dài. Khi dùng bisect_left với key là len và giá trị tìm kiếm là số nguyên 2, hàm có gọi len trên chính số 2 không?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Tài liệu mô tả key lấy khóa so sánh của phần tử trong dãy, x đã ở dạng đem so sánh.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Hàm len được áp dụng cho phần tử của danh sách và cả cho số 2.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "right_key_correct",
+      "group": "key",
+      "question": "Python 3.11: Muốn dùng bisect_right để tìm chỗ chèn theo độ dài trong danh sách chuỗi, với key là len. Nếu đã biết độ dài cần tìm là 2, đối số x nên là số 2 hay một chuỗi dài hai ký tự?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Hàm tìm điểm chèn so sánh x với khóa của phần tử. Python không áp dụng key cho x.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Truyền x là số nguyên 2 vì bisect_right so sánh trực tiếp x với khóa độ dài của từng chuỗi được xét.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "right_key_incorrect",
+      "group": "key",
+      "question": "Python 3.11: Muốn dùng bisect_right để tìm chỗ chèn theo độ dài trong danh sách chuỗi, với key là len. Nếu đã biết độ dài cần tìm là 2, đối số x nên là số 2 hay một chuỗi dài hai ký tự?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Hàm tìm điểm chèn so sánh x với khóa của phần tử. Python không áp dụng key cho x.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Truyền x là chuỗi dài hai ký tự vì bisect_right gọi len trên x trước khi so sánh.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "insort_key_correct",
+      "group": "key",
+      "question": "Python 3.11: Có một danh sách bản ghi đã sắp theo trường n. Dùng insort_left thêm một bản ghi và dùng key đọc trường n. Hàm có đọc khóa của chính bản ghi mới lúc tìm chỗ chèn không?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "insort_left áp dụng key lên x để tìm vị trí và chèn chính x sau đó.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "insort_left áp dụng key lên bản ghi mới trong bước tìm điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_4e07d462e62141494d3e"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "insort_key_incorrect",
+      "group": "key",
+      "question": "Python 3.11: Có một danh sách bản ghi đã sắp theo trường n. Dùng insort_left thêm một bản ghi và dùng key đọc trường n. Hàm có đọc khóa của chính bản ghi mới lúc tìm chỗ chèn không?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "insort_left áp dụng key lên x để tìm vị trí và chèn chính x sau đó.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "insort_left chỉ áp dụng key lên bản ghi cũ, còn khi tìm điểm chèn sẽ so sánh trực tiếp bản ghi mới.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_4e07d462e62141494d3e"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "suite_id": "b7452e0fca625a50fa518d373c1250abd3f9295e8105eb1d77f201dc0ac5c50e"
+}

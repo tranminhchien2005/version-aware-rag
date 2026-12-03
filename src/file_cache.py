@@ -42,7 +42,11 @@ def _signature(stream):
             return None
         if returned.value < 32 or int.from_bytes(data.raw[4:6], "little") != 2:
             return None
-        changed = (info.change, int.from_bytes(data.raw[24:32], "little"))
+        usn = int.from_bytes(data.raw[24:32], "little", signed=True)
+        if usn <= 0:
+            # The call can succeed without a recorded update sequence number.
+            return None
+        changed = (info.change, usn)
     return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, changed
 
 

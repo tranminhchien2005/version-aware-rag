@@ -128,7 +128,11 @@ def compare(args):
     for case in cases:
         validate_case(case)
     commit, old_system = baseline_system(args.baseline_ref)
-    prompts = {"baseline": old_system, "candidate": generate.SYSTEM}
+    candidate_path = getattr(args, "candidate_system", None)
+    candidate = candidate_path.read_text(encoding="utf-8") if candidate_path else generate.SYSTEM
+    if not candidate.strip():
+        raise DataError("Prompt ứng viên rỗng")
+    prompts = {"baseline": old_system, "candidate": candidate}
     identities = {
         case["question_id"]: {
             "payload_sha256": digest(generate.payload_for(case["question"], case["requested_versions"], case["evidence"])),
@@ -192,6 +196,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", required=True, type=Path, help="Bộ câu hỏi và nguồn đã khóa")
     parser.add_argument("--baseline-ref", required=True, help="Mốc Git cục bộ chứa prompt B cũ")
+    parser.add_argument("--candidate-system", type=Path, help="Tệp UTF-8 chứa toàn bộ prompt ứng viên")
     parser.add_argument("--out", required=True, type=Path, help="Thư mục kết quả mới")
     parser.add_argument("--question-id", action="append", help="Chọn một ca, có thể lặp đối số")
     parser.add_argument("--live", action="store_true", help="Gọi Gemini. Mặc định chỉ tạo plan.json.")

@@ -11,7 +11,7 @@ from pathlib import Path
 from scripts.check_compatibility import main, scan_paths
 from src.common import ROOT
 from src.compatibility import scan_compatibility, scan_compatibility_targets, scan_rglob
-from src.compatibility_rules import RULES
+from src.compatibility_rules import RULES, TARGETS
 
 
 class ExpandedCompatibilityTests(unittest.TestCase):
@@ -131,20 +131,118 @@ class ExpandedCompatibilityTests(unittest.TestCase):
         self.assertEqual([f.line for f in scan_compatibility(source, "3.12")], [3, 5, 8])
 
     def test_every_rule_on_both_sides_of_its_version_boundary(self):
+        typed_arguments = {set: "{1, 2}", tuple: "(1, 2)", float: "10.0"}
         for rule in RULES:
-            with self.subTest(rule=rule.rule_id):
-                if rule.keyword:
-                    method = rule.symbol.rsplit(".", 1)[1]
-                    source = f"from pathlib import Path\nPath('.').{method}('*', {rule.keyword}=False)"
-                elif "." not in rule.symbol:
-                    source = f"import {rule.symbol}"
-                else:
-                    module, symbol = rule.symbol.split(".")
-                    source = f"import {module}\n{module}.{symbol}"
-                findings = scan_compatibility(source, rule.removed_in or "3.10")
-                self.assertEqual([f.rule_id for f in findings], [rule.rule_id])
-                self.assertEqual(findings[0].documentation_url, rule.documentation_url)
-                self.assertEqual(scan_compatibility(source, rule.minimum_version or "3.10"), [])
+            if rule.symbol.startswith("pathlib.Path."):
+                method = rule.symbol.rsplit(".", 1)[1]
+                source = f"from pathlib import Path\nPath('.').{method}('*', {rule.keyword}=False)"
+            else:
+                module = rule.symbol.rpartition(".")[0] or rule.symbol
+                source = f"import {module}"
+                if module != rule.symbol:
+                    source += f"\n{rule.symbol}"
+                    if rule.keyword:
+                        source += f"(items, {rule.keyword}=callback)"
+                    elif rule.rejected_types:
+                        value = typed_arguments[rule.rejected_types[0]]
+                        source += f"({value}, 1)" if rule.symbol == "random.sample" else f"({value})"
+            if rule.removed_in:
+                affected = TARGETS[TARGETS.index(rule.removed_in):]
+            else:
+                affected = TARGETS[:TARGETS.index(rule.minimum_version)]
+            for target, findings in scan_compatibility_targets(source, TARGETS).items():
+                with self.subTest(rule=rule.rule_id, target=target):
+                    if target in affected:
+                        self.assertEqual([f.rule_id for f in findings], [rule.rule_id])
+                        self.assertEqual(findings[0].documentation_url, rule.documentation_url)
+                    else:
+                        self.assertFalse(findings)
+
+    def test_removed_shuffle_argument_matches_calls_through_aliases(self):
+        source = ("import random as rng\nfrom random import shuffle as mix, Random\n"
+                  "mix(items, callback)\nrng.shuffle(items, random=callback)\n"
+                  "generator = Random(7)\nbound = generator.shuffle\nbound(items, callback)\n"
+                  "rng.SystemRandom().shuffle(items, *parts, random=callback)\n"
+                  "unbound = Random.shuffle\nunbound(generator, items, callback)\n"
+                  "mix(items)\nbound(items)\nunbound(generator, items)\n"
+                  "mix(items, *parts, **options)\n"
+                  "def use_custom(mix):\n    mix(items, callback)\n"
+                  "mix = custom.shuffle\nmix(items, callback)\n")
+        self.assertFalse(scan_compatibility(source, "3.10"))
+        for target in ("3.11", "3.12"):
+            with self.subTest(target=target):
+                findings = scan_compatibility(source, target)
+                self.assertEqual([f.line for f in findings], [3, 4, 7, 8, 10])
+                self.assertTrue(all(f.symbol == "random.shuffle" and f.removed_in == "3.11" for f in findings))
+                self.assertIn("Tham số random", findings[0].message)
+                self.assertEqual(findings[0].expression, "mix(items, callback)")
+
+    def test_removed_api_guards_and_fallback_work_in_the_example(self):
+        source = (ROOT / "examples/compatibility/removed_apis.py").read_text(encoding="utf-8")
+        findings = scan_compatibility_targets(source, TARGETS)
+        self.assertEqual({v: [f.symbol for f in rows] for v, rows in findings.items()}, {
+            "3.10": [],
+            "3.11": ["random.shuffle", "random.seed", "random.sample"],
+            "3.12": ["pkgutil.ImpImporter", "random.shuffle", "random.seed", "random.sample", "random.randrange"],
+        })
+        guard = ("import pkgutil as utils\nif hasattr(utils, 'ImpLoader'):\n"
+                 "    loader = utils.ImpLoader\nelse:\n    from . import ImpLoader\n"
+                 "if enabled:\n    from imp import reload\n")
+        self.assertEqual([f.symbol for f in scan_compatibility(guard, "3.12")], ["imp"])
+
+    def test_sample_checks_population_through_aliases_and_known_set_types(self):
+        source = ("import random as rng\nfrom random import sample as pick\n"
+                  "values = {1, 2, 3}\npick(values, 2)\n"
+                  "rng.Random().sample(population={x for x in items}, k=1)\n"
+                  "draw = rng.SystemRandom().sample\ndraw(frozenset(items), 1)\n"
+                  "unbound = rng.Random.sample\nunbound(rng.Random(), set(items), 1)\n"
+                  "pick([1, 2], 1, counts={1, 2})\npick([1, 2], {1})\npick({1: 2}, 1)\n"
+                  "def shadow(set):\n    pick(set(items), 1)\n"
+                  "def local():\n    values = {3, 4}\n    pick(values, 1)\n"
+                  "pick(*(values, 1))\n")
+        self.assertFalse(scan_compatibility(source, "3.10"))
+        for target in ("3.11", "3.12"):
+            with self.subTest(target=target):
+                findings = scan_compatibility(source, target)
+                self.assertEqual([f.line for f in findings], [4, 5, 7, 9, 17])
+                self.assertTrue(all(f.rule_id == "PY-RANDOM-SAMPLE-SET" for f in findings))
+
+    def test_seed_warns_for_known_tuple_and_frozenset_but_system_seed_is_ignored(self):
+        source = ("import random\nfrom builtins import tuple as make_tuple\n"
+                  "random.seed((1, 2))\nrandom.Random().seed(a=make_tuple(items))\n"
+                  "again = random.Random.seed\nagain(random.Random(), frozenset(items))\n"
+                  "random.SystemRandom().seed((1, 2))\n"
+                  "random.SystemRandom.seed(random.SystemRandom(), (1, 2))\n"
+                  "random.seed('one:two')\nrandom.seed(a=1.0)\nrandom.seed(4, version=2)\n")
+        self.assertFalse(scan_compatibility(source, "3.10"))
+        for target in ("3.11", "3.12"):
+            with self.subTest(target=target):
+                findings = scan_compatibility(source, target)
+                self.assertEqual([f.line for f in findings], [3, 4, 6])
+                self.assertTrue(all(f.rule_id == "PY-RANDOM-SEED-TYPE" for f in findings))
+
+    def test_randrange_checks_each_bound_and_step_in_evaluation_order(self):
+        source = ("from random import randrange, Random\n"
+                  "limit = 10.0\nrandrange(limit)\nrandrange(-2.0, 10)\n"
+                  "Random().randrange(1, stop=10.0, step=1.0)\n"
+                  "Random.randrange(Random(), 1, 10, 1.0)\n"
+                  "randrange(1, 10, 2)\nrandrange((limit := 1), stop=limit)\n"
+                  "randrange(1, (limit := 10.0))\nrandrange(float(10))\n")
+        self.assertFalse(scan_compatibility(source, "3.10"))
+        self.assertFalse(scan_compatibility(source, "3.11"))
+        findings = scan_compatibility(source, "3.12")
+        self.assertEqual([f.line for f in findings], [3, 4, 5, 6, 9, 10])
+        self.assertTrue(all(f.rule_id == "PY-RANDOM-RANDRANGE-FLOAT" for f in findings))
+
+    def test_typed_rules_respect_version_branches_and_uncertain_values(self):
+        source = ("from random import sample, seed, randrange\nimport sys\n"
+                  "if sys.version_info < (3, 11):\n    sample({1, 2}, 1)\n    seed((1, 2))\n"
+                  "if sys.version_info < (3, 12):\n    randrange(10.0)\n"
+                  "if flag:\n    population = {1, 2}\nelse:\n    population = [1, 2]\n"
+                  "sample(population, 1)\n"
+                  "population = {1, 2}\ndef later():\n    sample(population, 1)\n"
+                  "population = [1, 2]\n")
+        self.assertEqual(scan_compatibility_targets(source, TARGETS), {target: [] for target in TARGETS})
 
     def test_removed_module_and_aliases_across_targets(self):
         source = ("from asyncore import dispatcher\nimport inspect as i\ni.getargspec(f)\n"
@@ -272,6 +370,11 @@ class ExpandedCompatibilityTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertFalse(app.warning)
         self.assertEqual(len(app.get("download_button")), 1)
+        app.selectbox[1].set_value("removed_apis.py").run()
+        self.assertFalse(app.exception)
+        self.assertEqual([str(metric.value) for metric in app.metric], ["0", "3", "5"])
+        self.assertTrue(any("Tham số random" in warning.value for warning in app.warning))
+        self.assertTrue(any("random.randrange()" in warning.value for warning in app.warning))
 
 
 class CompatibilityCliTests(unittest.TestCase):

@@ -5,7 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.common import DataError, ROOT, file_hash, read_jsonl, write_json, write_jsonl
+from src.common import DataError, ROOT, digest, file_hash, read_jsonl, write_json, write_jsonl
+from src.document_index import load_document_index
 from src.retrieve import Retriever, build_index
 from src.runtime import make_pipeline
 from tests.fixtures import CONFIG, FakeEmbedder, chunk
@@ -36,6 +37,18 @@ class IndexIntegrityTests(unittest.TestCase):
                 stream.write(b"changed")
             with self.assertRaises(DataError):
                 Retriever.load(root, FakeEmbedder(), CONFIG)
+            self.assertEqual(load_document_index(root).meta["chunk_ids"], ["one", "two"])
+
+    def test_api_document_index_rejects_reordered_chunk_ids_even_if_the_metadata_hash_matches(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.build(root)
+            meta = load_document_index(root).meta
+            meta["chunk_ids"].reverse()
+            meta["corpus_version"] = digest({k: v for k, v in meta.items() if k != "corpus_version"})
+            write_json(root / "data/index/meta.json", meta)
+            with self.assertRaisesRegex(DataError, "chunk_id"):
+                load_document_index(root)
 
 
 @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit chưa được cài")

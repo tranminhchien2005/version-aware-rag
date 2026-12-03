@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from src.chunk import build_chunks, extract_units
 from src.common import DataError, digest, file_hash, read_json, read_jsonl, write_json
+from src.document_index import load_document_index
 from src.retrieve import Retriever, build_index
 from src.symbols import MAP_PATH, build_symbol_map, page_symbols, resolve_symbol_map
 from tests.fixtures import CONFIG, FakeEmbedder, retriever
@@ -122,10 +123,13 @@ class SymbolMapIntegrationTests(unittest.TestCase):
             original = Retriever.load(root, FakeEmbedder(), config)
             self.assertNotIn("Demo_Second", original.api_sections)
             data = build_symbol_map(root)
-            current = Retriever.load(root, FakeEmbedder(), config)
+            documents = load_document_index(root)
+            current = Retriever.load(root, FakeEmbedder(), config, get_document_index=lambda: documents)
             self.assertEqual({name: file_hash(root / name) for name in before}, before)
             self.assertNotEqual(original.corpus_version, current.corpus_version)
             self.assertEqual(current.symbol_map_version, data["map_version"])
+            self.assertIs(current.chunks, documents.chunks)
+            self.assertIs(current.api_sections, documents.api_sections)
             for version in ("3.10", "3.11"):
                 hits = current.search("Demo_Second()", [version], "B")
                 self.assertTrue(hits)
@@ -197,7 +201,7 @@ class SymbolMapUiTests(unittest.TestCase):
                     "src.common.load_config", return_value=dict(CONFIG, index_cache_test=str(local_symbols))):
                 app = AppTest.from_file(str(ROOT / "app.py")).run()
                 app.radio[0].set_value("Tra cứu nguồn").run()
-                app.text_area[0].set_value("Python 3.11: demo.find")
+                app.text_area[0].set_value("Python 3.11: demo.find trả về gì?")
                 app.button[0].click().run()
                 self.assertIn("before-map-change", app.expander[0].label)
                 local_symbols.write_bytes(b"after! map")

@@ -8,6 +8,7 @@ from unittest.mock import Mock
 from src.common import DataError, empty_usage, read_jsonl
 from src.llm_client import LLMError
 from src.pipeline import Pipeline, can_retry_generation
+from src.query_terms import QUERY_EXPANSION_CONFIG, VI_TECHNICAL_TERMS
 from tests.fixtures import CONFIG, QueueClient, draft, retriever, verification, verdict
 
 
@@ -92,3 +93,18 @@ class GenerationRetryTests(unittest.TestCase):
         self.assertEqual(c["usage"]["calls"], 3)
         self.assertEqual(c["incremental_usage"]["calls"], 1)
         self.assertFalse(c["usage"]["usage_complete"])
+
+    def test_new_query_expansion_keeps_previous_generation_and_verification_retriable(self):
+        previous = Pipeline(retriever(), QueueClient([busy()]), CONFIG).run("q", ["3.11"])
+        updated = dict(CONFIG, **{QUERY_EXPANSION_CONFIG: VI_TECHNICAL_TERMS})
+        pipeline = Pipeline(None, QueueClient([draft(), busy(), verification(verdict())]), updated)
+        b = pipeline.retry_generation(previous)
+        first_c = pipeline.verify_b(b)
+        c = pipeline.verify_b(b, first_c)
+        self.assertEqual(c["status"], "answer")
+        for result in (b, first_c, c):
+            for field in ("config", "config_version", "evidence", "retrieved_ids"):
+                self.assertEqual(result[field], previous[field])
+        different = Pipeline(None, QueueClient([]), dict(updated, llm_max_output_tokens=102))
+        with self.assertRaises(DataError):
+            different.retry_generation(previous)

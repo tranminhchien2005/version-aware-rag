@@ -21,7 +21,7 @@ def show_scanner(get_retriever):
     selection = st.selectbox("Python đích", (*TARGETS, all_versions), index=1)
     uploaded = st.file_uploader("Chọn tệp Python hoặc sửa ví dụ bên dưới", type=["py"])
     if uploaded is None:
-        filename = st.selectbox("Ví dụ", ["rglob_case.py", "version_changes.py"])
+        filename = st.selectbox("Ví dụ", ["rglob_case.py", "version_changes.py", "removed_apis.py"])
         sample = ROOT / "examples/compatibility" / filename
         source = st.text_area("Mã Python", value=sample.read_text(encoding="utf-8"),
                               height=300, key=f"compatibility_source_{filename}")
@@ -81,10 +81,17 @@ def show_scanner(get_retriever):
     with st.expander("Phạm vi kiểm tra và tài liệu"):
         st.caption("Bộ quét xét sys.version_info, hasattr trên API đã biết và import dự phòng gán cùng tên. "
                    "Quy tắc import giả định thư viện chuẩn của phiên bản đích và gói dự phòng đã cài. "
-                   "Điều kiện chưa xác định vẫn được quét ở cả hai nhánh. Không suy luận "
-                   "kiểu qua lời gọi hàm, import động hoặc tham số **kwargs. Cú pháp phải được "
-                   "phiên bản Python đang chạy ứng dụng phân tích được.")
+                   "Điều kiện chưa xác định vẫn được quét ở cả hai nhánh. Với kiểu đối số, bộ quét nhận diện "
+                   "giá trị viết trực tiếp, một số hàm tạo có sẵn và phép gán đơn giản trong cùng phạm vi. "
+                   "Import động và đối số bên trong *args hoặc **kwargs nằm ngoài phạm vi phân tích. "
+                   "Cú pháp phải được phiên bản Python đang chạy ứng dụng phân tích được.")
         for rule in RULES:
-            subject = f"{rule.symbol} ({rule.keyword})" if rule.keyword else rule.symbol
-            boundary = f"gỡ từ Python {rule.removed_in}" if rule.removed_in else f"từ Python {rule.minimum_version}"
+            parameters = ", ".join(rule.parameters) or rule.keyword
+            subject = f"{rule.symbol} ({parameters})" if parameters else rule.symbol
+            if rule.rejected_types:
+                boundary = f"đổi kiểu đối số từ Python {rule.removed_in}"
+            elif rule.removed_in:
+                boundary = f"gỡ từ Python {rule.removed_in}"
+            else:
+                boundary = f"từ Python {rule.minimum_version}"
             st.markdown(f"- [{subject}]({rule.documentation_url}) · {boundary}")

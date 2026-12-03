@@ -14,6 +14,40 @@ Bản Streamlit Community Cloud tải chỉ mục 933 trang từ GitHub Releases
 
 Chạy `run_app.cmd` rồi mở Local URL trong trình duyệt. Ở thanh bên chọn **Ket qua thuc nghiem** để xem 24 câu A/B/C đã chấm. Trang mở sẵn test05. Chọn **Đáp án đã duyệt**, rồi mở **Mã lượt và bằng chứng** dưới B và C để giải thích câu so sánh thiếu Python 3.10. Có thể chọn test07 để minh họa lỗi dịch vụ. Trang này đọc trực tiếp gói trên máy sau khi cài môi trường.
 
+## Tra cứu bằng câu hỏi mô tả
+
+Ở màn hình **Tra cứu nguồn**, chọn phiên bản và thử “Hàm nào kiểm tra biểu thức chính quy có khớp toàn bộ chuỗi không?”. Khi câu hỏi chứa một tổ hợp thuật ngữ kỹ thuật phù hợp, bộ truy xuất ưu tiên một đoạn từ mục API tương ứng và điền các vị trí còn lại theo độ tương đồng ngữ nghĩa. Hỏi đáp dùng cùng bộ truy xuất. Các chế độ B/C chỉ chọn đoạn áp dụng cho phiên bản được hỏi.
+
+Chạy phép đo offline trên corpus cục bộ để xem vị trí đoạn thuộc mục API đích và các nguồn của từng câu. Số liệu đo độ phủ mục tài liệu trên mẫu phát triển.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.check_query_expansion --out results/runs/query_expansion.json
+```
+
+### Thử truy xuất kết hợp từ khóa và embedding
+
+`vi_hybrid_v1` dịch các cụm kỹ thuật phổ biến sang tiếng Anh, dùng SQLite FTS5 để xếp hạng đoạn chứa từ khóa rồi gộp thứ hạng với kết quả embedding. Chỉ mục từ khóa được dựng trong bộ nhớ khi gặp câu hỏi phù hợp. Với câu ghi tên hoặc mô tả API đã nhận diện được, hệ thống dùng đường truy xuất theo mục tài liệu của API. [SQLite FTS5](https://www.sqlite.org/fts5.html#the_bm25_function)
+
+Để thử trên giao diện cục bộ, đặt `retrieval_query_expansion` thành `vi_hybrid_v1` hoặc `vi_hybrid_context_v1` trong `config.json`. Chế độ thứ hai tách tối đa bốn vế cho câu hỏi mô tả chưa xác định được API. Sau các kết quả của cả câu, hệ thống dùng ngân sách token còn lại cho kết quả từng vế và các đoạn nối tiếp giữa câu trong cùng mục tài liệu. Số đoạn thực nhận có thể vượt năm đoạn mỗi phiên bản.
+
+Để đo riêng một lượt, chọn chế độ bằng `--query-expansion` trong lệnh dưới đây. [Bộ phát triển 14 câu](data/vietnamese_hybrid_dev_20261202/questions.jsonl) · [Phiếu nguồn của bộ 24 câu](data/vietnamese_holdout_20261202/REVIEW.md)
+
+Với câu hỏi tiếng Việt đối chiếu hai thao tác, dùng `vi_section_compare_v1` trong cấu hình hoặc ở CLI. Chế độ này tìm mục API cho từng vế bằng dấu hiệu mô tả và thứ hạng truy xuất của riêng vế đó. Khi hai vế dẫn đến hai mục khác nhau, mỗi mục được ưu tiên một đoạn trong ngân sách ngữ cảnh hiện có. [Bộ 6 câu đối chiếu](data/vietnamese_section_comparisons/questions.jsonl)
+
+Chế độ thử nghiệm `vi_definition_compare_v1` còn đối chiếu các cụm từ tiếng Anh của từng vế với phần mô tả ở đầu các mục API. Cụm xuất hiện ở ít định nghĩa có trọng số cao hơn. Để đối chiếu hai chế độ trên các cặp API khác, chạy lệnh đánh giá với `--questions data/vietnamese_definition_comparisons/questions.jsonl` và lần lượt chọn mỗi chế độ bằng `--query-expansion`.
+
+Chọn `vi_definition_compare_v2` để tính thêm điểm khi câu mở đầu của định nghĩa mô tả đúng thao tác. Bản này nhận diện các vế về căn bậc hai và căn lề theo độ rộng, đồng thời xét kiểu dữ liệu như số thực, chuỗi hoặc byte.
+
+Với các cặp đổi radian–độ, sin–arcsin, hàm mũ–logarit tự nhiên, tách tên cuối–thư mục của đường dẫn và mã hóa–giải mã văn bản, chế độ này dùng mô tả của cả hai vế để ưu tiên hai mục API theo thứ tự hỏi.
+
+Với câu hỏi mô tả một thao tác, chế độ này cũng tìm trong mục API khi các dấu hiệu về đối tượng và hành vi cùng xác định được một mục. Ví dụ, “xoay hàng đợi hai đầu” dẫn đến `collections.deque.rotate`. Khi hỏi về số cột thừa hoặc thiếu của bản ghi CSV, hoặc về thư mục đích đã tồn tại khi sao chép cây thư mục, bộ truy xuất ưu tiên đoạn mô tả điều kiện và đoạn nối tiếp trong cùng nguồn.
+
+Để đo thứ tự nguồn theo từng vế, chạy `scripts.evaluate retrieval` với `--split test --questions data/vietnamese_clause_order/questions.jsonl --allow-draft --query-expansion vi_definition_compare_v2`. Mỗi câu có hai ID trong `ordered_evidence_ids`, tương ứng với hai ý trong `gold_claims`. Báo cáo ghi vị trí của từng ID trong ngữ cảnh thực nhận. Chỉ số `ordered` đếm câu có đủ hai nguồn theo đúng thứ tự tương đối. `top_two` đếm phần trong số đó có nguồn ở đúng vị trí 1 và 2. `reversed` đếm câu đảo thứ tự và `incomplete` đếm câu thiếu ít nhất một nguồn. Các câu chưa gắn nhãn thứ tự vẫn được chấm độ phủ như trước.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m scripts.evaluate retrieval --split test --questions data/vietnamese_holdout_20261202/questions.jsonl --allow-draft --query-expansion vi_hybrid_v1 --out results/runs/vi_hybrid_recheck.json
+```
+
 ## Demo kiểm tra tương thích mã Python
 
 Mở `run_app.cmd`, chọn **Kiểm tra tương thích** ở thanh bên và chọn Python đích **3.11**. Màn hình nạp sẵn `examples/compatibility/rglob_case.py`. Bạn cũng có thể tải một tệp `.py` từ máy. Trong ví dụ, đổi lời gọi ở dòng 18 từ `root.rglob("*.csv", case_sensitive=False)` thành `root.rglob("*.csv")`, rồi nhấn Ctrl+Enter để quét lại.

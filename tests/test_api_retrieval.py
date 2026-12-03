@@ -2,9 +2,11 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from src.common import ROOT
+from src.common import ROOT, digest, file_hash, write_json, write_jsonl
+from src.document_index import CHUNKS_PATH, META_PATH, DocumentIndex, api_sections
+from src.retrieve import lookup_sources
 from src.runtime import index_files
 from tests.fixtures import CONFIG, chunk, retriever
 
@@ -41,6 +43,20 @@ class ApiRankingTests(unittest.TestCase):
         self.assertEqual(self.ids("demo.find", ["3.10"]), ["older"])
         self.assertEqual(self.ids("demo.find", ["3.10", "3.11"])[:2], ["older", "f1"])
         self.assertEqual(self.ids("demo.find", ["3.10"], "A")[0], "f1")
+
+    def test_cosine_cutoff_preserves_tie_order_after_version_filtering(self):
+        documents = [chunk("other-version", "3.10"), chunk("low")]
+        documents += [chunk(f"tied{i}") for i in range(6)]
+        documents += [chunk("historic", history=True)]
+        vectors = [[1., 0.], [0., 1.]] + [[0.6, 0.8]] * 6 + [[1., 0.]]
+        searcher = retriever(documents, vectors)
+
+        self.assertEqual([c["chunk_id"] for c in searcher.search("query", ["3.11"], "A")],
+                         ["other-version", "historic", "tied0", "tied1", "tied2"])
+        for mode in ("B", "C"):
+            with self.subTest(mode=mode):
+                self.assertEqual([c["chunk_id"] for c in searcher.search("query", ["3.11"], mode)],
+                                 ["historic", "tied0", "tied1", "tied2", "tied3"])
 
     def test_explicit_empty_cli_query_clarifies_before_loading_or_building_index(self):
         from src.retrieve import main
@@ -84,6 +100,71 @@ class ApiRankingTests(unittest.TestCase):
                 self.assertEqual(searcher.search(query, ["3.11"], "B")[0]["chunk_id"], "unrelated0")
 
 
+class ExactSourceLookupTests(unittest.TestCase):
+    def setUp(self):
+        history = dict(chunk("history", history=True), url=api_chunk("x", "demo.sample")["url"])
+        docs = [api_chunk("old", "demo.sample", "3.10"), api_chunk("new", "demo.sample"), history,
+                api_chunk("sample-like", "demo.sample_from"), api_chunk("find", "demo.find"),
+                api_chunk("other-find", "other.find"), api_chunk("added", "demo.added")]
+        self.documents = Mock(return_value=DocumentIndex(docs, {}, api_sections(docs), {}, None))
+        self.retriever = Mock()
+        self.retriever.return_value.search.return_value = [chunk("semantic")]
+
+    def lookup(self, question, versions=None, mode="B"):
+        return lookup_sources(question, versions or [], mode, self.retriever, get_document_index=self.documents)
+
+    def test_exact_queries_preserve_version_and_never_fill_with_related_or_historical_sources(self):
+        for question, versions, expected in (
+            ("demo.sample", ["3.11"], ["new"]),
+            ("Python 3.10: `demo.sample()`", [], ["old"]),
+            ("sample() trong Python 3.10 và 3.11", [], ["old", "new"]),
+            ("`demo.sample` in Python 3.11", [], ["new"]),
+        ):
+            with self.subTest(question=question):
+                output = self.lookup(question, versions)
+                self.assertEqual([row["chunk_id"] for row in output["evidence"]], expected)
+                self.assertEqual(output["missing_versions"], [])
+        self.retriever.assert_not_called()
+
+    def test_absent_or_misspelled_qualified_api_reports_only_the_missing_versions(self):
+        partial = self.lookup("demo.added", ["3.10", "3.11"])
+        self.assertEqual(partial["missing_versions"], ["3.10"])
+        self.assertEqual([row["chunk_id"] for row in partial["evidence"]], ["added"])
+        for question in ("demo.added", "demo.ADDed", "demo.no_such_api"):
+            missing = self.lookup(question, ["3.10"])
+            self.assertEqual((missing["missing_versions"], missing["evidence"]), (["3.10"], []))
+        self.retriever.assert_not_called()
+
+    def test_version_validation_runs_before_loading_either_index(self):
+        for question, versions, status in (("demo.sample", [], "clarify"),
+                                            ("demo.sample in Python 3.11", ["3.10"], "clarify"),
+                                            ("demo.sample in Python 3.12", [], "out_of_scope")):
+            self.assertEqual(self.lookup(question, versions)["status"], status)
+        self.documents.assert_not_called()
+        self.retriever.assert_not_called()
+
+    def test_descriptive_questions_and_unresolved_short_names_use_semantic_retrieval(self):
+        for question, mode, reads_documents in (("demo.sample trong Python 3.11 đổi gì?", "B", False),
+                                                 ("Python 3.11: demo.sample(population, 2)", "B", False),
+                                                 ("find()", "B", True), ("tomllib", "B", True),
+                                                 ("demo.sample", "A", False)):
+            with self.subTest(question=question, mode=mode):
+                self.documents.reset_mock()
+                self.retriever.reset_mock()
+                result = self.lookup(question, ["3.11"], mode)
+                self.assertEqual([row["chunk_id"] for row in result["evidence"]], ["semantic"])
+                self.assertEqual(self.documents.called, reads_documents)
+                self.retriever.return_value.search.assert_called_once_with(question, ["3.11"], mode)
+
+    def test_mapped_alias_prioritizes_its_focused_passage_within_each_version(self):
+        docs = [api_chunk(f"part{i}", "stdlib.anchor") for i in range(7)]
+        sections = api_sections(docs, {"demo.mapped": set(range(len(docs)))})
+        self.documents.return_value = DocumentIndex(docs, {}, sections, {"demo.mapped": {6}}, "map")
+        result = self.lookup("mapped()", ["3.11"])
+        self.assertEqual([row["chunk_id"] for row in result["evidence"]], ["part6", "part0", "part1", "part2", "part3"])
+        self.retriever.assert_not_called()
+
+
 @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Streamlit chưa được cài")
 class SourceLookupUiTests(unittest.TestCase):
     def test_search_displays_local_passages_and_clears_stale_hits_after_clarification(self):
@@ -98,7 +179,7 @@ class SourceLookupUiTests(unittest.TestCase):
               patch("src.runtime.make_pipeline") as pipeline):
             app = AppTest.from_file(str(ROOT / "app.py")).run()
             app.radio[0].set_value("Tra cứu nguồn").run()
-            app.text_area[0].set_value("demo.find trong Python 3.11")
+            app.text_area[0].set_value("demo.find trong Python 3.11 hoạt động thế nào?")
             app.button[0].click().run()
             self.assertIn("Chưa có corpus/chỉ mục", app.error[0].value)
             factory.assert_not_called()
@@ -115,3 +196,25 @@ class SourceLookupUiTests(unittest.TestCase):
             self.assertFalse(app.expander)
             self.assertIn("3.10 hay 3.11", app.info[0].value)
             pipeline.assert_not_called()
+
+    def test_exact_lookup_works_without_vectors_and_marks_a_missing_version(self):
+        from streamlit.testing.v1 import AppTest
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write_jsonl(root / CHUNKS_PATH, [api_chunk("only-new", "demo.added")])
+            meta = {"chunk_ids": ["only-new"], "chunks_sha256": file_hash(root / CHUNKS_PATH)}
+            write_json(root / META_PATH, dict(meta, corpus_version=digest(meta)))
+            with (patch("src.common.ROOT", root), patch("src.cloud_corpus.cloud_corpus_enabled", return_value=False),
+                  patch("src.runtime.make_retriever", side_effect=AssertionError("Embedding requested")) as model):
+                app = AppTest.from_file(str(ROOT / "app.py")).run()
+                app.radio[0].set_value("Tra cứu nguồn").run()
+                app.selectbox[0].set_value("So sánh 3.10 và 3.11")
+                app.text_area[0].set_value("demo.added")
+                app.button[0].click().run()
+                self.assertFalse(app.error or app.exception)
+                self.assertIn("chỉ mục Python 3.10", app.info[0].value)
+                self.assertEqual(len(app.expander), 1)
+                self.assertIn("Python 3.11", app.expander[0].label)
+                self.assertIn("only-new", app.expander[0].label)
+                model.assert_not_called()

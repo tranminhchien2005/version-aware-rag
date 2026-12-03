@@ -10,6 +10,7 @@ from .common import DataError, digest, file_hash, read_json, read_jsonl, write_j
 
 SYMBOL = re.compile(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*")
 MAP_PATH = "data/index/api_symbols.json"
+MAP_INPUTS = (("data/manifest.json", "manifest_sha256"), ("data/parents.jsonl", "parents_sha256"))
 
 
 def page_symbols(content, source, parents):
@@ -133,7 +134,7 @@ def build_symbol_map(root):
 
 def load_symbol_map(root, chunks, index):
     data = read_json(root / MAP_PATH)
-    for relative, key in (("data/manifest.json", "manifest_sha256"), ("data/parents.jsonl", "parents_sha256")):
+    for relative, key in MAP_INPUTS:
         if file_hash(root / relative) != data.get(key):
             raise DataError("Nguồn ánh xạ API đã đổi; chạy scripts.build_symbol_map")
     sections, focus = resolve_symbol_map(data, chunks, index, with_focus=True)

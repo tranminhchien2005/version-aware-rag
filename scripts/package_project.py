@@ -21,6 +21,20 @@ def contains_secret(path, secrets):
     return False
 
 
+def embedding_snapshot(root, config):
+    revision = config.get("embedding_revision")
+    model = config.get("embedding_model")
+    if not isinstance(revision, str) or not revision or not isinstance(model, str) or not model:
+        raise DataError("Cần cố định embedding_model và embedding_revision để đóng gói model.")
+    hub = root / ".cache/huggingface/hub"
+    snapshot = hub / ("models--" + model.replace("/", "--")) / "snapshots" / revision
+    if not snapshot.resolve().is_relative_to(hub.resolve()):
+        raise DataError("Đường dẫn snapshot embedding nằm ngoài bộ nhớ đệm của gói.")
+    if not all((snapshot / name).is_file() for name in ("model.safetensors", "modules.json")):
+        raise DataError("Thiếu snapshot embedding cố định trong gói. Dùng --include-embedding-model khi đóng gói.")
+    return snapshot
+
+
 def main():
     load_environment(ROOT)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -38,13 +52,7 @@ def main():
     selected = []
     model_names = set()
     if args.include_embedding_model:
-        config = load_config(ROOT)
-        revision = config.get("embedding_revision")
-        if not revision:
-            raise DataError("Cần cố định embedding_revision trước khi đóng gói model")
-        snapshot = ROOT / ".cache/huggingface/hub" / ("models--" + config["embedding_model"].replace("/", "--")) / "snapshots" / revision
-        if not (snapshot / "model.safetensors").is_file() or not (snapshot / "modules.json").is_file():
-            raise DataError("Thiếu snapshot embedding cố định trong cache")
+        snapshot = embedding_snapshot(ROOT, load_config(ROOT))
         for path in sorted(snapshot.rglob("*")):
             if path.is_file():
                 name = ROOT.name + "/" + path.relative_to(ROOT).as_posix()

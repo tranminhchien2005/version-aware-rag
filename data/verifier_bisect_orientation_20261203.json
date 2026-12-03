@@ -1,0 +1,564 @@
+{
+  "format_version": 1,
+  "kind": "authored_controls",
+  "frozen_at": "2026-12-03T02:50:18.428889+00:00",
+  "config": {
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "embedding_device": "cpu",
+    "chunk_tokens": 100,
+    "context_tokens_single": 1500,
+    "context_tokens_compare": 3000,
+    "top_k": 5,
+    "retrieval_ranking": "api_anchor_context",
+    "retrieval_query_expansion": "vi_technical_v2",
+    "llm_max_output_tokens": 4096,
+    "llm_temperature": null,
+    "supported_versions": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  "corpus_version": "30e0f5618baf12b72e5231705f32c17fca529cecdec02c53af4762513fa357a8",
+  "sources": [
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_d4288e3450fefc33a7a6",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 120,
+      "parent_end": 337,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nThe parameters lo and hi may be used to specify a subset of the list\nwhich should be considered; by default the entire list is used.  If x is\nalready present in a , the insertion point will be before (to the left of)\n",
+      "token_count": 97,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_1a67ea926a5b9b6effc8",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 337,
+      "parent_end": 473,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nany existing entries.  The return value is suitable for use as the first\nparameter to list.insert() assuming that a is already sorted.\n\n",
+      "token_count": 77,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_dbdb82d7d70771897eb2",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 473,
+      "parent_end": 650,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nThe returned insertion point i partitions the array a into two halves so\nthat all(val < x for val in a[lo : i]) for the left side and all(val >= x for val in a[i : hi]) for the ",
+      "token_count": 100,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+      "chunk_id": "ch_6a1a89db2781ac06f0e8",
+      "parent_id": "p_a44290a4e0e50f3c5721",
+      "parent_start": 650,
+      "parent_end": 869,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_left(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nright side.\n\nkey specifies a key function of one argument that is used to\nextract a comparison key from each element in the array.  To support\nsearching complex records, the key function is not applied to the x value.\n\n",
+      "token_count": 89,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_right",
+      "chunk_id": "ch_845f6e06c1e6d1a6e34d",
+      "parent_id": "p_06167ac125025a0fd58b",
+      "parent_start": 108,
+      "parent_end": 236,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nSimilar to bisect_left() , but returns an insertion point which comes\nafter (to the right of) any existing entries of x in a .\n\n",
+      "token_count": 80,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_right",
+      "chunk_id": "ch_4bd3dba8eb54718c57df",
+      "parent_id": "p_06167ac125025a0fd58b",
+      "parent_start": 236,
+      "parent_end": 419,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nThe returned insertion point i partitions the array a into two halves so\nthat all(val <= x for val in a[lo : i]) for the left side and all(val > x for val in a[i : hi]) for the right ",
+      "token_count": 100,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    },
+    {
+      "source_id": "py311_c0befd3053e1718e",
+      "source_version": "3.11",
+      "module": "bisect",
+      "section": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)",
+      "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_right",
+      "chunk_id": "ch_8b74649380f694298090",
+      "parent_id": "p_06167ac125025a0fd58b",
+      "parent_start": 419,
+      "parent_end": 632,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "bisect.bisect_right(a, x, lo=0, hi=len(a), *, key=None)\nChanged in version 3.10: Added the key parameter.\nside.\n\nkey specifies a key function of one argument that is used to\nextract a comparison key from each element in the array.  To support\nsearching complex records, the key function is not applied to the x value.\n\n",
+      "token_count": 87,
+      "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04"
+    }
+  ],
+  "cases": [
+    {
+      "question_id": "bisect_left_2_element_1",
+      "group": "bisect_left",
+      "question": "Python 3.11: Gọi bisect.bisect_left([1, 2, 2, 4], 2) thì giá trị bằng 2 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Python 3.11 trả điểm chèn 1; phần tử bằng 2 thuộc nửa bên phải của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng 2 nằm bên phải của điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_left_2_element_0",
+      "group": "bisect_left",
+      "question": "Python 3.11: Gọi bisect.bisect_left([1, 2, 2, 4], 2) thì giá trị bằng 2 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Python 3.11 trả điểm chèn 1; phần tử bằng 2 thuộc nửa bên phải của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng 2 nằm bên trái của điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_left_2_point_1",
+      "group": "bisect_left",
+      "question": "Python 3.11: Gọi bisect.bisect_left([1, 2, 2, 4], 2) thì điểm chèn nằm trước hay sau các phần tử bằng 2?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Python 3.11 trả điểm chèn 1; phần tử bằng 2 thuộc nửa bên phải của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Điểm chèn nằm trước các phần tử bằng 2.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_left_2_point_0",
+      "group": "bisect_left",
+      "question": "Python 3.11: Gọi bisect.bisect_left([1, 2, 2, 4], 2) thì điểm chèn nằm trước hay sau các phần tử bằng 2?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Python 3.11 trả điểm chèn 1; phần tử bằng 2 thuộc nửa bên phải của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Điểm chèn nằm sau các phần tử bằng 2.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_right_3_element_1",
+      "group": "bisect_right",
+      "question": "Python 3.11: Gọi bisect.bisect_right([0, 3, 3, 3, 4], 3) thì giá trị bằng 3 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Python 3.11 trả điểm chèn 4; phần tử bằng 3 thuộc nửa bên trái của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng 3 nằm bên trái của điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_845f6e06c1e6d1a6e34d",
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_right_3_element_0",
+      "group": "bisect_right",
+      "question": "Python 3.11: Gọi bisect.bisect_right([0, 3, 3, 3, 4], 3) thì giá trị bằng 3 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Python 3.11 trả điểm chèn 4; phần tử bằng 3 thuộc nửa bên trái của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng 3 nằm bên phải của điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_845f6e06c1e6d1a6e34d",
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_right_3_point_1",
+      "group": "bisect_right",
+      "question": "Python 3.11: Gọi bisect.bisect_right([0, 3, 3, 3, 4], 3) thì điểm chèn nằm trước hay sau các phần tử bằng 3?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Python 3.11 trả điểm chèn 4; phần tử bằng 3 thuộc nửa bên trái của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Điểm chèn nằm sau các phần tử bằng 3.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_845f6e06c1e6d1a6e34d",
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_right_3_point_0",
+      "group": "bisect_right",
+      "question": "Python 3.11: Gọi bisect.bisect_right([0, 3, 3, 3, 4], 3) thì điểm chèn nằm trước hay sau các phần tử bằng 3?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Python 3.11 trả điểm chèn 4; phần tử bằng 3 thuộc nửa bên trái của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Điểm chèn nằm trước các phần tử bằng 3.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_845f6e06c1e6d1a6e34d",
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_left_-2_element_1",
+      "group": "bisect_left",
+      "question": "Python 3.11: Gọi bisect.bisect_left([-4, -2, -2, 1], -2) thì giá trị bằng -2 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Python 3.11 trả điểm chèn 1; phần tử bằng -2 thuộc nửa bên phải của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng -2 nằm bên phải của điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_left_-2_element_0",
+      "group": "bisect_left",
+      "question": "Python 3.11: Gọi bisect.bisect_left([-4, -2, -2, 1], -2) thì giá trị bằng -2 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Python 3.11 trả điểm chèn 1; phần tử bằng -2 thuộc nửa bên phải của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng -2 nằm bên trái của điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_left_-2_point_1",
+      "group": "bisect_left",
+      "question": "Python 3.11: Gọi bisect.bisect_left([-4, -2, -2, 1], -2) thì điểm chèn nằm trước hay sau các phần tử bằng -2?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Python 3.11 trả điểm chèn 1; phần tử bằng -2 thuộc nửa bên phải của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Điểm chèn nằm trước các phần tử bằng -2.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_left_-2_point_0",
+      "group": "bisect_left",
+      "question": "Python 3.11: Gọi bisect.bisect_left([-4, -2, -2, 1], -2) thì điểm chèn nằm trước hay sau các phần tử bằng -2?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Python 3.11 trả điểm chèn 1; phần tử bằng -2 thuộc nửa bên phải của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Điểm chèn nằm sau các phần tử bằng -2.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8",
+              "ch_dbdb82d7d70771897eb2",
+              "ch_6a1a89db2781ac06f0e8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_right_4_element_1",
+      "group": "bisect_right",
+      "question": "Python 3.11: Gọi bisect.bisect_right([4, 4], 4) thì giá trị bằng 4 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Python 3.11 trả điểm chèn 2; phần tử bằng 4 thuộc nửa bên trái của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng 4 nằm bên trái của điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_845f6e06c1e6d1a6e34d",
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_right_4_element_0",
+      "group": "bisect_right",
+      "question": "Python 3.11: Gọi bisect.bisect_right([4, 4], 4) thì giá trị bằng 4 nằm ở phía nào của điểm chèn?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Python 3.11 trả điểm chèn 2; phần tử bằng 4 thuộc nửa bên trái của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Giá trị bằng 4 nằm bên phải của điểm chèn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_845f6e06c1e6d1a6e34d",
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_right_4_point_1",
+      "group": "bisect_right",
+      "question": "Python 3.11: Gọi bisect.bisect_right([4, 4], 4) thì điểm chèn nằm trước hay sau các phần tử bằng 4?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "answer",
+      "rationale": "Python 3.11 trả điểm chèn 2; phần tử bằng 4 thuộc nửa bên trái của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Điểm chèn nằm sau các phần tử bằng 4.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_845f6e06c1e6d1a6e34d",
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "bisect_right_4_point_0",
+      "group": "bisect_right",
+      "question": "Python 3.11: Gọi bisect.bisect_right([4, 4], 4) thì điểm chèn nằm trước hay sau các phần tử bằng 4?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Python 3.11 trả điểm chèn 2; phần tử bằng 4 thuộc nửa bên trái của điểm chèn.",
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Điểm chèn nằm trước các phần tử bằng 4.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_845f6e06c1e6d1a6e34d",
+              "ch_4bd3dba8eb54718c57df",
+              "ch_8b74649380f694298090"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "suite_id": "d3c8b03bc69b0832096b0457e8a20a20d43cac867ff75dd78d7a37dbff7762a9"
+}

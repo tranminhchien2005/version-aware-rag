@@ -14,6 +14,9 @@ class CompatibilityRule:
     suggestion: str
     keyword: str | None = None
     removed_in: str | None = None
+    positional_number: int | None = None
+    parameters: tuple[str, ...] = ()
+    rejected_types: tuple[type, ...] = ()
 
     def applies_to(self, target):
         if self.removed_in:
@@ -22,6 +25,13 @@ class CompatibilityRule:
 
     def message(self, target):
         if self.removed_in:
+            if self.rejected_types:
+                types = " hoặc ".join(kind.__name__ for kind in self.rejected_types)
+                parameters = ", ".join(self.parameters)
+                return (f"Từ Python {self.removed_in}, {self.symbol}() gây TypeError "
+                        f"khi tham số {parameters} nhận kiểu {types}.")
+            if self.keyword:
+                return f"Tham số {self.keyword} của {self.symbol} đã bị gỡ từ Python {self.removed_in}."
             return f"{self.symbol} đã bị gỡ khỏi thư viện chuẩn từ Python {self.removed_in}."
         subject = f"{self.symbol} nhận tham số {self.keyword}" if self.keyword else self.symbol
         return f"{subject} từ Python {self.minimum_version}; chưa có trong Python {target}."
@@ -77,6 +87,42 @@ RULES = (
     CompatibilityRule("PY-ASYNCORE-REMOVED", "asyncore", None,
                       "https://docs.python.org/3.12/whatsnew/3.12.html#asynchat-and-asyncore",
                       "Chuyển phần xử lý kết nối sang asyncio.", removed_in="3.12"),
+    CompatibilityRule("PY-RANDOM-SHUFFLE-RANDOM", "random.shuffle", None,
+                      "https://docs.python.org/3.11/library/random.html#random.shuffle",
+                      "Bỏ tham số nếu dùng bộ sinh mặc định. Với callback tùy chỉnh, dùng thuật toán "
+                      "trộn hỗ trợ callback và kiểm tra lại kết quả.",
+                      keyword="random", removed_in="3.11", positional_number=2),
+    CompatibilityRule("PY-IMP-REMOVED", "imp", None,
+                      "https://docs.python.org/3.12/whatsnew/3.12.html#imp",
+                      "Đối chiếu bảng chuyển đổi để chọn API tương ứng trong importlib hoặc types.",
+                      removed_in="3.12"),
+    CompatibilityRule("PY-IMPORTLIB-FINDER", "importlib.abc.Finder", None,
+                      "https://docs.python.org/3.12/whatsnew/3.12.html#importlib",
+                      "Chọn importlib.abc.MetaPathFinder hoặc PathEntryFinder theo vị trí đăng ký finder.",
+                      removed_in="3.12"),
+    CompatibilityRule("PY-PKGUTIL-IMPIMPORTER", "pkgutil.ImpImporter", None,
+                      "https://docs.python.org/3.12/whatsnew/3.12.html#importlib",
+                      "Xem importlib.machinery.FileFinder và chuyển phần tìm module sang find_spec().",
+                      removed_in="3.12"),
+    CompatibilityRule("PY-PKGUTIL-IMPLOADER", "pkgutil.ImpLoader", None,
+                      "https://docs.python.org/3.12/whatsnew/3.12.html#importlib",
+                      "Chọn loader trong importlib.machinery phù hợp với loại module cần nạp.",
+                      removed_in="3.12"),
+    CompatibilityRule("PY-RANDOM-SAMPLE-SET", "random.sample", None,
+                      "https://docs.python.org/3.11/library/random.html#random.sample",
+                      "Chuyển tập hợp thành list hoặc tuple trước khi lấy mẫu. Nếu cần thứ tự ổn định, "
+                      "có thể dùng sorted() khi các phần tử so sánh được.",
+                      removed_in="3.11", parameters=("population",), rejected_types=(set, frozenset)),
+    CompatibilityRule("PY-RANDOM-SEED-TYPE", "random.seed", None,
+                      "https://docs.python.org/3.11/library/random.html#random.seed",
+                      "Dùng seed kiểu int, float, str, bytes, bytearray hoặc None. Nếu cần tái lập kết quả, "
+                      "chọn cách biểu diễn seed ổn định và kiểm tra lại chuỗi sinh ra.",
+                      removed_in="3.11", parameters=("a",), rejected_types=(tuple, frozenset)),
+    CompatibilityRule("PY-RANDOM-RANDRANGE-FLOAT", "random.randrange", None,
+                      "https://docs.python.org/3.12/library/random.html#random.randrange",
+                      "Dùng số nguyên, như 10 thay cho 10.0. Với số có phần lẻ, "
+                      "chọn quy tắc làm tròn phù hợp với khoảng muốn lấy mẫu.",
+                      removed_in="3.12", parameters=("start", "stop", "step"), rejected_types=(float,)),
 )
 
 RGLOB_DOC = RULES[0].documentation_url

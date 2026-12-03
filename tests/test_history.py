@@ -260,6 +260,23 @@ class HistoryUiTests(HistoryFixture, unittest.TestCase):
         self.assertIn("persisted through the UI", [t.value for t in restarted.text])
         self.assertEqual(len(restarted.subheader), 3)
 
+    def test_failed_answer_reopens_saved_sources_without_services_and_ignores_invalid_rows(self):
+        record = self.pipeline([LLMError("busy", code=503, retryable=True)]).run("saved failure", ["3.11"])
+        passage, = record["evidence"]
+        # Older journals can contain incomplete evidence metadata while the answer is readable.
+        invalid = dict(passage, chunk_id="wrong-page", url="https://docs.python.org/3.10/library/math.html")
+        record["evidence"].extend([None, invalid, passage])
+        self.log.write_text(json.dumps(record) + "\n", encoding="utf-8")
+        before = self.log.read_bytes()
+        with patch("src.runtime.make_pipeline") as factory, patch("src.runtime.make_retriever") as index:
+            reopened = self.new_app()
+            self.assertIn("saved failure", [item.value for item in reopened.text])
+            self.assertIn(passage["text"], [item.value for item in reopened.text])
+            self.assertEqual([link.proto.url for link in reopened.get("link_button")], [passage["url"]])
+            factory.assert_not_called()
+            index.assert_not_called()
+        self.assertEqual(self.log.read_bytes(), before)
+
     def test_search_clears_stale_results_and_prefill_requires_explicit_submission(self):
         self.pipeline([draft()], "one").run("find first question", ["3.11"])
         self.pipeline([draft()], "two").run("second question", ["3.11"])

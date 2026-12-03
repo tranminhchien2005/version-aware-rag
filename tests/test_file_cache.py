@@ -10,7 +10,18 @@ from src.file_cache import cached_file_hash
 
 
 class FileHashCacheTests(unittest.TestCase):
-    def test_hit_skips_reading_and_same_size_edit_with_restored_mtime_invalidates(self):
+    def test_unchanged_revision_skips_reading(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "chunks.jsonl"
+            path.write_bytes(b"before")
+            expected = file_hash(path)
+            with (patch("src.file_cache._signature", return_value=("revision",)),
+                  patch("src.file_cache.hashlib.file_digest", wraps=hashlib.file_digest) as hash_stream):
+                self.assertEqual(cached_file_hash(path), expected)
+                self.assertEqual(cached_file_hash(path), expected)
+                self.assertEqual(hash_stream.call_count, 1)
+
+    def test_same_size_edit_with_restored_mtime_invalidates(self):
         with tempfile.TemporaryDirectory() as temporary:
             for name in ("chunks.jsonl", "vectors.npy", "meta.json", "api_symbols.json"):
                 with self.subTest(name=name):
@@ -18,15 +29,10 @@ class FileHashCacheTests(unittest.TestCase):
                     path.write_bytes(b"before")
                     old = path.stat()
                     expected = file_hash(path)
-                    with patch("src.file_cache.hashlib.file_digest", wraps=hashlib.file_digest) as hash_stream:
-                        self.assertEqual(cached_file_hash(path), expected)
-                        self.assertEqual(cached_file_hash(path), expected)
-                        self.assertEqual(hash_stream.call_count, 1)
-                        path.write_bytes(b"after!")
-                        os.utime(path, ns=(old.st_atime_ns, old.st_mtime_ns))
-                        self.assertEqual(cached_file_hash(path), hashlib.sha256(b"after!").hexdigest())
-                        self.assertNotEqual(cached_file_hash(path), expected)
-                        self.assertEqual(hash_stream.call_count, 2)
+                    self.assertEqual(cached_file_hash(path), expected)
+                    path.write_bytes(b"after!")
+                    os.utime(path, ns=(old.st_atime_ns, old.st_mtime_ns))
+                    self.assertEqual(cached_file_hash(path), hashlib.sha256(b"after!").hexdigest())
 
     def test_replacement_removal_and_recreation_do_not_reuse_old_content_hash(self):
         with tempfile.TemporaryDirectory() as temporary:

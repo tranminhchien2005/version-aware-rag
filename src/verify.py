@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from urllib.parse import urlsplit
 
+from .bisect_scope import bisect_position_check
 from .common import DataError, digest
 from .claim_scope import iso_answer_scope_gap, iso_scope_issue
 from .exception_transition import future_exception_issue
@@ -127,6 +128,11 @@ thuẫn. Claim “hiện vẫn nhận X, nhưng đã deprecated” có thể đ�
 cả hai đoạn; không từ chối chỉ vì cảnh báo dùng “must/no longer” cho tương lai.
 Ghi lý do ngắn bằng tiếng Việt, nêu phần còn thiếu nếu có. Vẫn chấm từng claim
 theo nguồn kể cả khi complete=false.
+Với thao tác lặp trên cùng một đối tượng, phân biệt hướng và số lần. Nếu
+nguồn mô tả n bước và một phép tương đương cho một bước, có thể ghép phép
+đó đúng n lần trong cùng điều kiện. Kiểm tra số lần được khẳng định trước
+khi kết luận claim sai. Một ví dụ đúng cho hai bước có thể được supported
+ngay cả khi toàn bộ bản nháp chưa trả lời quy tắc tổng quát.
 Không sửa câu trả lời, không tìm thêm dữ liệu. Chỉ trả JSON theo schema."""
 SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items": {
     "type": "object", "properties": {"claim_id": {"type": "string"},
@@ -140,7 +146,101 @@ SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items"
 
 
 def prompt_version():
-    return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_proposition_units_v2_current_acceptance_v3_iso_scope_v1_exception_transition_v1_citation_continuation_v1_iso_answer_scope_v2"})
+    return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_proposition_units_v2_current_acceptance_v3_iso_scope_v1_exception_transition_v1_citation_continuation_v1_iso_answer_scope_v2_scenario_v3_bisect_position_v4"})
+
+
+_OLD_MINIMUM = r"(?:phần tử nhỏ nhất (?:ban đầu|cũ)(?: của đống)?|(?:giá trị|phần tử) mà heapreplace lấy ra từ heap cũ)"
+_NEW_HEAP_ITEM = r"(?:(?:giá trị|phần tử|item) mới|món vừa đưa vào)"
+_HEAP_LESS = r"(?:nhỏ|bé) hơn"
+_HEAP_RETURN_BINDINGS = re.compile(
+    r"\bgọi kết quả của (?:heapq\.)?heapreplace là (?P<returned>[a-z_][a-z_0-9]*)"
+    r" và giá trị chèn là (?P<inserted>[a-z_][a-z_0-9]*),"
+    r" tình huống (?:đã nêu|này) cho (?P<left>[a-z_][a-z_0-9]*)\s*(?P<op>[<>])\s*(?P<right>[a-z_][a-z_0-9]*)\b"
+)
+_LEFT_TRANSFER = r"(?:chuyển phần tử đầu (?:xuống|sang) cuối|lấy phần tử (?:ở )?đầu trái sang cuối)"
+_LEFT_ROTATION_COUNT = re.compile(
+    rf"^(?:quay|xoay) sang trái (?P<steps>[1-9][0-9]*|một|hai|ba) (?:nấc|bước)"
+    rf" luôn (?:cho cùng kết quả như|tương đương với) chỉ {_LEFT_TRANSFER}"
+    rf" đúng (?P<transfers>[1-9][0-9]*|một|hai|ba) lần[.!]?$"
+)
+_STEP_NUMBERS = {"một": "1", "hai": "2", "ba": "3"}
+_SCOPED_LEFT_ROTATION = re.compile(
+    rf"(?:quay|xoay) sang trái (?P<steps>[1-9][0-9]*|một|hai|ba) (?:nấc|bước)"
+    rf" trên deque không rỗng (?:tương ứng|tương đương)(?: với)? thực hiện"
+    rf" (?P<transfers>[1-9][0-9]*|một|hai|ba) lần (?:thao tác )?{_LEFT_TRANSFER}\.?$"
+)
+_LEFT_ROTATION_SOURCE = re.compile(
+    r"rotate the deque n steps to the right\. if n is negative, rotate to the left\."
+    r" when the deque is not empty,.{0,180}?rotating one step to the left is equivalent to d\.append\(d\.popleft\(\)\)"
+)
+
+
+def _wrong_left_transfer_count(text):
+    if re.search(r"\b(?:không|chưa|chẳng)\s+(?:phải|tương đương|cho cùng)|\btrừ khi\b", text):
+        return False
+    counted = _LEFT_ROTATION_COUNT.fullmatch(text)
+    if counted:
+        steps, transfers = counted.groups()
+        return _STEP_NUMBERS.get(steps, steps) != _STEP_NUMBERS.get(transfers, transfers)
+    if re.search(r"\b(?:mỗi bước|n\s*=\s*-1|lặp lại)\b", text):
+        return False
+    unrestricted = re.search(
+        r"(?:số bước âm|n\s*<\s*0|n âm)(?:\.(?=\w)|[^.;!?])*?xoay sang trái,? tương đương với (?:việc )?"
+        r"(?:lấy phần tử (?:ở )?đầu trái sang cuối|d\.append\(d\.popleft\(\)\))(?=[.,;!?]|$)", text
+    )
+    one_for_any = re.search(
+        r"\bmột (?:lượt|lần) lấy (?:bên trái|phần tử đầu)[^.!?;]*?nối sang phải là đủ"
+        r" để mô phỏng rotate\(\w+\) cho (?:bất kỳ|mọi) số nguyên \w+ (?:nhỏ hơn|<)\s*0\b", text
+    )
+    return bool(unrestricted or one_for_any)
+
+
+def _reversed_heap_comparison(text):
+    if re.search(rf"{_OLD_MINIMUM}\s*[(,]?\s*{_HEAP_LESS} {_NEW_HEAP_ITEM}\b", text):
+        return not re.search(r"\b(?:nếu|giả sử|trái lại|ngược lại)\b", text)
+    bindings = _HEAP_RETURN_BINDINGS.search(text)
+    if not bindings:
+        return False
+    returned, inserted, left, operator, right = bindings.groups()
+    return returned != inserted and ((left, operator, right) in ((returned, "<", inserted), (inserted, ">", returned)))
+
+
+def _rotation_equivalence_sources(claim, evidence_by_id):
+    """Prove a complete, explicitly scoped claim by composing a documented step."""
+    match = _SCOPED_LEFT_ROTATION.fullmatch(" ".join(claim["text"].lower().split()))
+    if not match:
+        return []
+    steps, transfers = match.groups()
+    if _STEP_NUMBERS.get(steps, steps) != _STEP_NUMBERS.get(transfers, transfers):
+        return []
+    proof = {}
+    for eid in claim["evidence_ids"]:
+        source = evidence_by_id[eid]
+        if (source["evidence_role"] == "ordinary" and source["source_version"] in claim["applies_to"]
+                and urlsplit(source["url"]).fragment == "collections.deque.rotate"
+                and _LEFT_ROTATION_SOURCE.search(" ".join(source["text"].lower().split()))):
+            proof.setdefault(source["source_version"], eid)
+    return list(proof.values()) if set(proof) == set(claim["applies_to"]) else []
+
+
+def scenario_issues(question, claims, evidence):
+    """Veto explicit contradictions in the stated scenario, never infer support."""
+    by_id = {row["chunk_id"]: row for row in evidence}
+    smaller = re.search(r"(?:giá trị|phần tử|item) mới nhỏ hơn (?:cả )?(?:phần tử đầu|phần tử nhỏ nhất)", question, re.I)
+    issues = {}
+    for claim in claims:
+        text = " ".join(claim["text"].lower().split())
+        sources = [by_id[i] for i in claim["evidence_ids"]]
+        for source in sources:
+            anchor = urlsplit(source["url"]).fragment
+            body = " ".join(source["text"].lower().split())
+            if (anchor == "collections.deque.rotate" and "one step to the left" in body
+                    and _wrong_left_transfer_count(text)):
+                issues[claim["claim_id"]] = "Nguồn quy định một lần chuyển phần tử đầu xuống cuối cho một bước trái trên deque không rỗng. Số lần chuyển phải khớp với số bước của phép tương đương."
+            if (anchor == "heapq.heapreplace" and smaller and "smallest item from the heap" in body
+                    and _reversed_heap_comparison(text)):
+                issues[claim["claim_id"]] = "Đề cho phần tử mới nhỏ hơn đầu đống. Phần tử nhỏ nhất cũ được trả về vì vậy lớn hơn phần tử mới."
+    return issues
 
 
 ACCEPTANCE = re.compile(r"\b(?:nhận|chấp nhận|hỗ trợ|bắt buộc|phải là|accept\w*|support\w*|require\w*|reject\w*)\b", re.I)
@@ -456,6 +556,11 @@ def validate_verdicts(data, claims, evidence, rule_issues):
             verdict.update(label="insufficient", rule_override=True, semantic_verdict=dict(raw_verdict),
                            reason="Các ID được dẫn chỉ chứa một phần của câu nối chế độ luồng với cấu hình biên dịch.")
         if claim_id not in rule_issues:
+            rotation_sources = _rotation_equivalence_sources(claims_by_id[claim_id], evidence_by_id)
+            if rotation_sources and verdict["label"] != "supported":
+                verdict = dict(verdict, label="supported", evidence_ids=rotation_sources, rule_override=True,
+                               semantic_verdict=verdict,
+                               reason="Nguồn nêu quy tắc xoay trái và cách thực hiện một bước trên deque không rỗng. Lặp phép chuyển đủ số bước cho kết quả đã nêu.")
             scope_issue = iso_scope_issue(claims_by_id[claim_id], evidence_by_id)
             if scope_issue and verdict['label'] != scope_issue['label']:
                 verdict = dict(scope_issue, claim_id=claim_id, rule_override=True, semantic_verdict=dict(verdict))

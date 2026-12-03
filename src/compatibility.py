@@ -1,8 +1,8 @@
 """Static checks for a documented subset of Python version changes.
 
-Unknown conditions are scanned on both branches. Dynamic imports, **kwargs
-and interprocedural type inference are outside the supported subset. Source is
-never imported or executed; a clean result is not a compatibility guarantee.
+Unknown conditions are scanned on both branches. Dynamic imports, argument
+unpacking and interprocedural type inference are outside the supported subset.
+Source is never imported or executed; a clean result is not a compatibility guarantee.
 """
 import ast
 import operator
@@ -13,7 +13,28 @@ from .compatibility_rules import RGLOB_DOC, RULES, TARGETS
 
 _COMPARISONS = {ast.Lt: operator.lt, ast.LtE: operator.le, ast.Gt: operator.gt,
                 ast.GtE: operator.ge, ast.Eq: operator.eq, ast.NotEq: operator.ne}
-_API_RULES = {rule.symbol: rule for rule in RULES if rule.keyword is None}
+_API_RULES = {rule.symbol: rule for rule in RULES if not (rule.keyword or rule.parameters)}
+_ARGUMENT_RULES = {rule.symbol: rule for rule in RULES if rule.keyword or rule.parameters}
+_RANDOM_METHODS = {
+    "random.Random": ("shuffle", "sample", "seed", "randrange"),
+    "random.SystemRandom": ("shuffle", "sample", "randrange"),
+}
+_BUILTIN_CONSTRUCTORS = {f"builtins.{kind.__name__}": kind for kind in (set, frozenset, tuple, float)}
+_CONSTRUCTOR_TYPES = {
+    "pathlib.Path": "instance:pathlib.Path",
+    "pathlib.PosixPath": "instance:pathlib.Path",
+    "pathlib.WindowsPath": "instance:pathlib.Path",
+    **{name: f"instance:{name}" for name in _RANDOM_METHODS},
+    **_BUILTIN_CONSTRUCTORS,
+}
+_BOUND_METHODS = {
+    ("instance:pathlib.Path", "glob"): "pathlib.Path.glob",
+    ("instance:pathlib.Path", "rglob"): "pathlib.Path.rglob",
+    **{(f"instance:{name}", method): f"random.{method}"
+       for name, methods in _RANDOM_METHODS.items() for method in methods},
+}
+_UNBOUND_METHODS = {f"{name}.{method}": f"random.{method}"
+                    for name, methods in _RANDOM_METHODS.items() for method in methods}
 
 
 @dataclass(frozen=True)
@@ -85,33 +106,46 @@ class _CompatibilityVisitor(ast.NodeVisitor):
         self.source = source
         self.lines = source.splitlines()
         self.names = {name: f"builtins.{name}" for name in ("hasattr", "ImportError", "ModuleNotFoundError")}
+        self.names.update({name.rsplit(".", 1)[1]: name for name in _BUILTIN_CONSTRUCTORS})
         self.class_outer = None
         self.findings = []
-        self.rules = {r.symbol: r for r in RULES if r.applies_to(target)}
+        self.api_rules = {symbol: rule for symbol, rule in _API_RULES.items() if rule.applies_to(target)}
+        self.argument_rules = {symbol: rule for symbol, rule in _ARGUMENT_RULES.items() if rule.applies_to(target)}
         self.target = target
         self.version_pair = tuple(map(int, target.split(".")))
 
     def kind(self, node):
         if isinstance(node, ast.Name):
             return self.names.get(node.id)
+        if isinstance(node, (ast.Set, ast.SetComp)):
+            return set
+        if isinstance(node, ast.Tuple):
+            return tuple
+        if isinstance(node, ast.Constant) and type(node.value) is float:
+            return float
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+            if self.kind(node.operand) is float:
+                return float
+        if isinstance(node, ast.NamedExpr):
+            return self.kind(node.value)
         if isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant):
             index = node.slice.value
             if type(index) is int and index in (0, 1) and self.kind(node.value) == "sys.version_info":
                 return ("sys.version_info.major", "sys.version_info.minor")[index]
         if isinstance(node, ast.Attribute):
             parent = self.kind(node.value)
-            if parent and not parent.startswith("instance:"):
+            if isinstance(parent, str):
+                if parent.startswith("instance:"):
+                    return _BOUND_METHODS.get((parent, node.attr))
                 return f"{parent}.{node.attr}"
-        if isinstance(node, ast.Call) and self.kind(node.func) in {
-                "pathlib.Path", "pathlib.PosixPath", "pathlib.WindowsPath"}:
-            return "instance:pathlib.Path"
+        if isinstance(node, ast.Call):
+            return _CONSTRUCTOR_TYPES.get(self.kind(node.func))
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
             if self.kind(node.left) == "instance:pathlib.Path":
                 return "instance:pathlib.Path"
         return None
 
-    def add(self, symbol, node):
-        rule = self.rules.get(symbol)
+    def add(self, rule, node):
         if rule:
             # AST columns are UTF-8 byte offsets; reports use 1-based characters.
             column = len(self.lines[node.lineno - 1].encode("utf-8")[:node.col_offset].decode("utf-8")) + 1
@@ -126,11 +160,11 @@ class _CompatibilityVisitor(ast.NodeVisitor):
         for alias in node.names:
             name = alias.name if alias.asname else alias.name.split(".")[0]
             self.names[alias.asname or name] = name
-            self.add(name.split(".")[0], node)
+            self.add(self.api_rules.get(name.split(".")[0]), node)
 
     def visit_ImportFrom(self, node):
         if not node.level and node.module:
-            self.add(node.module.split(".")[0], node)
+            self.add(self.api_rules.get(node.module.split(".")[0]), node)
         for alias in node.names:
             if alias.name == "*":
                 self.names.clear()
@@ -138,8 +172,7 @@ class _CompatibilityVisitor(ast.NodeVisitor):
             symbol = f"{node.module}.{alias.name}" if not node.level else None
             self.names[alias.asname or alias.name] = symbol
             # A direct import is reported once, where the import itself fails.
-            if symbol in self.rules:
-                self.add(symbol, node)
+            self.add(self.api_rules.get(symbol), node)
 
     def visit_Name(self, node):
         if isinstance(node.ctx, (ast.Store, ast.Del)):
@@ -170,20 +203,43 @@ class _CompatibilityVisitor(ast.NodeVisitor):
 
     def visit_Attribute(self, node):
         if isinstance(node.ctx, ast.Load):
-            symbol = self.kind(node)
-            rule = self.rules.get(symbol)
-            if rule and rule.keyword is None:
-                self.add(symbol, node)
+            self.add(self.api_rules.get(self.kind(node)), node)
         self.generic_visit(node)
 
     def visit_Call(self, node):
-        method = node.func
-        if isinstance(method, ast.Attribute) and self.kind(method.value) == "instance:pathlib.Path":
-            symbol = f"pathlib.Path.{method.attr}"
-            rule = self.rules.get(symbol)
-            if rule and rule.keyword and any(k.arg == rule.keyword for k in node.keywords):
-                self.add(symbol, node)
+        symbol = self.kind(node.func)
+        unbound = _UNBOUND_METHODS.get(symbol)
+        rule = self.argument_rules.get(unbound or symbol)
+        # Unbound methods take self before the public parameters.
+        positional_offset = 1 if unbound else 0
+        if rule and rule.rejected_types:
+            self.visit_typed_call(node, rule, positional_offset)
+            return
+        if rule:
+            has_keyword = any(k.arg == rule.keyword for k in node.keywords)
+            has_position = (rule.positional_number is not None
+                            and sum(not isinstance(arg, ast.Starred) for arg in node.args)
+                            >= rule.positional_number + positional_offset)
+            if has_keyword or has_position:
+                self.add(rule, node)
         self.generic_visit(node)
+
+    def visit_typed_call(self, node, rule, positional_offset):
+        self.visit(node.func)
+        matches = False
+        position_known = True
+        for index, argument in enumerate(node.args, -positional_offset):
+            if isinstance(argument, ast.Starred):
+                position_known = False
+            if position_known and 0 <= index < len(rule.parameters):
+                matches |= self.kind(argument) in rule.rejected_types
+            self.visit(argument)
+        for keyword in node.keywords:
+            if keyword.arg in rule.parameters:
+                matches |= self.kind(keyword.value) in rule.rejected_types
+            self.visit(keyword.value)
+        if matches:
+            self.add(rule, node)
 
     def visit_ListComp(self, node):
         outer = {}
@@ -205,13 +261,18 @@ class _CompatibilityVisitor(ast.NodeVisitor):
 
     visit_SetComp = visit_GeneratorExp = visit_DictComp = visit_ListComp
 
+    def function_bindings(self):
+        scope = self.class_outer if self.class_outer is not None else self.names
+        # Captured values can be rebound before the function is called.
+        return {name: kind for name, kind in scope.items() if not isinstance(kind, type)}
+
     def visit_FunctionDef(self, node):
         # Defaults and decorators execute in the defining scope.
         for expression in (*node.decorator_list, *node.args.defaults, *filter(None, node.args.kw_defaults)):
             self.visit(expression)
         self.names.pop(node.name, None)
         outer, class_outer = self.names, self.class_outer
-        self.names = (class_outer if class_outer is not None else outer).copy()
+        self.names = self.function_bindings()
         self.class_outer = None
         bindings = _Bindings()
         for statement in node.body:
@@ -231,7 +292,7 @@ class _CompatibilityVisitor(ast.NodeVisitor):
         for expression in (*node.args.defaults, *filter(None, node.args.kw_defaults)):
             self.visit(expression)
         outer, class_outer = self.names, self.class_outer
-        self.names = (class_outer if class_outer is not None else outer).copy()
+        self.names = self.function_bindings()
         self.class_outer = None
         for argument in ast.walk(node.args):
             if isinstance(argument, ast.arg):
@@ -432,7 +493,7 @@ class _CompatibilityVisitor(ast.NodeVisitor):
             return False  # Python deletes the exception name after the handler.
         module, separator, member = symbol.partition(".")
         rule = _API_RULES.get(symbol)
-        module_missing = module in self.rules
+        module_missing = module in self.api_rules
         if not rule and (module_missing or (module == "tomllib" and member in ("load", "loads"))):
             rule = _API_RULES.get(module)
         if not rule:

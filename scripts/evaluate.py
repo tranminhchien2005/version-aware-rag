@@ -11,6 +11,8 @@ from pathlib import Path
 
 from src.common import ROOT, DataError, append_jsonl, digest, file_hash, load_environment, read_json, read_jsonl, utc_now, write_json, write_jsonl
 from src.evaluation import ratio, summarize, validate_dataset
+from src.query_terms import (QUERY_EXPANSION_CONFIG, VI_API_HINTS, VI_DEFINITION_COMPARE, VI_HYBRID,
+                             VI_HYBRID_CONTEXT, VI_SECTION_COMPARE, VI_TECHNICAL_TERMS, VI_TYPED_COMPARE)
 from src.version_policy import prepare
 from src.generate import prompt_version as generation_version
 from src.verify import prompt_version as verification_version
@@ -44,20 +46,44 @@ def corpus_for_review():
     return by_id
 
 
+def clause_alignment(pair, positions):
+    first, second = (positions.get(cid) for cid in pair)
+    if first is None or second is None:
+        order = "incomplete"
+    else:
+        order = "ordered" if first < second else "reversed"
+    return {"expected_ids": pair, "ranks": [first, second], "order": order, "top_two": (first, second) == (1, 2)}
+
+
 def retrieval_report(args):
     from src.common import load_config
     from src.runtime import make_retriever
 
-    path = ROOT / "data" / (args.split + ".jsonl")
+    dataset_path = getattr(args, "questions", None)
+    allow_draft = getattr(args, "allow_draft", False)
+    if allow_draft and dataset_path is None:
+        raise DataError("--allow-draft cần --questions trỏ tới tập câu hỏi riêng")
+    path = dataset_path or ROOT / "data" / (args.split + ".jsonl")
+    questions_hash = file_hash(path)
     questions = read_jsonl(path)
     if not questions or any(q.get("split") != args.split for q in questions):
         raise DataError("Tập câu hỏi rỗng hoặc sai split: " + args.split)
+    if any(q.get("expected_action") == "answer" and not (q.get("gold_claims") and q.get("acceptable_evidence_sets"))
+           for q in questions):
+        raise DataError("Câu có đáp án phải có gold_claims và bộ bằng chứng")
     config = load_config()
     if args.ranking:
         config["retrieval_ranking"] = args.ranking
+    if expansion := getattr(args, "query_expansion", None):
+        if expansion == "off":
+            config.pop(QUERY_EXPANSION_CONFIG, None)
+        else:
+            config[QUERY_EXPANSION_CONFIG] = expansion
     retriever = make_retriever(config)
-    validate_dataset(questions, chunks_by_id={c["chunk_id"]: c for c in retriever.chunks})
+    validate_dataset(questions, require_review=not allow_draft,
+                     chunks_by_id={c["chunk_id"]: c for c in retriever.chunks})
     hits = {"A": 0, "B": 0}
+    alignment_counts = {mode: dict(ordered=0, reversed=0, incomplete=0, top_two=0) for mode in hits}
     answerable = sum(q["expected_action"] == "answer" for q in questions)
     rows = []
     for q in questions:
@@ -73,14 +99,32 @@ def retrieval_report(args):
                             if all(cid in positions for cid in group)), default=None)
                 row["modes"][mode] = {"ranked_ids": ids, "first_complete_rank": rank}
                 hits[mode] += q["expected_action"] == "answer" and rank is not None
+        if "ordered_evidence_ids" in q:
+            for mode in hits:
+                result = row["modes"].setdefault(mode, {"ranked_ids": [], "first_complete_rank": None})
+                positions = {cid: rank for rank, cid in enumerate(result["ranked_ids"], 1)}
+                alignment = clause_alignment(q["ordered_evidence_ids"], positions)
+                result["clause_alignment"] = alignment
+                alignment_counts[mode][alignment["order"]] += 1
+                alignment_counts[mode]["top_two"] += alignment["top_two"]
         rows.append(row)
     summary = {mode: ratio(count, answerable) for mode, count in hits.items()}
-    report_data = {"split": args.split, "questions_sha256": file_hash(path),
+    if questions_hash != file_hash(path):
+        raise DataError("Tập câu hỏi đã đổi trong lúc đo truy xuất")
+    report_data = {"split": args.split, "questions_sha256": questions_hash,
                    "corpus_version": retriever.corpus_version, "config": config,
                    "hits_at_delivered_context": summary, "rows": rows}
+    annotated = sum("ordered_evidence_ids" in q for q in questions)
+    if annotated:
+        report_data["clause_alignment"] = {"annotated_questions": annotated, "modes": alignment_counts}
+    if dataset_path is not None:
+        report_data.update(questions_file=str(path), draft_allowed=allow_draft,
+                           review_statuses=sorted({q["review_status"] for q in questions}))
     if args.out:
         write_json(args.out, report_data)
     print(json.dumps(summary, indent=2))
+    if annotated:
+        print(json.dumps(report_data["clause_alignment"], indent=2))
 
 
 def freeze(args):
@@ -279,9 +323,14 @@ def main():
     command_parser = subcommands.add_parser("validate")
     command_parser.add_argument("--require-review", action="store_true")
     command_parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    command_parser = subcommands.add_parser("retrieval", help="Đo độ phủ nguồn đã duyệt bằng embedding cục bộ")
+    command_parser = subcommands.add_parser("retrieval", help="Đo độ phủ nguồn bằng embedding cục bộ")
     command_parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    command_parser.add_argument("--questions", type=Path, help="Đo riêng một bộ câu hỏi JSONL cho split đã chọn")
+    command_parser.add_argument("--allow-draft", action="store_true",
+                                help="Cho phép đo offline tập riêng đang chờ người duyệt")
     command_parser.add_argument("--ranking", choices=["cosine", "api_anchor", "api_anchor_context"])
+    command_parser.add_argument("--query-expansion", choices=["off", VI_TECHNICAL_TERMS, VI_API_HINTS, VI_HYBRID, VI_HYBRID_CONTEXT, VI_SECTION_COMPARE, VI_DEFINITION_COMPARE, VI_TYPED_COMPARE],
+                                help="Chọn cách bổ sung thuật ngữ cho lượt đo này")
     command_parser.add_argument("--out", help="Ghi JSON gồm thứ hạng nguồn của từng câu")
     command_parser = subcommands.add_parser("freeze")
     command_parser.add_argument("--split", choices=["dev", "test"], required=True)

@@ -4,10 +4,12 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .api_lifecycle import DOCUMENTATION_MODE
 from .common import DataError, STATUSES, redact
 
 COMPARISON_FILTER = "So sánh 3.10 và 3.11"
 UNSPECIFIED_VERSION_FILTER = "Chưa chọn phiên bản"
+RECORD_MODES = ("A", "B", "C", DOCUMENTATION_MODE)
 
 
 def filter_history(entries, query="", versions=(), statuses=()):
@@ -43,7 +45,7 @@ def valid_record(record):
         return False
     if any(not isinstance(record.get(key), str) for key in ("run_id", "question", "answer", "created_at")):
         return False
-    if not record["run_id"] or record.get("mode") not in ("A", "B", "C") or record.get("status") not in STATUSES:
+    if not record["run_id"] or record.get("mode") not in RECORD_MODES or record.get("status") not in STATUSES:
         return False
     if any(record.get(key) is not None and not isinstance(record[key], str)
            for key in ("config_version", "interaction_id", "paired_b_run_id", "generation_retry_of", "verification_retry_of")):
@@ -64,6 +66,13 @@ def valid_record(record):
                 return False
         except ValueError:
             return False
+    if record["mode"] == DOCUMENTATION_MODE and record["status"] == "answer":
+        ids = {citation["chunk_id"] for citation in citations}
+        excerpts = record.get("documentation_excerpts")
+        return (isinstance(excerpts, list) and bool(excerpts) and all(
+            isinstance(p, dict) and isinstance(p.get("text"), str) and isinstance(p.get("ids"), list)
+            and bool(p["ids"]) and all(isinstance(cid, str) and cid in ids for cid in p["ids"])
+            for p in excerpts))
     return True
 
 
@@ -111,13 +120,13 @@ def group_records(records):
         # Older journals only recorded the executed steps. A lone B is ambiguous.
         mode = next((r["requested_mode"] for r in group["attempts"] if r.get("requested_mode") in ("C", "ABC")), None)
         if mode is None:
-            mode = "ABC" if {"A", "B"} <= latest.keys() else next(m for m in "CBA" if m in latest)
+            mode = "ABC" if {"A", "B"} <= latest.keys() else next(m for m in reversed(RECORD_MODES) if m in latest)
         group["requested_mode"] = mode
         group["pending_verification"] = ("B" in latest and mode in ("C", "ABC")
                                           and latest.get("C", {}).get("paired_b_run_id") != latest["B"]["run_id"])
         if group["pending_verification"]:
             latest.pop("C", None)
-        group["records"] = [latest[mode] for mode in "ABC" if mode in latest]
+        group["records"] = [latest[mode] for mode in RECORD_MODES if mode in latest]
     return sorted(groups.values(), key=lambda entry: entry["position"], reverse=True)
 
 

@@ -5,16 +5,18 @@ from contextlib import nullcontext
 
 import streamlit as st
 
+from src.api_compare_ui import show_api_compare
+from src.api_lifecycle import DOCUMENTATION_MODE, lifecycle_question
 from src.cloud_corpus import cloud_corpus_enabled, provision_cloud_corpus
-from src.common import ROOT, load_config, redact
+from src.common import ROOT, DataError, load_config, redact
+from src.document_index import document_index_files, load_document_index
 from src.file_cache import cached_file_hash
 from src.compatibility_ui import show_scanner
 from src.history_actions import claim_retry
 from src.pipeline import can_retry_generation
 from src.retrieve import lookup_sources
 from src.runtime import index_files, make_pipeline, make_retriever
-from src.source_ui import show_passages
-from src.api_compare_ui import show_api_compare
+from src.source_ui import show_documentation_answer, show_passages, show_retrieved_sources
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 uses_cloud_corpus = cloud_corpus_enabled(ROOT)
@@ -29,16 +31,38 @@ if view == "Lịch sử hỏi đáp":
 sources_only = view == "Tra cứu nguồn"
 
 
+def file_revisions(paths):
+    return tuple(cached_file_hash(path) if path.is_file() else None for path in paths)
+
+
+@st.cache_resource(max_entries=1)
+def cached_document_index(root, revision):
+    index = load_document_index(root)
+    if file_revisions(document_index_files(root)) != revision:
+        raise DataError("Chỉ mục văn bản vừa thay đổi trong khi nạp. Vui lòng thử lại.")
+    return index
+
+
+def get_document_index(root):
+    return cached_document_index(str(root), file_revisions(document_index_files(root)))
+
+
+def get_source_index():
+    root = provision_cloud_corpus(ROOT) if uses_cloud_corpus else ROOT
+    return get_document_index(root)
+
+
 @st.cache_resource
 def cached_retriever(config_json, chunks_hash, vectors_hash, meta_hash, symbols_hash=None):
     # Every source of index identity is part of the cache key. Answers are not cached.
-    return make_retriever(json.loads(config_json))
+    return make_retriever(json.loads(config_json), get_document_index=lambda: get_document_index(ROOT))
 
 
 @st.cache_resource
 def cached_cloud_retriever(config_json, manifest_text):
     root = provision_cloud_corpus(ROOT)
-    return make_retriever(json.loads(config_json), root=root, allow_model_download=True)
+    return make_retriever(json.loads(config_json), root=root, allow_model_download=True,
+                          get_document_index=lambda: get_document_index(root))
 
 
 def get_retriever():
@@ -46,10 +70,10 @@ def get_retriever():
     if uses_cloud_corpus:
         return cached_cloud_retriever(config_json, (ROOT / "cloud_corpus.json").read_text(encoding="utf-8"))
     paths = index_files(ROOT)
-    symbols_path = paths[1].parent / "api_symbols.json"
-    hashes = [cached_file_hash(path) for path in paths]
+    symbol_files = document_index_files(paths[0].parents[1])[2:]
+    hashes = file_revisions(paths)
     return cached_retriever(config_json, *hashes,
-                            symbols_hash=cached_file_hash(symbols_path) if symbols_path.is_file() else None)
+                            symbols_hash=file_revisions(symbol_files))
 
 
 def retry_generation(pipeline, previous):
@@ -71,14 +95,16 @@ if view == "Kiểm tra tương thích":
     show_scanner(get_retriever)
     st.stop()
 if view == "So sánh API":
-    show_api_compare(get_retriever)
+    show_api_compare(get_source_index)
     st.stop()
 
 st.title("Tra cứu nguồn" if sources_only else "Hỏi đáp tài liệu Python")
 st.caption("Tìm đoạn tài liệu theo phiên bản." if sources_only
            else "Tra cứu Python 3.10 và 3.11 • Câu trả lời kèm bằng chứng gốc")
 with st.form("question_form"):
-    question = st.text_area("Câu hỏi", placeholder="Ví dụ: tomllib trong Python 3.11 có ghi được file TOML không?", key="question_text")
+    placeholder = ("Nhập tên API như random.sample hoặc câu hỏi về tài liệu" if sources_only
+                   else "Ví dụ: tomllib trong Python 3.11 có ghi được file TOML không?")
+    question = st.text_area("Câu hỏi", placeholder=placeholder, key="question_text")
     version_field, mode_field = (st, None) if sources_only else st.columns(2)
     selection = version_field.selectbox("Phiên bản", ["Chưa chọn", "3.10", "3.11", "So sánh 3.10 và 3.11"], key="requested_version")
     if not sources_only:
@@ -90,7 +116,8 @@ versions = [] if selection == "Chưa chọn" else (["3.10", "3.11"] if selection
 if sources_only:
     if submitted:
         try:
-            st.session_state["source_lookup"] = lookup_sources(question, versions, "B", get_retriever)
+            st.session_state["source_lookup"] = lookup_sources(question, versions, "B", get_retriever,
+                                                              get_document_index=get_source_index)
         except Exception as exc:
             st.session_state.pop("source_lookup", None)
             st.error(redact(str(exc)))
@@ -107,7 +134,10 @@ if submitted:
         pipeline = make_pipeline(retriever_factory=get_retriever, interaction_id=uuid.uuid4().hex,
                                  save_history=not uses_cloud_corpus)
         with st.spinner("Đang tìm bằng chứng và xử lý câu hỏi..."):
-            if not compare and mode == "C":
+            if not compare and mode == "B" and (intent := lifecycle_question(question)):
+                records = [pipeline.run_documentation(question, versions, intent, get_source_index)]
+                st.session_state["b_drafts"] = {}
+            elif not compare and mode == "C":
                 b_record, c_record = pipeline.run_verified(question, versions)
                 records = [c_record]
                 st.session_state["b_drafts"] = {b_record["run_id"]: b_record}
@@ -125,11 +155,21 @@ if submitted:
 labels = {"answer": "Có câu trả lời", "clarify": "Cần làm rõ", "insufficient_evidence": "Chưa đủ bằng chứng",
           "out_of_scope": "Ngoài phạm vi", "error": "Lỗi xử lý"}
 for record in st.session_state.get("records", []):
+    if record["mode"] == DOCUMENTATION_MODE:
+        st.subheader("Đối chiếu trực tiếp tài liệu")
+        st.caption(record["question"])
+        show_documentation_answer(record)
+        continue
     st.subheader("Cấu hình " + record["mode"])
     st.caption("Câu hỏi: " + record["question"] + " | Phiên bản: " + ", ".join(record["requested_versions"]))
     if record["status"] == "error":
         st.error(labels[record["status"]] + ": " + record["answer"])
         st.info(record["error"]["message"] if record.get("error") else "Kiểm tra cấu hình.")
+    else:
+        st.write("**" + labels[record["status"]] + "**")
+        st.text(record["answer"])
+    show_retrieved_sources(record)
+    if record["status"] == "error":
         b_record = st.session_state.get("b_drafts", {}).get(record.get("paired_b_run_id"))
         failed_generation = record if can_retry_generation(record) else None
         # In C-only mode the failed B is hidden; offer its generation retry here.
@@ -166,9 +206,6 @@ for record in st.session_state.get("records", []):
                 finally:
                     if pipeline is not None:
                         pipeline.close()
-    else:
-        st.write("**" + labels[record["status"]] + "**")
-        st.text(record["answer"])
     if record.get("generation_attempt", 1) > 1:
         st.caption(f"Đã thử lại bước tạo câu trả lời {record['generation_attempt'] - 1} lần.")
     if record["mode"] == "C" and record["status"] == "answer":
@@ -184,5 +221,5 @@ for record in st.session_state.get("records", []):
         if record.get("question_coverage"):
             st.text("Đối chiếu với câu hỏi: " + record["question_coverage"]["reason"])
         st.json({"run_id": record["run_id"], "usage": record["usage"], "verification": record["verification"],
-                 "retrieval": [{"id": evidence_item["chunk_id"], "score": evidence_item["score"], "version": evidence_item["source_version"], "text": evidence_item["text"], "url": evidence_item["url"]}
-                               for evidence_item in record["evidence"]]})
+                 "retrieval": [{"id": item["chunk_id"], "score": item.get("score"), "version": item["source_version"],
+                                "text": item["text"], "url": item["url"]} for item in record["evidence"]]})

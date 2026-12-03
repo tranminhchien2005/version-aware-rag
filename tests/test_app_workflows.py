@@ -125,6 +125,51 @@ class AppWorkflowTests(unittest.TestCase):
         self.assertNotIn(old["answer"], [t.value for t in self.app.text])
         self.assertFalse(self.app.get("link_button"))
 
+    def test_generation_error_shows_saved_passages_by_version_without_another_request(self):
+        self.client.responses.append(LLMError("busy", code=503, retryable=True))
+        failed, = self.submit("compare documents", version="So sánh 3.10 và 3.11")
+        self.assertEqual((failed["status"], failed["citations"]), ("error", []))
+        self.assertTrue(any("Bước tạo câu trả lời gặp lỗi" in caption.value for caption in self.app.caption))
+        self.assertEqual([item.value for item in self.app.markdown if item.value.startswith("**Tài liệu Python")],
+                         ["**Tài liệu Python 3.10**", "**Tài liệu Python 3.11**"])
+        self.assertEqual([link.proto.url for link in self.app.get("link_button")],
+                         [chunk("d310", "3.10")["url"], chunk()["url"]])
+        self.app.run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(len(self.app.get("link_button")), 2)
+        self.index.search.assert_called_once()
+        self.assertEqual(len(self.client.calls), 1)
+
+    def test_verification_refusal_shows_sources_and_missing_results_clear_previous_passages(self):
+        self.client.responses.extend([draft(), verification(verdict(label="insufficient"))])
+        refused, = self.submit("q", mode="C")
+        self.assertEqual((refused["status"], refused["claims"], refused["citations"]),
+                         ("insufficient_evidence", [], []))
+        self.assertTrue(any("Bước kiểm chứng chưa xác nhận" in item.value for item in self.app.caption))
+        self.assertEqual(len(self.app.get("link_button")), 1)
+
+        self.index.search.return_value = []
+        missing, = self.submit("no results")
+        self.assertEqual(missing["status"], "insufficient_evidence")
+        self.assertFalse(self.app.get("link_button"))
+        self.assertTrue(any("Bước tra cứu chưa trả về" in item.value for item in self.app.caption))
+
+        self.index.search.side_effect = DataError("Lỗi truy xuất giả lập")
+        failed, = self.submit("retrieval error")
+        self.assertEqual(failed["status"], "error")
+        self.assertFalse(self.app.get("link_button"))
+        self.assertTrue(any("Bước tra cứu gặp lỗi" in item.value for item in self.app.caption))
+
+    def test_fallback_distinguishes_document_version_and_history_scope(self):
+        history = dict(chunk("history", history=True), history_targets=["3.10"])
+        self.index.search.return_value = [chunk(), history]
+        self.client.responses.append({"status": "insufficient_evidence", "claims": []})
+        self.submit("q", version="3.10", mode="A")
+        self.assertTrue(any("Python 3.11 · ngoài phiên bản được hỏi" in heading.value for heading in self.app.markdown))
+        self.assertTrue(any("Ghi chú lịch sử" in item.label for item in self.app.expander))
+        self.assertTrue(any("Ghi chú lịch sử đã rà soát cho Python 3.10" in item.value for item in self.app.caption))
+        self.assertFalse(any("Chưa tìm được đoạn phù hợp" in item.value for item in self.app.caption))
+
     def generation_retry(self):
         next(b for b in self.app.button if b.label == "Thử lại tạo câu trả lời").click().run()
         self.assertFalse(self.app.exception)
