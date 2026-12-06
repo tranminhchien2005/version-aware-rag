@@ -4,6 +4,8 @@ from __future__ import annotations
 import copy
 
 from .common import DataError, digest
+from .pairwise_scope import pairwise_examples
+from .worked_examples import worked_examples
 
 SYSTEM = """Bạn trả lời bằng tiếng Việt về tài liệu kỹ thuật Python dựa trên bằng chứng.
 Tên API, hàm, lớp và mã nguồn giữ nguyên. Mỗi claim chỉ chứa một ý có thể kiểm tra.
@@ -14,6 +16,20 @@ Khi requested_versions có nhiều phiên bản, trả lời đủ từng phiên
 Một claim chỉ gắn applies_to cho phiên bản mới chưa trả lời phần phiên bản cũ.
 Đọc cả mô tả lẫn ví dụ trong nguồn của từng phiên bản để tìm căn cứ.
 Với câu nhiều ý, kiểm tra từng vế có đáp án và nguồn cho từng phiên bản.
+Khi đề cho dữ liệu cụ thể và hỏi kết quả, áp dụng quy tắc được dẫn cho từng
+đầu vào và tùy chọn. Nêu giá trị trả về, các phần tử theo thứ tự, trạng thái
+rỗng hoặc ngoại lệ tương ứng mà đề hỏi. Chỉ mô tả quy tắc, kiểu hay số lượng
+chưa trả lời câu hỏi về giá trị. Có thể diễn đạt kết quả bằng lời nếu rõ nghĩa.
+Nếu có worked_examples, ghi rõ từng giá trị ứng với từng phép tính được hỏi,
+kể cả kết quả đọc trước khi ghi, và dẫn nguồn của quy tắc. Với accumulate,
+nêu dãy theo thứ tự và số phần tử nếu được hỏi. Khi dẫn mã minh họa tích
+lũy, dẫn đủ đoạn gán initial và đoạn phát giá trị, cập nhật vòng lặp.
+Với divmod, nêu cả thương và số dư theo đúng thứ tự. Nếu có
+derived_pairwise_outputs, dùng các cặp đã tính cho input tương ứng
+và dẫn đoạn tài liệu mô tả quy tắc.
+Với Counter.subtract rồi total, dẫn cả quy tắc trừ và quy tắc lấy tổng
+cho giá trị total. Nếu dùng số đếm 0 của khóa chưa có, dẫn định nghĩa đó.
+Với math.exp2, chỉ dùng kết quả ví dụ cho các phiên bản có ID trong citations.
 Khi nguồn liệt kê các loại đối tượng, điều kiện hoặc trường hợp áp dụng,
 giữ đủ các thành phần cần để trả lời; không thay danh sách bằng vài ví dụ.
 Với câu hỏi về phạm vi định dạng được hỗ trợ, nêu kết luận chung theo đoạn
@@ -84,7 +100,10 @@ SCHEMA = {"type": "object", "properties": {
 
 
 def prompt_version(system=None):
-    return digest({"system": SYSTEM if system is None else system, "schema": SCHEMA})
+    contract = {"system": SYSTEM if system is None else system, "schema": SCHEMA}
+    if system is None:
+        contract["draft_completion"] = "trunc_choice_v1_zip_citations_v3_counter_citations_v3_exp2_v3"
+    return digest(contract)
 
 
 def schema_for(evidence, versions):
@@ -114,8 +133,15 @@ def evidence_for_prompt(evidence):
 
 
 def payload_for(question, versions, evidence):
-    return {"question": question, "requested_versions": versions,
-            "evidence": evidence_for_prompt(evidence)}
+    payload = {"question": question, "requested_versions": versions,
+               "evidence": evidence_for_prompt(evidence)}
+    examples = pairwise_examples(question, versions, evidence)
+    if examples:
+        payload["derived_pairwise_outputs"] = examples
+    worked = worked_examples(question, versions, evidence)
+    if worked:
+        payload["worked_examples"] = worked
+    return payload
 
 
 def validate_draft(data, evidence, versions):

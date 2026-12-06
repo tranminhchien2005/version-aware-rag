@@ -1,0 +1,428 @@
+{
+  "reviewed_by": "Codex",
+  "human_reviewed": false,
+  "questions": [
+    {
+      "question_id": "vi_ab_partition_missing",
+      "requested_versions": [
+        "3.10",
+        "3.11"
+      ],
+      "question": "Với chuỗi \"abc\" không có dấu gạch ngang, str.partition và str.rpartition trả về bộ ba nào? Cho cả hai phiên bản.",
+      "gold_claims": [
+        {
+          "text": "str.partition trả (\"abc\", \"\", \"\") trong cả hai phiên bản.",
+          "sources": [
+            {
+              "chunk_id": "ch_2b989e0aa852361bc4da",
+              "version": "3.10",
+              "url": "https://docs.python.org/3.10/library/stdtypes.html#str.partition",
+              "page_sha256": "d0ae3b388f07bfa3859b70f8f22b4ef97cce57cceb57d517d40983a8ade93473"
+            },
+            {
+              "chunk_id": "ch_8c9d86b252b78986a78d",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/stdtypes.html#str.partition",
+              "page_sha256": "d3e0dfca60e5eb34ed1d1a47eb0cd4355a7b1f4584fa5972f70b54f41a9f36e5"
+            }
+          ]
+        },
+        {
+          "text": "str.rpartition trả (\"\", \"\", \"abc\") trong cả hai phiên bản.",
+          "sources": [
+            {
+              "chunk_id": "ch_bb208027e6639da58919",
+              "version": "3.10",
+              "url": "https://docs.python.org/3.10/library/stdtypes.html#str.rpartition",
+              "page_sha256": "d0ae3b388f07bfa3859b70f8f22b4ef97cce57cceb57d517d40983a8ade93473"
+            },
+            {
+              "chunk_id": "ch_b85bb8d69a685204bcbc",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/stdtypes.html#str.rpartition",
+              "page_sha256": "d3e0dfca60e5eb34ed1d1a47eb0cd4355a7b1f4584fa5972f70b54f41a9f36e5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_pairwise_overlap",
+      "requested_versions": [
+        "3.10",
+        "3.11"
+      ],
+      "question": "Tài liệu nói itertools.pairwise cho ra gì nếu đầu vào là [2, 5, 8]? Nếu chỉ có [2] thì bộ lặp còn phần tử nào? Cho cả hai phiên bản.",
+      "gold_claims": [
+        {
+          "text": "Cả hai phiên bản trả lần lượt (2, 5), (5, 8), tức các cặp kề nhau chồng lấn.",
+          "sources": [
+            {
+              "chunk_id": "ch_5d85ab45c8d720ad49fd",
+              "version": "3.10",
+              "url": "https://docs.python.org/3.10/library/itertools.html#itertools.pairwise",
+              "page_sha256": "2964b866600d66911f12a698b4e05ae04a4603c84c68c0621ef2b7590181486b"
+            },
+            {
+              "chunk_id": "ch_8229b402372dc50a39ef",
+              "version": "3.10",
+              "url": "https://docs.python.org/3.10/library/itertools.html#itertools.pairwise",
+              "page_sha256": "2964b866600d66911f12a698b4e05ae04a4603c84c68c0621ef2b7590181486b"
+            },
+            {
+              "chunk_id": "ch_73f31459e081b6b5f28e",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/itertools.html#itertools.pairwise",
+              "page_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+            },
+            {
+              "chunk_id": "ch_c41d3a20ba6285e5794b",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/itertools.html#itertools.pairwise",
+              "page_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+            }
+          ]
+        },
+        {
+          "text": "Cả hai phiên bản trả bộ lặp rỗng khi chỉ có một đầu vào.",
+          "sources": [
+            {
+              "chunk_id": "ch_5d85ab45c8d720ad49fd",
+              "version": "3.10",
+              "url": "https://docs.python.org/3.10/library/itertools.html#itertools.pairwise",
+              "page_sha256": "2964b866600d66911f12a698b4e05ae04a4603c84c68c0621ef2b7590181486b"
+            },
+            {
+              "chunk_id": "ch_73f31459e081b6b5f28e",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/itertools.html#itertools.pairwise",
+              "page_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_attribute_order",
+      "requested_versions": [
+        "3.10",
+        "3.11"
+      ],
+      "question": "Tạo hàm bằng operator.attrgetter với hai tên \"profile.city\" và \"id\" theo thứ tự đó. Khi gọi với obj thì kết quả có dạng gì? Đối chiếu hai phiên bản.",
+      "gold_claims": [
+        {
+          "text": "Cả hai phiên bản cho bộ hai (obj.profile.city, obj.id) theo thứ tự chỉ định. Dấu chấm truy cập thuộc tính lồng.",
+          "sources": [
+            {
+              "chunk_id": "ch_e33854ebbde9a6f6c39c",
+              "version": "3.10",
+              "url": "https://docs.python.org/3.10/library/operator.html#operator.attrgetter",
+              "page_sha256": "30e59a7631f68c9c2ccda979f93fef5b050a1b181295131a985b54d941418b00"
+            },
+            {
+              "chunk_id": "ch_e3c0028ba21b90eac317",
+              "version": "3.10",
+              "url": "https://docs.python.org/3.10/library/operator.html#operator.attrgetter",
+              "page_sha256": "30e59a7631f68c9c2ccda979f93fef5b050a1b181295131a985b54d941418b00"
+            },
+            {
+              "chunk_id": "ch_c2708b562843aa837970",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/operator.html#operator.attrgetter",
+              "page_sha256": "4c619c51659b2e0b6c9fe45d821da914cfd2972841afceb7b8d3ac732e1a5452"
+            },
+            {
+              "chunk_id": "ch_49ea9fb97783f99335af",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/operator.html#operator.attrgetter",
+              "page_sha256": "4c619c51659b2e0b6c9fe45d821da914cfd2972841afceb7b8d3ac732e1a5452"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_setdefault_is_none",
+      "requested_versions": [
+        "3.10",
+        "3.11"
+      ],
+      "question": "Một từ điển có sẵn {\"mode\": None}. Gọi dict.setdefault cho khóa \"mode\" với default là \"safe\" thì trả gì và có đổi từ điển không? Cho cả hai phiên bản.",
+      "gold_claims": [
+        {
+          "text": "Cả hai phiên bản trả None và giữ nguyên {\"mode\": None}, vì mode đã hiện diện.",
+          "sources": [
+            {
+              "chunk_id": "ch_42562478f634a362f5af",
+              "version": "3.10",
+              "url": "https://docs.python.org/3.10/library/stdtypes.html#dict.setdefault",
+              "page_sha256": "d0ae3b388f07bfa3859b70f8f22b4ef97cce57cceb57d517d40983a8ade93473"
+            },
+            {
+              "chunk_id": "ch_5e226bf8a2d8df44f998",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/stdtypes.html#dict.setdefault",
+              "page_sha256": "d3e0dfca60e5eb34ed1d1a47eb0cd4355a7b1f4584fa5972f70b54f41a9f36e5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_accumulate_initial",
+      "requested_versions": [
+        "3.11"
+      ],
+      "question": "Với itertools.accumulate, nếu lấy max lần lượt cho [2, 7, 3] và truyền initial=5 thì bộ lặp phát ra những giá trị nào? Có bao nhiêu giá trị?",
+      "gold_claims": [
+        {
+          "text": "Kết quả lần lượt là 5, 5, 7, 7.",
+          "sources": [
+            {
+              "chunk_id": "ch_0178bc9bea12a5339cdb",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/itertools.html#itertools.accumulate",
+              "page_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+            },
+            {
+              "chunk_id": "ch_7d8afb4be23653777e22",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/itertools.html#itertools.accumulate",
+              "page_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+            },
+            {
+              "chunk_id": "ch_6403524aefd339f3ab71",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/itertools.html#itertools.accumulate",
+              "page_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+            }
+          ]
+        },
+        {
+          "text": "Có 4 giá trị, vì initial đứng đầu và tạo thêm một kết quả.",
+          "sources": [
+            {
+              "chunk_id": "ch_6403524aefd339f3ab71",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/itertools.html#itertools.accumulate",
+              "page_sha256": "9d847d5b2fb1ae1d3e0d323e65d13370d85dc44dc3f398444f08591245f06e41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_trunc_negative",
+      "requested_versions": [
+        "3.11"
+      ],
+      "question": "Cần bỏ phần lẻ của số -2.75 bằng một hàm thư viện chuẩn. Nó trả -2 hay -3, và với số âm thì tương đương kiểu làm tròn nào?",
+      "gold_claims": [
+        {
+          "text": "math.trunc(-2.75) trả -2 vì bỏ phần lẻ và làm tròn về 0.",
+          "sources": [
+            {
+              "chunk_id": "ch_a9658650555149569207",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/math.html#math.trunc",
+              "page_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13"
+            }
+          ]
+        },
+        {
+          "text": "Với số âm, kết quả tương đương math.ceil.",
+          "sources": [
+            {
+              "chunk_id": "ch_a9658650555149569207",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/math.html#math.trunc",
+              "page_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_population_spread",
+      "requested_versions": [
+        "3.11"
+      ],
+      "question": "Mình có toàn bộ dữ liệu của một quần thể, muốn lấy căn bậc hai của phương sai quần thể từ thư viện chuẩn Python. Nên gọi hàm nào?",
+      "gold_claims": [
+        {
+          "text": "Dùng statistics.pstdev(data) để tính độ lệch chuẩn quần thể, tức căn bậc hai phương sai quần thể.",
+          "sources": [
+            {
+              "chunk_id": "ch_e6adb2238d0843c5ee9f",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/statistics.html#statistics.pstdev",
+              "page_sha256": "5022c2288dbb9045a15d984fbb061555cb662cd1f41d3d4d9ac70b4d99f06334"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_mixed_weights",
+      "requested_versions": [
+        "3.11"
+      ],
+      "question": "Tôi dùng random.choices với một dãy trọng số thường và cả một dãy trọng số tích lũy. Có được truyền đồng thời hai tham số này không, và Python báo lỗi gì?",
+      "gold_claims": [
+        {
+          "text": "Truyền đồng thời weights và cum_weights gây TypeError.",
+          "sources": [
+            {
+              "chunk_id": "ch_fe57d72bf83d039c9522",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/random.html#random.choices",
+              "page_sha256": "4d563732eed4725b0196dbcfbd20451babcb111a74a55d583f4b00c62e4de82f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_translate_delete",
+      "requested_versions": [
+        "3.11"
+      ],
+      "question": "Tôi có bảng cho str.translate chỉ ánh xạ ord(\"x\") sang None. Áp dụng lên \"axxb\" thì được chuỗi gì, và các ký tự không có trong bảng bị xử lý thế nào?",
+      "gold_claims": [
+        {
+          "text": "Kết quả là \"ab\" vì bảng trả None cho x nên x bị xóa.",
+          "sources": [
+            {
+              "chunk_id": "ch_16891f9dd8cc9a8a0bf7",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/stdtypes.html#str.translate",
+              "page_sha256": "d3e0dfca60e5eb34ed1d1a47eb0cd4355a7b1f4584fa5972f70b54f41a9f36e5"
+            },
+            {
+              "chunk_id": "ch_dc42f3c9aeda05161f6e",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/stdtypes.html#str.translate",
+              "page_sha256": "d3e0dfca60e5eb34ed1d1a47eb0cd4355a7b1f4584fa5972f70b54f41a9f36e5"
+            }
+          ]
+        },
+        {
+          "text": "Các ký tự chưa có trong bảng giữ nguyên vì tra cứu báo LookupError.",
+          "sources": [
+            {
+              "chunk_id": "ch_dc42f3c9aeda05161f6e",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/stdtypes.html#str.translate",
+              "page_sha256": "d3e0dfca60e5eb34ed1d1a47eb0cd4355a7b1f4584fa5972f70b54f41a9f36e5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_base64_invalid_tail",
+      "requested_versions": [
+        "3.11"
+      ],
+      "question": "Chuỗi Base64 b\"YQ==$\" có một ký tự thừa ở cuối. Nếu giải mã bằng base64.b64decode ở mặc định thì được gì, còn bật validate thì điều gì xảy ra?",
+      "gold_claims": [
+        {
+          "text": "Mặc định validate=False bỏ ký tự $, rồi giải mã thành b\"a\".",
+          "sources": [
+            {
+              "chunk_id": "ch_9b0163f7157a3116750f",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/base64.html#base64.b64decode",
+              "page_sha256": "d577e9e3d18884f8041d80564c00ac5f2e85f9f0fdbadfa31de4b395ad0f4087"
+            },
+            {
+              "chunk_id": "ch_e91899ee64d44aa94b54",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/base64.html#base64.b64decode",
+              "page_sha256": "d577e9e3d18884f8041d80564c00ac5f2e85f9f0fdbadfa31de4b395ad0f4087"
+            }
+          ]
+        },
+        {
+          "text": "validate=True báo binascii.Error vì có ký tự ngoài bảng chữ cái.",
+          "sources": [
+            {
+              "chunk_id": "ch_e91899ee64d44aa94b54",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/base64.html#base64.b64decode",
+              "page_sha256": "d577e9e3d18884f8041d80564c00ac5f2e85f9f0fdbadfa31de4b395ad0f4087"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_chainmap_write",
+      "requested_versions": [
+        "3.11"
+      ],
+      "question": "Ghép hai từ điển front={\"x\": 1} và back={\"x\": 2, \"y\": 3} thành một view tra lần lượt qua từng từ điển. Khi đọc y rồi gán y=9 qua view, hai từ điển đổi thế nào? Dùng API nào?",
+      "gold_claims": [
+        {
+          "text": "Dùng collections.ChainMap(front, back). Đọc y qua view được 3 từ back.",
+          "sources": [
+            {
+              "chunk_id": "ch_8f028cba0b6fe21a4b87",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/collections.html#collections.ChainMap",
+              "page_sha256": "19ed9f02eb57951ad3aa80b9c9bc4c86876d69fef1031b452627cc69ce11363c"
+            },
+            {
+              "chunk_id": "ch_68ec0ce1525c0be75a96",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/collections.html#collections.ChainMap",
+              "page_sha256": "19ed9f02eb57951ad3aa80b9c9bc4c86876d69fef1031b452627cc69ce11363c"
+            }
+          ]
+        },
+        {
+          "text": "Gán qua view thêm y=9 vào front, back vẫn có y=3.",
+          "sources": [
+            {
+              "chunk_id": "ch_68ec0ce1525c0be75a96",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/collections.html#collections.ChainMap",
+              "page_sha256": "19ed9f02eb57951ad3aa80b9c9bc4c86876d69fef1031b452627cc69ce11363c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "vi_ab_chdir_restore",
+      "requested_versions": [
+        "3.11"
+      ],
+      "question": "Dùng contextlib.chdir để đổi thư mục làm việc trong khối with. Khi thoát khối thì thư mục nào được dùng và vì sao cần thận trọng khi có nhiều luồng?",
+      "gold_claims": [
+        {
+          "text": "Thoát khối khôi phục thư mục làm việc trước đó.",
+          "sources": [
+            {
+              "chunk_id": "ch_c49269378eb957d3da8b",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir",
+              "page_sha256": "fb2fdbe6a207f0bfca8faa19fb595743629992a57d12ab8af7b5e27ab079e134"
+            }
+          ]
+        },
+        {
+          "text": "cwd là trạng thái toàn cục nên context manager không an toàn khi dùng song song.",
+          "sources": [
+            {
+              "chunk_id": "ch_a3ca538461bc87fde214",
+              "version": "3.11",
+              "url": "https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir",
+              "page_sha256": "fb2fdbe6a207f0bfca8faa19fb595743629992a57d12ab8af7b5e27ab079e134"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

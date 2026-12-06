@@ -18,6 +18,16 @@ def api_chunk(cid, name, version="3.11"):
 
 
 class ApiRankingTests(unittest.TestCase):
+    def test_member_calls_resolve_only_for_unambiguous_constructor_bindings(self):
+        docs = [api_chunk(f"counter-{i}", "collections.Counter") for i in range(6)]
+        docs += [api_chunk("subtract", "collections.Counter.subtract"), api_chunk("total", "collections.Counter.total")]
+        searcher = retriever(docs, config=dict(CONFIG, retrieval_ranking="api_anchor_context"))
+        question = "c = collections.Counter({}); sau c.subtract({}) thì c.total() bằng bao nhiêu?"
+        ids = {e["chunk_id"] for e in searcher.search(question, ["3.11"], "B")}
+        self.assertTrue({"subtract", "total"} <= ids)
+        ids = {e["chunk_id"] for e in searcher.search(question.replace("sau", "c = x; sau"), ["3.11"], "B")}
+        self.assertFalse({"subtract", "total"} & ids)
+
     def setUp(self):
         docs = [chunk(f"other{i}") for i in range(6)]
         docs += [api_chunk("f1", "demo.find"), api_chunk("f2", "demo.find"),

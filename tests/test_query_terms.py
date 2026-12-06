@@ -15,6 +15,36 @@ SUPPLEMENT = "regular expression match whole string"
 
 
 class VietnameseQueryTermsTests(unittest.TestCase):
+    def test_zip_strict_retrieves_rules_even_with_other_bare_symbols(self):
+        docs = [api_chunk("list", "list"), api_chunk("true", "True")]
+        docs += [api_chunk(f"zip-example-{i}", "zip") for i in range(4)]
+        docs += [dict(api_chunk("short", "zip"), text="zip() stops when the shortest iterable is exhausted."),
+                 dict(api_chunk("strict", "zip"), text="It raises a ValueError if one iterable runs out.")]
+        docs = [dict(doc, module="builtins") for doc in docs]
+        config = dict(CONFIG, retrieval_ranking="api_anchor_context", retrieval_query_expansion=VI_API_HINTS)
+        searcher = retriever(docs, [[1., 0.]] * 6 + [[0., 1.]] * 2, config)
+        sources = searcher.search("Ép zip thành list với strict=True thì nhận được gì?", ["3.11"], "B")
+        self.assertEqual([row["chunk_id"] for row in sources[:2]], ["short", "strict"])
+
+    def test_accumulate_prioritizes_initial_rule_with_explicit_callback(self):
+        docs = [api_chunk("callback", "operator.mul")]
+        docs += [api_chunk(f"example-{i}", "itertools.accumulate") for i in range(5)]
+        docs.append(dict(api_chunk("initial", "itertools.accumulate"),
+                         text="The accumulation leads off with the initial value."))
+        config = dict(CONFIG, retrieval_ranking="api_anchor_context", retrieval_query_expansion=VI_API_HINTS)
+        searcher = retriever(docs, [[1., 0.]] * 6 + [[0., 1.]], config)
+        evidence = searcher.search("itertools.accumulate([2, 3], operator.mul, initial=5) trả gì?", ["3.11"], "B")
+        self.assertEqual(evidence[0]["chunk_id"], "initial")
+
+    def test_assignment_name_does_not_hide_mapping_view_or_override_an_explicit_api(self):
+        docs = [api_chunk("turtle", "turtle.back"), api_chunk("view", "collections.ChainMap")]
+        config = dict(CONFIG, retrieval_ranking="api_anchor_context", retrieval_query_expansion=VI_API_HINTS)
+        searcher = retriever(docs, config=config)
+        query = "Cho back={} và một từ điển khác, view tra theo thứ tự nào?"
+        for question, expected in ((query, "view"), ("turtle.back " + query, "turtle")):
+            with self.subTest(question=question):
+                self.assertEqual(searcher.search(question, ["3.11"], "B")[0]["chunk_id"], expected)
+
     def test_matches_whole_phrases_and_deduplicates_normalized_text(self):
         question = unicodedata.normalize("NFD", f"{QUESTION.upper()} Biểu thức chính quy không khớp trả về gì?")
         self.assertEqual(english_query_terms(question), SUPPLEMENT + " no match return")

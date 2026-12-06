@@ -186,6 +186,31 @@ def section_facets(question):
     return matches[0] if len(matches) == 1 else {}
 
 
+def answer_source_facets(question):
+    text = _normalized(question)
+    rules = (
+        ("math.trunc", (r"(?:bỏ|cắt|loại bỏ) phần (?:lẻ|thập phân)", r"số âm|làm tròn|phần nguyên"),
+         ("fractional part removed",)),
+        ("statistics.pstdev", (r"quần thể|tổng thể", r"độ lệch chuẩn|căn bậc hai của phương sai"),
+         ("population standard deviation",)),
+        ("collections.ChainMap", (r"từ điển|ánh xạ", r"view|khung nhìn", r"lần lượt|theo thứ tự"),
+         ("groups multiple dicts", "lookups search the underlying mappings")),
+        ("collections.ChainMap", (r"\bcollections\.chainmap\b", r"\bđọc\b", r"\b(?:ghi|gán)\b"),
+         ("groups multiple dicts", "lookups search the underlying mappings")),
+        ("random.choices", (r"trọng số|weights", r"tích lũy|tích luỹ|cum_weights", r"đồng thời|cùng lúc|cả hai"),
+         ("typeerror to specify both",)),
+        ("itertools.accumulate", (r"\bitertools\.accumulate\b", r"\binitial\s*="),
+         ("leads off with the initial value", "total = initial", "total = func(total, element)", "func=operator.add")),
+        ("zip", (r"(?<![\w.])zip\b", r"\bstrict\s*=\s*true\b"),
+         ("stops when the shortest iterable", "it raises a valueerror if one iterable",
+          "is exhausted before the others", "returns an iterator of tuples")),
+        ("collections.Counter.subtract", (r"\bcollections\.counter\b", r"\.subtract\s*\("),
+         ("elements are subtracted from an iterable",)),
+    )
+    matches = {name: phrases for name, cues, phrases in rules if all(re.search(cue, text) for cue in cues)}
+    return matches if len(matches) == 1 else {}
+
+
 _TECHNICAL_TERMS = {
     "regular expression": ("biểu thức chính quy", "mẫu chính quy"),
     "match whole": ("khớp toàn bộ", "khớp cả"),

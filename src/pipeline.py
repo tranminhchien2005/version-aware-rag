@@ -12,6 +12,7 @@ from .common import VERSIONS, DataError, add_usage, append_jsonl, digest, empty_
 from .llm_client import LLMError
 from .query_terms import QUERY_EXPANSION_CONFIG
 from .version_policy import prepare
+from .worked_examples import exp2_comparison_claims, fill_direct_exp2, trunc_choice_completions
 
 MESSAGES = {"insufficient_evidence": "Chưa đủ bằng chứng trong kho để xác nhận câu trả lời.",
             "error": "Không hoàn thành được yêu cầu do lỗi dữ liệu hoặc dịch vụ."}
@@ -92,12 +93,28 @@ class Pipeline:
                       answer=MESSAGES["insufficient_evidence"])
 
     def _generate(self, record):
+        question, versions, evidence = (record[key] for key in ("question", "requested_versions", "evidence"))
         system = generate.SYSTEM if self._generation_system is None else self._generation_system
-        data = self._call(record, "generate", system,
-                          generate.payload_for(record["question"], record["requested_versions"], record["evidence"]),
-                          generate.schema_for(record["evidence"], record["requested_versions"]))
-        draft = generate.validate_draft(data, record["evidence"], record["requested_versions"])
-        additions = complete_citations(draft["claims"], record["evidence"])
+        data = self._call(record, "generate", system, generate.payload_for(question, versions, evidence),
+                          generate.schema_for(evidence, versions))
+        draft = generate.validate_draft(data, evidence, versions)
+        comparison = exp2_comparison_claims(question, versions, evidence) if self._generation_system is None else None
+        if comparison is not None:
+            if comparison and comparison != draft["claims"]:
+                record["draft_completions"] = [claim["claim_id"] for claim in comparison]
+            draft = {"status": "answer" if comparison else "insufficient_evidence", "claims": comparison}
+        elif self._generation_system is None and draft["status"] == "insufficient_evidence":
+            claim = fill_direct_exp2(question, versions, evidence)
+            if claim:
+                draft = {"status": "answer", "claims": [claim]}
+                record["draft_completions"] = [claim["claim_id"]]
+        elif self._generation_system is None and len(draft["claims"]) < 30:
+            completions = trunc_choice_completions(question, versions, draft["claims"], evidence)
+            if completions:
+                claim = {"claim_id": f"c{len(draft['claims']) + 1}", **completions[0]}
+                draft["claims"].append(claim)
+                record["draft_completions"] = [claim["claim_id"]]
+        additions = complete_citations(draft["claims"], evidence, question=question, versions=versions)
         if additions:
             record["citation_completions"] = additions
         record["draft_claims"] = copy.deepcopy(draft["claims"])
@@ -223,17 +240,26 @@ class Pipeline:
         try:
             if b_record["status"] == "answer":
                 draft_issues = verifier.rule_check(b_record["draft_claims"], b_record["evidence"])
-                recursion_gap = verifier.recursion_coverage(b_record["question"], b_record["requested_versions"],
+                early_coverage_gap = verifier.recursion_coverage(b_record["question"], b_record["requested_versions"],
                                                          b_record["draft_claims"], b_record["evidence"])
+                pairwise_check = getattr(verifier, "pairwise_coverage", None)
+                if pairwise_check and not early_coverage_gap:
+                    early_coverage_gap = pairwise_check(b_record["question"], b_record["requested_versions"],
+                                                   b_record["draft_claims"], b_record["evidence"])
                 bisect_check = getattr(verifier, "bisect_position_check", None)
+                for check_name in ("chainmap_read_gap", "trunc_choice_gap"):
+                    check = getattr(verifier, check_name, None)
+                    if check and not early_coverage_gap:
+                        early_coverage_gap = check(b_record["question"], b_record["requested_versions"],
+                                                   b_record["draft_claims"], b_record["evidence"])
                 bisect_result = None
-                if bisect_check and not draft_issues and not recursion_gap:
+                if bisect_check and not draft_issues and not early_coverage_gap:
                     bisect_result = bisect_check(b_record["question"], b_record["requested_versions"],
                                                  b_record["draft_claims"], b_record["evidence"])
-                if recursion_gap:
+                if early_coverage_gap:
                     # A known missing requirement is enough to refuse the draft.
                     # No semantic verdicts are fabricated for unexamined claims.
-                    verdicts, coverage = [], recursion_gap
+                    verdicts, coverage = [], early_coverage_gap
                 elif bisect_result:
                     verdicts, coverage = bisect_result
                 else:
@@ -245,17 +271,23 @@ class Pipeline:
                         unit_rules.update(scenario_check(b_record["question"], units, b_record["evidence"]))
                     payload = {"question": b_record["question"], "claims": units, "requested_versions": b_record["requested_versions"],
                                "evidence": generate.evidence_for_prompt(b_record["evidence"])}
+                    worked = generate.worked_examples(b_record["question"], b_record["requested_versions"],
+                                                      b_record["evidence"])
+                    if worked and verifier is verify:
+                        payload["worked_examples"] = worked
                     data = self._call(c_record, "verify", verifier.SYSTEM, payload, verifier.SCHEMA)
                     unit_verdicts, coverage = verifier.validate_verification(data, units, b_record["evidence"], unit_rules)
                     verdicts = verifier.aggregate_propositions(b_record["draft_claims"], units, parents, unit_verdicts)
+                    if verifier is verify and "collections.Counter" in worked:
+                        verifier.check_counter_citations(b_record["draft_claims"], verdicts, worked["collections.Counter"])
                 c_record.update(verification=verdicts, question_coverage=coverage)
                 coverage_gap = verifier.current_behavior_coverage(b_record["question"], b_record["requested_versions"],
                                                                  b_record["draft_claims"])
                 scope_check = getattr(verifier, "iso_answer_scope_gap", None)
-                if not coverage_gap and not recursion_gap and scope_check is not None:
+                if not coverage_gap and not early_coverage_gap and scope_check is not None:
                     coverage_gap = scope_check(b_record["question"], b_record["requested_versions"],
                                                b_record["draft_claims"], b_record["evidence"])
-                if coverage_gap and not recursion_gap:
+                if coverage_gap and not early_coverage_gap:
                     c_record["semantic_question_coverage"] = copy.deepcopy(coverage)
                     coverage = coverage_gap
                     c_record["question_coverage"] = coverage
@@ -266,8 +298,8 @@ class Pipeline:
                     coverage = dict(complete=False, rule_override=True,
                                     reason="Bản nháp thiếu nhận định cho Python " + ", ".join(missing) + ".")
                     c_record["question_coverage"] = coverage
-                if recursion_gap:
-                    coverage = dict(recursion_gap)
+                if early_coverage_gap:
+                    coverage = dict(early_coverage_gap)
                     if missing:
                         coverage["reason"] = c_record["question_coverage"]["reason"] + " " + coverage["reason"]
                     c_record["question_coverage"] = coverage

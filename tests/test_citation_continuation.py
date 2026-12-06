@@ -24,6 +24,44 @@ def source(cid, body, offset=0, version="3.11"):
 
 
 class CitationContinuationTests(unittest.TestCase):
+    def test_zip_strict_requires_both_parts_of_the_exception_rule(self):
+        head_text = "It raises a ValueError if one iterable\n"
+        url = "https://docs.python.org/3.11/library/functions.html#zip"
+        head = dict(source("head", head_text), url=url, module="builtins")
+        tail = dict(source("tail", "is exhausted before the others.", len(head_text)), url=url, module="builtins")
+        text = "zip() với strict=True báo ValueError nếu một iterable cạn trước các iterable khác."
+        self.assertEqual(self.check([head, tail], ["tail"], text=text)["label"], "insufficient")
+        claim = dict(claim_id="c1", text=text, applies_to=["3.11"], evidence_ids=["tail"])
+        self.assertEqual(complete_citations([claim], [head, tail]), {"c1": ["head"]})
+        self.assertEqual(self.check([head, tail], claim["evidence_ids"], text=text)["label"], "supported")
+        for passage in (head, tail):
+            selected = verdict(eid=passage["chunk_id"])
+            rows, _ = validate_verification(verification(selected), [claim], [head, tail], {})
+            self.assertEqual(rows[0]["label"], "insufficient")
+            self.assertEqual(rows[0]["semantic_verdict"], selected)
+        whole = dict(head, chunk_id="whole", text=head["text"] + "is exhausted before the others.",
+                     parent_start=None, parent_end=None)
+        claim["evidence_ids"].append("whole")
+        rows, _ = validate_verification(verification(verdict(eid="whole")), [claim], [head, tail, whole], {})
+        self.assertEqual(rows[0]["label"], "supported")
+        claim["evidence_ids"] = ["tail"]
+        self.assertEqual(complete_citations([claim], [dict(head, parent_id="other"), tail]), {})
+
+    def test_zip_default_verdict_needs_tuple_formation_and_shortest_input(self):
+        url = "https://docs.python.org/3.11/library/functions.html#zip"
+        tuples = dict(source("tuples", "It returns an iterator of tuples."), url=url, module="builtins")
+        shortest = dict(source("shortest", "It stops when the shortest iterable is exhausted."),
+                        url=url, module="builtins")
+        docs = [tuples, shortest]
+        text = "Ở chế độ mặc định, zip() cho kết quả [(8, 'k')] khi ép list."
+        for kept, missing in (("shortest", "tuples"), ("tuples", "shortest")):
+            with self.subTest(kept=kept):
+                claim = dict(claim_id="c1", text=text, applies_to=["3.11"], evidence_ids=[kept])
+                self.assertEqual(complete_citations([claim], docs), {"c1": [missing]})
+                rows, _ = validate_verification(verification(verdict(eid=kept)), [claim], docs, {})
+                self.assertEqual(rows[0]["label"], "insufficient")
+        self.assertEqual(self.check(docs, ["tuples", "shortest"], text=text)["label"], "supported")
+
     def setUp(self):
         self.head = source("head", HEAD)
         self.tail = source("tail", TAIL, len(HEAD))

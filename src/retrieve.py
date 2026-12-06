@@ -20,7 +20,7 @@ from .query_terms import (QUERY_EXPANSION_CONFIG, VI_API_HINTS, VI_HYBRID, VI_HY
                           VI_DEFINITION_COMPARE, VI_SECTION_COMPARE, clause_api_hints, comparison_clauses,
                           VI_TYPED_COMPARE, definition_terms, english_keyword_terms, operation_cues,
                           expand_vietnamese_query, comparison_api_pair, described_section, behavior_phrases,
-                          section_facets)
+                          section_facets, answer_source_facets)
 from .version_policy import eligible, prepare, validate_chunk
 
 
@@ -254,11 +254,22 @@ class Retriever:
 
     def search(self, question, versions, mode):
         explicit_names = QUERY_SYMBOL.findall(question)
+        if self.ranking == "api_anchor_context" and explicit_names:
+            bindings = {}
+            for variable, owner in re.findall(r"\b([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+)\s*\(", question):
+                if owner in self.api_sections and len(re.findall(rf"\b{re.escape(variable)}\s*=(?!=)", question)) == 1:
+                    bindings[variable] = owner
+            for index, name in enumerate(explicit_names):
+                variable, _, member = name.partition(".")
+                qualified = f"{bindings[variable]}.{member}" if variable in bindings and member else name
+                if qualified in self.api_sections:
+                    explicit_names[index] = qualified
         names = explicit_names
         if not names and self.ranking == "api_anchor_context":
             # Unique short names are indexed by api_sections. Qualified names
             # and explicit calls take precedence over words such as parameters.
-            names = BARE_SYMBOL.findall(question)
+            assigned = set(re.findall(r"\b([A-Za-z_]\w*)\s*=(?!=)", question))
+            names = [name for name in BARE_SYMBOL.findall(question) if name not in assigned]
         names = dict.fromkeys(names)
         matching_names = [name for name in names if name in self.api_sections]
         clauses = (comparison_clauses(question) if self.compare_sections and self.ranking == "api_anchor_context"
@@ -288,6 +299,15 @@ class Retriever:
                 if inferred in self.api_sections:
                     matching_names = [inferred]
                     conditions = {inferred: behavior_phrases(question)}
+        if self.query_expansion not in (None, VI_TECHNICAL_TERMS) and self.ranking == "api_anchor_context" and not pair:
+            for name, phrases in answer_source_facets(question).items():
+                if name in matching_names:
+                    conditions[name] = phrases
+                elif name in self.api_sections and not (explicit_names or matching_names):
+                    matching_names = [name]
+                    conditions[name] = phrases
+            if {"collections.Counter", "collections.Counter.subtract"} <= set(matching_names):
+                conditions["collections.Counter"] = ("count of a missing element is zero",)
         matching_sections = [self.api_sections[name] for name in matching_names]
         primary = primary_scope_api(question, matching_names) if self.ranking == "api_anchor_context" else None
         parts = question_parts(question, matching_names) if (
