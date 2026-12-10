@@ -11,7 +11,7 @@ from pathlib import Path
 from scripts.check_compatibility import main, scan_paths
 from src.common import ROOT
 from src.compatibility import scan_compatibility, scan_compatibility_targets, scan_rglob
-from src.compatibility_rules import RULES, TARGETS
+from src.compatibility_rules import API_RULES, RULES, TARGETS
 
 
 class ExpandedCompatibilityTests(unittest.TestCase):
@@ -132,7 +132,7 @@ class ExpandedCompatibilityTests(unittest.TestCase):
 
     def test_every_rule_on_both_sides_of_its_version_boundary(self):
         typed_arguments = {set: "{1, 2}", tuple: "(1, 2)", float: "10.0"}
-        for rule in RULES:
+        for rule in API_RULES:
             if rule.symbol.startswith("pathlib.Path."):
                 method = rule.symbol.rsplit(".", 1)[1]
                 source = f"from pathlib import Path\nPath('.').{method}('*', {rule.keyword}=False)"
@@ -375,6 +375,20 @@ class ExpandedCompatibilityTests(unittest.TestCase):
         self.assertEqual([str(metric.value) for metric in app.metric], ["0", "3", "5"])
         self.assertTrue(any("Tham số random" in warning.value for warning in app.warning))
         self.assertTrue(any("random.randrange()" in warning.value for warning in app.warning))
+
+    def test_ui_shows_syntax_example_with_sources_and_target_boundary(self):
+        from streamlit.testing.v1 import AppTest
+
+        app = AppTest.from_file(str(ROOT / "app.py")).run()
+        app.sidebar.radio[0].set_value("Kiểm tra tương thích").run()
+        app.selectbox[1].set_value("syntax_versions.py").run()
+        app.selectbox[0].set_value("So sánh 3 phiên bản").run()
+        self.assertFalse(app.exception)
+        self.assertEqual([str(metric.value) for metric in app.metric], ["3", "0", "0"])
+        self.assertEqual(len(app.warning), 3)
+        self.assertTrue(any("except*" in warning.value for warning in app.warning))
+        self.assertTrue(any("peps.python.org/pep-0646/" in item.value for item in app.markdown))
+        self.assertFalse(app.button)
 
 
 class CompatibilityCliTests(unittest.TestCase):

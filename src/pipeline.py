@@ -9,6 +9,7 @@ from . import generate, verify
 from .api_lifecycle import DOCUMENTATION_MODE, lifecycle_answer
 from .citation_continuation import complete_citations
 from .common import VERSIONS, DataError, add_usage, append_jsonl, digest, empty_usage, redact, utc_now
+from .literal_examples import fill_direct_isqrt
 from .llm_client import LLMError
 from .query_terms import QUERY_EXPANSION_CONFIG
 from .version_policy import prepare
@@ -104,7 +105,7 @@ class Pipeline:
                 record["draft_completions"] = [claim["claim_id"] for claim in comparison]
             draft = {"status": "answer" if comparison else "insufficient_evidence", "claims": comparison}
         elif self._generation_system is None and draft["status"] == "insufficient_evidence":
-            claim = fill_direct_exp2(question, versions, evidence)
+            claim = fill_direct_exp2(question, versions, evidence) or fill_direct_isqrt(question, versions, evidence)
             if claim:
                 draft = {"status": "answer", "claims": [claim]}
                 record["draft_completions"] = [claim["claim_id"]]
@@ -269,17 +270,19 @@ class Pipeline:
                     scenario_check = getattr(verifier, "scenario_issues", None)
                     if scenario_check:
                         unit_rules.update(scenario_check(b_record["question"], units, b_record["evidence"]))
-                    payload = {"question": b_record["question"], "claims": units, "requested_versions": b_record["requested_versions"],
-                               "evidence": generate.evidence_for_prompt(b_record["evidence"])}
-                    worked = generate.worked_examples(b_record["question"], b_record["requested_versions"],
-                                                      b_record["evidence"])
-                    if worked and verifier is verify:
-                        payload["worked_examples"] = worked
+                    question, versions, evidence = (b_record[key] for key in ("question", "requested_versions", "evidence"))
+                    if verifier is verify:
+                        payload = generate.payload_for(question, versions, evidence)
+                    else:
+                        payload = {"question": question, "requested_versions": versions,
+                                   "evidence": generate.evidence_for_prompt(evidence)}
+                    payload["claims"] = units
                     data = self._call(c_record, "verify", verifier.SYSTEM, payload, verifier.SCHEMA)
                     unit_verdicts, coverage = verifier.validate_verification(data, units, b_record["evidence"], unit_rules)
                     verdicts = verifier.aggregate_propositions(b_record["draft_claims"], units, parents, unit_verdicts)
-                    if verifier is verify and "collections.Counter" in worked:
-                        verifier.check_counter_citations(b_record["draft_claims"], verdicts, worked["collections.Counter"])
+                    counter = payload.get("worked_examples", {}).get("collections.Counter")
+                    if counter:
+                        verifier.check_counter_citations(b_record["draft_claims"], verdicts, counter)
                 c_record.update(verification=verdicts, question_coverage=coverage)
                 coverage_gap = verifier.current_behavior_coverage(b_record["question"], b_record["requested_versions"],
                                                                  b_record["draft_claims"])

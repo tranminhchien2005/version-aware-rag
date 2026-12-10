@@ -10,6 +10,7 @@ from .common import DataError, digest
 from .claim_scope import iso_answer_scope_gap, iso_scope_issue
 from .exception_transition import future_exception_issue
 from .evidence import contiguous_passages
+from .literal_examples import literal_verdict
 from .pairwise_scope import pairwise_coverage
 from .worked_examples import chainmap_read_gap, exp2_literal_verdict, trunc_choice_gap, trunc_literal_verdict
 from .version_policy import eligible, validate_chunk
@@ -148,6 +149,11 @@ nguồn mô tả n bước và một phép tương đương cho một bước, c
 đó đúng n lần trong cùng điều kiện. Kiểm tra số lần được khẳng định trước
 khi kết luận claim sai. Một ví dụ đúng cho hai bước có thể được supported
 ngay cả khi toàn bộ bản nháp chưa trả lời quy tắc tổng quát.
+Nếu có derived_pairwise_outputs, kiểm tra claim có trả lời từng input theo
+phiên bản, kể cả trường hợp bộ lặp rỗng, và dẫn đúng quy tắc cho kết quả đó.
+Nếu có literal_examples, kiểm tra giá trị và thứ tự trong từng kết quả được
+hỏi. Chỉ dùng kết quả cho phiên bản có ID trong citations. Một danh sách các
+phần tử phát ra không đồng nghĩa API trả về đối tượng list.
 Nếu có worked_examples, đối chiếu từng kết quả được hỏi với văn bản các claim.
 Một kết quả chỉ có trong worked_examples vẫn là phần thiếu của bản nháp.
 Phân biệt giá trị đọc trước khi ghi với trạng thái sau khi ghi. Nêu tên API
@@ -599,6 +605,10 @@ def validate_verdicts(data, claims, evidence, rule_issues):
                        or exp2_literal_verdict(claims_by_id[claim_id], evidence_by_id))
             if literal and verdict["label"] != literal["label"]:
                 verdict = dict(literal, claim_id=claim_id, rule_override=True, semantic_verdict=verdict)
+            exact = literal_verdict(claims_by_id[claim_id], evidence_by_id)
+            if exact and (verdict["label"] != exact["label"]
+                          or not set(exact["evidence_ids"]) <= set(verdict["evidence_ids"])):
+                verdict = dict(exact, claim_id=claim_id, rule_override=True, semantic_verdict=verdict)
             rotation_sources = _rotation_equivalence_sources(claims_by_id[claim_id], evidence_by_id)
             if rotation_sources and verdict["label"] != "supported":
                 verdict = dict(verdict, label="supported", evidence_ids=rotation_sources, rule_override=True,

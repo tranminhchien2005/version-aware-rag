@@ -1,0 +1,41 @@
+name: Python compatibility
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Snapshot the common ancestor with the current scanner
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="$RUNNER_TEMP/base"
+          git worktree add --detach "$base" "$(git merge-base "$BASE_SHA" HEAD)"
+          status=0
+          python -m scripts.check_compatibility --target all --root "$base" "$base" --save-snapshot "$RUNNER_TEMP/base.json" || status=$?
+          if (( status > 1 )); then exit "$status"; fi
+      - name: Detect introduced findings
+        id: compare
+        run: |
+          python -m scripts.check_compatibility --target all --root . . \
+            --against-snapshot "$RUNNER_TEMP/base.json" --patch-out "$RUNNER_TEMP/compatibility.diff" \
+            --format sarif > "$RUNNER_TEMP/compatibility.sarif"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.compare.outcome != 'skipped' }}
+        with:
+          name: python-compatibility
+          path: |
+            ${{ runner.temp }}/compatibility.sarif
+            ${{ runner.temp }}/compatibility.diff
+          if-no-files-found: error

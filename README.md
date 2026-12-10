@@ -16,6 +16,34 @@ Chạy `run_app.cmd` rồi mở Local URL trong trình duyệt. Ở thanh bên c
 
 ## Tra cứu bằng câu hỏi mô tả
 
+Chọn **Hỏi đáp Python 3.12** ở thanh bên để hỏi về `itertools`, `json`, `math`, `pathlib`, `statistics` và `tomllib`. Kho 203 mục API đi kèm mã nguồn. Thử “Nhóm cuối của itertools.batched có thể ngắn hơn n không?”. Chế độ offline hiển thị đoạn gốc. Chế độ Gemini trả lời bằng tiếng Việt và kiểm chứng từng nhận định theo ID nguồn. Thực nghiệm A/B/C về 3.10–3.11 dùng bộ dữ liệu riêng.
+
+Chạy `python -m scripts.evaluate_qa312` để kiểm tra nguồn cho 14 ca. Thêm `--live` để thu câu trả lời có trích dẫn và `--case N` để chạy lại một ca cụ thể. Để cập nhật kho từ tài liệu chính thức, chạy `python -m scripts.build_qa312`.
+
+Bộ hỏi đáp 3.12 có thể dẫn cả mục API được hỏi và mục định nghĩa tham số mà tài liệu trỏ tới. Ví dụ, `tomllib.loads` dùng định nghĩa `parse_float` trong `tomllib.load` nhưng vẫn đọc chuỗi. `json.dumps` dùng mô tả `allow_nan` và `ensure_ascii` từ `json.dump` và trả về chuỗi. Khi Gemini báo lỗi, đoạn nguồn đã tìm vẫn hiển thị.
+
+Ngày 06/12/2026, kiểm tra offline đạt 8/8 ca. Lượt Gemini đầu trả lời đúng 5/6 câu trong phạm vi. Sau khi bổ sung đoạn nêu quan hệ giữa hai API cùng điều kiện phát sinh ngoại lệ, lượt đánh giá lại trả lời đúng 6/6 câu và từ chối cả hai ca ngoài phạm vi. Với văn bản JSON sai cú pháp, đáp án `JSONDecodeError` dẫn cả `json.loads` và `json.load`. Đây là mẫu phát triển sáu mô-đun.
+
+Ngày 07/12/2026, kiểm tra nguồn đạt 14/14 ca. Lượt Gemini trên cả bộ đạt 13/14 theo tiêu chí của script, với một lần từ chối câu `parse_float`. Sau khi làm rõ yêu cầu trích dẫn hai nguồn và điều kiện phát sinh lỗi trong prompt, lượt chạy lại năm ca JSON và TOML đạt 5/5.
+
+Có thể tra cứu bằng mô tả tiếng Việt như “Làm sao chia iterable thành từng nhóm?” hoặc “Làm sao giữ nguyên chữ có dấu khi xuất JSON?”. Khi mô tả ghi rõ đầu ra là tệp, bộ truy xuất chọn mục `json.dump`.
+
+Dùng `python -m scripts.evaluate_qa312 --regression` để chạy 16 ca phát triển về truy xuất theo mô tả và ghép nguồn. Thêm `--live` để kiểm tra độ phủ câu trả lời, trích dẫn cho từng ý và phạm vi áp dụng. Ví dụ, ca đối chứng kiểm tra rằng điều kiện tệp nhị phân của `tomllib.load` chỉ áp dụng cho hàm đó.
+
+Kết quả bộ hồi quy mới đạt 16/16 ca truy xuất offline và 15/16 ca Gemini ở lượt đầu. Ca còn lại bị từ chối vì bản nháp chỉ dẫn mục định nghĩa tham số. Sau khi chuyển đủ hai mục cho bước kiểm chứng, cả năm ca TOML và JSON trong lượt chạy lại đạt tiêu chí.
+
+### Hỏi đáp so sánh Python 3.11 và 3.12
+
+Trong **Hỏi đáp Python 3.12**, chọn **Python 3.11 và 3.12**. Danh mục hỗ trợ đủ 10 chủ đề của màn hình **So sánh API**, gồm `Path.glob`, `Path.rglob`, `random.randrange`, `SafeConfigParser`, `asynchat`, `asyncore`, `imp`, `importlib.abc.Finder`, `pkgutil.ImpImporter` và `pkgutil.ImpLoader`. Có thể hỏi bằng tên API hoặc mô tả cụ thể. Thử “Nâng lên Python 3.12 thì thay imp.find_module bằng gì?” hay “Tìm tệp theo mẫu trong thư mục con và giữ phân biệt hoa thường thì hai phiên bản khác nhau thế nào?”.
+
+Chế độ offline đặt hai mục tài liệu cạnh nhau. Gemini chỉ hiển thị câu trả lời khi cả hai phiên bản đều có kết luận được kiểm chứng với nguồn chính tương ứng. Tài liệu bổ sung về lớp thay thế có thể được dẫn cùng nguồn xác nhận API cũ đã bị gỡ.
+
+Lần đầu, nếu thiếu kho nguồn, chạy `python -m scripts.build_compatibility_sources --version 3.11` và `python -m scripts.build_compatibility_sources --version 3.12`. Dùng `python -m scripts.evaluate_qa_compare_312` để kiểm tra 20 ca, gồm cả câu mô tả, hướng nâng cấp và câu ngoài phạm vi. Thêm `--live` để gọi Gemini và `--case N` để chọn ca cần chạy lại.
+
+Ngày 07/12/2026, kiểm tra offline đạt 9/9. Các lượt Gemini phát hiện hai điểm cần sửa: câu `case_sensitive=False` thiếu tác dụng cụ thể và câu `randrange(10.5)` diễn đạt chưa dứt khoát về `ValueError` ở 3.11. Lượt kiểm tra lại ba ca về hai điểm này và tình trạng `SafeConfigParser` đạt 3/3 với nguồn đúng phiên bản.
+
+Sau khi mở rộng lên 10 chủ đề, kiểm tra offline đạt 20/20. Lượt Gemini trên 10 ca mới đạt 10/10 theo tiêu chí của script, gồm chuyển `imp.find_module` sang `importlib.util.find_spec` và chọn `PathEntryFinder`, `FileFinder` hoặc `SourceFileLoader` theo thao tác. Các ca về lớp thay thế kiểm tra cả tài liệu ghi nhận việc gỡ lẫn tài liệu mô tả lớp được đề xuất.
+
 Ở màn hình **Tra cứu nguồn**, chọn phiên bản và thử “Hàm nào kiểm tra biểu thức chính quy có khớp toàn bộ chuỗi không?”. Khi câu hỏi chứa một tổ hợp thuật ngữ kỹ thuật phù hợp, bộ truy xuất ưu tiên một đoạn từ mục API tương ứng và điền các vị trí còn lại theo độ tương đồng ngữ nghĩa. Hỏi đáp dùng cùng bộ truy xuất. Các chế độ B/C chỉ chọn đoạn áp dụng cho phiên bản được hỏi.
 
 Chạy phép đo offline trên corpus cục bộ để xem vị trí đoạn thuộc mục API đích và các nguồn của từng câu. Số liệu đo độ phủ mục tài liệu trên mẫu phát triển.
@@ -50,20 +78,99 @@ Với câu hỏi mô tả một thao tác, chế độ này cũng tìm trong m�
 
 ## Demo kiểm tra tương thích mã Python
 
-Mở `run_app.cmd`, chọn **Kiểm tra tương thích** ở thanh bên và chọn Python đích **3.11**. Màn hình nạp sẵn `examples/compatibility/rglob_case.py`. Bạn cũng có thể tải một tệp `.py` từ máy. Trong ví dụ, đổi lời gọi ở dòng 18 từ `root.rglob("*.csv", case_sensitive=False)` thành `root.rglob("*.csv")`, rồi nhấn Ctrl+Enter để quét lại.
+Với đích **3.12**, nhập `from configparser import SafeConfigParser` hoặc `from imp import reload` vào ô mã rồi bật **Xem trước bản vá**. Bộ quét giữ tên cục bộ đang được dùng và hỗ trợ ba API từ `imp` gồm `reload`, `cache_from_source` và `source_from_cache`. Với import mô-đun, bản xem trước cần xác định được bí danh và một mô-đun thay thế dùng chung cho các API quan sát được. [Bảng chuyển đổi Python 3.12](https://docs.python.org/3.12/whatsnew/3.12.html#imp)
 
-Bộ quét có **10 quy tắc**, hỗ trợ đích 3.10, 3.11 và 3.12: tham số `case_sensitive` của `Path.glob`/`rglob`, module `tomllib`, `asyncio.TaskGroup`/`timeout`/`timeout_at`/`Runner`, `contextlib.chdir`, `math.cbrt` và `math.exp2`. Các mốc phiên bản và liên kết tài liệu chính thức nằm trong `src/compatibility_rules.py`. Chọn ví dụ `version_changes.py` để thử nhiều API cùng lúc; đổi Python đích để xem kết quả thay đổi. Mỗi phát hiện có dòng/cột, đoạn mã, gợi ý xử lý và nguồn đối chiếu; nút **Tải kết quả JSON** xuất báo cáo của tệp đang mở.
+Câu lệnh hỗn hợp như `from imp import reload as again, cache_from_source as cache` được tách theo mô-đun đích. Bản xem trước giữ bí danh, thứ tự import và chú thích, kể cả với danh sách import nhiều dòng.
 
-Có thể quét tệp hoặc thư mục bằng CLI, không cần model embedding hay Gemini:
+Khi một tệp có nhiều cảnh báo thuộc nhóm hỗ trợ, bật **Xem trước bản vá cả tệp** để gộp các sửa đổi độc lập. Với ZIP, bật **Xem trước bản vá gộp cho ZIP** rồi tải một tệp `.diff` cho gói đang chọn. Diff dùng đường dẫn tương đối tính từ thư mục giải nén và giữ mã hóa, BOM cùng kiểu xuống dòng của từng tệp. Giao diện quét lại trong bộ nhớ và hiển thị số tệp được sửa cùng số cảnh báo trước và sau. Mã gốc vẫn mở trong màn hình quét.
+
+Nút **Đối chiếu để nâng cấp** mở nguồn Python 3.11 và 3.12 ngay dưới cảnh báo. Có thể chọn **Hỏi Gemini cách nâng cấp** để nhận giải thích đã kiểm chứng theo từng phiên bản. Gemini nhận câu hỏi dựng từ tên API công khai và tài liệu, còn mã nguồn và tên tệp được xử lý tại chỗ. Ví dụ, `imp.find_module` có hướng chuyển sang `importlib.util.find_spec` trong phần đối chiếu, với bản xem trước dành cho các trường hợp sửa import đơn giản ở trên.
+
+Workflow **Python compatibility** dùng cùng bộ quy tắc để quét tổ tiên chung và commit đầu nhánh pull request cho ba đích 3.10–3.12. Cảnh báo mới hoặc lỗi quét làm kiểm tra thất bại. Artifact `python-compatibility` chứa SARIF và kèm `compatibility.diff` khi có bản vá đã quét lại cho cảnh báo mới ở 3.12.
+
+Mở `run_app.cmd`, chọn **Kiểm tra tương thích** ở thanh bên và chọn Python đích **3.11**. Màn hình nạp sẵn `examples/compatibility/rglob_case.py`. Trong ví dụ, đổi lời gọi ở dòng 18 từ `root.rglob("*.csv", case_sensitive=False)` thành `root.rglob("*.csv")`, rồi nhấn Ctrl+Enter để quét lại.
+
+Bộ quét hỗ trợ Python đích 3.10, 3.11 và 3.12. Chọn ví dụ `version_changes.py` để thử các API mới, `removed_apis.py` để thử API và tham số đã bị gỡ hoặc `syntax_versions.py` để thử cú pháp mới. Mỗi phát hiện có dòng/cột, đoạn mã, gợi ý xử lý và liên kết tài liệu Python. Báo cáo JSON ghi `category: "api"` hoặc `category: "syntax"`. Danh mục nằm trong `src/compatibility_rules.py`.
+
+Quy tắc cú pháp phát hiện `except*`, dấu `*` trong chỉ mục và chú thích biến thiên dạng `*args: *Ts` từ Python 3.11. Khi chạy bộ quét trên Python 3.12 trở lên, bộ quét có thể nhận diện thêm câu lệnh `type` và danh sách tham số kiểu trên hàm hoặc lớp. Quy tắc cú pháp áp dụng cho toàn tệp, kể cả nhánh được bảo vệ bằng `sys.version_info`. [Thay đổi Python 3.11](https://docs.python.org/3.11/whatsnew/3.11.html#pep-654-exception-groups-and-except) · [PEP 646](https://peps.python.org/pep-0646/#grammar-changes) · [Thay đổi Python 3.12](https://docs.python.org/3.12/whatsnew/3.12.html#pep-695-type-parameter-syntax)
+
+Tải nhiều tệp `.py` hoặc ZIP mã nguồn để quét cả dự án. Chọn **So sánh 3 phiên bản**, rồi chọn phiên bản và tệp để xem chi tiết. **Tải kết quả JSON** xuất toàn bộ lượt quét, gồm cảnh báo và lỗi theo từng tệp. Giao diện xử lý tối đa 200 tệp Python, 1 MiB mỗi tệp và 20 MiB mã nguồn mỗi lượt. Mỗi ZIP có thể nặng tối đa 16 MiB.
+
+Chọn **So sánh khi đổi phiên bản** để đối chiếu cùng mã nguồn trên phiên bản hiện tại và phiên bản dự kiến. Báo cáo hiển thị cảnh báo phát sinh, cảnh báo đã hết và cảnh báo còn tồn tại. Một cảnh báo được đối chiếu theo tệp, mã quy tắc, dòng và cột. Báo cáo JSON ghi hai phiên bản, số đếm và chi tiết từng tệp trong `comparison`.
+
+Có thể quét tệp, thư mục hoặc ZIP bằng CLI mà không cần model embedding hay Gemini.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.check_compatibility examples/compatibility --target 3.10
 .\.venv\Scripts\python.exe -m scripts.check_compatibility src --target 3.11 --format json
+.\.venv\Scripts\python.exe -m scripts.check_compatibility project.zip --target all --format json
+.\.venv\Scripts\python.exe -m scripts.check_compatibility project.zip --baseline 3.10 --target 3.11 --format json
 ```
 
-CLI quét đệ quy, bỏ thư mục môi trường/cache/Git và gộp đường dẫn tệp bị lặp. Mã thoát **0** là không có phát hiện theo các quy tắc, **1** là có phát hiện, **2** là có lỗi đọc hoặc phân tích; báo cáo giữ kết quả các tệp đọc được khi tệp khác lỗi. Tệp Python được đọc theo khai báo bảng mã của chính tệp.
+CLI quét đệ quy tệp Python trong thư mục, bỏ thư mục môi trường, cache và Git, đồng thời gộp đường dẫn đầu vào bị lặp. Với ZIP, bộ quét đọc tệp Python trực tiếp trong gói và hiển thị đường dẫn dạng `project.zip!/pkg/module.py`. Giới hạn dung lượng và số tệp của giao diện cũng áp dụng cho từng ZIP trên CLI. Mã thoát **0** là không có phát hiện, **1** là có phát hiện và **2** là có lỗi quét. Khi một tệp lỗi, báo cáo vẫn giữ kết quả các tệp đã quét được. Tệp Python được đọc theo khai báo bảng mã của chính tệp.
 
-Bộ quét chỉ đọc AST, không thực thi mã. Nó nhận diện import có bí danh, phép gán Path đơn giản và phạm vi tên trong hàm/class/comprehension. Kết quả chỉ áp dụng cho các quy tắc đã công bố; quét cả nhánh điều kiện và import có fallback, chưa suy luận kiểu qua lời gọi hàm, import động hay `**kwargs`. Cú pháp phải được phiên bản Python đang chạy bộ quét phân tích được. Nguồn về tham số Path nằm trong [tài liệu Python 3.12](https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.rglob); nguồn các API thêm ở 3.11 có trong danh sách **Phạm vi kiểm tra và tài liệu** trên giao diện.
+Khi dùng `--baseline`, mã thoát **1** chỉ áp dụng khi phiên bản đích có cảnh báo phát sinh. Cảnh báo còn tồn tại vẫn hiện trong báo cáo. Mã thoát **2** ưu tiên nếu có lỗi quét.
+
+### Theo dõi cảnh báo qua các commit
+
+Quét cùng phạm vi từ gốc repo ở hai lần chạy. `--save-snapshot` tạo JSON mới có mã commit Git, trạng thái working tree, phiên bản đích và danh sách cảnh báo. `--against-snapshot` đối chiếu với mốc đã lưu và trả mã **1** khi có cảnh báo mới. Dấu nhận diện dựa vào đường dẫn tương đối, phiên bản, mã quy tắc và token của đoạn mã, nên việc dịch số dòng vẫn giữ được cảnh báo cũ. Dùng `--root` khi gốc báo cáo khác thư mục đang chạy.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.check_compatibility src --target 3.11 --save-snapshot compatibility-base.json
+.\.venv\Scripts\python.exe -m scripts.check_compatibility src --target 3.11 --against-snapshot compatibility-base.json --format sarif
+~~~
+
+`--format sarif` xuất SARIF 2.1.0 ra stdout để lưu dưới dạng artifact CI. Trình xem mã nguồn có thể mở vị trí trực tiếp khi quét cây mã đã giải nén. Tệp bên trong ZIP được biểu diễn bằng đường dẫn của thành viên trong gói. [Định dạng SARIF cho code scanning](https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support)
+
+### Xuất bản vá từ CLI
+
+Thêm `--patch-out` để tạo một tệp diff mới sau khi quét lại các bản sửa Python 3.12. Dùng `--target 3.12` hoặc `--target all`. Khi có `--against-snapshot`, diff chỉ lấy các cảnh báo mới của đích 3.12. Báo cáo và mã thoát vẫn phản ánh mã nguồn trước khi sửa. CLI tạo tệp khi có bản vá phù hợp và báo lỗi nếu đường dẫn đầu ra đã tồn tại.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.check_compatibility src --target all --root . --patch-out compatibility.diff
+.\.venv\Scripts\python.exe -m scripts.check_compatibility project.zip --target 3.12 --patch-out project.zip.diff
+~~~
+
+Diff của cây mã dùng đường dẫn tương đối với `--root`. Với ZIP, quét riêng từng gói để diff dùng đường dẫn tương đối với thư mục giải nén của gói đó. Có thể kiểm tra trước bằng `git apply --check` từ gốc tương ứng.
+
+### Kiểm tra bằng interpreter của phiên bản đích
+
+Thêm `--python-exe VERSION=PATH` cho mỗi interpreter cục bộ muốn dùng. CLI xác nhận phiên bản khai báo và biên dịch mã ở chế độ cô lập. Nếu Python đang chạy CLI chưa đọc được cú pháp nhưng interpreter mới hơn đọc được, CLI dùng interpreter đó để tiếp tục quét AST. Các phiên bản không có interpreter tương ứng vẫn dùng quy tắc tĩnh.
+
+Với Python 3.11 đang chạy CLI, lưu ví dụ sau vào `fstrings.py` để đối chiếu cú pháp f-string giữa 3.11 và 3.12. [Thay đổi f-string Python 3.12](https://docs.python.org/3.12/whatsnew/3.12.html#pep-701-syntactic-formalization-of-f-strings)
+
+~~~python
+record = {"key": "value"}
+label = f"{record["key"]}"
+~~~
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.check_compatibility fstrings.py --target all --format json --python-exe "3.12=C:\Python312\python.exe"
+~~~
+
+Bộ quét phân tích mã mà không thực thi mã nguồn. Các quy tắc API nhận diện import có bí danh, phép gán Path đơn giản và phạm vi tên trong hàm, lớp và comprehension. Nếu không có bộ phân tích nào đọc được tệp, báo cáo ghi lỗi quét cùng phiên bản Python đã dùng. Danh sách **Phạm vi kiểm tra và tài liệu** trên giao diện liên kết đến tài liệu của từng quy tắc.
+
+### Giải thích cảnh báo với tài liệu Python 3.12
+
+Chạy lệnh sau một lần để dựng chỉ mục nguồn cục bộ cho các cảnh báo có mốc thay đổi ở Python 3.12. Dùng `--refresh` khi cần cập nhật từ tài liệu chính thức.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.build_compatibility_sources
+~~~
+
+Chọn **Giải thích với tài liệu Python 3.12** dưới cảnh báo để xem đúng mục nguồn, chẳng hạn mốc thêm `case_sensitive`, gỡ `SafeConfigParser` hoặc đổi kiểu đối số của `randrange`. Đọc các đoạn đã tải không cần Gemini. Khi chọn **Hỏi Gemini về cảnh báo**, ứng dụng gửi nội dung quy tắc cùng các đoạn nguồn đã chọn và chỉ hiển thị lời giải thích qua bước kiểm chứng trích dẫn. Mã đang quét và tên tệp không nằm trong yêu cầu gửi Gemini. [Ghi chú Python 3.12](https://docs.python.org/3.12/whatsnew/3.12.html) · [Tài liệu pathlib](https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob)
+
+Snapshot `data/index/compatibility_312.json` lưu URL và mã băm của mỗi trang nguồn.
+
+### Đối chiếu tài liệu Python 3.11 và 3.12
+
+Tải thêm các mục tài liệu Python 3.11 để xem nguồn hai phiên bản cạnh nhau. Lệnh lưu chỉ mục riêng tại `data/index/api_compare_311.json`.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.build_compatibility_sources --version 3.11
+~~~
+
+Trong **So sánh API**, chọn cặp **3.11 và 3.12** rồi chọn một trong 10 API đã đối chiếu. Bạn cũng có thể mở **Đối chiếu với Python 3.11** ngay dưới một cảnh báo có nguồn Python 3.12 tương ứng. Hai luồng dùng cùng danh mục tài liệu và chạy offline sau khi tải. Ví dụ, `random.randrange(10.0)` còn được chuyển kiểu ở 3.11 dù phép chuyển đã bị đánh dấu deprecated, rồi báo `TypeError` ở 3.12. [Tài liệu Python 3.11](https://docs.python.org/3.11/library/random.html#random.randrange) · [Tài liệu Python 3.12](https://docs.python.org/3.12/library/random.html#random.randrange)
 
 ## Trạng thái bàn giao
 

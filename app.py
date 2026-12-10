@@ -20,7 +20,11 @@ from src.source_ui import show_documentation_answer, show_passages, show_retriev
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 uses_cloud_corpus = cloud_corpus_enabled(ROOT)
-view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Kiểm tra tương thích", "Tra cứu nguồn", "So sánh API", "Lịch sử hỏi đáp"], key="app_view")
+view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Hỏi đáp Python 3.12", "Kiểm tra tương thích", "Tra cứu nguồn", "So sánh API", "Lịch sử hỏi đáp"], key="app_view")
+if view == "Hỏi đáp Python 3.12":
+    from src.qa312_ui import show_qa312
+    show_qa312()
+    st.stop()
 if view == "Lịch sử hỏi đáp":
     if uses_cloud_corpus:
         st.info("Bản demo công khai giữ kết quả trong phiên hiện tại. Các lượt thực nghiệm đã lưu nằm ở trang Kết quả thực nghiệm.")

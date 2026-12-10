@@ -1,0 +1,164 @@
+"""Exercise upgrade hints and preview edits for the removed imp module."""
+from io import BytesIO
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from src.common import ROOT
+from src.compatibility import scan_compatibility
+from src.compatibility_archives import scan_uploads
+from src.compatibility_patch import IMP_RULE, imp_question_operations, preview_file_patch, preview_patch
+from tests.fixtures import QueueClient, chunk, draft, verification, verdict
+
+
+def first_imp(source):
+    return next(item.to_dict() for item in scan_compatibility(source, "3.12") if item.rule_id == IMP_RULE)
+
+
+class ImpPreviewTests(unittest.TestCase):
+    def test_documented_import_replacements_preserve_local_bindings_and_comments(self):
+        cases = (
+            ("from imp import reload as again  # giữ tên\nagain(mod)\n",
+             "+from importlib import reload as again  # giữ tên"),
+            ("import imp as again\ndef run(mod):\n    return again.reload(mod)\n", "+import importlib as again"),
+            ("import imp\nresult = imp.reload(mod)\n", "+import importlib as imp"),
+            ("from imp import (\r\n    cache_from_source as cache,\r\n    source_from_cache,\r\n)\r\n",
+             "+from importlib.util import (\r\n"),
+            ("import imp as paths\npaths.cache_from_source('demo.py')\npaths.source_from_cache(name)",
+             "+import importlib.util as paths"),
+        )
+        for source, changed in cases:
+            with self.subTest(source=source):
+                result = preview_patch(source, first_imp(source), "3.12", "demo script.py")
+                self.assertIn(changed, result.diff)
+                self.assertEqual((result.before_count, result.after_count), (1, 0))
+                if not source.endswith("\n"):
+                    self.assertIn("\\ No newline at end of file", result.diff)
+
+    def test_unsupported_or_ambiguous_bindings_never_produce_a_patch(self):
+        cases = (
+            "from imp import find_module\n",
+            "from imp import *\n",
+            "from imp import reload, find_module\n",
+            "import imp, os\nimp.reload(mod)\n",
+            "import imp as old\nold.reload(mod)\nold.find_module('os')\n",
+            "import imp as old\nold.reload(mod)\nold.cache_from_source(path)\n",
+            "import imp as old\nold.reload(mod)\nrun(old)\n",
+            "import imp as old\nold.reload(mod)\nglobals()['old']\n",
+            "import imp as old\nold.reload(mod)\ndef nested(old):\n    return old.reload(mod)\n",
+            "import imp as old\nold.reload(mod)\nold = other\n",
+            "import imp as old\nold.reload = custom\n",
+            "def f():\n    import imp as old\n    return old.reload(mod)\n",
+        )
+        for source in cases:
+            with self.subTest(source=source):
+                self.assertIsNone(preview_patch(source, first_imp(source), "3.12", "demo.py"))
+
+    def test_split_mixed_import_preserves_binding_order_comments_and_line_endings(self):
+        source = ("from imp import (  # gốc\r\n"
+                  "    reload as run,  # nạp lại\r\n"
+                  "    # đường dẫn cache\r\n"
+                  "    cache_from_source as cache,\r\n"
+                  "    source_from_cache,\r\n"
+                  "    reload as cache,\r\n"
+                  ")  # cuối\r\n")
+        expected = ("from importlib import (  # gốc\r\n"
+                    "    reload as run,  # nạp lại\r\n"
+                    ")\r\n"
+                    "from importlib.util import (\r\n"
+                    "    # đường dẫn cache\r\n"
+                    "    cache_from_source as cache,\r\n"
+                    "    source_from_cache,\r\n"
+                    ")\r\n"
+                    "from importlib import (\r\n"
+                    "    reload as cache,\r\n"
+                    ")  # cuối\r\n")
+        preview = preview_patch(source, first_imp(source), "3.12", "demo.py")
+        self.assertEqual(preview.updated_source, expected)
+        self.assertEqual((preview.before_count, preview.after_count), (1, 0))
+
+    def test_split_keeps_inline_suite_and_nested_indentation(self):
+        cases = (
+            ("if ready: from imp import reload, source_from_cache  # end",
+             "if ready: from importlib import reload; from importlib.util import source_from_cache  # end"),
+            ("def f():\n    from imp import reload, " + chr(92) + "\n        cache_from_source\n    return reload",
+             "def f():\n    from importlib import reload\n    from importlib.util import cache_from_source"
+             "\n    return reload"),
+            ("from imp import (reload, cache_from_source)\n",
+             "from importlib import (reload,)\nfrom importlib.util import (cache_from_source)\n"),
+        )
+        for source, expected in cases:
+            with self.subTest(source=source):
+                preview = preview_patch(source, first_imp(source), "3.12", "demo.py")
+                self.assertEqual(preview.updated_source, expected)
+
+    def test_zip_preview_uses_member_path_and_keeps_other_warning_visible(self):
+        zipped = BytesIO()
+        source = "from imp import reload\nfrom imp import find_module\nreload(mod)\n"
+        with ZipFile(zipped, "w") as archive:
+            archive.writestr("src/some file.py", source)
+        sources = {}
+        report = scan_uploads([("demo.zip", zipped.getvalue())], "3.12", sources=sources)
+        row, = report["files"]
+        first, second = row["findings"]
+        self.assertEqual(sources[row["path"]], source)
+        preview = preview_patch(sources[row["path"]], first, "3.12", row["path"])
+        self.assertEqual((preview.before_count, preview.after_count), (2, 1))
+        self.assertIn("--- a/src/some file.py\t", preview.diff)
+        self.assertIn(" from imp import find_module", preview.diff)
+        self.assertIsNone(preview_patch(source, second, "3.12", row["path"]))
+
+    def test_questions_only_use_recognized_public_api_names(self):
+        source = "import imp as private\nprivate.find_module('private.path')\nprivate._secret()\n"
+        self.assertEqual(imp_question_operations(source, first_imp(source)), ("find_module",))
+
+    def test_file_preview_combines_edits_with_original_offsets_and_keeps_manual_change(self):
+        source = ("from imp import reload; from imp import cache_from_source\n"
+                  "from configparser import SafeConfigParser as Config\n"
+                  "from imp import find_module\n")
+        preview = preview_file_patch(source, "3.12", "demo.py")
+        self.assertEqual((preview.before_count, preview.after_count), (4, 1))
+        self.assertIn("+from importlib import reload; from importlib.util import cache_from_source", preview.diff)
+        self.assertIn("+from configparser import ConfigParser as Config", preview.diff)
+        self.assertIn(" from imp import find_module", preview.diff)
+
+    def test_editor_shows_patch_and_verified_upgrade_without_sending_local_code(self):
+        from streamlit.testing.v1 import AppTest
+
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
+        app.sidebar.radio[0].set_value("Kiểm tra tương thích").run()
+        app.selectbox[0].set_value("3.12").run()
+        source = "import imp as private_alias\nprivate_alias.reload(private_module)\n"
+        app.text_area[0].input(source).run()
+        old, new = chunk("imp311", "3.11"), chunk("imp312", "3.12")
+        payload = {"status": "answer", "claims": draft("imp311", "3.11")["claims"] + draft("imp312", "3.12")["claims"]}
+        payload["claims"][1]["text"] = "Dùng importlib.reload để nạp lại mô-đun."
+        client = QueueClient([payload, verification(verdict(eid="imp311"), verdict("c2", eid="imp312"))])
+        comparison = {"symbol": "imp", "sources": {"3.11": old, "3.12": new}, "references": [],
+                      "summary": "Đã gỡ trong 3.12.", "suggestion": "Dùng importlib.", "snapshots": {"3.11": "a", "3.12": "b"}}
+        next(item for item in app.checkbox if item.label == "Xem trước bản vá").check().run()
+        self.assertTrue(any("+import importlib as private_alias" in item.value for item in app.code))
+        self.assertTrue(any("giảm từ 1 xuống 0" in item.value for item in app.caption))
+        self.assertEqual(len(app.get("download_button")), 2)
+        with (patch("src.compatibility_ui.compare_api_312", return_value=comparison),
+              patch("src.compatibility_ui.GeminiClient", return_value=client)):
+            next(item for item in app.button if item.label == "Đối chiếu để nâng cấp").click().run()
+            self.assertEqual(client.calls, [])
+            next(item for item in app.button if item.label == "Hỏi Gemini cách nâng cấp").click().run()
+            self.assertFalse(app.exception)
+            self.assertFalse(app.error)
+            self.assertEqual(app.text_area[0].value, source)
+            self.assertIn(payload["claims"][1]["text"], [item.value for item in app.text])
+            for call in client.calls:
+                question = call["payload"]["question"]
+                self.assertIn("imp.reload", question)
+                self.assertNotIn("private_alias", str(call["payload"]))
+                self.assertNotIn("private_module", str(call["payload"]))
+        combined = "from imp import reload\nfrom configparser import SafeConfigParser\n"
+        app.text_area[0].input(combined).run()
+        next(item for item in app.checkbox if item.label == "Xem trước bản vá cả tệp").check().run()
+        self.assertTrue(any("giảm từ 2 xuống 0" in item.value for item in app.caption))
+        self.assertTrue(any("+from importlib import reload" in item.value
+                            and "+from configparser import ConfigParser as SafeConfigParser" in item.value
+                            for item in app.code))
+        self.assertEqual(app.text_area[0].value, combined)

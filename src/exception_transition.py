@@ -40,6 +40,23 @@ def _calls(text, anchor):
     return result or None
 
 
+def documented_transition(question, passage):
+    """Read an explicit exception transition for the literal calls in a question."""
+    anchor = urlsplit(passage["url"]).fragment
+    asked = _calls(question, anchor) if anchor else None
+    if not asked or passage["evidence_role"] != "ordinary":
+        return None
+    for paragraph in passage["text"].split("\n\n"):
+        transition = TRANSITION.fullmatch(" ".join(paragraph.split()))
+        if not transition or CONDITIONAL_SCOPE.search(transition["scope"]):
+            continue
+        examples = _calls(transition["scope"], anchor)
+        if examples and asked <= examples:
+            return {"current_exception": transition["old"], "future_exception": transition["new"],
+                    "quote": paragraph, "evidence_id": passage["chunk_id"]}
+    return None
+
+
 def future_exception_issue(claim,evidence_by_id):
     """Use only the same-version ordinary citations and explicitly named inputs.
 

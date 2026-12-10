@@ -8,13 +8,14 @@ import ast
 import operator
 from dataclasses import asdict, dataclass
 
-from .compatibility_rules import RGLOB_DOC, RULES, TARGETS
+from .compatibility_rules import API_RULES, RGLOB_DOC, SYNTAX_RULES, TARGETS
+from .compatibility_syntax import syntax_sites
 
 
 _COMPARISONS = {ast.Lt: operator.lt, ast.LtE: operator.le, ast.Gt: operator.gt,
                 ast.GtE: operator.ge, ast.Eq: operator.eq, ast.NotEq: operator.ne}
-_API_RULES = {rule.symbol: rule for rule in RULES if not (rule.keyword or rule.parameters)}
-_ARGUMENT_RULES = {rule.symbol: rule for rule in RULES if rule.keyword or rule.parameters}
+_API_RULES = {rule.symbol: rule for rule in API_RULES if not (rule.keyword or rule.parameters)}
+_ARGUMENT_RULES = {rule.symbol: rule for rule in API_RULES if rule.keyword or rule.parameters}
 _RANDOM_METHODS = {
     "random.Random": ("shuffle", "sample", "seed", "randrange"),
     "random.SystemRandom": ("shuffle", "sample", "randrange"),
@@ -52,6 +53,7 @@ class CompatibilityFinding:
     suggestion: str
     documentation_url: str
     removed_in: str | None = None
+    category: str = "api"
 
     def to_dict(self):
         return asdict(self)
@@ -104,7 +106,7 @@ class _Bindings(ast.NodeVisitor):
 class _CompatibilityVisitor(ast.NodeVisitor):
     def __init__(self, source, target):
         self.source = source
-        self.lines = source.splitlines()
+        self.lines = source.replace("\r\n", "\n").replace("\r", "\n").split("\n")
         self.names = {name: f"builtins.{name}" for name in ("hasattr", "ImportError", "ModuleNotFoundError")}
         self.names.update({name.rsplit(".", 1)[1]: name for name in _BUILTIN_CONSTRUCTORS})
         self.class_outer = None
@@ -154,7 +156,7 @@ class _CompatibilityVisitor(ast.NodeVisitor):
                 rule.rule_id, rule.symbol, self.target, rule.minimum_version,
                 node.lineno, column, node.end_lineno, end_column,
                 ast.get_source_segment(self.source, node) or "", rule.message(self.target),
-                rule.suggestion, rule.documentation_url, rule.removed_in))
+                rule.suggestion, rule.documentation_url, rule.removed_in, rule.category))
 
     def visit_Import(self, node):
         for alias in node.names:
@@ -542,9 +544,14 @@ def scan_compatibility_targets(source, targets):
     if not targets or any(target not in TARGETS for target in targets):
         raise ValueError("Phiên bản đích chưa được hỗ trợ.")
     tree = ast.parse(source)
+    syntax = list(syntax_sites(tree, source)) if any(rule.applies_to(target)
+                                                   for rule in SYNTAX_RULES for target in targets) else []
     results = {}
     for target in targets:
         visitor = _CompatibilityVisitor(source, target)
+        for rule, span in syntax:
+            if rule.applies_to(target):
+                visitor.add(rule, span)
         visitor.visit(tree)
         unique = {(f.line, f.column, f.rule_id): f for f in visitor.findings}
         results[target] = [unique[key] for key in sorted(unique)]

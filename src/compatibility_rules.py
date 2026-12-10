@@ -17,6 +17,7 @@ class CompatibilityRule:
     positional_number: int | None = None
     parameters: tuple[str, ...] = ()
     rejected_types: tuple[type, ...] = ()
+    category: str = "api"
 
     def applies_to(self, target):
         if self.removed_in:
@@ -24,6 +25,8 @@ class CompatibilityRule:
         return TARGETS.index(target) < TARGETS.index(self.minimum_version)
 
     def message(self, target):
+        if self.category == "syntax":
+            return f"Cú pháp {self.symbol} cần Python {self.minimum_version} trở lên. Đích đã chọn là Python {target}."
         if self.removed_in:
             if self.rejected_types:
                 types = " hoặc ".join(kind.__name__ for kind in self.rejected_types)
@@ -37,7 +40,7 @@ class CompatibilityRule:
         return f"{subject} từ Python {self.minimum_version}; chưa có trong Python {target}."
 
 
-RULES = (
+API_RULES = (
     CompatibilityRule("PY-PATH-RGLOB-CASE", "pathlib.Path.rglob", "3.12",
                       "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.rglob",
                       "Dùng Python 3.12 trở lên hoặc tự lọc kết quả theo yêu cầu phân biệt hoa/thường.",
@@ -125,4 +128,30 @@ RULES = (
                       removed_in="3.12", parameters=("start", "stop", "step"), rejected_types=(float,)),
 )
 
-RGLOB_DOC = RULES[0].documentation_url
+SYNTAX_RULES = (
+    CompatibilityRule("PY-SYNTAX-EXCEPT-STAR", "except*", "3.11",
+                      "https://docs.python.org/3.11/whatsnew/3.11.html#pep-654-exception-groups-and-except",
+                      "Dùng Python 3.11 trở lên hoặc thiết kế lại cách xử lý nhóm ngoại lệ.",
+                      category="syntax"),
+    CompatibilityRule("PY-SYNTAX-SUBSCRIPT-UNPACK", "giải nén * trong chỉ mục", "3.11",
+                      "https://peps.python.org/pep-0646/#change-1-star-expressions-in-indexes",
+                      "Với chỉ mục gồm các giá trị, tạo tuple tường minh như obj[(*items,)]. "
+                      "Với chú thích kiểu, xem Unpack trong typing_extensions.",
+                      category="syntax"),
+    CompatibilityRule("PY-SYNTAX-VARARG-UNPACK", "*args: *Ts", "3.11",
+                      "https://peps.python.org/pep-0646/#change-2-args-as-a-typevartuple",
+                      "Dùng cú pháp Unpack[Ts] với typing_extensions nếu cần hỗ trợ Python 3.10.",
+                      category="syntax"),
+    CompatibilityRule("PY-SYNTAX-TYPE-ALIAS", "câu lệnh type", "3.12",
+                      "https://docs.python.org/3.12/whatsnew/3.12.html#pep-695-type-parameter-syntax",
+                      "Dùng Python 3.12 trở lên hoặc chuyển alias sang khai báo với typing.TypeAlias. "
+                      "Kiểm tra biểu thức tham chiếu về sau khi chuyển.",
+                      category="syntax"),
+    CompatibilityRule("PY-SYNTAX-TYPE-PARAMETERS", "danh sách tham số kiểu trên hàm hoặc lớp", "3.12",
+                      "https://docs.python.org/3.12/whatsnew/3.12.html#pep-695-type-parameter-syntax",
+                      "Dùng Python 3.12 trở lên hoặc khai báo TypeVar riêng và dùng Generic cho lớp.",
+                      category="syntax"),
+)
+
+RULES = API_RULES + SYNTAX_RULES
+RGLOB_DOC = API_RULES[0].documentation_url

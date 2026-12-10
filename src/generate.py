@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 
 from .common import DataError, digest
+from .literal_examples import literal_examples
 from .pairwise_scope import pairwise_examples
 from .worked_examples import worked_examples
 
@@ -25,8 +26,11 @@ kể cả kết quả đọc trước khi ghi, và dẫn nguồn của quy tắc
 nêu dãy theo thứ tự và số phần tử nếu được hỏi. Khi dẫn mã minh họa tích
 lũy, dẫn đủ đoạn gán initial và đoạn phát giá trị, cập nhật vòng lặp.
 Với divmod, nêu cả thương và số dư theo đúng thứ tự. Nếu có
-derived_pairwise_outputs, dùng các cặp đã tính cho input tương ứng
-và dẫn đoạn tài liệu mô tả quy tắc.
+derived_pairwise_outputs, nêu kết quả cho từng input, kể cả bộ lặp rỗng,
+và dẫn đoạn tài liệu mô tả quy tắc tương ứng.
+Với literal_examples, nêu kết quả cho từng lời gọi được hỏi và dẫn các ID
+trong citations của phiên bản tương ứng. Với hàm trả iterator, phân biệt
+các phần tử phát ra với kiểu đối tượng trả về.
 Với Counter.subtract rồi total, dẫn cả quy tắc trừ và quy tắc lấy tổng
 cho giá trị total. Nếu dùng số đếm 0 của khóa chưa có, dẫn định nghĩa đó.
 Với math.exp2, chỉ dùng kết quả ví dụ cho các phiên bản có ID trong citations.
@@ -102,7 +106,7 @@ SCHEMA = {"type": "object", "properties": {
 def prompt_version(system=None):
     contract = {"system": SYSTEM if system is None else system, "schema": SCHEMA}
     if system is None:
-        contract["draft_completion"] = "trunc_choice_v1_zip_citations_v3_counter_citations_v3_exp2_v3"
+        contract["draft_completion"] = "trunc_choice_v1_zip_citations_v3_counter_citations_v3_exp2_v3_isqrt_v1"
     return digest(contract)
 
 
@@ -141,6 +145,9 @@ def payload_for(question, versions, evidence):
     worked = worked_examples(question, versions, evidence)
     if worked:
         payload["worked_examples"] = worked
+    literal = literal_examples(question, versions, evidence)
+    if literal:
+        payload["literal_examples"] = literal
     return payload
 
 
