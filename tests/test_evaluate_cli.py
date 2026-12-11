@@ -1,20 +1,24 @@
 """Protect evaluation CLI option names without calling an LLM or using real gold."""
+import json
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
-from pathlib import Path
 from argparse import Namespace
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
 from unittest.mock import patch
 
 from src.common import ROOT, DataError, digest, file_hash, read_json, read_jsonl, write_json, write_jsonl
-from scripts.evaluate import freeze, report, retrieval_report, run, template
+from scripts.evaluate import freeze, main, report, retrieval_report, run, template
 from scripts.recheck_verifier import failed_verifications, load_pairs
 from src.verify import prompt_version
+from src.llm_client import LLMError
 from src.pipeline import Pipeline
 from src.query_terms import QUERY_EXPANSION_CONFIG, VI_API_HINTS
-from tests.fixtures import CONFIG, chunk, retriever
+from tests.fixtures import CONFIG, QueueClient, chunk, draft, retriever, verdict, verification
 
 
 class EvaluationCliTests(unittest.TestCase):
@@ -47,6 +51,67 @@ class EvaluationCliTests(unittest.TestCase):
         reviews = read_jsonl(target)
         self.assertEqual([review["mode"] for review in reviews], list("ABC"))
         self.assertTrue(all(review["system_status"] == "clarify" for review in reviews))
+
+    def test_validate_separate_questions_reports_pending_and_checks_sources(self):
+        base = read_jsonl(self.questions)[0]
+        write_jsonl(self.folder / "data/dev.jsonl", [base])
+        write_jsonl(self.folder / "data/chunks.jsonl", [chunk()])
+        pending = dict(base, question_id="pending", question="Thuộc tính gì?", split="test", group_id="external",
+                       requested_versions=["3.11"], expected_action="answer", gold_claims=["fixture"],
+                       acceptable_evidence_sets=[["d311"]], review_status="codex_source_reviewed")
+        reviewed = dict(pending, question_id="reviewed", question="Hành vi thế nào?", review_status="human_reviewed")
+        write_jsonl(self.questions, [pending, reviewed])
+        options = ["evaluate", "validate", "--split", "test", "--questions", str(self.questions)]
+        output = StringIO()
+        with patch("scripts.evaluate.ROOT", self.folder), patch("scripts.evaluate.load_environment"):
+            with patch.object(sys, "argv", options), redirect_stdout(output):
+                main()
+            self.assertEqual(json.loads(output.getvalue()), {
+                "split": "test", "questions": 2, "human_reviewed": 1, "pending_question_ids": ["pending"],
+            })
+            with patch.object(sys, "argv", options + ["--require-review"]), self.assertRaisesRegex(DataError, "pending"):
+                main()
+            write_jsonl(self.questions, [dict(pending, requested_versions=["3.10"]), reviewed])
+            with patch.object(sys, "argv", options), self.assertRaisesRegex(DataError, "không áp dụng"):
+                main()
+
+    def test_blind_template_round_trips_scores_and_counts_only_rejections(self):
+        base = read_jsonl(self.questions)[0]
+        questions = [
+            dict(base, question_id=f"grading_{i}", question=f"Ca chấm số {i} có thuộc tính gì?",
+                 requested_versions=["3.11"], expected_action="answer", gold_claims=["fixture"],
+                 acceptable_evidence_sets=[["d311"]])
+            for i in range(3)
+        ]
+        refusal = verification(verdict(), complete=False)
+        service_error = LLMError("fixture unavailable", {"calls": 1}, code=503, retryable=True)
+        client = QueueClient([reply for outcome in (refusal, refusal, service_error)
+                              for reply in (draft(), draft(), outcome)])
+        pipeline = Pipeline(retriever(), client, CONFIG)
+        records = [record for q in questions
+                   for record in pipeline.run_paired(q["question"], q["requested_versions"], q["question_id"])]
+        write_jsonl(self.questions, questions)
+        write_jsonl(self.runs, records)
+        target = self.folder / "blind.jsonl"
+        self.run_cli("review-template", "--runs", self.runs, "--questions", self.questions, "--out", target, "--blind")
+        reviews = read_jsonl(target)
+        self.assertEqual(len(reviews), len(records))
+        self.assertTrue(all("mode" not in row for row in reviews))
+        self.assertTrue(all(row["requested_versions"] == ["3.11"] for row in reviews))
+        self.assertCountEqual([row["run_id"] for row in reviews], [row["run_id"] for row in records])
+        marks = {records[1]["run_id"]: True, records[4]["run_id"]: False}
+        for row in reviews:
+            if row["run_id"] in marks:
+                correct = marks[row["run_id"]]
+                row.update(review_status="human_reviewed", reviewer="TEST_FIXTURE", reviewed_at="TEST_ONLY",
+                           answer_correct=correct, version_error=False, citation_links_correct=int(correct),
+                           claims_supported=int(correct))
+        write_jsonl(target, reviews)
+        metrics = self.folder / "metrics.json"
+        self.run_cli("summarize", "--runs", self.runs, "--questions", self.questions, "--reviews", target, "--out", metrics)
+        contents = metrics.with_suffix(".md").read_text(encoding="utf-8")
+        self.assertIn("Trong **2** lượt B đã trả lời và đã chấm, C chặn đúng **1** và chặn nhầm **1**", contents)
+        self.assertIn("| B chưa chấm | 0 | 0 | 1 |", contents)
 
     def test_retrieval_report_counts_complete_alternative_sets_after_delivery(self):
         base = read_jsonl(self.questions)[0]
@@ -231,6 +296,87 @@ class EvaluationCliTests(unittest.TestCase):
         for row in read_jsonl(args.runs):
             self.assertEqual(row["usage"]["calls"], 0)
             self.assertEqual(row["status"], "clarify")
+
+    def test_separate_freeze_runs_24_paired_questions_without_network(self):
+        base = read_jsonl(self.questions)[0]
+        questions = [
+            dict(base, question_id=f"synthetic_{number:02}", question=f"Ca giả lập {number} có thuộc tính gì?",
+                 split="test", group_id="synthetic_pairs", requested_versions=["3.11"], expected_action="answer",
+                 gold_claims=["Nhận định giả lập để kiểm thử luồng chương trình."], acceptable_evidence_sets=[["d311"]])
+            for number in range(24)
+        ]
+        source = self.folder / "separate.jsonl"
+        write_jsonl(source, questions)
+        original = source.read_text(encoding="utf-8").replace("\n", "\r\n").encode("utf-8-sig")
+        source.write_bytes(original)
+        write_jsonl(self.folder / "data/dev.jsonl", [base])
+        write_jsonl(self.folder / "data/chunks.jsonl", [chunk()])
+        folder = self.folder / "snapshot"
+        state = {"model_id": "SYNTHETIC_LLM_TEST_DOUBLE"}
+        client = QueueClient([reply for _ in questions for reply in (draft(), draft(), verification(verdict()))])
+
+        def make_fixture_pipeline(retriever_factory, log_path):
+            return Pipeline(retriever_factory, client, CONFIG, log_path)
+
+        with (patch("scripts.evaluate.ROOT", self.folder),
+              patch("scripts.evaluate.fingerprint", return_value=state),
+              patch("scripts.evaluate.load_environment"),
+              patch.object(sys, "argv", ["evaluate", "freeze", "--split", "test", "--questions", str(source),
+                                         "--out", str(folder), "--seed", "42"])):
+            main()
+        snapshot = read_json(folder / "freeze.json")
+        self.assertEqual(snapshot["source_questions_file"], source.name)
+        self.assertEqual(snapshot["questions_sha256"], file_hash(source))
+        self.assertEqual((folder / "questions.jsonl").read_bytes(), original)
+        self.assertEqual(source.read_bytes(), original)
+
+        with (patch("scripts.evaluate.fingerprint", return_value=state),
+              patch.dict(os.environ, {"GEMINI_API_KEY": "unused-fixture"}),
+              patch("src.common.load_config", return_value=CONFIG),
+              patch("src.runtime.make_retriever", return_value=retriever()),
+              patch("src.runtime.make_pipeline", side_effect=make_fixture_pipeline)):
+            run(Namespace(frozen=folder))
+
+        runs, frozen = folder / "runs.jsonl", folder / "questions.jsonl"
+        records = read_jsonl(runs)
+        self.assertEqual(len(records), 72)
+        self.assertEqual(len(client.calls), 72)
+        self.assertFalse(client.responses)
+        pairs = load_pairs(folder, snapshot)
+        self.assertEqual(len(pairs), 24)
+        for b, c in pairs:
+            self.assertEqual((b["status"], c["status"]), ("answer", "answer"))
+            self.assertEqual(c["paired_b_run_id"], b["run_id"])
+            self.assertEqual(c["b_draft_sha256"], digest({"claims": b["draft_claims"], "evidence": b["evidence"]}))
+
+        reviews, metrics = folder / "reviews.jsonl", folder / "metrics.json"
+        template(Namespace(runs=runs, questions=frozen, out=reviews))
+        report(Namespace(runs=runs, questions=frozen, reviews=reviews, out=metrics))
+        self.assertEqual(len(read_jsonl(reviews)), 72)
+        requests = read_json(metrics)["all"]
+        self.assertEqual([requests[mode]["requests"] for mode in "ABC"], [24, 24, 24])
+
+    def test_separate_freeze_enforces_review_split_and_dev_test_overlap(self):
+        base = read_jsonl(self.questions)[0]
+        write_jsonl(self.folder / "data/dev.jsonl", [base])
+        write_jsonl(self.folder / "data/chunks.jsonl", [])
+        selected = dict(base, question_id="external", question="Câu kiểm tra riêng?", group_id="external", split="test")
+        output = self.folder / "snapshot"
+        args = Namespace(split="test", questions=self.questions, out=output, repeats=1, seed=42)
+        cases = (
+            (dict(selected, review_status="codex_source_reviewed"), "Câu hỏi cần người rà soát"),
+            (dict(selected, split="dev"), "Nhãn split"),
+            (dict(selected, group_id=base["group_id"]), "Rò rỉ group_id"),
+            (dict(selected, question=base["question"]), "Câu gần trùng"),
+        )
+        with patch("scripts.evaluate.ROOT", self.folder), patch("scripts.evaluate.fingerprint") as state:
+            for row, message in cases:
+                with self.subTest(message=message):
+                    write_jsonl(args.questions, [row])
+                    with self.assertRaisesRegex(DataError, message):
+                        freeze(args)
+                    self.assertFalse(output.exists())
+            state.assert_not_called()
 
     def test_changed_gold_after_run(self):
         args = self.frozen_report()

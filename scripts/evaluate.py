@@ -9,8 +9,9 @@ import random
 import sys
 from pathlib import Path
 
-from src.common import ROOT, DataError, append_jsonl, digest, file_hash, load_environment, read_json, read_jsonl, utc_now, write_json, write_jsonl
-from src.evaluation import ratio, summarize, validate_dataset
+from src.common import (ROOT, DataError, append_jsonl, digest, file_hash, load_environment, parse_jsonl, read_json,
+                        read_jsonl, utc_now, write_json, write_jsonl)
+from src.evaluation import corpus_for_review, question_has_human_review, ratio, summarize, validate_dataset
 from src.query_terms import (QUERY_EXPANSION_CONFIG, VI_API_HINTS, VI_DEFINITION_COMPARE, VI_HYBRID,
                              VI_HYBRID_CONTEXT, VI_SECTION_COMPARE, VI_TECHNICAL_TERMS, VI_TYPED_COMPARE)
 from src.version_policy import prepare
@@ -38,12 +39,24 @@ def fingerprint(root=ROOT):
             "prompts": {"generate": generation_version(), "verify": verification_version()}}
 
 
-def corpus_for_review():
-    chunks = read_jsonl(ROOT / "data/chunks.jsonl")
-    by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
-    if len(by_id) != len(chunks):
-        raise DataError("Trùng chunk_id trong corpus")
-    return by_id
+def validate_questions(args):
+    path = args.questions or ROOT / "data" / (args.split + ".jsonl")
+    selected = read_jsonl(path)
+    other = read_jsonl(ROOT / "data" / ("test.jsonl" if args.split == "dev" else "dev.jsonl"))
+    check_sources = args.require_review or args.questions is not None
+    if check_sources and not selected:
+        raise DataError("Tập cần rà soát đang rỗng: " + args.split)
+    if any(q.get("split") != args.split for q in selected) or any(q.get("split") == args.split for q in other):
+        raise DataError("Nhãn split không khớp tên tập")
+    chunks = corpus_for_review(ROOT) if check_sources else None
+    summary = validate_dataset(selected, other, require_review=args.require_review, chunks_by_id=chunks)
+    if args.questions is None:
+        print(summary)
+    else:
+        pending = [q["question_id"] for q in selected if not question_has_human_review(q)]
+        print(json.dumps({"split": args.split, "questions": len(selected),
+                          "human_reviewed": len(selected) - len(pending), "pending_question_ids": pending},
+                         ensure_ascii=False, indent=2))
 
 
 def clause_alignment(pair, positions):
@@ -128,11 +141,17 @@ def retrieval_report(args):
 
 
 def freeze(args):
-    questions = read_jsonl(ROOT / "data" / (args.split + ".jsonl"))
+    dataset_path = getattr(args, "questions", None)
+    if dataset_path is None:
+        questions = read_jsonl(ROOT / "data" / (args.split + ".jsonl"))
+    else:
+        dataset_path = Path(dataset_path)
+        source_bytes = dataset_path.read_bytes()
+        questions = parse_jsonl(source_bytes.decode("utf-8-sig"), dataset_path)
     other_questions = read_jsonl(ROOT / "data" / ("test.jsonl" if args.split == "dev" else "dev.jsonl"))
     if not questions:
         raise DataError("Tập câu hỏi rỗng; chuẩn bị và rà soát trước khi đóng băng")
-    validate_dataset(questions, other_questions, require_review=True, chunks_by_id=corpus_for_review())
+    validate_dataset(questions, other_questions, require_review=True, chunks_by_id=corpus_for_review(ROOT))
     if any(q["split"] != args.split for q in questions) or any(q["split"] == args.split for q in other_questions):
         raise DataError("Nhãn split không khớp tên tập")
     state = fingerprint()
@@ -144,11 +163,17 @@ def freeze(args):
     if target.exists():
         raise DataError("Thư mục đóng băng đã tồn tại; chọn thư mục mới")
     target.mkdir(parents=True)
-    write_jsonl(target / "questions.jsonl", questions)
+    frozen_questions = target / "questions.jsonl"
+    if dataset_path is None:
+        write_jsonl(frozen_questions, questions)
+    else:
+        frozen_questions.write_bytes(source_bytes)
     snapshot = {"created_at": utc_now(), "split": args.split, "state": state,
-               "fingerprint": digest(state), "questions_sha256": file_hash(target / "questions.jsonl"),
+               "fingerprint": digest(state), "questions_sha256": file_hash(frozen_questions),
                "seed": args.seed, "repeats": args.repeats,
                "timing": "Nạp và warm-up embedding trước vòng đo; C = tổng B + kiểm chứng; p95 nearest rank"}
+    if dataset_path is not None:
+        snapshot["source_questions_file"] = dataset_path.name
     snapshot["snapshot_id"] = digest(snapshot)
     write_json(target / "freeze.json", snapshot)
     print("Đã đóng băng: " + str(target))
@@ -227,6 +252,7 @@ def template(args):
     for record in records:
         question = match_gold_question(record, questions_by_id)
         review_rows.append({"run_id": record["run_id"], "question_id": record["question_id"], "mode": record["mode"],
+                     "requested_versions": record.get("requested_versions", question.get("requested_versions", [])),
                      "question": record["question"], "expected_action": question["expected_action"], "gold_claims": question["gold_claims"],
                      "system_status": record["status"], "system_answer": record["answer"], "claims": record["claims"],
                      "evidence": record["evidence"], "answer_correct": None, "version_error": None,
@@ -235,6 +261,10 @@ def template(args):
                      "review_status": "needs_human_review", "reviewer": "", "reviewed_at": "", "notes": ""})
     if Path(args.out).exists():
         raise DataError("Không ghi đè phiếu chấm đã có")
+    if getattr(args, "blind", False):
+        for row in review_rows:
+            del row["mode"]
+        random.SystemRandom().shuffle(review_rows)
     write_jsonl(args.out, review_rows)
     print("Đã tạo phiếu chấm; xem mục Chấm điểm thủ công trong README.md")
 
@@ -312,6 +342,12 @@ def report(args):
     for grade, label in (("correct", "B đúng"), ("incorrect", "B sai"), ("pending_review", "B chưa chấm")):
         counts = metrics["C"]["paired_verification"][grade]
         lines.append(f'| {label} | {counts["answer"]} | {counts["insufficient_evidence"]} | {counts["error"]} |')
+    paired = metrics["C"]["paired_verification"]
+    blocked_incorrect = paired["incorrect"]["insufficient_evidence"]
+    blocked_correct = paired["correct"]["insufficient_evidence"]
+    scored_b = sum(paired["correct"].values()) + sum(paired["incorrect"].values())
+    lines.extend(["", f"Trong **{scored_b}** lượt B đã trả lời và đã chấm, "
+                  f"C chặn đúng **{blocked_incorrect}** và chặn nhầm **{blocked_correct}**."])
     Path(args.out).with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("Đã tổng hợp từ log và phiếu chấm, không dùng verifier làm giám khảo.")
 
@@ -323,6 +359,7 @@ def main():
     command_parser = subcommands.add_parser("validate")
     command_parser.add_argument("--require-review", action="store_true")
     command_parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    command_parser.add_argument("--questions", type=Path, help="Kiểm tra tập JSONL riêng với corpus và split đối diện")
     command_parser = subcommands.add_parser("retrieval", help="Đo độ phủ nguồn bằng embedding cục bộ")
     command_parser.add_argument("--split", choices=["dev", "test"], default="dev")
     command_parser.add_argument("--questions", type=Path, help="Đo riêng một bộ câu hỏi JSONL cho split đã chọn")
@@ -334,6 +371,7 @@ def main():
     command_parser.add_argument("--out", help="Ghi JSON gồm thứ hạng nguồn của từng câu")
     command_parser = subcommands.add_parser("freeze")
     command_parser.add_argument("--split", choices=["dev", "test"], required=True)
+    command_parser.add_argument("--questions", type=Path, help="Đóng băng tệp JSONL đã duyệt cho split đã chọn")
     command_parser.add_argument("--out", required=True)
     command_parser.add_argument("--repeats", type=int, default=1)
     command_parser.add_argument("--seed", type=int, default=2026)
@@ -343,22 +381,13 @@ def main():
     command_parser.add_argument("--runs", required=True)
     command_parser.add_argument("--questions", required=True)
     command_parser.add_argument("--out", required=True)
+    command_parser.add_argument("--blind", action="store_true", help="Ẩn nhãn A/B/C và xáo thứ tự phiếu")
     command_parser = subcommands.add_parser("summarize")
     for option in ("runs", "questions", "reviews", "out"):
         command_parser.add_argument("--" + option, required=True)
     args = parser.parse_args()
-    if args.command == "validate":
-        selected = read_jsonl(ROOT / "data" / (args.split + ".jsonl"))
-        other = read_jsonl(ROOT / "data" / ("test.jsonl" if args.split == "dev" else "dev.jsonl"))
-        if args.require_review and not selected:
-            raise DataError("Tập cần rà soát đang rỗng: " + args.split)
-        if any(q.get("split") != args.split for q in selected) or any(q.get("split") == args.split for q in other):
-            raise DataError("Nhãn split không khớp tên tập")
-        chunks = corpus_for_review() if args.require_review else None
-        print(validate_dataset(selected, other, require_review=args.require_review, chunks_by_id=chunks))
-    else:
-        {"freeze": freeze, "run": run, "review-template": template, "summarize": report,
-         "retrieval": retrieval_report}[args.command](args)
+    {"validate": validate_questions, "freeze": freeze, "run": run, "review-template": template,
+     "summarize": report, "retrieval": retrieval_report}[args.command](args)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,6 @@ from src.common import ROOT
 from src.compatibility import scan_compatibility
 from src.compatibility_archives import scan_uploads
 from src.compatibility_patch import IMP_RULE, imp_question_operations, preview_file_patch, preview_patch
-from tests.fixtures import QueueClient, chunk, draft, verification, verdict
 
 
 def first_imp(source):
@@ -42,12 +41,13 @@ class ImpPreviewTests(unittest.TestCase):
             "from imp import reload, find_module\n",
             "import imp, os\nimp.reload(mod)\n",
             "import imp as old\nold.reload(mod)\nold.find_module('os')\n",
-            "import imp as old\nold.reload(mod)\nold.cache_from_source(path)\n",
-            "import imp as old\nold.reload(mod)\nrun(old)\n",
+            "import imp as old\nold.reload(mod)\nold.cache_from_source(path)\nrun(old)\n",
             "import imp as old\nold.reload(mod)\nglobals()['old']\n",
             "import imp as old\nold.reload(mod)\ndef nested(old):\n    return old.reload(mod)\n",
-            "import imp as old\nold.reload(mod)\nold = other\n",
+            "import imp as old\nold.reload(mod)\nold.cache_from_source(path)\nold = other\n",
             "import imp as old\nold.reload = custom\n",
+            "import imp as __old\nold = __old.reload(mod)\n"
+            "class Example:\n    value = __old.cache_from_source(path)\n",
             "def f():\n    import imp as old\n    return old.reload(mod)\n",
         )
         for source in cases:
@@ -76,6 +76,64 @@ class ImpPreviewTests(unittest.TestCase):
         preview = preview_patch(source, first_imp(source), "3.12", "demo.py")
         self.assertEqual(preview.updated_source, expected)
         self.assertEqual((preview.before_count, preview.after_count), (1, 0))
+
+    def test_mixed_module_alias_rewrites_only_references_for_the_second_module(self):
+        source = ("_compat_old_util = 1\r\nimport imp as old\r\n"
+                  "def use():\r\n    _compat_old_util_2 = 2\r\n"
+                  "    return old.reload(mod), old.cache_from_source(path), old.source_from_cache(cache)\r\n"
+                  "note = 'old.cache_from_source'  # old.source_from_cache stays here\r\n")
+        preview = preview_patch(source, first_imp(source), "3.12", "demo.py")
+        self.assertEqual((preview.before_count, preview.after_count), (1, 0))
+        self.assertIn("import importlib as old\r\nimport importlib.util as _compat_old_util_3\r\n",
+                      preview.updated_source)
+        self.assertIn("old.reload(mod), _compat_old_util_3.cache_from_source(path), "
+                      "_compat_old_util_3.source_from_cache(cache)", preview.updated_source)
+        self.assertIn("note = 'old.cache_from_source'  # old.source_from_cache stays here", preview.updated_source)
+
+    def test_whole_file_keeps_generated_aliases_distinct(self):
+        source = ("import imp as one; import imp as two\n"
+                  "one.reload(module); one.cache_from_source(path)\n"
+                  "two.reload(module); two.source_from_cache(path)\n")
+        preview = preview_file_patch(source, "3.12", "demo.py")
+        self.assertEqual((preview.before_count, preview.after_count), (2, 0))
+        self.assertIn("_compat_one_util.cache_from_source(path)", preview.updated_source)
+        self.assertIn("_compat_two_util.source_from_cache(path)", preview.updated_source)
+
+    def test_patches_route_debug_fstrings_with_rewritten_references_to_manual(self):
+        cases = (
+            ("import imp\nagain = imp.reload\n", "imp.cache_from_source('demo.py')",
+             "_compat_imp_util.cache_from_source('demo.py')"),
+            ("import configparser\n", "configparser.SafeConfigParser", "configparser.ConfigParser"),
+            ("import configparser as from\u0301\n", "from\u0301.SafeConfigParser", "from\u0301.ConfigParser"),
+        )
+        for imports, reference, replacement in cases:
+            for field in ("{" + reference + "=}", "{" + reference + " = !s:>12}",
+                          "{42:{" + reference + "=}}"):
+                with self.subTest(field=field):
+                    source = imports + f'label = f"label: {field}"\n'
+                    finding, = scan_compatibility(source, "3.12")
+                    decisions = {}
+                    self.assertIsNone(preview_patch(source, finding.to_dict(), "3.12", "demo.py"))
+                    self.assertIsNone(preview_file_patch(source, "3.12", "demo.py", decisions=decisions))
+                    self.assertEqual(decisions, {
+                        (finding.rule_id, finding.line, finding.column): "debugFStringLabelChanged",
+                    })
+
+            with self.subTest(reference=reference):
+                source = imports + f'label = f"label={{{reference}!s}}"\n'
+                preview = preview_file_patch(source, "3.12", "demo.py")
+                self.assertIn(f'label = f"label={{{replacement}!s}}"', preview.updated_source)
+
+    def test_file_preview_keeps_independent_patch_when_debug_fstring_requires_manual_work(self):
+        source = ("import imp\nagain = imp.reload\n"
+                  "label = f'{imp.cache_from_source(path)=}'\n"
+                  "from configparser import SafeConfigParser\n")
+        decisions = {}
+        preview = preview_file_patch(source, "3.12", "demo.py", decisions=decisions)
+        self.assertEqual((preview.before_count, preview.after_count), (2, 1))
+        self.assertIn("label = f'{imp.cache_from_source(path)=}'", preview.updated_source)
+        self.assertIn("from configparser import ConfigParser as SafeConfigParser", preview.updated_source)
+        self.assertEqual(decisions[(IMP_RULE, 1, 1)], "debugFStringLabelChanged")
 
     def test_split_keeps_inline_suite_and_nested_indentation(self):
         cases = (
@@ -124,6 +182,8 @@ class ImpPreviewTests(unittest.TestCase):
 
     def test_editor_shows_patch_and_verified_upgrade_without_sending_local_code(self):
         from streamlit.testing.v1 import AppTest
+
+        from tests.fixtures import QueueClient, chunk, draft, verification, verdict
 
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
         app.sidebar.radio[0].set_value("Kiểm tra tương thích").run()

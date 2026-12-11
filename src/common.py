@@ -38,8 +38,12 @@ def read_json(path):
 
 
 def read_jsonl(path):
+    return parse_jsonl(Path(path).read_text(encoding="utf-8-sig"), path)
+
+
+def parse_jsonl(text, path):
     rows = []
-    for line_no, line in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
+    for line_no, line in enumerate(text.splitlines(), 1):
         if line.strip():
             try:
                 row = json.loads(line)

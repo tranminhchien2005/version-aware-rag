@@ -20,7 +20,7 @@ from .query_terms import (QUERY_EXPANSION_CONFIG, VI_API_HINTS, VI_HYBRID, VI_HY
                           VI_DEFINITION_COMPARE, VI_SECTION_COMPARE, clause_api_hints, comparison_clauses,
                           VI_TYPED_COMPARE, definition_terms, english_keyword_terms, operation_cues,
                           expand_vietnamese_query, comparison_api_pair, described_section, behavior_phrases,
-                          section_facets, answer_source_facets)
+                          section_facets, affix_source_facets, answer_source_facets)
 from .version_policy import eligible, prepare, validate_chunk
 
 
@@ -299,6 +299,12 @@ class Retriever:
                 if inferred in self.api_sections:
                     matching_names = [inferred]
                     conditions = {inferred: behavior_phrases(question)}
+        elif (self.query_expansion == VI_API_HINTS and self.ranking == "api_anchor_context" and not explicit_names
+              and set(matching_names) <= {"str", "bytes", "bytearray"}):
+            facets = affix_source_facets(question)
+            if facets and all(name in self.api_sections for name in facets):
+                matching_names = list(facets)
+                conditions = facets
         if self.query_expansion not in (None, VI_TECHNICAL_TERMS) and self.ranking == "api_anchor_context" and not pair:
             for name, phrases in answer_source_facets(question).items():
                 if name in matching_names:

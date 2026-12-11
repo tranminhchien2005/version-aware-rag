@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import copy
+import re
+import unicodedata
 
 from .common import DataError, digest
 from .literal_examples import literal_examples
@@ -10,6 +12,8 @@ from .worked_examples import worked_examples
 
 SYSTEM = """Bạn trả lời bằng tiếng Việt về tài liệu kỹ thuật Python dựa trên bằng chứng.
 Tên API, hàm, lớp và mã nguồn giữ nguyên. Mỗi claim chỉ chứa một ý có thể kiểm tra.
+Viết phần diễn giải của từng claim bằng tiếng Việt kể cả khi nguồn bằng tiếng Anh.
+Giữ nguyên tên API, tham số, giá trị và mã Python trong phần diễn giải.
 Mỗi claim phải có applies_to và evidence_ids. Tách rõ nhận định cho từng phiên bản.
 Khi requested_versions có nhiều phiên bản, trả lời đủ từng phiên bản rồi nêu
 điểm khác nhau. Trước khi chọn status=answer, kiểm tra mọi phiên bản được hỏi
@@ -17,6 +21,10 @@ Khi requested_versions có nhiều phiên bản, trả lời đủ từng phiên
 Một claim chỉ gắn applies_to cho phiên bản mới chưa trả lời phần phiên bản cũ.
 Đọc cả mô tả lẫn ví dụ trong nguồn của từng phiên bản để tìm căn cứ.
 Với câu nhiều ý, kiểm tra từng vế có đáp án và nguồn cho từng phiên bản.
+Khi so sánh hành vi chung của removeprefix()/removesuffix() với lstrip()/rstrip(),
+nêu kết quả khi cụm khớp và khi cụm không khớp ở đúng đầu đang hỏi. Nêu riêng
+quy tắc bỏ các ký tự hoặc byte liên tiếp thuộc tập đã cho. Dẫn nguồn tương ứng
+cho từng phiên bản. Câu hỏi về một đầu vào cụ thể chỉ cần kết quả được hỏi.
 Khi đề cho dữ liệu cụ thể và hỏi kết quả, áp dụng quy tắc được dẫn cho từng
 đầu vào và tùy chọn. Nêu giá trị trả về, các phần tử theo thứ tự, trạng thái
 rỗng hoặc ngoại lệ tương ứng mà đề hỏi. Chỉ mô tả quy tắc, kiểu hay số lượng
@@ -103,10 +111,72 @@ SCHEMA = {"type": "object", "properties": {
     "required": ["status", "claims"], "additionalProperties": False}
 
 
+LOCALIZE = """Viết lại các claim được liệt kê trong claims_to_localize bằng tiếng Việt.
+Giữ nguyên nội dung, thứ tự, số claim, applies_to và evidence_ids. Giữ chính xác tên
+API, tên ngoại lệ, giá trị Python và mã nguồn. Giữ cách đặt backtick trong bản nháp.
+Các claim còn lại chép nguyên văn.
+Chỉ dùng claim_id để xác định vị trí. Trả lại JSON theo schema đã cho."""
+
+_CODE_SPANS = re.compile(
+    r"```[\s\S]*?```|`[^`\n]+`|\b[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*(?:\([^()\n]*\)|\[[^\]\n]*\])"
+    r"|\b[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+"
+    r"|\b(?:[A-Z][A-Za-z0-9_]*(?:Error|Exception|Warning)|Exception|Warning|StopIteration|StopAsyncIteration|"
+    r"KeyboardInterrupt|SystemExit|GeneratorExit|None|True|False)\b"
+)
+_VIETNAMESE_MARK = re.compile(r"đ|[aeiouy][\u0300\u0301\u0302\u0303\u0306\u0309\u031b\u0323]")
+_VIETNAMESE_ASCII = re.compile(r"\b(?:lam sao|nhu the nao|tra ve|khong|neu|van ban|chuoi|ky tu|dung)\b")
+_ENGLISH_WORD = re.compile(r"\b(?:the|with|without|if|then|otherwise|from|rather|than|when|which|only|"
+                           r"returns?|removes?|strips?|characters?|specified|unchanged|argument)\b")
+_SHORT_ENGLISH_PREDICATE = re.compile(
+    r"\b(?:raises?\s+instead\s+of|(?:is|are|was|were)\s+(?:deprecated|removed|required|unsupported|forbidden))\b"
+)
+_VERSION_LEAD = re.compile(r"^\s*(?:trong|trên|ở|với|từ|kể từ)\s+(?:phiên bản\s+)?"
+                           r"(?:python\s+)?\d+\.\d+(?:\.\d+)?\s*,?", re.IGNORECASE)
+
+
+def _prose(text):
+    return _CODE_SPANS.sub(" ", text).casefold()
+
+
+def _has_vietnamese(text):
+    return bool(_VIETNAMESE_MARK.search(unicodedata.normalize("NFD", text)) or _VIETNAMESE_ASCII.search(text))
+
+
+def claims_to_localize(question, claims):
+    """Flag clearly English prose in Vietnamese requests, excluding Python snippets."""
+    if not _has_vietnamese(_prose(question)):
+        return []
+    flagged = []
+    for claim in claims:
+        prose = _prose(_VERSION_LEAD.sub("", claim["text"]))
+        if not _has_vietnamese(prose) and (
+            _SHORT_ENGLISH_PREDICATE.search(prose) or len(set(_ENGLISH_WORD.findall(prose))) >= 3
+        ):
+            flagged.append(claim["claim_id"])
+    return flagged
+
+
+def validate_localization(original, localized, flagged):
+    if len(localized["claims"]) != len(original["claims"]):
+        raise DataError("Bản diễn giải tiếng Việt thay đổi số nhận định")
+    for before, after in zip(original["claims"], localized["claims"]):
+        if before["claim_id"] not in flagged:
+            if before != after:
+                raise DataError("Bản diễn giải tiếng Việt sửa nhận định ngoài phạm vi")
+            continue
+        if (any(before[field] != after[field] for field in ("applies_to", "evidence_ids"))
+                or _CODE_SPANS.findall(before["text"]) != _CODE_SPANS.findall(after["text"])):
+            raise DataError("Bản diễn giải tiếng Việt thay đổi phiên bản, nguồn hoặc mã Python")
+        if not _has_vietnamese(_prose(_VERSION_LEAD.sub("", after["text"]))):
+            raise DataError("Bản diễn giải vẫn thiếu phần tiếng Việt")
+
+
 def prompt_version(system=None):
     contract = {"system": SYSTEM if system is None else system, "schema": SCHEMA}
     if system is None:
         contract["draft_completion"] = "trunc_choice_v1_zip_citations_v3_counter_citations_v3_exp2_v3_isqrt_v1"
+        contract["language_repair"] = LOCALIZE
+        contract["affix_no_match_completion"] = 1
     return digest(contract)
 
 

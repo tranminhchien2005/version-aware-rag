@@ -4,8 +4,20 @@ from __future__ import annotations
 import math
 import statistics
 
-from .common import DataError, STATUSES
+from .common import DataError, STATUSES, read_jsonl
 from .version_policy import eligible, prepare, validate_chunk
+
+
+def question_has_human_review(row):
+    return row["review_status"] == "human_reviewed" and bool(row.get("reviewer")) and bool(row.get("reviewed_at"))
+
+
+def corpus_for_review(root):
+    chunks = read_jsonl(root / "data/chunks.jsonl")
+    by_id = {chunk["chunk_id"]: chunk for chunk in chunks}
+    if len(by_id) != len(chunks):
+        raise DataError("Trùng chunk_id trong corpus")
+    return by_id
 
 
 def validate_gold_versions(row, chunks_by_id):
@@ -73,7 +85,7 @@ def validate_dataset(rows, other_rows=(), require_review=True, known_ids=None, *
         if chunks_by_id is not None and row["question_id"] in selected_ids and row["expected_action"] == "answer":
             validate_gold_versions(row, chunks_by_id)
         if require_review and row["question_id"] in selected_ids:
-            if row["review_status"] != "human_reviewed" or not row.get("reviewer") or not row.get("reviewed_at"):
+            if not question_has_human_review(row):
                 raise DataError("Câu hỏi cần người rà soát: " + row["question_id"])
             if row["expected_action"] == "answer" and (not gold or not evidence_sets):
                 raise DataError("Câu có đáp án phải có gold_claims và bộ bằng chứng")

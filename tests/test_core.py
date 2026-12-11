@@ -209,6 +209,65 @@ class VerifierTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_vietnamese_generation_repairs_english_prose_and_keeps_python(self):
+        code = "`str.removeprefix('xy')`"
+        original = draft()
+        original["claims"][0]["text"] = code + " returns the original string when the prefix does not match."
+        localized = draft()
+        localized["claims"][0]["text"] = code + " trả lại nội dung chuỗi gốc khi tiền tố không khớp."
+        client = QueueClient([original, localized, verification(verdict())])
+        b, c = Pipeline(retriever(), client, CONFIG).run_verified("Hàm xử lý tiền tố thế nào?", ["3.11"])
+        self.assertEqual((b["status"], c["status"]), ("answer", "answer"))
+        self.assertEqual([call["purpose"] for call in client.calls], ["generate", "generate", "verify"])
+        self.assertEqual(client.calls[1]["payload"]["claims_to_localize"], ["c1"])
+        self.assertEqual(client.calls[0]["payload"]["evidence"], client.calls[1]["payload"]["evidence"])
+        self.assertIn(code + " trả lại", b["answer"])
+        self.assertEqual(c["draft_claims"], b["draft_claims"])
+        self.assertEqual(b["usage"]["calls"], 2)
+
+    def test_language_repair_cannot_publish_english_or_change_explicit_code(self):
+        original = draft()
+        original["claims"][0]["text"] = "`str.removeprefix('xy')` returns the original string when the prefix does not match."
+        for text in (original["claims"][0]["text"], "`str.removesuffix('xy')` giữ nội dung chuỗi gốc."):
+            with self.subTest(text=text):
+                repaired = draft()
+                repaired["claims"][0]["text"] = text
+                client = QueueClient([original, repaired])
+                b = Pipeline(retriever(), client, CONFIG).run("Hàm xử lý chuỗi thế nào?", ["3.11"], "B")
+                self.assertEqual(b["status"], "error")
+                self.assertEqual(b["claims"], [])
+                self.assertEqual(len(client.calls), 2)
+
+    def test_vietnamese_prose_may_contain_english_python_literals(self):
+        text = "Dùng `print('the prefix returns from the path')` để in chuỗi trong Python."
+        response = draft()
+        response["claims"][0]["text"] = text
+        client = QueueClient([response])
+        b = Pipeline(retriever(), client, CONFIG).run("In ví dụ về chuỗi thế nào?", ["3.11"], "B")
+        self.assertEqual(b["claims"][0]["text"], text)
+        self.assertEqual(len(client.calls), 1)
+
+    def test_short_english_exception_claim_is_localized_after_a_vietnamese_version_lead(self):
+        question = "Trong Python 3.11, hàm đợi ném ngoại lệ nào?"
+        original = draft()
+        original["claims"][0]["text"] = (
+            "Ở Python 3.11, asyncio.wait_for raises TimeoutError instead of asyncio.TimeoutError."
+        )
+        localized = "Ở Python 3.11, asyncio.wait_for ném TimeoutError thay cho asyncio.TimeoutError."
+        for text, expected in (
+            (localized, "answer"),
+            (localized.replace("ném TimeoutError", "ném ValueError"), "error"),
+            (original["claims"][0]["text"], "error"),
+        ):
+            with self.subTest(text=text):
+                repaired = draft()
+                repaired["claims"][0]["text"] = text
+                client = QueueClient([original, repaired])
+                b = Pipeline(retriever(), client, CONFIG).run(question, ["3.11"], "B")
+                self.assertEqual(b["status"], expected)
+                self.assertEqual(client.calls[1]["payload"]["claims_to_localize"], ["c1"])
+                self.assertEqual([claim["text"] for claim in b["claims"]], [localized] if expected == "answer" else [])
+
     def test_paired_ba_loads_resources_once_and_verifies_without_another_search(self):
         r = retriever()
         r.search = Mock(wraps=r.search)
