@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.11'
           cache: pip
@@ -40,22 +40,22 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         id: python310
         with:
           python-version: '3.10'
           update-environment: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         id: python311
         with:
           python-version: '3.11'
           update-environment: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         id: python312
         with:
           python-version: '3.12'
@@ -162,7 +162,7 @@ jobs:
           "$PYTHON_312" -m scripts.compare_compatibility_snapshots "$RUNNER_TEMP/compatibility-snapshot.json" \
             "${baseline[@]}" "${prior[@]}" --current-run "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_ID" \
             --out "$RUNNER_TEMP/compatibility-history.json" --trend-out "$RUNNER_TEMP/compatibility-trend.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.compare.outcome == 'success' }}
         with:
           name: python-compatibility-snapshot
@@ -187,7 +187,7 @@ jobs:
             --trend "$RUNNER_TEMP/compatibility-trend.json" \
             --repository-url "$GITHUB_SERVER_URL/$SCANNED_REPO" --head-sha "$SCANNED_SHA" --scan-scope "$scope" \
             --details "$RUNNER_TEMP/compatibility-summary.md" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         if: ${{ !cancelled() && (steps.compare.outcome != 'skipped' || steps.changes.outcome == 'success') }}
         with:
           name: python-compatibility
