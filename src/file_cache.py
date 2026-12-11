@@ -24,30 +24,29 @@ if os.name == "nt":
 
 
 def _signature(stream):
+    # POSIX timestamps can stay equal across same-tick edits, and stat
+    # does not expose a portable change sequence for the opened file.
+    if os.name != "nt":
+        return None
+
     stat = os.fstat(stream.fileno())
-    changed = stat.st_ctime_ns
-    if os.name == "nt":
-        # Python 3.11 exposes creation time as ctime on Windows. NTFS change
-        # time also catches an in-place edit followed by restoring the mtime.
-        info = _FileBasicInfo()
-        if not _get_info(msvcrt.get_osfhandle(stream.fileno()), 0,
-                         ctypes.byref(info), ctypes.sizeof(info)) or info.change <= 0:
-            return None
-        # A same-tick write can leave both timestamps equal. The NTFS journal
-        # sequence detects those edits as well. Other filesystems rehash.
-        data = ctypes.create_string_buffer(4096)
-        returned = ctypes.c_ulong()
-        if not _device_control(msvcrt.get_osfhandle(stream.fileno()), 0x900EB, None, 0,
-                               data, len(data), ctypes.byref(returned), None):
-            return None
-        if returned.value < 32 or int.from_bytes(data.raw[4:6], "little") != 2:
-            return None
-        usn = int.from_bytes(data.raw[24:32], "little", signed=True)
-        if usn <= 0:
-            # The call can succeed without a recorded update sequence number.
-            return None
-        changed = (info.change, usn)
-    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, changed
+    handle = msvcrt.get_osfhandle(stream.fileno())
+    info = _FileBasicInfo()
+    if not _get_info(handle, 0, ctypes.byref(info), ctypes.sizeof(info)) or info.change <= 0:
+        return None
+
+    # The NTFS journal sequence detects same-tick writes even if the mtime
+    # is restored. Filesystems without a recorded sequence rehash.
+    data = ctypes.create_string_buffer(4096)
+    returned = ctypes.c_ulong()
+    if not _device_control(handle, 0x900EB, None, 0, data, len(data), ctypes.byref(returned), None):
+        return None
+    if returned.value < 32 or int.from_bytes(data.raw[4:6], "little") != 2:
+        return None
+    usn = int.from_bytes(data.raw[24:32], "little", signed=True)
+    if usn <= 0:
+        return None
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, (info.change, usn)
 
 
 _hashes = OrderedDict()

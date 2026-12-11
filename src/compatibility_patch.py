@@ -17,6 +17,30 @@ from .compatibility import scan_compatibility
 CONFIG_RULE = "PY-CONFIGPARSER-SAFE"
 IMP_RULE = "PY-IMP-REMOVED"
 PATCH_RULES = {CONFIG_RULE, IMP_RULE}
+PATCH_REASONS = {
+    "verified": ("exported", "Bản sửa đã qua quét lại và có trong tệp diff."),
+    "ready": ("ready", "Bản sửa đã qua quét lại và sẵn sàng để xuất diff."),
+    "unsupportedTarget": ("manual", "Phiên bản đích hiện chưa có bản vá tự động."),
+    "noAutomaticRule": ("manual", "Quy tắc này hiện chỉ có hướng dẫn sửa thủ công."),
+    "unsupportedSourcePattern": ("manual", "Cách viết này nằm ngoài các mẫu sửa tự động."),
+    "ambiguousImportBinding": ("manual", "Chưa xác định được một import và các cách dùng bí danh an toàn."),
+    "noObservedImpUsage": ("manual", "Chưa tìm thấy cách dùng imp để chọn mô-đun thay thế."),
+    "manualImpMigration": ("manual", "Import dùng API imp cần chọn cách chuyển đổi thủ công theo cách gọi."),
+    "debugFStringLabelChanged": ("manual", "Bản vá đổi phần chữ hiển thị do cú pháp f-string dạng biểu thức kèm dấu =."),
+    "verificationFailed": ("manual", "Bước quét lại chưa xác nhận được một bản sửa an toàn."),
+    "overlappingEdits": ("manual", "Các sửa đổi được chọn chồng lấn trong cùng tệp."),
+    "existingFinding": ("skipped", "Cảnh báo đã có trong snapshot gốc."),
+    "filteredOut": ("skipped", "Cảnh báo nằm ngoài bộ lọc tệp hoặc quy tắc của diff."),
+    "archiveMemberConflict": ("skipped", "Đường dẫn thành viên ZIP trùng hoặc có lỗi quét."),
+    "unsupportedPath": ("skipped", "Đường dẫn tệp không thể dùng an toàn trong diff."),
+    "unsupportedEncoding": ("skipped", "Không giữ được mã hóa nguồn khi tạo diff."),
+    "sourceChanged": ("skipped", "Tệp nguồn đã thay đổi sau lượt quét."),
+    "sourceUnavailable": ("skipped", "Không đọc lại được tệp nguồn để tạo diff."),
+    "destinationExists": ("skipped", "Tệp diff đầu ra đã tồn tại."),
+    "snapshotUnavailable": ("skipped", "Chưa đối chiếu được với snapshot gốc."),
+    "exportFailed": ("skipped", "Không ghi được tệp diff đầu ra."),
+    "patchExportNotRequested": ("notEvaluated", "Lượt quét chưa yêu cầu xuất diff bằng --patch-out."),
+}
 _IMP_REPLACEMENTS = {
     "reload": "importlib",
     "cache_from_source": "importlib.util",
@@ -35,6 +59,14 @@ class PatchPreview:
     before_count: int
     after_count: int
     updated_source: str
+
+
+@dataclass(frozen=True)
+class _ImpBinding:
+    statement: ast.Import | ast.ImportFrom
+    operations: set[str]
+    references: tuple[ast.Attribute, ...] = ()
+    scope: symtable.SymbolTable | None = None
 
 
 def _configparser_edit(expression):
@@ -77,7 +109,7 @@ def _imp_binding(source, finding, expression):
     statement = ast.parse(expression).body[0]
     if isinstance(statement, ast.ImportFrom):
         if statement.module == "imp" and not statement.level:
-            return statement, {alias.name for alias in statement.names}
+            return _ImpBinding(statement, {alias.name for alias in statement.names})
         return None
     if not isinstance(statement, ast.Import) or len(statement.names) != 1 or statement.names[0].name != "imp":
         return None
@@ -99,15 +131,22 @@ def _imp_binding(source, finding, expression):
             for node in nodes):
         return None
     parents = {child: node for node in nodes for child in ast.iter_child_nodes(node)}
-    operations = set()
+    references = []
+    private_name = name.startswith("__") and not name.endswith("__")
     for node in nodes:
         if not isinstance(node, ast.Name) or node.id != name:
             continue
         parent = parents[node]
         if not isinstance(parent, ast.Attribute) or not isinstance(parent.ctx, ast.Load):
             return None
-        operations.add(parent.attr)
-    return statement, operations
+        if private_name:
+            ancestor = parents.get(parent)
+            while ancestor is not None:
+                if isinstance(ancestor, ast.ClassDef):
+                    return None
+                ancestor = parents.get(ancestor)
+        references.append(parent)
+    return _ImpBinding(statement, {node.attr for node in references}, tuple(references), scope)
 
 
 def imp_question_operations(source, finding):
@@ -118,7 +157,7 @@ def imp_question_operations(source, finding):
         return ()
     if binding is None:
         return ()
-    return tuple(sorted(binding[1] & _IMP_QUESTION_OPERATIONS))
+    return tuple(sorted(binding.operations & _IMP_QUESTION_OPERATIONS))
 
 
 def _split_imp_from(source, finding, expression, statement):
@@ -167,20 +206,63 @@ def _split_imp_from(source, finding, expression, statement):
     return re.sub(r"\bimp\b", _IMP_REPLACEMENTS[statement.names[0].name], expression, count=1)
 
 
-def _imp_edit(source, finding, expression):
+def _scope_names(scope):
+    return set(scope.get_identifiers()).union(*(_scope_names(child) for child in scope.get_children()))
+
+
+def _split_imp_alias(source, binding, finding, expression, offsets):
+    # Keep the original module binding for reload and use a fresh name for util.
+    original_alias = binding.statement.names[0].asname or "imp"
+    base = (f"_compat_{original_alias}_util" if original_alias.isascii()
+            else f"_compat_imp_util_{finding['line']}_{finding['column']}")
+    taken = _scope_names(binding.scope)
+    util_alias = base
+    suffix = 2
+    while util_alias in taken:
+        util_alias = f"{base}_{suffix}"
+        suffix += 1
+
+    prefix = source[offsets[finding["line"] - 1]:offsets[finding["line"] - 1] + finding["column"] - 1]
+    newline = re.search(r"\r\n|\n|\r", source)
+    separator = (newline[0] if newline else "\n") + prefix if not prefix.strip() else "; "
+    replacement = re.sub(r"\bimp\b", "importlib", expression, count=1)
+    if not binding.statement.names[0].asname:
+        replacement += " as imp"
+    replacement += separator + f"import importlib.util as {util_alias}"
+
+    edits = []
+    for reference in binding.references:
+        if _IMP_REPLACEMENTS[reference.attr] != "importlib.util":
+            continue
+        node = reference.value
+        line_start = offsets[node.lineno - 1]
+        line = source[line_start:offsets[node.lineno]].encode()
+        start = line_start + len(line[:node.col_offset].decode())
+        end = line_start + len(line[:node.end_col_offset].decode())
+        edits.append((start, end, util_alias))
+    return replacement, edits
+
+
+def _imp_edit(source, finding, expression, offsets):
     binding = _imp_binding(source, finding, expression)
     if binding is None:
-        return None
-    statement, operations = binding
-    if not operations or operations.difference(_IMP_REPLACEMENTS):
-        return None
+        return None, (), "ambiguousImportBinding"
+    statement, operations = binding.statement, binding.operations
+    if not operations:
+        return None, (), "noObservedImpUsage"
+    if operations.difference(_IMP_REPLACEMENTS):
+        return None, (), "manualImpMigration"
     destinations = {_IMP_REPLACEMENTS[operation] for operation in operations}
     if len(destinations) != 1:
-        return _split_imp_from(source, finding, expression, statement) if isinstance(statement, ast.ImportFrom) else None
+        if not isinstance(statement, ast.ImportFrom):
+            replacement, edits = _split_imp_alias(source, binding, finding, expression, offsets)
+            return replacement, edits, None
+        replacement = _split_imp_from(source, finding, expression, statement)
+        return replacement, (), None if replacement else "unsupportedSourcePattern"
     replacement = re.sub(r"\bimp\b", destinations.pop(), expression, count=1)
     if isinstance(statement, ast.Import) and not statement.names[0].asname:
         replacement += " as imp"
-    return replacement
+    return replacement, (), None
 
 
 def _patch_lines(text):
@@ -207,22 +289,26 @@ def encoded_patch_diff(original, patched, path):
                                            f"a/{path}\t".encode(), f"b/{path}\t".encode()))
 
 
-def preview_encoded_patch(original, path, target, *, selected=None, filename=None):
+def preview_encoded_patch(original, path, target, *, selected=None, filename=None, decisions=None):
     """Verify a patch while preserving the original encoding and physical line endings."""
     member = PurePosixPath(path)
     if (member.is_absolute() or ".." in member.parts or member.as_posix() != path
             or any(char in path for char in ("\\", ":", "\t", "\n", "\r", "\0"))):
+        if decisions is not None:
+            decisions.update(dict.fromkeys(selected or decisions, "unsupportedPath"))
         return None
     try:
         encoding, _ = tokenize.detect_encoding(BytesIO(original).readline)
         source = original.decode(encoding)
         if source.encode(encoding) != original:
-            return None
-        preview = preview_file_patch(source, target, filename or path, selected=selected)
+            raise UnicodeError("Source encoding does not round-trip")
+        preview = preview_file_patch(source, target, filename or path, selected=selected, decisions=decisions)
         if preview is None:
             return None
         revised = preview.updated_source.encode(encoding)
     except (SyntaxError, UnicodeError, LookupError):
+        if decisions is not None:
+            decisions.update(dict.fromkeys(selected or decisions, "unsupportedEncoding"))
         return None
     return preview, encoded_patch_diff(original, revised, path)
 
@@ -231,30 +317,59 @@ def _line_starts(source):
     return list(accumulate(map(len, _PYTHON_LINE_END.split(source)), initial=0))
 
 
+def _fstring_literals(source):
+    # Python stores the original text of a debug field alongside ordinary f-string literals.
+    return tuple(
+        tuple(part.value for part in node.values if isinstance(part, ast.Constant))
+        for node in ast.walk(ast.parse(source)) if isinstance(node, ast.JoinedStr)
+    )
+
+
 def _plan_edit(source, finding, offsets):
     rule = finding["rule_id"]
     if rule not in PATCH_RULES:
-        return None
+        return None, "unsupportedSourcePattern"
     if not 1 <= finding["line"] <= finding["end_line"] < len(offsets):
-        return None
+        return None, "verificationFailed"
     start = offsets[finding["line"] - 1] + finding["column"] - 1
     end = offsets[finding["end_line"] - 1] + finding["end_column"] - 1
     expression = source[start:end]
     if not expression or expression != finding["expression"]:
-        return None
-    replacement = (_configparser_edit(expression) if rule == CONFIG_RULE
-                   else _imp_edit(source, finding, expression))
+        return None, "verificationFailed"
+    if rule == CONFIG_RULE:
+        replacement, extra, reason = _configparser_edit(expression), (), "unsupportedSourcePattern"
+    else:
+        replacement, extra, reason = _imp_edit(source, finding, expression, offsets)
     if replacement is None or replacement == expression:
-        return None
-    return start, end, replacement
+        return None, reason or "unsupportedSourcePattern"
+    edits = ((start, end, replacement), *extra)
+    rewrites_reference = extra or (rule == CONFIG_RULE and expression.endswith(".SafeConfigParser"))
+    if rewrites_reference:
+        patched = _apply_edits(source, edits)
+        if patched is None:
+            return None, "overlappingEdits"
+        if _fstring_literals(source) != _fstring_literals(patched):
+            return None, "debugFStringLabelChanged"
+    return edits, None
 
 
-def _verified_preview(source, patched, filename, before, after):
+def _apply_edits(source, edits):
+    boundary = len(source)
+    for start, end, replacement in sorted(set(edits), reverse=True):
+        if end > boundary:
+            return None
+        source = source[:start] + replacement + source[end:]
+        boundary = start
+    return source
+
+
+def _verified_preview(source, patched, filename, before, after, *, expected_removed=None):
     if len(after) >= len(before):
         return None
     before_counts = Counter((item.rule_id, item.expression) for item in before)
     after_counts = Counter((item.rule_id, item.expression) for item in after)
-    if after_counts - before_counts:
+    allowed = before_counts - expected_removed if expected_removed is not None else before_counts
+    if after_counts - allowed:
         return None
     return PatchPreview(diff=_diff(source, patched, filename), before_count=len(before), after_count=len(after),
                         updated_source=patched)
@@ -264,11 +379,12 @@ def preview_patch(source, finding, target, filename):
     if target != "3.12":
         return None
     try:
-        edit = _plan_edit(source, finding, _line_starts(source))
+        edit, _ = _plan_edit(source, finding, _line_starts(source))
         if edit is None:
             return None
-        start, end, replacement = edit
-        patched = source[:start] + replacement + source[end:]
+        patched = _apply_edits(source, edit)
+        if patched is None:
+            return None
         before = scan_compatibility(source, target)
         after = scan_compatibility(patched, target)
     except (SyntaxError, ValueError, RecursionError, tokenize.TokenError):
@@ -281,29 +397,39 @@ def preview_patch(source, finding, target, filename):
     return _verified_preview(source, patched, filename, before, after)
 
 
-def preview_file_patch(source, target, filename, *, selected=None):
+def preview_file_patch(source, target, filename, *, selected=None, decisions=None):
     """Combine independent edits and verify the final file with a single rescan."""
     if target != "3.12":
         return None
     try:
         before = scan_compatibility(source, target)
         offsets = _line_starts(source)
-        edits = {edit for finding in before if finding.rule_id in PATCH_RULES
-                 and (selected is None or (finding.rule_id, finding.line, finding.column) in selected)
-                 and (edit := _plan_edit(source, finding.to_dict(), offsets))}
+        edits = {}
+        for finding in before:
+            position = (finding.rule_id, finding.line, finding.column)
+            if finding.rule_id not in PATCH_RULES or (selected is not None and position not in selected):
+                continue
+            edit, reason = _plan_edit(source, finding.to_dict(), offsets)
+            if edit:
+                edits[position] = edit
+            elif decisions is not None:
+                decisions[position] = reason
         if not edits:
             return None
-        patched = source
-        boundary = len(source)
-        for start, end, replacement in sorted(edits, reverse=True):
-            if end > boundary:
-                return None
-            patched = patched[:start] + replacement + patched[end:]
-            boundary = start
+        patched = _apply_edits(source, (edit for finding_edits in edits.values() for edit in finding_edits))
+        if patched is None:
+            if decisions is not None:
+                decisions.update(dict.fromkeys(edits, "overlappingEdits"))
+            return None
         after = scan_compatibility(patched, target)
     except (SyntaxError, ValueError, RecursionError, tokenize.TokenError):
         return None
-    return _verified_preview(source, patched, filename, before, after)
+    expected = Counter((item.rule_id, item.expression) for item in before
+                       if (item.rule_id, item.line, item.column) in edits)
+    preview = _verified_preview(source, patched, filename, before, after, expected_removed=expected)
+    if preview is not None and decisions is not None:
+        decisions.update(dict.fromkeys(edits, "verified"))
+    return preview
 
 
 def preview_configparser(source, finding, target, filename):

@@ -1,41 +1,211 @@
 name: Python compatibility
-on: pull_request
+on:
+  pull_request:
+  schedule:
+    - cron: '23 19 * * 0'
+  workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
+  offline-tests:
+    name: Offline software tests
+    if: ${{ github.event_name != 'schedule' }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.lock.txt
+      - name: Install offline test dependencies
+        run: |
+          python -m pip install -c requirements.lock.txt \
+            beautifulsoup4 filelock google-genai numpy python-dotenv requests streamlit
+          python -m pip check
+      - name: Run offline software tests
+        env:
+          HF_HUB_OFFLINE: '1'
+          STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
+        run: python -m unittest discover -s tests -t . -v
+
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
+        id: python310
+        with:
+          python-version: '3.10'
+          update-environment: false
+      - uses: actions/setup-python@v7.1.0
+        id: python311
+        with:
+          python-version: '3.11'
+          update-environment: false
+      - uses: actions/setup-python@v7.1.0
+        id: python312
         with:
           python-version: '3.12'
-      - name: Snapshot the common ancestor with the current scanner
+      - name: Record compatibility interpreter paths
+        id: interpreters
+        env:
+          PYTHON_310: ${{ steps.python310.outputs.python-path }}
+          PYTHON_311: ${{ steps.python311.outputs.python-path }}
+          PYTHON_312: ${{ steps.python312.outputs.python-path }}
+        run: |
+          printf 'PYTHON_310=%s\nPYTHON_311=%s\nPYTHON_312=%s\n' \
+            "$PYTHON_310" "$PYTHON_311" "$PYTHON_312" >> "$GITHUB_ENV"
+      - name: Describe Python changes
+        id: changes
+        if: ${{ github.event_name == 'pull_request' }}
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          merge_base="$(git merge-base "$BASE_SHA" HEAD)"
+          "$PYTHON_312" -m scripts.describe_compatibility_changes "$merge_base" \
+            --paths "$RUNNER_TEMP/compatibility-paths" --report "$RUNNER_TEMP/compatibility-changes.json"
+          printf 'merge_base=%s\n' "$merge_base" >> "$GITHUB_OUTPUT"
+      - name: Snapshot the common ancestor with the current scanner
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          MERGE_BASE: ${{ steps.changes.outputs.merge_base }}
+        run: |
           base="$RUNNER_TEMP/base"
-          git worktree add --detach "$base" "$(git merge-base "$BASE_SHA" HEAD)"
+          git worktree add --detach "$base" "$MERGE_BASE"
           status=0
-          python -m scripts.check_compatibility --target all --root "$base" "$base" --save-snapshot "$RUNNER_TEMP/base.json" || status=$?
+          "$PYTHON_312" -m scripts.check_compatibility --target all --root "$base" \
+            --python-exe "3.10=$PYTHON_310" --python-exe "3.11=$PYTHON_311" --python-exe "3.12=$PYTHON_312" \
+            --paths-from "$RUNNER_TEMP/compatibility-paths" \
+            --save-snapshot "$RUNNER_TEMP/base.json" || status=$?
           if (( status > 1 )); then exit "$status"; fi
-      - name: Detect introduced findings
+      - name: Scan Python compatibility
         id: compare
         run: |
-          python -m scripts.check_compatibility --target all --root . . \
-            --against-snapshot "$RUNNER_TEMP/base.json" --patch-out "$RUNNER_TEMP/compatibility.diff" \
-            --format sarif > "$RUNNER_TEMP/compatibility.sarif"
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() && steps.compare.outcome != 'skipped' }}
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            mkdir -p "$RUNNER_TEMP/candidate"
+            scope=(--paths-from "$RUNNER_TEMP/compatibility-paths"
+                   --against-snapshot "$RUNNER_TEMP/base.json" --patch-out "$RUNNER_TEMP/candidate/compatibility.diff")
+          else
+            scope=(. --save-snapshot "$RUNNER_TEMP/compatibility-snapshot.json")
+          fi
+          status=0
+          "$PYTHON_312" -m scripts.check_compatibility --target all --root . \
+            --python-exe "3.10=$PYTHON_310" --python-exe "3.11=$PYTHON_311" --python-exe "3.12=$PYTHON_312" \
+            "${scope[@]}" --format sarif > "$RUNNER_TEMP/compatibility.sarif" || status=$?
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]] || (( status > 1 )); then exit "$status"; fi
+      - name: Annotate new compatibility findings
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.compare.outcome != 'skipped' }}
+        continue-on-error: true
+        run: |
+          "$PYTHON_312" -m scripts.annotate_compatibility "$RUNNER_TEMP/compatibility.sarif"
+      - name: Verify compatibility patch
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.compare.outcome != 'skipped' }}
+        run: |
+          candidate="$RUNNER_TEMP/candidate/compatibility.diff"
+          if [[ ! -f "$candidate" ]]; then exit 0; fi
+          status=0
+          "$PYTHON_312" -m scripts.check_compatibility --root . --check-patch "$candidate" --format json \
+            --python-exe "3.10=$PYTHON_310" --python-exe "3.11=$PYTHON_311" --python-exe "3.12=$PYTHON_312" \
+            --paths-from "$RUNNER_TEMP/compatibility-paths" \
+            > "$RUNNER_TEMP/candidate/check.json" || status=$?
+          if (( status == 0 )); then mv "$candidate" "$RUNNER_TEMP/compatibility.diff"; fi
+          mv "$RUNNER_TEMP/candidate/check.json" "$RUNNER_TEMP/compatibility-patch-check.json"
+          exit "$status"
+      - name: Compare with the previous scheduled snapshot
+        if: ${{ github.event_name != 'pull_request' && steps.compare.outcome == 'success' }}
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          baseline=()
+          prior=()
+          downloaded=0
+          if runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow compatibility.yml \
+              --branch "$GITHUB_REF_NAME" --event schedule --status success --limit 20 \
+              --json databaseId,number --jq 'sort_by(.number) | reverse | .[] | [.number, .databaseId] | @tsv'); then
+            while IFS=$'\t' read -r number run_id; do
+              if [[ ! "$number" =~ ^[0-9]+$ || ! "$run_id" =~ ^[0-9]+$ ]] || (( number >= GITHUB_RUN_NUMBER )); then
+                continue
+              fi
+              if available=$(gh api \
+                  "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?name=python-compatibility-snapshot" \
+                  --jq 'any(.artifacts[]; .expired == false)'); then
+                if [[ "$available" != "true" ]]; then continue; fi
+                dir="$RUNNER_TEMP/compatibility-history/$run_id"
+                if gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name python-compatibility-snapshot --dir "$dir" \
+                    && [[ -s "$dir/compatibility-snapshot.json" ]]; then
+                  prior+=(--prior-run "$number" "$run_id" "$dir/compatibility-snapshot.json")
+                  downloaded=$((downloaded + 1))
+                  if (( downloaded >= 6 )); then break; fi
+                  continue
+                fi
+              fi
+              baseline=(--baseline-unavailable)
+            done <<< "$runs"
+          else
+            baseline=(--baseline-unavailable)
+          fi
+          "$PYTHON_312" -m scripts.compare_compatibility_snapshots "$RUNNER_TEMP/compatibility-snapshot.json" \
+            "${baseline[@]}" "${prior[@]}" --current-run "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_ID" \
+            --out "$RUNNER_TEMP/compatibility-history.json" --trend-out "$RUNNER_TEMP/compatibility-trend.json"
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.compare.outcome == 'success' }}
+        with:
+          name: python-compatibility-snapshot
+          path: ${{ runner.temp }}/compatibility-snapshot.json
+          if-no-files-found: error
+          overwrite: true
+      - name: Summarize compatibility results
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          SCANNED_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          SCANNED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            scope='Tệp Python thay đổi trong PR'
+          else
+            scope='Toàn bộ repo'
+          fi
+          python -m scripts.summarize_compatibility "$RUNNER_TEMP/compatibility.sarif" \
+            --patch-check "$RUNNER_TEMP/compatibility-patch-check.json" \
+            --changed-files "$RUNNER_TEMP/compatibility-changes.json" --history "$RUNNER_TEMP/compatibility-history.json" \
+            --trend "$RUNNER_TEMP/compatibility-trend.json" \
+            --repository-url "$GITHUB_SERVER_URL/$SCANNED_REPO" --head-sha "$SCANNED_SHA" --scan-scope "$scope" \
+            --details "$RUNNER_TEMP/compatibility-summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() && (steps.compare.outcome != 'skipped' || steps.changes.outcome == 'success') }}
         with:
           name: python-compatibility
           path: |
             ${{ runner.temp }}/compatibility.sarif
             ${{ runner.temp }}/compatibility.diff
+            ${{ runner.temp }}/compatibility-patch-check.json
+            ${{ runner.temp }}/compatibility-changes.json
+            ${{ runner.temp }}/compatibility-history.json
+            ${{ runner.temp }}/compatibility-trend.json
+            ${{ runner.temp }}/compatibility-summary.md
           if-no-files-found: error
+          overwrite: true
+      - name: Test compatibility workflow paths
+        if: ${{ !cancelled() && github.event_name != 'schedule' && steps.interpreters.outcome == 'success' }}
+        run: |
+          test -x "$PYTHON_310"
+          test -x "$PYTHON_311"
+          test -x "$PYTHON_312"
+          "$PYTHON_312" -m pip install --disable-pip-version-check PyYAML==6.0.3
+          "$PYTHON_312" -m unittest -v tests.test_compatibility_workflow

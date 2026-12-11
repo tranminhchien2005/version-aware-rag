@@ -6,6 +6,7 @@ import time
 import uuid
 
 from . import generate, verify
+from .affix_comparison import affix_no_match_completions
 from .api_lifecycle import DOCUMENTATION_MODE, lifecycle_answer
 from .citation_continuation import complete_citations
 from .common import VERSIONS, DataError, add_usage, append_jsonl, digest, empty_usage, redact, utc_now
@@ -79,7 +80,7 @@ class Pipeline:
             raise
         finally:
             call["latency_ms"] = (time.perf_counter() - started) * 1000
-            record["stage_ms"][purpose] = call["latency_ms"]
+            record["stage_ms"][purpose] = record["stage_ms"].get(purpose, 0) + call["latency_ms"]
             record["llm_calls"].append(call)
 
     def _set_answer(self, record, claims):
@@ -96,9 +97,16 @@ class Pipeline:
     def _generate(self, record):
         question, versions, evidence = (record[key] for key in ("question", "requested_versions", "evidence"))
         system = generate.SYSTEM if self._generation_system is None else self._generation_system
-        data = self._call(record, "generate", system, generate.payload_for(question, versions, evidence),
-                          generate.schema_for(evidence, versions))
+        payload = generate.payload_for(question, versions, evidence)
+        schema = generate.schema_for(evidence, versions)
+        data = self._call(record, "generate", system, payload, schema)
         draft = generate.validate_draft(data, evidence, versions)
+        if self._generation_system is None and (flagged := generate.claims_to_localize(question, draft["claims"])):
+            repair_payload = dict(payload, draft_claims=draft["claims"], claims_to_localize=flagged)
+            repaired = self._call(record, "generate", system + "\n\n" + generate.LOCALIZE, repair_payload, schema)
+            localized = generate.validate_draft(repaired, evidence, versions)
+            generate.validate_localization(draft, localized, flagged)
+            draft = localized
         comparison = exp2_comparison_claims(question, versions, evidence) if self._generation_system is None else None
         if comparison is not None:
             if comparison and comparison != draft["claims"]:
@@ -111,10 +119,11 @@ class Pipeline:
                 record["draft_completions"] = [claim["claim_id"]]
         elif self._generation_system is None and len(draft["claims"]) < 30:
             completions = trunc_choice_completions(question, versions, draft["claims"], evidence)
-            if completions:
-                claim = {"claim_id": f"c{len(draft['claims']) + 1}", **completions[0]}
+            completions = completions[:1] + affix_no_match_completions(question, versions, draft["claims"], evidence)
+            for completion in completions[:30 - len(draft["claims"])]:
+                claim = {"claim_id": f"c{len(draft['claims']) + 1}", **completion}
                 draft["claims"].append(claim)
-                record["draft_completions"] = [claim["claim_id"]]
+                record.setdefault("draft_completions", []).append(claim["claim_id"])
         additions = complete_citations(draft["claims"], evidence, question=question, versions=versions)
         if additions:
             record["citation_completions"] = additions
@@ -248,7 +257,7 @@ class Pipeline:
                     early_coverage_gap = pairwise_check(b_record["question"], b_record["requested_versions"],
                                                    b_record["draft_claims"], b_record["evidence"])
                 bisect_check = getattr(verifier, "bisect_position_check", None)
-                for check_name in ("chainmap_read_gap", "trunc_choice_gap"):
+                for check_name in ("chainmap_read_gap", "trunc_choice_gap", "affix_direction_gap", "affix_no_match_gap"):
                     check = getattr(verifier, check_name, None)
                     if check and not early_coverage_gap:
                         early_coverage_gap = check(b_record["question"], b_record["requested_versions"],

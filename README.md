@@ -70,6 +70,8 @@ Với các cặp đổi radian–độ, sin–arcsin, hàm mũ–logarit tự nh
 
 Với câu hỏi mô tả một thao tác, chế độ này cũng tìm trong mục API khi các dấu hiệu về đối tượng và hành vi cùng xác định được một mục. Ví dụ, “xoay hàng đợi hai đầu” dẫn đến `collections.deque.rotate`. Khi hỏi về số cột thừa hoặc thiếu của bản ghi CSV, hoặc về thư mục đích đã tồn tại khi sao chép cây thư mục, bộ truy xuất ưu tiên đoạn mô tả điều kiện và đoạn nối tiếp trong cùng nguồn.
 
+Ở cấu hình mặc định `vi_technical_v2`, câu so sánh bỏ nguyên tiền tố hoặc hậu tố với bỏ ký tự theo tập ở cùng một đầu sẽ ưu tiên hai mục API tương ứng cho `str` hoặc `bytes`. B lọc nguồn theo các phiên bản được hỏi. Trên bộ phát triển 10 câu, lượt đo offline đủ bộ ID nguồn đề xuất ở A tăng từ 0/10 lên 4/10 và ở B từ 0/10 lên 10/10. [Bộ phát triển](data/vietnamese_affix_dev_20261211/questions.jsonl)
+
 Để đo thứ tự nguồn theo từng vế, chạy `scripts.evaluate retrieval` với `--split test --questions data/vietnamese_clause_order/questions.jsonl --allow-draft --query-expansion vi_definition_compare_v2`. Mỗi câu có hai ID trong `ordered_evidence_ids`, tương ứng với hai ý trong `gold_claims`. Báo cáo ghi vị trí của từng ID trong ngữ cảnh thực nhận. Chỉ số `ordered` đếm câu có đủ hai nguồn theo đúng thứ tự tương đối. `top_two` đếm phần trong số đó có nguồn ở đúng vị trí 1 và 2. `reversed` đếm câu đảo thứ tự và `incomplete` đếm câu thiếu ít nhất một nguồn. Các câu chưa gắn nhãn thứ tự vẫn được chấm độ phủ như trước.
 
 ```powershell
@@ -83,6 +85,14 @@ Với đích **3.12**, nhập `from configparser import SafeConfigParser` hoặc
 Câu lệnh hỗn hợp như `from imp import reload as again, cache_from_source as cache` được tách theo mô-đun đích. Bản xem trước giữ bí danh, thứ tự import và chú thích, kể cả với danh sách import nhiều dòng.
 
 Khi một tệp có nhiều cảnh báo thuộc nhóm hỗ trợ, bật **Xem trước bản vá cả tệp** để gộp các sửa đổi độc lập. Với ZIP, bật **Xem trước bản vá gộp cho ZIP** rồi tải một tệp `.diff` cho gói đang chọn. Diff dùng đường dẫn tương đối tính từ thư mục giải nén và giữ mã hóa, BOM cùng kiểu xuống dòng của từng tệp. Giao diện quét lại trong bộ nhớ và hiển thị số tệp được sửa cùng số cảnh báo trước và sau. Mã gốc vẫn mở trong màn hình quét.
+
+Ở đích **3.12**, dùng **Tạo bản vá theo cảnh báo** trong ô soạn thảo, **Xem trước bản vá cho các tệp Python** khi tải các tệp `.py`, hoặc bảng bản vá gộp cho ZIP. Chọn **Theo tệp** hoặc **Theo cảnh báo** để thu hẹp diff. Bảng **Cảnh báo chưa có bản sửa** ghi tệp, dòng, cột, quy tắc và lý do cho từng cảnh báo đã chọn mà bộ tạo diff chưa xử lý được. Bấm **Kiểm tra bản vá vừa tạo** để áp thử diff đã chọn và quét lại toàn bộ mã nguồn đang dùng cho Python 3.10, 3.11 và 3.12. Có thể tải diff cùng báo cáo JSON của lượt kiểm tra.
+
+Mở **Nạp kế hoạch bản vá JSON** và tải kết quả từ `--patch-plan --format json` cùng mã nguồn tương ứng. Giao diện hiển thị quyết định cũ và kết quả đối chiếu với lượt quét hiện tại. Các hàng khớp nguồn có thể được chọn để tạo lại diff và áp thử. Kế hoạch mới đối chiếu SHA-256 của nội dung tệp. Kế hoạch cũ đối chiếu tệp, vị trí, mã quy tắc và biểu thức đã quét. Dùng ZIP để giữ đường dẫn thư mục khi kế hoạch có tệp lồng nhau.
+
+Tải danh sách sửa thủ công dạng Markdown hoặc CSV trong phần nạp kế hoạch hoặc bảng **Cảnh báo chưa có bản sửa** khi tạo diff. Danh sách ghi vị trí, quy tắc, lý do, gợi ý xử lý và tài liệu Python. Với báo cáo xu hướng, mở **Xu hướng cảnh báo qua các lượt quét**, nạp `compatibility-trend.json` và chọn phiên bản Python cùng quy tắc cần xem.
+
+Để kiểm tra một diff có sẵn, mở **Kiểm tra bản vá .diff**, tải diff lên và bấm **Áp thử và quét lại**. Có thể dùng mã trong ô soạn thảo (UTF-8, tên như ví dụ đang chọn), các tệp Python tải lên hoặc một ZIP giữ đúng cây thư mục. Môi trường chạy Streamlit cần Git. Diff được áp lên bản sao tạm và kết quả hiển thị số cảnh báo trước và sau cho Python 3.10, 3.11 và 3.12. Tải JSON để xem lại danh sách cảnh báo mới và đã xử lý.
 
 Nút **Đối chiếu để nâng cấp** mở nguồn Python 3.11 và 3.12 ngay dưới cảnh báo. Có thể chọn **Hỏi Gemini cách nâng cấp** để nhận giải thích đã kiểm chứng theo từng phiên bản. Gemini nhận câu hỏi dựng từ tên API công khai và tài liệu, còn mã nguồn và tên tệp được xử lý tại chỗ. Ví dụ, `imp.find_module` có hướng chuyển sang `importlib.util.find_spec` trong phần đối chiếu, với bản xem trước dành cho các trường hợp sửa import đơn giản ở trên.
 
@@ -132,6 +142,55 @@ Thêm `--patch-out` để tạo một tệp diff mới sau khi quét lại các 
 ~~~
 
 Diff của cây mã dùng đường dẫn tương đối với `--root`. Với ZIP, quét riêng từng gói để diff dùng đường dẫn tương đối với thư mục giải nén của gói đó. Có thể kiểm tra trước bằng `git apply --check` từ gốc tương ứng.
+
+Lặp `--patch-file PATH` để chọn nhiều tệp hoặc `--patch-rule RULE` để chọn các quy tắc có bản vá tự động. Khi dùng cả hai, cảnh báo phải khớp một tệp và một quy tắc đã chọn. Với ZIP, dùng đường dẫn tệp bên trong ZIP như `pkg/module.py`. Bộ lọc chỉ áp dụng cho phần xuất diff. Báo cáo vẫn giữ toàn bộ phát hiện trong phạm vi quét, và SARIF ghi `filteredOut` cho cảnh báo thuộc quy tắc vá nằm ngoài bộ lọc.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.check_compatibility project.zip --target 3.12 --patch-out selected.diff --patch-file pkg/module.py --patch-rule PY-IMP-REMOVED
+~~~
+
+Dùng `--patch-plan` với cùng bộ lọc và snapshot để xem quyết định cho từng cảnh báo Python 3.12 trước khi ghi diff. Bản sửa sẵn sàng (`ready`) đã qua cùng bước quét lại dùng cho `--patch-out`. Kết quả JSON có đường dẫn, vị trí, mã quy tắc và lý do ở `patch.findings`. SARIF ghi quyết định trong thuộc tính bản vá. Mã thoát vẫn phản ánh lượt quét.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.check_compatibility project.zip --target 3.12 --patch-plan --patch-file pkg/module.py --format json
+~~~
+
+Thêm `--manual-out manual.md` hoặc `--manual-out manual.csv` để xuất các cảnh báo cần xử lý thủ công. Dùng `--target all` để báo cáo bao gồm cả ba phiên bản Python.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.check_compatibility src --target all --patch-plan --manual-out manual.csv
+~~~
+
+### Kiểm tra diff trước khi áp dụng
+
+Dùng `--check-patch` để kiểm tra diff hiện có với các tệp Python trong cây mã hoặc một ZIP. CLI áp thử diff trên bản sao tạm rồi quét trước và sau cho Python 3.10, 3.11 và 3.12. Chế độ này cần Git, hỗ trợ diff văn bản sửa các tệp Python đã có trong phạm vi quét và nhận các interpreter đã khai báo qua `--python-exe`.
+
+~~~powershell
+.\.venv\Scripts\python.exe -m scripts.check_compatibility src --root . --check-patch compatibility.diff --format json
+.\.venv\Scripts\python.exe -m scripts.check_compatibility project.zip --check-patch project.zip.diff
+~~~
+
+Mã thoát **0** cho biết diff áp được và lượt quét sau không có cảnh báo mới. Mã **1** phát hiện cảnh báo mới ở ít nhất một phiên bản đích. Mã **2** dành cho lỗi đọc, lỗi áp diff hoặc lỗi quét. Báo cáo JSON có trường `applies` và danh sách cảnh báo mới, đã hết và còn tồn tại theo từng phiên bản.
+
+Trong SARIF, mỗi cảnh báo có `properties["pythonCompatibility/patch"]` với `status`, `reasonCode` và lý do bằng tiếng Việt. Trạng thái `exported` ghi thêm tên tệp diff. Các trạng thái còn lại cho biết cảnh báo cần sửa thủ công (`manual`), nằm ngoài phạm vi xuất hoặc bị lỗi khi xuất (`skipped`), hay chưa được đánh giá bản vá (`notEvaluated`). Các cảnh báo trong cùng một tệp được đánh dấu riêng, kể cả khi diff chỉ sửa được một phần.
+
+Bảng **Summary** của workflow hiển thị số cảnh báo mới, số có bản vá và số cần sửa thủ công. Khi có diff ứng viên, CI áp thử và quét lại cho cả ba phiên bản. Summary ghi số cảnh báo trước và sau, số cảnh báo mới và đã xử lý hoặc bước gặp lỗi. Artifact `python-compatibility` kèm `compatibility-patch-check.json` khi có kết quả kiểm tra và chỉ kèm `compatibility.diff` khi kiểm tra thành công. Tải `compatibility-summary.md` và SARIF để xem danh sách đầy đủ theo tệp nếu Summary vượt giới hạn 100 dòng. Cảnh báo mới so với snapshot vẫn làm bước quét PR trả lỗi kể cả khi có bản vá hợp lệ.
+
+Workflow dùng Python 3.10, 3.11 và 3.12 đã cài để biên dịch mã trong các lượt tạo snapshot, quét PR và áp thử diff. Summary và SARIF ghi phiên bản bộ biên dịch của từng đích đã quét. Bấm vào số dòng trong Summary hoặc `compatibility-summary.md` để mở đoạn mã ở đúng commit đầu PR, kể cả khi PR đến từ fork. [Liên kết cố định đến tệp trên GitHub](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)
+
+Trên PR, workflow lấy danh sách tệp `.py` thay đổi từ tổ tiên chung đến commit đầu PR và dùng chung danh sách cho snapshot, lượt quét PR và kiểm tra diff. `compatibility-changes.json` trong artifact ghi hai commit, phạm vi quét, trạng thái Git và đường dẫn trước/sau của từng mục. Với tệp đổi tên, báo cáo giữ cả hai tên và ghi đầu nào được chọn để quét. CLI nhận danh sách qua `--paths-from`, với đường dẫn UTF-8 tương đối với `--root` và mỗi mục kết thúc bằng byte NUL. Tệp chưa có ở một đầu so sánh vẫn nằm trong phạm vi snapshot. PR chỉ sửa tài liệu có thể quét 0 tệp và vẫn có báo cáo. [Cách Git nhận diện tệp đổi tên](https://git-scm.com/docs/git-diff)
+
+GitHub Checks gắn tối đa 10 vị trí cảnh báo mới vào tệp và dòng tương ứng. Các phiên bản Python báo cùng một quy tắc tại cùng vị trí được gộp trong một annotation. Summary và SARIF giữ danh sách đầy đủ. [Annotation của GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-a-warning-message)
+
+Lượt định kỳ quét toàn repo trên nhánh mặc định lúc **02:23 thứ Hai theo giờ Việt Nam** (`19:23 Chủ nhật UTC`). Có thể chạy toàn repo thủ công từ **Run workflow**. Lượt quét toàn repo lưu các cảnh báo trong artifact và chỉ báo lỗi workflow khi có lỗi quét. [Lịch chạy GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+Lượt quét toàn repo thành công lưu `compatibility-snapshot.json` trong artifact `python-compatibility-snapshot`. Workflow tìm lượt định kỳ thành công trước đó trên cùng nhánh có snapshot còn hạn để đối chiếu. Summary và `compatibility-history.json` ghi số trước/sau, chênh lệch, cảnh báo phát sinh và đã hết theo phiên bản Python và mã quy tắc. Bấm vào dòng của cảnh báo phát sinh để mở commit hiện tại, hoặc dòng của cảnh báo đã hết để mở commit dùng làm mốc. Khi phiên bản vá của bộ biên dịch thay đổi, Summary ghi cả hai phiên bản. Lượt đầu chỉ tạo mốc; lượt chạy thủ công có thể đọc mốc định kỳ và lịch sử của nó nằm trong artifact của chính lượt chạy. [Artifact của một lượt workflow](https://docs.github.com/en/rest/actions/artifacts#list-workflow-run-artifacts)
+
+`compatibility-trend.json` lưu lượt hiện tại và tối đa sáu lượt định kỳ có snapshot đọc được từ cùng nhánh. Bảng xu hướng trong Summary dùng các lượt có cùng phạm vi quét, đích Python và bộ phiên bản được biên dịch. Tải JSON để xem số cảnh báo theo từng quy tắc trong Streamlit.
+
+Trên PR và lượt chạy thủ công, bước **Test compatibility workflow paths** chạy các lệnh workflow trong repo Git tạm bằng cả ba interpreter. Bộ test kiểm tra tệp đổi tên, lỗi khi tải snapshot và liên kết cảnh báo tới commit trước/sau. Các lượt gọi GitHub CLI trong bộ test dùng dữ liệu mẫu cục bộ.
+
+Với `import imp as old` và các lời gọi thuộc nhiều mô-đun thay thế, bản vá giữ `old` cho `importlib.reload`, chọn bí danh riêng cho `importlib.util` rồi đổi các chỗ dùng `cache_from_source` và `source_from_cache`. Khi bí danh bị gán lại hoặc được truyền như một đối tượng, cảnh báo chuyển sang xử lý thủ công.
 
 ### Kiểm tra bằng interpreter của phiên bản đích
 
@@ -276,6 +335,8 @@ Khi gặp lỗi 500/502/503/504, chương trình chờ tối thiểu 10, 20 rồ
 
 `scripts.test_project` chạy cùng bộ kiểm thử và lưu kết quả vào `results/software_tests.json`, `results/test-output.txt`. Demo offline dùng test double cho vector và LLM để xác nhận A/B/C nối được với nhau. Nó không trả lời câu hỏi Python thật. Các kiểm thử không gọi API trả phí.
 
+Trên pull request, job **Offline software tests** chạy `unittest discover` bằng Python 3.11 và cài các thư viện cần cho kiểm thử theo `requirements.lock.txt`. Ba ca tích hợp cần đủ trình thông dịch Python 3.10, 3.11 và 3.12 chạy riêng trong job quét tương thích. [Workflow](.github/workflows/compatibility.yml)
+
 Có thể kiểm tra nhánh hỏi lại bằng CLI mà chưa cần model/API/corpus:
 
 ```powershell
@@ -418,6 +479,18 @@ Giao diện chỉ cache model/chỉ mục, khóa cache gồm cấu hình và mã
 
 Bộ gốc đã có 12 câu dev và 24 câu test được duyệt. Khi bổ sung câu mới, mở nguồn, xác nhận `gold_claims`, điền `acceptable_evidence_sets` bằng ID thật từ corpus. Mỗi danh sách con là **một bộ bằng chứng đủ cho toàn bộ đáp án**; nhiều danh sách con là những bộ thay thế. Với câu không trả lời, ghi `rationale` và hành động mong đợi. Điền thông tin người/ngày rà soát thật; lưu đề xuất mới riêng trước khi duyệt.
 
+Với bộ riêng, chạy `python -m scripts.evaluate validate --split test --questions <tep-cau-hoi.jsonl>` để kiểm tra ID nguồn, phiên bản, trùng lặp với dev và xem các ID còn chờ duyệt. Thêm `--require-review` để yêu cầu đủ thông tin duyệt trước khi đóng băng.
+
+Để tạo phiếu có đoạn nguồn trích sẵn và nhập quyết định của người duyệt vào một bản đề riêng, chạy các lệnh sau với hai thư mục đầu ra mới.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m scripts.gold_review prepare --split test --questions data/vietnamese_holdout_20261202/questions.jsonl --out results/reviews/vi_holdout
+# Người duyệt đọc REVIEW.md và điền question_reviews.jsonl.
+.\.venv\Scripts\python.exe -X utf8 -m scripts.gold_review apply --split test --questions data/vietnamese_holdout_20261202/questions.jsonl --reviews results/reviews/vi_holdout/question_reviews.jsonl --out results/reviews/vi_holdout_approved
+```
+
+Lệnh `apply` kiểm tra tên, ngày, quyết định duyệt và mã đối chiếu nguồn của từng phiếu. Khi tất cả đã chọn `approve`, dùng `questions.jsonl` trong thư mục đầu ra với `freeze --questions`. Nếu cần sửa đáp án hay nguồn, cập nhật bản đề riêng rồi tạo phiếu mới để người duyệt thấy đúng phiên bản.
+
 Các tệp gợi ý `data/dev_evidence_candidates.jsonl` và `data/history_review_draft.json` trước đây dùng corpus ba trang, với 67 ghi chú chờ rà soát. Chúng không được tự động đưa vào gold hoặc history_note. Với corpus mới, tạo lại bằng `scripts.prepare_dev_review --out <file_mới>` và `scripts.review_history --out <file_mới>`.
 
 Tạo test từ các nhóm API/sự kiện chưa dùng điều chỉnh. Mọi câu diễn đạt lại, câu phiên bản cũ/mới của cùng sự kiện nằm cùng `group_id` và cùng split. Kiểm tra tự động bắt nhóm trùng và câu trùng nguyên văn; vẫn cần người rà soát các cách diễn đạt gần nghĩa. Không đưa gold vào corpus/prompt.
@@ -434,7 +507,11 @@ Kho đầy đủ hiện đã được dựng theo quy trình archive ở mục 4
 
 Để diễn tập trên dev, dùng `--split dev --out results/frozen/dev_v1` để tập quy trình. Freeze từ chối tập rỗng, câu chưa được người rà soát hoặc gold thiếu bằng chứng. Nó băm mã nguồn, dữ liệu gốc, câu hỏi, cấu hình, prompt, chỉ mục và ghi phiên bản thư viện/model. Chạy sẽ từ chối nếu những thành phần này thay đổi. Mỗi snapshot chỉ bắt đầu một lần; nếu bị ngắt, giữ log, công bố lần chạy chưa hoàn tất và tạo snapshot/lần chạy mới, không âm thầm ghi đè.
 
+Với bộ câu hỏi riêng đã được người duyệt xác nhận, thêm `--questions <tep-da-duyet.jsonl>` khi chạy `freeze`. Tệp phải đúng `--split` và được đối chiếu với split đối diện trong `data/`. Snapshot giữ nguyên từng byte của tệp trong `questions.jsonl`, ghi tên tệp gốc và SHA-256 trong `freeze.json`. Dùng bản sao trong snapshot cho bước chạy và chấm.
+
 ### Chấm điểm thủ công
+
+Thêm `--blind` vào `review-template` để ẩn nhãn A/B/C và xáo thứ tự phiếu. Gửi phiếu cho người chấm và giữ log gốc để ghép lại bằng `run_id` khi tổng hợp.
 
 Mở `reviews.jsonl`, đọc câu hỏi, gold và đúng đoạn nguồn mà từng nhận định dẫn. Dùng phán đoán của người chấm dựa trên nguồn gốc. Với lượt trả lời, điền các trường sau.
 
@@ -455,6 +532,8 @@ Tổng hợp phiếu chấm bằng lệnh sau.
 ```
 
 Kết quả gồm JSON theo toàn tập/từng group và bảng Markdown. Nếu mẫu số 0 hoặc chưa chấm đủ, giá trị là `null`/`N/A`, không tự gán 0 hay 100%. Lỗi dịch vụ vẫn ở mẫu số đầu cuối; báo tỷ lệ lỗi riêng. C có chi phí B cộng kiểm chứng dù thí nghiệm tái sử dụng B để tiết kiệm lượt gọi. Nếu usage của yêu cầu lỗi không biết, `usage_complete=false`; số token ghi được là phần quan sát, không coi đó là hóa đơn đầy đủ.
+
+Bảng Markdown đếm C chặn đúng khi người chấm xác định B sai và C từ chối vì thiếu bằng chứng. C chặn nhầm khi người chấm xác định B đúng và C từ chối vì thiếu bằng chứng. Lượt C gặp lỗi và lượt B chưa chấm có số đếm riêng.
 
 Khi chỉ thay bộ kiểm chứng, dùng `python -m scripts.recheck_verifier --frozen <thu_muc_snapshot> --out <thu_muc_moi>`. Lệnh chạy C trên từng bản B của snapshot. Chỉ các bản B có câu trả lời mới cần gọi Gemini. Thư mục kết quả chứa `trace.jsonl` và `summary.json` với quyết định của C trước và sau, mã bản nháp và số lần gọi thêm.
 

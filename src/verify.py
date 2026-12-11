@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from urllib.parse import urlsplit
 
+from .affix_comparison import affix_no_match_gap
 from .bisect_scope import bisect_position_check
 from .citation_continuation import counter_missing_citations, zip_missing_citations
 from .common import DataError, digest
@@ -179,7 +180,46 @@ SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items"
 def prompt_version():
     return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_proposition_units_v2_current_acceptance_v3_iso_scope_v1_exception_transition_v1_citation_continuation_v1_iso_answer_scope_v2_scenario_v3_bisect_position_v4",
                    "worked_examples": "chainmap_read_and_trunc_choice_v4", "zip_citations": 3,
-                   "counter_citations": 3, "exp2_literal": 1})
+                   "counter_citations": 3, "exp2_literal": 1, "affix_direction": 1, "affix_no_match": 1})
+
+
+_AFFIX_REMOVAL = re.compile(r"\b(?:bỏ|gỡ|xóa|xoá|cắt)\b")
+_AFFIX_SIDE = (
+    (re.compile(r"\b(?:tiền tố|mở đầu|đầu (?:của )?chuỗi|(?:cụm|phần|k[ýí] tự) (?:ở )?đầu)\b"),
+     {"removeprefix", "lstrip"}, "phần đầu"),
+    (re.compile(r"\b(?:hậu tố|đuôi|cuối (?:của )?chuỗi|(?:cụm|phần|k[ýí] tự) (?:ở )?cuối)\b"),
+     {"removesuffix", "rstrip"}, "phần cuối"),
+)
+_AFFIX_METHOD = re.compile(r"\b(?:removeprefix|removesuffix|lstrip|rstrip|strip)\b")
+
+
+def affix_direction_gap(question, _versions, claims, evidence):
+    """Catch drafts that only describe clipping the opposite end of a string."""
+    question = " ".join(question.casefold().split())
+    sides = [side for side in _AFFIX_SIDE if side[0].search(question)]
+    if len(sides) != 1 or not _AFFIX_REMOVAL.search(question):
+        return None
+    requested, _, requested_label = sides[0]
+    opposite, opposite_methods, opposite_label = next(side for side in _AFFIX_SIDE if side != sides[0])
+    if opposite_methods.intersection(_AFFIX_METHOD.findall(question)):
+        return None
+    texts = [" ".join(claim["text"].casefold().split()) for claim in claims]
+    methods = set(_AFFIX_METHOD.findall(" ".join(texts)))
+    if not methods or not methods <= opposite_methods:
+        return None
+    if any(requested.search(text) and not opposite.search(text) for text in texts):
+        return None
+
+    # Only override coverage when every cited source documents the opposite end.
+    anchors = {f"{kind}.{method}" for kind in ("str", "bytes", "bytearray") for method in opposite_methods}
+    cited = {cid for claim in claims for cid in claim["evidence_ids"]}
+    sources = {item["chunk_id"] for item in evidence if item["chunk_id"] in cited
+               and item["evidence_role"] == "ordinary" and urlsplit(item["url"]).fragment in anchors}
+    if cited and cited == sources:
+        return {"complete": False, "rule_override": True,
+                "reason": f"Bản nháp và nguồn dẫn chỉ mô tả cách bỏ {opposite_label} chuỗi. "
+                          f"Câu hỏi yêu cầu thao tác ở {requested_label}."}
+    return None
 
 
 def check_counter_citations(claims, verdicts, example):

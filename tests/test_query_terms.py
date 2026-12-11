@@ -5,7 +5,7 @@ from unittest.mock import Mock
 import numpy as np
 
 from src.query_terms import (QUERY_EXPANSION_CONFIG, VI_API_HINTS, VI_TECHNICAL_TERMS,
-                             english_query_terms, expand_vietnamese_query)
+                             affix_source_facets, english_query_terms, expand_vietnamese_query)
 from tests.fixtures import CONFIG, chunk, retriever
 from tests.test_api_retrieval import api_chunk
 
@@ -15,6 +15,50 @@ SUPPLEMENT = "regular expression match whole string"
 
 
 class VietnameseQueryTermsTests(unittest.TestCase):
+    def test_affix_lookup_reserves_both_definitions_in_each_requested_version(self):
+        versions = ("3.10", "3.11")
+        definitions = {
+            "str.removeprefix": "If the string starts with the prefix string, return the remainder.",
+            "str.lstrip": "Return a copy of the string with leading characters removed.",
+            "str.removesuffix": "If the string ends with the suffix string, return the remainder.",
+            "str.rstrip": "Return a copy of the string with trailing characters removed.",
+            "bytes.removesuffix": "If the binary data ends with the suffix string, return the remainder.",
+            "bytes.rstrip": "Return a copy with specified trailing bytes removed.",
+        }
+        distractors = [chunk(f"decoy-{version}-{i}", version) for version in versions for i in range(5)]
+        distractors.extend(api_chunk(f"bytes-{version}", "bytes", version) for version in versions)
+        docs = [dict(api_chunk(f"{version}-{name}", name, version), text=body)
+                for version in versions for name, body in definitions.items()]
+        config = dict(CONFIG, retrieval_ranking="api_anchor_context", retrieval_query_expansion=VI_API_HINTS)
+        searcher = retriever(distractors + docs, [[1., 0.]] * len(distractors) + [[0., 1.]] * len(docs), config)
+        cases = (
+            ("Cắt nguyên cụm mở đầu của chuỗi khác gì bỏ ký tự đầu theo tập ký tự?",
+             ("3.11",), ("str.removeprefix", "str.lstrip")),
+            ("Bỏ hậu tố của đối tượng bytes khác gì bỏ byte cuối theo tập byte?",
+             versions, ("bytes.removesuffix", "bytes.rstrip")),
+        )
+        for question, requested, names in cases:
+            with self.subTest(question=question):
+                rows = searcher.search(question, list(requested), "B")
+                expected = [f"{version}-{name}" for name in names for version in requested]
+                self.assertEqual([row["chunk_id"] for row in rows[:len(expected)]], expected)
+                self.assertTrue(all(row["source_version"] in requested for row in rows))
+
+        # A named unrelated method retains priority over descriptive clues.
+        rows = searcher.search("str.rstrip() " + cases[0][0], ["3.11"], "B")
+        self.assertEqual(rows[0]["chunk_id"], "3.11-str.rstrip")
+
+    def test_affix_pair_requires_two_operations_with_one_side_and_operand_type(self):
+        for question in (
+            "Làm sao bỏ ký tự đầu theo tập ký tự?",
+            "Bỏ đúng tiền tố của chuỗi thế nào?",
+            "Bỏ đúng tiền tố khác gì bỏ ký tự ở cuối theo tập ký tự?",
+            "Với str và bytes, bỏ tiền tố khác gì bỏ ký tự đầu theo tập ký tự?",
+            "Với chuỗi và bytes, bỏ đúng tiền tố khác gì bỏ theo tập ký tự đầu?",
+        ):
+            with self.subTest(question=question):
+                self.assertEqual(affix_source_facets(question), {})
+
     def test_zip_strict_retrieves_rules_even_with_other_bare_symbols(self):
         docs = [api_chunk("list", "list"), api_chunk("true", "True")]
         docs += [api_chunk(f"zip-example-{i}", "zip") for i in range(4)]

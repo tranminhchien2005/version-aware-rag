@@ -186,6 +186,41 @@ def section_facets(question):
     return matches[0] if len(matches) == 1 else {}
 
 
+_AFFIX_SECTIONS = (
+    (r"\b(?:tiền tố|mở đầu|ở đầu(?! vào)|đầu (?:của )?chuỗi|(?:ký tự|kí tự|bytes?|phần) đầu(?! vào))\b",
+     "prefix", "removeprefix", "lstrip", "starts with the prefix string", "leading"),
+    (r"\b(?:hậu tố|kết thúc|đuôi|ở cuối|cuối (?:của )?chuỗi|(?:ký tự|kí tự|bytes?|phần) cuối)\b",
+     "suffix", "removesuffix", "rstrip", "ends with the suffix string", "trailing"),
+)
+
+
+def affix_source_facets(question):
+    """Find both definitions for literal and set-based removal at the same edge."""
+    text = _normalized(question)
+    cues = (
+        r"\b(?:bỏ|gỡ|xóa|xoá|cắt|lược)\b",
+        r"\b(?:còn|so sánh|so với|khác gì|khác nhau|khác thế nào|thay vì|nếu chỉ|trong khi)\b",
+        r"\b(?:tiền tố|hậu tố|cụm (?:mở đầu|kết thúc)|(?:đúng|nguyên) (?:cả |một )?(?:cụm|đoạn|chuỗi))\b",
+        r"\b(?:tập(?: hợp)?|nhóm) (?:các )?(?:k[ýí] tự|bytes?|giá trị byte)\b",
+    )
+    if not all(re.search(cue, text) for cue in cues):
+        return {}
+    sides = [side for side in _AFFIX_SECTIONS if re.search(side[0], text)]
+    if len(sides) != 1:
+        return {}
+    binary = re.search(r"\b(?:bytes?|bytearray|nhị phân)\b", text)
+    text_owner = r"\b(?:str|chuỗi văn bản|chuỗi unicode)\b"
+    both_owners = (r"\b(?:chuỗi (?:và|hoặc|hay|so với) (?:bytes?|bytearray|dữ liệu nhị phân)|"
+                   r"(?:bytes?|bytearray|dữ liệu nhị phân) (?:và|hoặc|hay|so với) chuỗi)\b")
+    if binary and re.search(text_owner + "|" + both_owners, text):
+        return {}
+    _, edge, literal, strip, phrase, direction = sides[0]
+    owner = "bytes" if binary else "str"
+    lead = f"with specified {direction} bytes removed" if binary else f"with {direction} characters removed"
+    return {f"{owner}.{literal}": (phrase,),
+            f"{owner}.{strip}": (lead, f"the chars argument is not a {edge}")}
+
+
 def answer_source_facets(question):
     text = _normalized(question)
     rules = (

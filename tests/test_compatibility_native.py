@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts.check_compatibility import main
+from scripts.summarize_compatibility import render_summary
 from src.compatibility_native import FSTRING_RULE_ID, HOST_VERSION, NativeSyntax
 
 
@@ -44,3 +45,17 @@ class NativeCompatibilityTests(unittest.TestCase):
         report = json.loads(output.getvalue())
         self.assertTrue(report["syntax_parsers"][HOST_VERSION].startswith(HOST_VERSION + "."))
         self.assertEqual(report["finding_count"], 0)
+
+    def test_sarif_and_summary_show_the_compiler_used_for_the_target(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "file.py"
+            path.write_text("pass\n", encoding="utf-8")
+            output = StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(main([str(path), "--root", str(root), "--target", HOST_VERSION, "--format", "sarif",
+                                       "--python-exe", f"{HOST_VERSION}={sys.executable}"]), 0)
+        sarif = json.loads(output.getvalue())
+        version = sarif["runs"][0]["properties"]["pythonCompatibility/syntaxParser"]
+        self.assertTrue(version.startswith(HOST_VERSION + "."))
+        self.assertIn(f"Bộ biên dịch đã dùng · {version}", render_summary(sarif, "scan"))

@@ -8,11 +8,17 @@ import streamlit as st
 from .api_compare_312 import COMPARISON_APIS, compare_api_312
 from .api_compare_ui import show_comparison_312_result, show_comparison_claims
 from .common import ROOT, VERSIONS, digest, load_config, load_environment, redact
-from .compatibility_archives import MAX_ARCHIVE_MIB, preview_archive_patch, scan_uploads
+from .compatibility_archives import (MAX_ARCHIVE_MIB, MAX_SOURCE_FILES, MAX_TOTAL_SOURCE_BYTES,
+                                     preview_source_bundle, scan_uploads)
 from .compatibility_explain import RULE_SOURCES, compatibility_context, generate_compatibility_explanation
+from .compatibility_manual import render_manual_report
+from .compatibility_patch import (IMP_RULE, PATCH_REASONS, PATCH_RULES, imp_question_operations, preview_file_patch,
+                                  preview_patch)
+from .compatibility_patch_check import check_uploaded_patch
+from .compatibility_plan import load_patch_plan, match_patch_plan
 from .compatibility_report import CHANGE_LABELS, CompatibilityReport
-from .compatibility_patch import IMP_RULE, PATCH_RULES, imp_question_operations, preview_file_patch, preview_patch
 from .compatibility_rules import RULES, TARGETS
+from .compatibility_trend import load_trend, warning_count
 from .llm_client import GeminiClient
 from .qa_compare_312 import answer_comparison
 from .retrieve import lookup_sources
@@ -38,8 +44,11 @@ def show_scanner(get_retriever):
                                 help="Tối đa 200 tệp Python, 1 MiB mỗi tệp và 20 MiB mã nguồn mỗi lượt.")
     if uploaded:
         _show_upload_report(uploaded, target, get_retriever, baseline=baseline)
+        _show_patch_check(uploaded=uploaded)
+        _show_imported_patch_plan(uploaded=uploaded)
     else:
         _show_example(target, get_retriever, baseline=baseline)
+    _show_warning_trend()
     _show_scope()
 
 
@@ -48,6 +57,8 @@ def _show_example(target, get_retriever, *, baseline):
     sample = ROOT / "examples/compatibility" / filename
     source = st.text_area("Mã Python", value=sample.read_text(encoding="utf-8"),
                           height=300, key=f"compatibility_source_{filename}")
+    _show_patch_check(editor=(filename, source))
+    _show_imported_patch_plan(editor=(filename, source))
     if not source.strip():
         st.info("Nhập mã Python để kiểm tra.")
         return
@@ -59,6 +70,8 @@ def _show_example(target, get_retriever, *, baseline):
         return
     if comparison := report.get("comparison"):
         _show_comparison(comparison, get_retriever, {filename: source})
+        files = {row["path"]: row["introduced"] + row["persistent"] for row in comparison["files"]}
+        _show_editor_patch(filename, source, files, comparison["target_version"])
         _download_report(report)
         return
 
@@ -74,6 +87,7 @@ def _show_example(target, get_retriever, *, baseline):
         detail = versions[0]
         download.update(target_version=target, findings=detail["findings"])
     _show_findings(filename, detail["findings"], detail["target_version"], get_retriever, source)
+    _show_editor_patch(filename, source, {filename: detail["findings"]}, detail["target_version"])
     _download_report(download)
 
 
@@ -88,20 +102,22 @@ def _select_version(versions):
 def _show_upload_report(uploaded, target, get_retriever, *, baseline):
     sources = {}
     archive_members = {}
+    archive_uploads = {}
     report = scan_uploads(((item.name, item.getvalue()) for item in uploaded), target, baseline=baseline, sources=sources,
-                          archive_members=archive_members)
+                          archive_members=archive_members, archive_uploads=archive_uploads)
     st.caption(f"Đã quét {report['files_scanned']} tệp Python.")
     if report["files_scanned"]:
         if comparison := report.get("comparison"):
-            target_files = {row["path"]: row["introduced"] + row["persistent"] for row in comparison["files"]}
-            _show_archive_patches(archive_members, target_files, report["errors"], comparison["target_version"])
+            files = {row["path"]: row["introduced"] + row["persistent"] for row in comparison["files"]}
+            version = comparison["target_version"]
             _show_comparison(comparison, get_retriever, sources)
         else:
             detail = _select_version(report["targets"]) if target == "all" else report
             files = {row["path"]: row["findings"] for row in detail["files"]}
-            _show_archive_patches(archive_members, files, report["errors"], detail["target_version"])
-            _show_files(files, detail["target_version"], get_retriever,
-                        key="compatibility_upload_detail_file", sources=sources)
+            version = detail["target_version"]
+            _show_files(files, version, get_retriever, key="compatibility_upload_detail_file", sources=sources)
+        _show_archive_patches(archive_members, archive_uploads, files, report["errors"], version)
+        _show_loose_file_patch(uploaded, files, report["errors"], version)
     if report["errors"]:
         with st.expander(f"Lỗi quét ({len(report['errors'])})", expanded=not report["files_scanned"]):
             for error in report["errors"]:
@@ -115,7 +131,152 @@ def _show_upload_report(uploaded, target, get_retriever, *, baseline):
     _download_report(report)
 
 
-def _show_archive_patches(archives, files, errors, target):
+def _show_patch_check(*, uploaded=(), editor=None):
+    key = "compatibility_patch_check_result"
+    with st.expander("Kiểm tra bản vá .diff"):
+        patch = st.file_uploader("Tải tệp .diff", type=["diff"], max_upload_size=MAX_ARCHIVE_MIB,
+                                 key="compatibility_patch_check_upload")
+        if patch is None:
+            st.session_state.pop(key, None)
+            return
+        if editor:
+            base, source = editor
+            st.caption(f"Dùng nội dung ô soạn thảo làm tệp `{base}` với mã hóa UTF-8.")
+            inputs = (patch.file_id, base, digest(source))
+        else:
+            st.caption("Dùng một ZIP hoặc các tệp Python đã tải lên. Dùng ZIP nếu diff chứa đường dẫn thư mục.")
+            inputs = (patch.file_id, tuple(item.file_id for item in uploaded))
+        if st.button("Áp thử và quét lại", key="compatibility_patch_check_run"):
+            with st.spinner("Đang kiểm tra bản vá cho Python 3.10–3.12…"):
+                sources = ([(base, source.encode("utf-8"))] if editor else
+                           [(item.name, item.getvalue()) for item in uploaded])
+                st.session_state[key] = inputs, check_uploaded_patch(patch.name, patch.getvalue(), sources)
+        cached = st.session_state.get(key)
+        if cached and cached[0] == inputs:
+            _show_patch_check_report(cached[1])
+
+
+def _show_patch_check_report(report, *, key="compatibility_uploaded_patch_report"):
+    if report["status"] == "passed":
+        st.success("Diff áp được và lượt quét sau không có cảnh báo mới.")
+    elif report["status"] == "regression":
+        st.warning("Diff áp được và tạo cảnh báo tương thích mới.")
+    else:
+        stages = {"input": "Đọc đầu vào", "apply": "Áp diff", "before": "Quét trước", "after": "Quét sau"}
+        for error in report["errors"]:
+            st.error(f"{stages[error['stage']]} · {error['path']} · {error['message']}")
+    if report["targets"]:
+        st.caption(f"Đã quét {report['files_checked']} tệp Python · diff sửa {len(report['patched_files'])} tệp.")
+        st.dataframe([{"Python": row["target_version"], "Trước": row["before_count"], "Sau": row["after_count"],
+                       "Mới": len(row["introduced"]), "Đã xử lý": len(row["resolved"])}
+                      for row in report["targets"]], hide_index=True)
+        changes = [{"Python": row["target_version"], "Trạng thái": label, "Tệp": finding["path"],
+                    "Dòng": finding["line"], "Quy tắc": finding["rule_id"]}
+                   for row in report["targets"]
+                   for status, label in (("introduced", "Mới"), ("resolved", "Đã xử lý"))
+                   for finding in row[status]]
+        if changes:
+            st.caption("Cảnh báo thay đổi")
+            st.dataframe(changes, hide_index=True)
+    st.download_button("Tải kết quả kiểm tra diff", json.dumps(report, ensure_ascii=False, indent=2),
+                       file_name="compatibility-patch-check.json", mime="application/json", key=key)
+
+
+def _show_warning_trend():
+    with st.expander("Xu hướng cảnh báo qua các lượt quét"):
+        artifact = st.file_uploader("Tải compatibility-trend.json", type=["json"], max_upload_size=MAX_ARCHIVE_MIB,
+                                    key="compatibility_trend_upload")
+        if artifact is None:
+            return
+        try:
+            trend = load_trend(artifact.getvalue())
+        except (ValueError, RecursionError) as exc:
+            st.error(f"Không đọc được báo cáo xu hướng. {exc}")
+            return
+        targets, runs = trend["targets"], trend["runs"]
+        key = "compatibility_trend_" + artifact.file_id
+        target = st.selectbox("Python trong báo cáo", targets, index=len(targets) - 1, key=key + "_target")
+        rules = sorted({rule for run in runs for rule in run["counts"][target]})
+        rule = st.selectbox("Quy tắc trong báo cáo", [None, *rules], format_func=lambda value: value or "Tất cả",
+                            key=key + "_rule_" + target)
+        rows = [{"Lượt workflow": run["run_number"], "Cảnh báo": warning_count(run, target, rule)} for run in runs]
+        if len(rows) > 1:
+            st.line_chart(rows, x="Lượt workflow", y="Cảnh báo")
+        st.dataframe(rows, hide_index=True)
+
+
+def _plan_sources(uploaded, editor):
+    if editor:
+        return [(editor[0], editor[1].encode("utf-8"))]
+    if len(uploaded) > MAX_SOURCE_FILES or sum(item.size for item in uploaded) > MAX_TOTAL_SOURCE_BYTES:
+        st.info("Chọn tối đa 200 tệp Python với tổng dung lượng 20 MiB.")
+        return []
+    if len(uploaded) > 1 and any(item.name.lower().endswith(".zip") for item in uploaded):
+        st.info("Chọn một ZIP riêng hoặc một nhóm tệp Python để đối chiếu kế hoạch.")
+        return []
+    if len({item.name.casefold() for item in uploaded}) != len(uploaded):
+        st.info("Tên tệp Python bị trùng. Dùng một ZIP để giữ đường dẫn thư mục.")
+        return []
+    return [(item.name, item.getvalue()) for item in uploaded]
+
+
+def _select_imported_fixes(matches, plan_id):
+    filters = ("Tất cả", "Có thể chọn", "Cần xem lại")
+    scope = st.selectbox("Lọc kế hoạch", filters, key="compatibility_imported_plan_filter")
+    labels = {"ready": "Sẵn sàng xuất", "manual": "Sửa thủ công", "skipped": "Bỏ qua"}
+    rows, options = [], {}
+    for entry, match, detail in matches:
+        if (scope == "Có thể chọn" and match is None) or (scope == "Cần xem lại" and match is not None):
+            continue
+        path, line, column, rule = entry["path"], entry["line"], entry["column"], entry["rule_id"]
+        rows.append({"Tệp": path, "Dòng": line, "Cột": column, "Quy tắc": rule, "Kế hoạch": labels[entry["status"]],
+                     "Đối chiếu nguồn": detail, "Lý do": entry["reason"]})
+        if match is not None:
+            options[f"{path}:{line}:{column} · {rule}"] = match
+    if rows:
+        st.dataframe(rows, hide_index=True)
+    else:
+        st.info("Không có cảnh báo nào trong bộ lọc này.")
+    selected = {}
+    if options:
+        key = "compatibility_imported_fixes_" + digest([plan_id, list(options)])
+        for option in st.multiselect("Chọn bản sửa từ kế hoạch", list(options), key=key):
+            path, position = options[option]
+            selected.setdefault(path, set()).add(position)
+    return selected
+
+
+def _show_imported_patch_plan(*, uploaded=(), editor=None):
+    with st.expander("Nạp kế hoạch bản vá JSON"):
+        plan = st.file_uploader("Tải JSON từ --patch-plan", type=["json"], max_upload_size=MAX_ARCHIVE_MIB,
+                                key="compatibility_patch_plan_upload")
+        if plan is None:
+            return
+        try:
+            entries = load_patch_plan(plan.getvalue())
+        except (ValueError, RecursionError) as exc:
+            st.error(f"Không đọc được kế hoạch bản vá. {exc}")
+            return
+        sources = _plan_sources(uploaded, editor)
+        archives = {}
+        report = scan_uploads(sources, "3.12", archive_members=archives)
+        archive_name, members = next(iter(archives.items()), (None, dict(sources)))
+        files = {row["path"]: row["findings"] for row in report["files"]}
+        matches = match_patch_plan(entries, members, files, archive_name=archive_name)
+        selected = _select_imported_fixes(matches, plan.file_id)
+        _show_manual_downloads(entries, "imported_patch_plan")
+    if selected:
+        name = archive_name or "compatibility-plan"
+        _show_patch_bundle(name, members, files, report["errors"], sources, archive_name=archive_name,
+                           selected=selected, key_prefix="imported_patch_bundle_")
+
+
+def _patchable_files(files):
+    return {path: [finding for finding in findings if finding["rule_id"] in PATCH_RULES]
+            for path, findings in files.items() if any(finding["rule_id"] in PATCH_RULES for finding in findings)}
+
+
+def _show_archive_patches(archives, uploads, files, errors, target):
     if target != "3.12":
         return
     candidates = [name for name, members in archives.items()
@@ -125,15 +286,115 @@ def _show_archive_patches(archives, files, errors, target):
         return
     name = (st.selectbox("ZIP cần xem bản vá", candidates, key="patch_archive_selection")
             if len(candidates) > 1 else candidates[0])
-    preview = preview_archive_patch(name, archives[name], files, errors, target)
+    _show_patch_bundle(name, archives[name], files, errors, [(name, uploads[name])], archive_name=name)
+
+
+def _show_editor_patch(filename, source, files, target):
+    if (target == "3.12" and _patchable_files(files)
+            and st.checkbox("Tạo bản vá theo cảnh báo", key="compatibility_editor_patch_selection")):
+        content = source.encode("utf-8")
+        _show_patch_bundle(filename, {filename: content}, files, [], [(filename, content)])
+
+
+def _show_loose_file_patch(uploaded, files, errors, target):
+    if (target == "3.12" and all(item.name.lower().endswith(".py") for item in uploaded)
+            and _patchable_files(files)
+            and st.checkbox("Xem trước bản vá cho các tệp Python", key="compatibility_loose_patch_selection")):
+        if len(uploaded) > MAX_SOURCE_FILES or sum(item.size for item in uploaded) > MAX_TOTAL_SOURCE_BYTES:
+            st.info("Chọn tối đa 200 tệp Python với tổng dung lượng 20 MiB để gộp bản vá.")
+            return
+        sources = [(item.name, item.getvalue()) for item in uploaded]
+        if len({name.casefold() for name, _ in sources}) != len(sources):
+            st.warning("Tên tệp Python bị trùng. Dùng một ZIP để giữ đường dẫn thư mục.")
+            return
+        _show_patch_bundle("compatibility", dict(sources), files, errors, sources)
+
+
+def _patch_selection(positions_by_file, key):
+    scope = st.radio("Phạm vi bản vá", ("Tất cả", "Theo tệp", "Theo cảnh báo"), horizontal=True, key=key + "_scope")
+    if scope == "Tất cả":
+        return positions_by_file
+    options = {}
+    for path, positions in positions_by_file.items():
+        if scope == "Theo tệp":
+            options[path] = path, positions
+        else:
+            for rule, line, column in sorted(positions, key=lambda position: (position[1], position[2], position[0])):
+                options[f"{path}:{line}:{column} · {rule}"] = path, {(rule, line, column)}
+    label = "Chọn tệp cần sửa" if scope == "Theo tệp" else "Chọn cảnh báo cần sửa"
+    selected = {}
+    for option in st.multiselect(label, list(options), key=f"{key}_{scope}"):
+        path, positions = options[option]
+        selected.setdefault(path, set()).update(positions)
+    return selected
+
+
+def _show_manual_downloads(findings, key):
+    if any(row["status"] == "manual" for row in findings):
+        markdown, spreadsheet = st.columns(2)
+        markdown.download_button("Tải danh sách sửa thủ công (.md)", render_manual_report(findings, format="md"),
+                                 file_name="compatibility-manual.md", mime="text/markdown", key=key + "_manual_md")
+        spreadsheet.download_button("Tải danh sách sửa thủ công (.csv)",
+                                     render_manual_report(findings, format="csv").encode("utf-8-sig"),
+                                     file_name="compatibility-manual.csv", mime="text/csv", key=key + "_manual_csv")
+
+
+def _show_patch_failures(decisions, has_diff, key):
+    failures = [{"Tệp": path, "Dòng": line, "Cột": column, "Quy tắc": rule, "Lý do": PATCH_REASONS[reason][1]}
+                for path, positions in sorted(decisions.items())
+                for (rule, line, column), reason in sorted(positions.items(), key=lambda item: item[0][1:])
+                if reason != "verified"]
+    if failures:
+        with st.expander(f"Cảnh báo chưa có bản sửa ({len(failures)})", expanded=not has_diff):
+            st.dataframe(failures, hide_index=True)
+            entries = [{"path": path, "line": line, "column": column, "rule_id": rule,
+                        "status": PATCH_REASONS[reason][0], "reason": PATCH_REASONS[reason][1]}
+                       for path, positions in decisions.items()
+                       for (rule, line, column), reason in positions.items() if reason != "verified"]
+            _show_manual_downloads(entries, key)
+
+
+def _show_patch_bundle(name, members, files, errors, sources, *, archive_name=None, selected=None,
+                       key_prefix="patch_bundle_"):
+    paths = (f"{archive_name}!/{path}" if archive_name else path for path in sorted(members))
+    candidates = _patchable_files({path: files.get(path, []) for path in paths})
+    if not candidates:
+        st.info(f"Chưa có cảnh báo để tạo bản vá cho {name}.")
+        return
+    key = key_prefix + digest([name, archive_name, list(candidates)])
+    if selected is None:
+        positions_by_file = {path: {(finding["rule_id"], finding["line"], finding["column"]) for finding in findings}
+                             for path, findings in candidates.items()}
+        selected = _patch_selection(positions_by_file, key)
+    if not selected:
+        return
+    decisions = {path: dict.fromkeys(positions, "verificationFailed")
+                 for path, positions in selected.items()}
+    preview = preview_source_bundle(members, files, errors, "3.12", archive_name=archive_name, selected=selected,
+                                    decisions=decisions)
     if not preview:
         st.info(f"Chưa có bản vá xác minh được cho {name}.")
+        _show_patch_failures(decisions, has_diff=False, key=key)
         return
     st.caption(f"{name} · {preview.files_changed} tệp có bản vá · "
-               f"Số cảnh báo Python {target} giảm từ {preview.before_count} xuống {preview.after_count}.")
+               f"Số cảnh báo Python 3.12 giảm từ {preview.before_count} xuống {preview.after_count}.")
+    requested = sum(map(len, selected.values()))
+    exported = sum(reason == "verified" for file in decisions.values() for reason in file.values())
+    if exported < requested:
+        st.warning(f"Diff xử lý được {exported}/{requested} cảnh báo đã chọn.")
+        _show_patch_failures(decisions, has_diff=True, key=key)
     st.code(preview.display_diff, language="diff")
-    st.download_button("Tải bản vá ZIP .diff", data=preview.diff, file_name=f"{name}.diff",
-                       mime="text/x-diff", key="patch_archive_download_" + digest(name))
+    filename = f"{name}.diff"
+    inputs = digest((digest(preview.diff), [(path, digest(data)) for path, data in sources]))
+    cache_key = "compatibility_generated_patch_result"
+    if st.button("Kiểm tra bản vá vừa tạo", key=key + "_verify"):
+        with st.spinner("Đang áp thử và quét lại cho Python 3.10–3.12…"):
+            st.session_state[cache_key] = inputs, check_uploaded_patch(filename, preview.diff, sources)
+    cached = st.session_state.get(cache_key)
+    if cached and cached[0] == inputs:
+        _show_patch_check_report(cached[1], key=key + "_report")
+    label = "Tải bản vá ZIP .diff" if archive_name else "Tải bản vá đã chọn .diff"
+    st.download_button(label, data=preview.diff, file_name=filename, mime="text/x-diff", key=key + "_download")
 
 
 def _show_comparison(comparison, get_retriever, sources):

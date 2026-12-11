@@ -291,7 +291,10 @@ class HistoryRetryUiTests(RetryFixture, unittest.TestCase):
         self.assertEqual(len(self.client.calls), 1)
 
     def test_incomplete_legacy_record_stays_readable_without_retry_button(self):
-        failed = self.initial([busy()]).run("q", ["3.11"])
+        pipeline = self.initial([busy()])
+        # Write the legacy fixture once, after removing fields absent in old logs.
+        pipeline.log_path = None
+        failed = pipeline.run("q", ["3.11"])
         failed.pop("llm_calls")
         write_jsonl(self.log, [failed])
         with patch("src.runtime.make_pipeline") as factory:

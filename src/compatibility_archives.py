@@ -122,7 +122,7 @@ def _uploaded_source(name, data, sources):
     return source
 
 
-def scan_uploads(uploads, target, *, baseline=None, sources=None, archive_members=None):
+def scan_uploads(uploads, target, *, baseline=None, sources=None, archive_members=None, archive_uploads=None):
     """Scan a batch of (original filename, bytes) inputs and keep partial results."""
     report = CompatibilityReport(target, baseline=baseline)
     budget = ScanBudget()
@@ -141,6 +141,8 @@ def scan_uploads(uploads, target, *, baseline=None, sources=None, archive_member
             break
         if path.suffix.lower() == ".zip":
             members = archive_members.setdefault(name, {}) if archive_members is not None else None
+            if archive_uploads is not None:
+                archive_uploads[name] = data
             scan_archive(report, name, BytesIO(data), len(data), budget=budget, sources=sources, members=members)
         elif path.suffix.lower() != ".py":
             report.error(name, "Chỉ hỗ trợ tệp .py hoặc .zip.")
@@ -151,8 +153,14 @@ def scan_uploads(uploads, target, *, baseline=None, sources=None, archive_member
     return report.to_dict()
 
 
-def preview_archive_patch(name, members, files, errors, target, *, selected=None):
+def preview_archive_patch(name, members, files, errors, target, *, selected=None, decisions=None):
     """Bundle verified hunks for one archive, using its unpacked member paths."""
+    return preview_source_bundle(members, files, errors, target, archive_name=name, selected=selected,
+                                 decisions=decisions)
+
+
+def preview_source_bundle(members, files, errors, target, *, archive_name=None, selected=None, decisions=None):
+    """Build a diff from original Python file bytes and a selection of findings."""
     if target != "3.12":
         return None
     duplicates = Counter(path.casefold() for path in members)
@@ -160,17 +168,21 @@ def preview_archive_patch(name, members, files, errors, target, *, selected=None
     diffs, display = [], []
     before = after = 0
     for path, original in sorted(members.items()):
-        display_path = f"{name}!/{path}"
+        display_path = f"{archive_name}!/{path}" if archive_name else path
         findings = files.get(display_path, ())
         before += len(findings)
         after += len(findings)
-        if (display_path in invalid or duplicates[path.casefold()] > 1
-                or not any(finding["rule_id"] in PATCH_RULES for finding in findings)):
-            continue
         choices = selected.get(display_path, ()) if selected is not None else None
-        if choices is not None and not choices:
+        file_decisions = decisions.get(display_path) if decisions is not None else None
+        if (choices is not None and not choices) or not any(finding["rule_id"] in PATCH_RULES for finding in findings):
             continue
-        result = preview_encoded_patch(original, path, target, selected=choices, filename=display_path)
+        if display_path in invalid or duplicates[path.casefold()] > 1:
+            if file_decisions is not None:
+                reason = "archiveMemberConflict" if archive_name else "unsupportedPath"
+                file_decisions.update(dict.fromkeys(file_decisions, reason))
+            continue
+        result = preview_encoded_patch(original, path, target, selected=choices, filename=display_path,
+                                       decisions=file_decisions)
         if result is None:
             continue
         patch, diff = result
