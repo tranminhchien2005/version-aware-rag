@@ -16,7 +16,8 @@ from src.history_actions import claim_retry
 from src.pipeline import can_retry_generation
 from src.retrieve import lookup_sources
 from src.runtime import index_files, make_pipeline, make_retriever
-from src.source_ui import show_answer_citations, show_documentation_answer, show_passages, show_retrieved_sources
+from src.source_ui import (RESULT_LABELS, show_answer_citations, show_documentation_answer,
+                           show_passages, show_result_download, show_retrieved_sources)
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 uses_cloud_corpus = cloud_corpus_enabled(ROOT)
@@ -156,9 +157,9 @@ if submitted:
         if pipeline is not None:
             pipeline.close()
 
-labels = {"answer": "Có câu trả lời", "clarify": "Cần làm rõ", "insufficient_evidence": "Chưa đủ bằng chứng",
-          "out_of_scope": "Ngoài phạm vi", "error": "Lỗi xử lý"}
-for record in st.session_state.get("records", []):
+current_records = st.session_state.get("records", [])
+show_result_download(current_records)
+for record in current_records:
     if record["mode"] == DOCUMENTATION_MODE:
         st.subheader("Đối chiếu trực tiếp tài liệu")
         st.caption(record["question"])
@@ -167,10 +168,10 @@ for record in st.session_state.get("records", []):
     st.subheader("Cấu hình " + record["mode"])
     st.caption("Câu hỏi: " + record["question"] + " | Phiên bản: " + ", ".join(record["requested_versions"]))
     if record["status"] == "error":
-        st.error(labels[record["status"]] + ": " + record["answer"])
+        st.error(RESULT_LABELS[record["status"]] + ": " + record["answer"])
         st.info(record["error"]["message"] if record.get("error") else "Kiểm tra cấu hình.")
     else:
-        st.write("**" + labels[record["status"]] + "**")
+        st.write("**" + RESULT_LABELS[record["status"]] + "**")
         st.text(record["answer"])
     show_retrieved_sources(record)
     if record["status"] == "error":

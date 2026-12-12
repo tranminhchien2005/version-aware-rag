@@ -69,14 +69,17 @@ class AppWorkflowTests(unittest.TestCase):
         self.assertEqual(self.app.get("link_button")[0].proto.url, chunk("d310", "3.10")["url"])
 
     def test_all_modes_compare_both_versions_and_show_each_source(self):
+        import streamlit as st
+
         claims = draft()["claims"] + draft("d310", "3.10")["claims"]
         response = {"status": "answer", "claims": claims}
         self.client.responses.extend([response, response, verification(verdict(), verdict(cid="c2", eid="d310"))])
-        rows = self.submit("q", version="So sánh 3.10 và 3.11", compare=True)
+        rows = self.submit("q [ghi chú]", version="So sánh 3.10 và 3.11", compare=True)
         self.assertEqual([(r["mode"], r["status"]) for r in rows], [(m, "answer") for m in "ABC"])
         self.assertEqual(rows[2]["paired_b_run_id"], rows[1]["run_id"])
         self.assertEqual(rows[2]["draft_claims"], rows[1]["draft_claims"])
         self.assertEqual(rows[2]["evidence"], rows[1]["evidence"])
+
         def check_comparison():
             expected = [chunk("d310", "3.10")["url"], chunk()["url"]]
             self.assertEqual([link.proto.url for link in self.app.get("link_button")], expected * 3)
@@ -84,14 +87,70 @@ class AppWorkflowTests(unittest.TestCase):
                 self.assertEqual([item.value for item in self.app.markdown].count(
                     f"**Nguồn trích từ tài liệu Python {version}**"), 3)
 
-        check_comparison()
-        with patch("src.history_ui.APPLICATION_LOG", self.log):
+        def check_downloads(download, scope="Tất cả"):
+            txt, md = [call.kwargs for call in download.call_args_list[-2:]]
+            suffix = "" if scope == "Tất cả" else f"-{scope.lower()}"
+            self.assertEqual(txt["file_name"], f"ket-qua-hoi-dap{suffix}.txt")
+            self.assertEqual(md["file_name"], f"ket-qua-hoi-dap{suffix}.md")
+            self.assertEqual((txt["on_click"], md["on_click"]), ("ignore", "ignore"))
+            self.assertEqual(md["mime"], "text/markdown")
+            self.assertIn(r"q \[ghi chú\]", md["data"])
+            if scope in ("Tất cả", "C"):
+                self.assertIn("### Kiểm chứng của C", md["data"])
+                self.assertIn("Độ phủ câu hỏi · Đủ ý", md["data"])
+                self.assertIn("Nhận định c1 · **Có căn cứ**", md["data"])
+                self.assertIn("Nhận định c2 · **Có căn cứ**", md["data"])
+            else:
+                self.assertNotIn("### Kiểm chứng của C", md["data"])
+            for row in rows:
+                heading = f"Cấu hình {row['mode']} · Có câu trả lời"
+                if scope in ("Tất cả", row["mode"]):
+                    self.assertIn(heading, txt["data"])
+                    self.assertIn(f"Mã lượt · {row['run_id']}", txt["data"])
+                    self.assertIn(f"Mã lượt · {row['run_id']}", md["data"])
+                    self.assertIn(row["answer"], txt["data"])
+                    self.assertIn("## " + heading, md["data"])
+                else:
+                    self.assertNotIn(heading, txt["data"])
+                    self.assertNotIn(heading, md["data"])
+            for version, cid in (("3.10", "d310"), ("3.11", "d311")):
+                url = chunk(version=version)["url"]
+                self.assertIn(f"Nguồn trích từ tài liệu Python {version}", txt["data"])
+                self.assertIn(url, txt["data"])
+                self.assertIn(f"[{cid}](<{url}>)", md["data"])
+            return txt["data"], md["data"]
+
+        def select_export_scope(scope):
+            selector = next(radio for radio in self.app.radio if radio.label == "Kết quả cần tải")
+            self.assertEqual(selector.options, ["Tất cả", "A", "B", "C"])
+            selector.set_value(scope).run()
+            self.assertFalse(self.app.exception)
+
+        with patch("src.source_ui.st.download_button", wraps=st.download_button) as download:
+            self.app.run()
+            check_comparison()
+            self.assertEqual([button.proto.label for button in self.app.get("download_button")],
+                             ["Tải kết quả hỏi đáp (.txt)", "Tải kết quả hỏi đáp (.md)"])
+            exports = {"Tất cả": check_downloads(download)}
+            for mode in "ABC":
+                select_export_scope(mode)
+                exports[mode] = check_downloads(download, mode)
+
+        before = self.log.read_bytes()
+        with (patch("src.history_ui.APPLICATION_LOG", self.log),
+              patch("src.source_ui.st.download_button", wraps=st.download_button) as download):
             self.app.sidebar.radio[0].set_value("Lịch sử hỏi đáp").run()
             self.assertFalse(self.app.exception)
             check_comparison()
+            for scope, expected in exports.items():
+                select_export_scope(scope)
+                self.assertEqual(check_downloads(download, scope), expected)
+        self.assertEqual(self.log.read_bytes(), before)
         self.assertEqual([c["purpose"] for c in self.client.calls], ["generate", "generate", "verify"])
 
     def test_missing_comparison_citation_on_screen_and_in_saved_history(self):
+        import streamlit as st
+
         self.client.responses.append(draft())
         self.submit("q", version="So sánh 3.10 và 3.11")
         def check_sources():
@@ -99,7 +158,14 @@ class AppWorkflowTests(unittest.TestCase):
                           [item.value for item in self.app.caption])
             self.assertEqual([link.proto.url for link in self.app.get("link_button")], [chunk()["url"]])
 
-        check_sources()
+        with patch("src.source_ui.st.download_button", wraps=st.download_button) as download:
+            self.app.run()
+            check_sources()
+            exported, markdown = [call.kwargs["data"] for call in download.call_args_list[-2:]]
+            self.assertIn("Câu trả lời chưa trích đoạn nào từ tài liệu Python 3.10.", exported)
+            self.assertNotIn(chunk("d310", "3.10")["url"], exported)
+            self.assertIn("Câu trả lời chưa trích đoạn nào", markdown)
+            self.assertNotIn(chunk("d310", "3.10")["url"], markdown)
         with patch("src.history_ui.APPLICATION_LOG", self.log):
             self.app.sidebar.radio[0].set_value("Lịch sử hỏi đáp").run()
             self.assertFalse(self.app.exception)
@@ -120,6 +186,8 @@ class AppWorkflowTests(unittest.TestCase):
         self.index.search.assert_called_once()
 
     def test_compare_retry_can_fail_again_then_recover_with_the_same_b(self):
+        import streamlit as st
+
         usage = dict(empty_usage(), calls=1, usage_complete=False)
         self.client.responses.extend([draft(), draft(),
             LLMError("busy", usage, code=503, retryable=True),
@@ -140,6 +208,49 @@ class AppWorkflowTests(unittest.TestCase):
         self.assertEqual([c["purpose"] for c in self.client.calls],
                          ["generate", "generate", "verify", "verify", "verify"])
         self.assertEqual(len(read_jsonl(self.log)), 5)
+
+        before = self.log.read_bytes()
+        with (patch("src.history_ui.APPLICATION_LOG", self.log),
+              patch("src.source_ui.st.download_button", wraps=st.download_button) as download):
+            self.app.sidebar.radio[0].set_value("Lịch sử hỏi đáp").run()
+            for record, status in ((original[2], "Lỗi xử lý"), (rows[2], "Có câu trả lời")):
+                attempt = next(widget for widget in self.app.selectbox if widget.label == "Lần đã lưu")
+                choices = [item for item in attempt.options if item.endswith(" · C · " + status)]
+                attempt.set_value(choices[-1]).run()
+                self.assertFalse(self.app.exception)
+                txt, md = [call.kwargs for call in download.call_args_list[-2:]]
+                self.assertIn(record["run_id"], txt["data"])
+                self.assertIn(record["run_id"], md["data"])
+                self.assertIn(record["created_at"], txt["data"])
+                self.assertEqual(txt["file_name"], f"ket-qua-lan-luu-c-{record['run_id']}.txt")
+                self.assertNotIn("Cấu hình A", txt["data"])
+                self.assertNotIn("Cấu hình B", txt["data"])
+                self.assertEqual("### Kiểm chứng của C" in md["data"], record["status"] == "answer")
+            comparison = next(widget for widget in self.app.toggle if widget.label == "Đối chiếu hai lần đã lưu")
+            comparison.set_value(True).run()
+            self.assertFalse(self.app.exception)
+            first = next(widget for widget in self.app.selectbox if widget.label == "Lần đã lưu")
+            second = next(widget for widget in self.app.selectbox if widget.label == "Lần để đối chiếu")
+            self.assertNotIn(first.value, second.options)
+            self.assertTrue(second.value.endswith(" · C · Lỗi xử lý"))
+            oldest_error = [item for item in second.options if item.endswith(" · C · Lỗi xử lý")][-1]
+            second.set_value(oldest_error).run()
+            self.assertFalse(self.app.exception)
+            captions = [item.value for item in self.app.caption]
+            self.assertIn(f"Mã lượt · {rows[2]['run_id']}", captions)
+            self.assertIn(f"Mã lượt · {original[2]['run_id']}", captions)
+            self.assertIn(original[2]["answer"], [item.value for item in self.app.text])
+            self.assertIn(rows[2]["answer"], [item.value for item in self.app.text])
+            exported = download.call_args.kwargs
+            self.assertEqual(exported["file_name"], "doi-chieu-hai-lan-thu.md")
+            self.assertIn("## Lần 1 · Cấu hình C · Có câu trả lời", exported["data"])
+            self.assertIn("## Lần 2 · Cấu hình C · Lỗi xử lý", exported["data"])
+            self.assertIn(rows[2]["run_id"], exported["data"])
+            self.assertIn(original[2]["run_id"], exported["data"])
+            self.assertIn(f"[d311](<{chunk()['url']}>)", exported["data"])
+            self.assertNotIn(rows[1]["run_id"], exported["data"])
+        self.assertEqual(self.log.read_bytes(), before)
+        self.assertEqual(len(self.client.calls), 5)
 
     def test_startup_failure_clears_the_previous_answer(self):
         self.client.responses.append(draft())
@@ -166,8 +277,15 @@ class AppWorkflowTests(unittest.TestCase):
         self.assertEqual(len(self.client.calls), 1)
 
     def test_verification_refusal_shows_sources_and_missing_results_clear_previous_passages(self):
+        import streamlit as st
+
         self.client.responses.extend([draft(), verification(verdict(label="insufficient"))])
-        refused, = self.submit("q", mode="C")
+        with patch("src.source_ui.st.download_button", wraps=st.download_button) as download:
+            refused, = self.submit("q", mode="C")
+            markdown = download.call_args.kwargs["data"]
+            self.assertIn("Nhận định c1 · **Chưa đủ bằng chứng**", markdown)
+            self.assertNotIn(draft()["claims"][0]["text"].rstrip("."), markdown)
+            self.assertNotIn(chunk()["url"], markdown)
         self.assertEqual((refused["status"], refused["claims"], refused["citations"]),
                          ("insufficient_evidence", [], []))
         self.assertTrue(any("Bước kiểm chứng chưa xác nhận" in item.value for item in self.app.caption))

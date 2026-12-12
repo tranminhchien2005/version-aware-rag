@@ -85,6 +85,13 @@ def append_jsonl(path, row):
         stream.write(content)
 
 
+def csv_text_cell(value):
+    if isinstance(value, str) and (value.lstrip().startswith(("=", "+", "-", "@"))
+                                   or value.startswith(("\t", "\r", "\n"))):
+        return "'" + value
+    return value
+
+
 def redact(value):
     """Redact configured keys even if an exception/provider echoed one."""
     secrets = [os.environ.get(name, "") for name in ("GEMINI_API_KEY", "GOOGLE_API_KEY")]

@@ -1,25 +1,22 @@
 """Offline application history, separate from approved experiment playback."""
-from datetime import datetime
 
 import streamlit as st
 
 from .api_lifecycle import DOCUMENTATION_MODE
 from .common import ROOT, DataError, load_environment, redact
-from .history import (COMPARISON_FILTER, UNSPECIFIED_VERSION_FILTER, filter_history,
-                      history_search_key, load_history, paginate_history)
+from .history import (COMPARISON_FILTER, UNSPECIFIED_VERSION_FILTER, filter_history, find_history_run,
+                      history_search_key, load_history, local_record_time, paginate_history, render_history_csv)
 from .history_actions import retry_options, retry_saved_result
-from .source_ui import show_answer_citations, show_documentation_answer, show_retrieved_sources
+from .source_ui import (PENDING_VERIFICATION, RESULT_LABELS, show_answer_citations,
+                        show_comparison_download, show_documentation_answer, show_result_download,
+                        show_retrieved_sources)
 
 APPLICATION_LOG = ROOT / "results/runs/application.jsonl"
-LABELS = {"answer": "Có câu trả lời", "error": "Lỗi xử lý", "clarify": "Cần làm rõ",
-          "insufficient_evidence": "Chưa đủ bằng chứng", "out_of_scope": "Ngoài phạm vi"}
 
 
 def record_time(value):
-    try:
-        return datetime.fromisoformat(value).astimezone().strftime("%d/%m/%Y %H:%M:%S")
-    except (ValueError, TypeError, OverflowError, OSError):
-        return "Không rõ thời điểm"
+    local_time = local_record_time(value)
+    return local_time.strftime("%d/%m/%Y %H:%M:%S") if local_time else "Không rõ thời điểm"
 
 
 def prepare_question(entry):
@@ -36,10 +33,13 @@ def prepare_question(entry):
         st.session_state.pop(key, None)
 
 
-def show_record(record):
+def show_record(record, *, matches_run_id=False):
     from_documents = record["mode"] == DOCUMENTATION_MODE
     st.subheader("Đối chiếu trực tiếp tài liệu" if from_documents else "Cấu hình " + record["mode"])
-    st.caption(record_time(record["created_at"]) + " · " + LABELS[record["status"]])
+    caption = record_time(record["created_at"]) + " · " + RESULT_LABELS[record["status"]]
+    if matches_run_id:
+        caption += " · Khớp mã lượt tìm kiếm"
+    st.caption(caption)
     if from_documents:
         show_documentation_answer(record)
     else:
@@ -55,7 +55,8 @@ def show_record(record):
 
 
 def reset_filters():
-    st.session_state.update(history_search="", history_versions=[], history_statuses=[], history_page=1)
+    st.session_state.update(history_search="", history_versions=[], history_statuses=[], history_modes=[],
+                            history_start_date=None, history_end_date=None, history_page=1)
     clear_history_selection()
 
 
@@ -66,6 +67,21 @@ def clear_history_selection():
 def change_page(delta, pages):
     st.session_state["history_page"] = min(pages, max(1, st.session_state.get("history_page", 1) + delta))
     clear_history_selection()
+
+
+def show_attempt_comparison(attempts, chosen, *, key, target_run_id=""):
+    selected = attempts[chosen]
+    alternatives = [label for label in attempts if label != chosen]
+    default = next((i for i, label in enumerate(alternatives) if attempts[label]["mode"] == selected["mode"]), 0)
+    other = st.selectbox("Lần để đối chiếu", alternatives, index=default, key=key + "_" + selected["run_id"])
+    show_comparison_download(selected, attempts[other])
+    selected_column, other_column = st.columns(2)
+    for column, label in ((selected_column, chosen), (other_column, other)):
+        with column:
+            st.caption(label)
+            record = attempts[label]
+            st.caption(f"Mã lượt · {record['run_id']}")
+            show_record(record, matches_run_id=record["run_id"] == target_run_id)
 
 
 def show_history():
@@ -84,30 +100,44 @@ def show_history():
         return
     focus = st.session_state.pop("history_focus_run_id", None)
     notice = st.session_state.pop("history_retry_notice", None)
-    status_keys = {label: key for key, label in LABELS.items()}
+    status_keys = {label: key for key, label in RESULT_LABELS.items()}
     selected_statuses = [status_keys[label] for label in st.session_state.get("history_statuses", []) if label in status_keys]
     if focus and selected_statuses:
         focused = next((entry for entry in history["entries"]
                         if any(r["run_id"] == focus for r in entry["attempts"])), None)
-        if focused and not filter_history([focused], statuses=selected_statuses):
+        if focused and not filter_history([focused], statuses=selected_statuses,
+                                          modes=st.session_state.get("history_modes", [])):
             # Before creating widgets: show the new result without contradicting
             # an active error-only filter or changing the question/version filters.
             st.session_state["history_statuses"] = []
             st.info("Đã bỏ bộ lọc trạng thái để hiển thị kết quả vừa thử lại.")
     if notice:
         (st.warning if notice["failed"] else st.success)(notice["message"])
-    query = st.text_input("Tìm câu hỏi", key="history_search", placeholder="Nhập từ khóa có dấu hoặc không dấu")
+    query = st.text_input("Tìm câu hỏi hoặc mã lượt", key="history_search", placeholder="Nhập từ khóa hoặc dán mã lượt")
     observed = {version for entry in history["entries"] for version in entry["versions"] if version}
     version_options = ["3.10", "3.11", COMPARISON_FILTER, UNSPECIFIED_VERSION_FILTER]
     version_options.extend(sorted(observed - set(version_options)))
-    version_column, status_column = st.columns(2)
+    version_column, status_column, mode_column = st.columns(3)
     versions = version_column.multiselect("Phiên bản Python", version_options, key="history_versions")
-    statuses = status_column.multiselect("Trạng thái kết quả", list(LABELS.values()), key="history_statuses")
-    st.caption("Để trống để xem tất cả. Bộ lọc trạng thái dựa trên kết quả mới nhất của từng cách trả lời.")
-    st.button("Xóa bộ lọc", on_click=reset_filters, disabled=not (query.strip() or versions or statuses))
-    entries = filter_history(history["entries"], query, versions, [status_keys[label] for label in statuses])
+    statuses = status_column.multiselect("Trạng thái kết quả", list(RESULT_LABELS.values()), key="history_statuses")
+    modes = mode_column.multiselect("Cấu hình trả lời", ["A", "B", "C"], key="history_modes")
+    st.caption("Cấu hình và trạng thái được xét cùng nhau trên kết quả mới nhất của mỗi cấu hình.")
+    start_column, end_column = st.columns(2)
+    start_date = start_column.date_input("Từ ngày", value=None, format="DD/MM/YYYY", key="history_start_date")
+    end_date = end_column.date_input("Đến ngày", value=None, format="DD/MM/YYYY", key="history_end_date")
+    st.caption("Khoảng ngày tính theo thời điểm của lần lưu mới nhất trong nhóm, theo giờ trên máy.")
+    st.button("Xóa bộ lọc", on_click=reset_filters,
+              disabled=not (query.strip() or versions or statuses or modes or start_date or end_date))
+    if start_date is not None and end_date is not None and start_date > end_date:
+        st.warning("Ngày bắt đầu cần bằng hoặc trước ngày kết thúc.")
+        return
+    entries = filter_history(history["entries"], query, versions, [status_keys[label] for label in statuses],
+                             modes=modes, start_date=start_date, end_date=end_date)
+    match = find_history_run(entries, query)
+    target_run_id = match[1]["run_id"] if match else ""
     st.caption(f"Tìm thấy {len(entries)}/{len(history['entries'])} lượt hỏi.")
-    signature = (history_search_key(query), tuple(sorted(versions)), tuple(sorted(statuses)))
+    signature = (history_search_key(query), target_run_id, tuple(sorted(versions)),
+                 tuple(sorted(statuses)), tuple(sorted(modes)), start_date, end_date)
     if st.session_state.get("history_filter_signature") != signature:
         st.session_state["history_filter_signature"] = signature
         st.session_state["history_page"] = 1
@@ -115,6 +145,8 @@ def show_history():
     if not entries:
         st.info("Không có câu hỏi khớp các bộ lọc đang chọn.")
         return
+    st.download_button("Tải danh sách đã lọc (.csv)", data=lambda: render_history_csv(entries),
+                       file_name="lich-su-hoi-dap.csv", mime="text/csv", on_click="ignore")
     if focus:
         position = next((i for i, entry in enumerate(entries)
                          if any(r["run_id"] == focus for r in entry["attempts"])), None)
@@ -141,10 +173,11 @@ def show_history():
     st.text(entry["question"])
     st.caption("Python " + (", ".join(entry["versions"]) or "chưa chọn"))
     st.button("Đưa câu hỏi vào biểu mẫu", on_click=prepare_question, args=(entry,))
+    show_result_download(entry["records"], pending_verification=entry["pending_verification"])
     if entry["pending_verification"]:
-        st.warning("Bản B mới nhất chưa có kết quả C đi kèm.")
+        st.warning(PENDING_VERIFICATION)
     for record in entry["records"]:
-        show_record(record)
+        show_record(record, matches_run_id=record["run_id"] == target_run_id)
     options = retry_options(entry)
     if options:
         st.caption("Nhấn thử lại sẽ gọi Gemini và lưu thêm kết quả; lượt cũ vẫn được giữ.")
@@ -164,8 +197,17 @@ def show_history():
             except Exception as exc:
                 st.error(redact(str(exc)))
     if len(entry["attempts"]) > len(entry["records"]):
-        with st.expander("Các lần đã lưu của câu hỏi này"):
-            attempts = {f"{number}. {record_time(r['created_at'])} · {r['mode']} · {LABELS[r['status']]}": r
+        open_attempts = bool(match and match[1] not in entry["records"])
+        attempts_key = f"history_attempts_{entry['id']}_{target_run_id}"
+        with st.expander("Các lần đã lưu của câu hỏi này", expanded=open_attempts, key=attempts_key):
+            attempts = {f"{number}. {record_time(r['created_at'])} · {r['mode']} · {RESULT_LABELS[r['status']]}": r
                         for number, r in enumerate(reversed(entry["attempts"]), 1)}
-            chosen = st.selectbox("Lần đã lưu", list(attempts))
-            show_record(attempts[chosen])
+            index = next((i for i, r in enumerate(attempts.values()) if r["run_id"] == target_run_id), 0)
+            chosen = st.selectbox("Lần đã lưu", list(attempts), index=index, key=attempts_key + "_selected")
+            record = attempts[chosen]
+            show_result_download([record], saved_attempt=True)
+            if st.toggle("Đối chiếu hai lần đã lưu", key=attempts_key + "_compare"):
+                show_attempt_comparison(attempts, chosen, key=attempts_key + "_other",
+                                        target_run_id=target_run_id if open_attempts else "")
+            else:
+                show_record(record, matches_run_id=open_attempts and record["run_id"] == target_run_id)

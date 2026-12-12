@@ -1,12 +1,15 @@
 """Read saved application results without models, network calls or log mutation."""
 from collections import deque
+import csv
+from datetime import datetime
+from io import StringIO
 import json
 import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from .api_lifecycle import DOCUMENTATION_MODE
-from .common import DataError, STATUSES, redact
+from .common import DataError, STATUSES, csv_text_cell, redact
 
 COMPARISON_FILTER = "So sánh 3.10 và 3.11"
 UNSPECIFIED_VERSION_FILTER = "Chưa chọn phiên bản"
@@ -18,18 +21,52 @@ def history_search_key(text):
     return "".join(char for char in decomposed if not unicodedata.combining(char))
 
 
-def filter_history(entries, query="", versions=(), statuses=()):
-    """Combine dimensions with AND; alternatives within one dimension use OR."""
-    query = history_search_key(query)
-    versions, statuses = set(versions), set(statuses)
+def find_history_run(entries, query):
+    run_id = query.strip().removeprefix("Mã lượt · ").strip()
+    if not run_id:
+        return None
+    for entry in entries:
+        for record in entry["attempts"]:
+            if record.get("run_id") == run_id:
+                return entry, record
+    return None
+
+
+def local_record_time(value):
+    try:
+        return datetime.fromisoformat(value).astimezone()
+    except (ValueError, TypeError, OverflowError, OSError):
+        return None
+
+
+def filter_history(entries, query="", versions=(), statuses=(), *, modes=(), start_date=None, end_date=None):
+    """Keep a whole question when a current result matches the selected mode and status."""
+    entries = list(entries)
+    match = find_history_run(entries, query)
+    if match:
+        entries = [match[0]]
+        query = ""
+    else:
+        query = history_search_key(query)
+    versions, statuses, modes = set(versions), set(statuses), set(modes)
     matches = []
     for entry in entries:
+        if start_date is not None or end_date is not None:
+            local_time = local_record_time(entry.get("created_at"))
+            if local_time is None:
+                continue
+            day = local_time.date()
+            if (start_date is not None and day < start_date) or (end_date is not None and day > end_date):
+                continue
         actual = set(entry["versions"])
         version_matches = (not versions or bool(versions & actual)
                            or (COMPARISON_FILTER in versions and actual == {"3.10", "3.11"})
                            or (UNSPECIFIED_VERSION_FILTER in versions and not actual))
-        status_matches = not statuses or any(r["status"] in statuses for r in entry["records"])
-        if version_matches and status_matches and (not query or query in history_search_key(entry["question"])):
+        result_matches = not (modes or statuses) or any(
+            (not modes or r["mode"] in modes) and (not statuses or r["status"] in statuses)
+            for r in entry["records"]
+        )
+        if version_matches and result_matches and (not query or query in history_search_key(entry["question"])):
             matches.append(entry)
     return matches
 
@@ -44,6 +81,20 @@ def paginate_history(entries, page=1, page_size=25):
     offset = (page - 1) * page_size
     return {"entries": entries[offset:offset + page_size], "page": page, "pages": pages,
             "total": total, "start": offset + 1 if total else 0, "end": min(offset + page_size, total)}
+
+
+def render_history_csv(entries):
+    """Export each current result for the supplied question groups."""
+    buffer = StringIO(newline="")
+    writer = csv.writer(buffer)
+    writer.writerow(("Mã nhóm", "Câu hỏi", "Phiên bản Python", "Cấu hình", "Trạng thái", "Mã lượt", "Thời điểm"))
+    for entry in entries:
+        versions = ", ".join(entry["versions"])
+        for record in entry["records"]:
+            values = (entry["id"], entry["question"], versions, record["mode"],
+                      record["status"], record["run_id"], record["created_at"])
+            writer.writerow(csv_text_cell(redact(value)) for value in values)
+    return buffer.getvalue().encode("utf-8-sig")
 
 
 def valid_record(record):

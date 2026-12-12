@@ -457,7 +457,17 @@ Nếu A hoặc B lỗi dịch vụ tạm thời ở bước sinh, nhấn **Thử
 
 Chọn **Lịch sử hỏi đáp** ở thanh bên để tìm và mở lại câu hỏi, kết quả A/B/C và nguyên văn nguồn sau khi tắt ứng dụng. Dữ liệu được đọc từ `results/runs/application.jsonl`, không gọi Gemini hoặc nạp model embedding. Các lượt mới được nhóm theo lần gửi; câu hỏi giống nhau ở hai lần gửi vẫn tách riêng. Với nhật ký cũ thiếu thông tin nhóm, A và cặp B/C có thể hiển thị thành hai mục.
 
-Kết hợp ô tìm câu hỏi với **Phiên bản Python** và **Trạng thái kết quả** để thu hẹp danh sách. Để trống ô lọc để xem tất cả; chọn nhiều giá trị trong cùng ô để mở rộng kết quả. Chọn 3.10 hoặc 3.11 cũng lấy câu so sánh có phiên bản đó; có lựa chọn riêng cho câu so sánh và câu chưa chọn phiên bản. Trạng thái xét theo kết quả mới nhất của A/B/C: lọc lỗi sẽ lấy lượt hỏi còn ít nhất một cấu hình báo lỗi, giữ đủ A/B/C để đối chiếu và bỏ các lỗi cũ đã phục hồi. Dùng **Xóa bộ lọc** để trở về toàn bộ danh sách. Nếu thử lại làm kết quả không còn khớp bộ lọc trạng thái, ứng dụng bỏ riêng bộ lọc đó và báo rõ, giữ nguyên câu tìm kiếm và phiên bản đang lọc.
+Ở màn hình trả lời hoặc lịch sử, dùng **Kết quả cần tải** để chọn tất cả hoặc chọn riêng A, B, C khi có nhiều kết quả. Tải **TXT** để lưu văn bản UTF-8 hoặc **Markdown (.md)** để đưa câu trả lời và liên kết trích dẫn theo phiên bản Python vào báo cáo. Thao tác tải dùng dữ liệu có sẵn trong phiên hoặc lịch sử.
+
+Khi một câu hỏi có nhiều lần thử, mở **Các lần đã lưu của câu hỏi này**, chọn một lần rồi dùng **Tải lần đã lưu**. Tệp ghi mã lượt và thời điểm để đối chiếu trước và sau khi thử lại. Bản Markdown của C kèm độ phủ câu hỏi và đánh giá theo từng nhận định nếu nhật ký có lưu kết quả kiểm chứng.
+
+Bật **Đối chiếu hai lần đã lưu** để xem hai kết quả cạnh nhau cùng trạng thái và nguồn. Nút **Tải bản đối chiếu (.md)** lưu đúng hai lần đang xem cùng mã lượt, thời điểm, nguồn và kết quả kiểm chứng của C nếu có. Dùng **Tải danh sách đã lọc (.csv)** để lấy kết quả mới nhất của từng cấu hình trong tất cả lượt hỏi khớp bộ lọc, kể cả những lượt ở trang khác.
+
+Dán mã lượt hoặc nguyên dòng **Mã lượt** từ tệp xuất vào ô tìm kiếm để mở đúng câu hỏi. Nếu mã thuộc một lần thử cũ, lịch sử tự mở và chọn lần đó trong **Các lần đã lưu của câu hỏi này**.
+
+Kết hợp ô tìm kiếm với **Phiên bản Python**, **Trạng thái kết quả** và **Cấu hình trả lời** để thu hẹp danh sách. Khi lọc đồng thời cấu hình C và trạng thái lỗi, kết quả mới nhất của C phải báo lỗi thì lượt hỏi mới khớp. Lịch sử vẫn hiển thị cả nhóm A/B/C của lượt đó để đối chiếu. Chọn 3.10 hoặc 3.11 cũng lấy câu so sánh có phiên bản đó. Dùng **Xóa bộ lọc** để trở về toàn bộ danh sách. Nếu thử lại làm kết quả không còn khớp bộ lọc trạng thái, ứng dụng bỏ bộ lọc trạng thái để hiển thị kết quả mới.
+
+Chọn **Từ ngày** hoặc **Đến ngày** để giới hạn lịch sử. Phạm vi bao gồm cả hai ngày và dựa trên lần lưu mới nhất của mỗi nhóm, theo giờ trên máy.
 
 Lịch sử hiển thị kết quả mới nhất cùng mục **Các lần đã lưu của câu hỏi này** để xem các lần thử trước. Nếu yêu cầu C bị ngắt sau khi lưu bản B có câu trả lời, bạn có thể chọn **Tiếp tục kiểm chứng C** để dùng lại bản B và nguồn đã lấy. Nút **Đưa câu hỏi vào biểu mẫu** khôi phục câu hỏi, phiên bản và chế độ đã gửi. Bạn có thể sửa trước khi nhấn **Tra cứu**. Với nhật ký cũ chỉ còn một bản B, biểu mẫu mở ở chế độ B. Khi đọc, ứng dụng bỏ qua dòng lỗi hoặc ghi dở và tách lượt ghi tiếp theo thành dòng mới. Nhật ký hỏi đáp cá nhân được loại khỏi Git và gói bàn giao.
 
