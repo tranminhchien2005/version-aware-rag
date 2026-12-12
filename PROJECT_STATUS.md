@@ -19,11 +19,13 @@ Mục tiêu là giúp người dùng tìm lại câu hỏi tiếng Việt và ki
 
 ### Kết quả tuần 2
 
-Đã hoàn thành hai trong ba mốc của tuần. Kết quả A/B/C và lịch sử hỏi đáp nhóm trích dẫn theo phiên bản tài liệu, kèm URL gốc. Nếu bản trả lời chỉ dẫn nguồn cho một phiên bản, giao diện ghi rõ phiên bản còn thiếu.
+Đã hoàn thành cả ba mốc của tuần. Kết quả A/B/C và lịch sử hỏi đáp nhóm trích dẫn theo phiên bản tài liệu, kèm URL gốc. Nếu bản trả lời chỉ dẫn nguồn cho một phiên bản, giao diện ghi rõ phiên bản còn thiếu.
 
 Gemini thật trả lời đúng nội dung ở 8/9 kết quả ban đầu. A từ chối câu về ngoại lệ của `asyncio.wait_for()`. Sau khi ưu tiên đoạn mô tả trực tiếp ngoại lệ, chạy lại riêng câu đó cho ba kết quả đúng, đều có URL nguồn 3.10 và 3.11. Riêng A có lỗi dấu tiếng Việt; bước diễn giải đã sửa đúng trên bản nháp lưu lại và giữ nguyên tên ngoại lệ, phiên bản, mã nguồn trích dẫn. Hai câu còn lại dùng kết quả của lượt đầu. Tổng cộng 17 yêu cầu HTTP, gồm 4 lần tự thử lại. Đây là ba câu phát triển được Codex đối chiếu với sáu đoạn nguồn.
 
-Tiến độ đợt mở rộng đạt 5/6 mốc. Mốc còn lại gồm đóng gói bản mới, cài từ thư mục trống và mở lại kết quả so sánh trong lịch sử.
+Tiến độ đợt mở rộng đạt **6/6 mốc (100%)**. Commit `b9ee6ae` đạt 679/679 kiểm thử khi chạy lại trên Windows. GitHub Actions trên Ubuntu đạt 676 kiểm thử trong job chính và 3 ca tích hợp trong job tương thích. [Lượt chạy GitHub Actions](https://github.com/tranminhchien2005/version-aware-rag/actions/runs/48919129602)
+
+Gói bàn giao đã cài được từ thư mục trống, đạt 7/7 luồng demo và mở lại được câu so sánh có trích dẫn Python 3.10 và 3.11. SHA-256 của ZIP là `0d8beb9897f5c0304c0b24f059617b6918287833f166bf12e70d4c4a1a7b699b`. [ZIP trên máy Windows](../releases/rag_phien_ban_rga5wrqobhn.zip)
 
 ## Trạng thái dự án ngày 01/12/2026
 
