@@ -5,6 +5,7 @@ from io import StringIO
 import re
 from urllib.parse import quote, urlsplit
 
+from .common import csv_text_cell
 from .compatibility_rules import RULES
 
 
@@ -34,12 +35,6 @@ def _manual_rows(findings):
                row["rule_id"], row["reason"], suggestion, url)
 
 
-def _csv_cell(value):
-    if isinstance(value, str) and (value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n"))):
-        return "'" + value
-    return value
-
-
 def _markdown_cell(value):
     return re.sub(r"([\\|`*_\[\]~])", r"\\\1", escape(" ".join(str(value).split())))
 
@@ -50,7 +45,7 @@ def render_manual_report(findings, *, format):
         buffer = StringIO(newline="")
         writer = csv.writer(buffer)
         writer.writerow(_HEADERS)
-        writer.writerows(tuple(map(_csv_cell, row)) for row in rows)
+        writer.writerows(tuple(map(csv_text_cell, row)) for row in rows)
         return buffer.getvalue()
     if format != "md":
         raise ValueError("Báo cáo sửa thủ công hỗ trợ .md hoặc .csv.")

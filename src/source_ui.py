@@ -1,8 +1,20 @@
-"""Display source lookups and the passages retained on incomplete answers."""
+"""Display and export answers and their sources."""
+import re
+from urllib.parse import quote
+
 import streamlit as st
 
-from .common import DataError
+from .api_lifecycle import DOCUMENTATION_MODE
+from .common import DataError, redact
 from .version_policy import eligible, validate_chunk
+
+RESULT_LABELS = {"answer": "Có câu trả lời", "error": "Lỗi xử lý", "clarify": "Cần làm rõ",
+                 "insufficient_evidence": "Chưa đủ bằng chứng", "out_of_scope": "Ngoài phạm vi"}
+MISSING_CITATION = "Câu trả lời chưa trích đoạn nào từ tài liệu Python {}."
+PENDING_VERIFICATION = "Bản B mới nhất chưa có kết quả C đi kèm."
+_MARKDOWN_PUNCTUATION = re.compile(r"([\\`*_{}\[\]()#+\-.!<>|~&])")
+_VERDICT_LABELS = {"supported": "Có căn cứ", "contradicted": "Mâu thuẫn với nguồn",
+                   "insufficient": "Chưa đủ bằng chứng"}
 
 
 def _show_source(passage, label, *, note=None):
@@ -18,26 +30,153 @@ def show_excerpt(paragraph, urls):
     st.markdown(" · ".join(f"[{cid}]({urls[cid]})" for cid in paragraph["ids"]))
 
 
+def _citation_groups(record):
+    requested = list(dict.fromkeys(record["requested_versions"]))
+    groups = {version: [] for version in requested}
+    for source in record["citations"]:
+        groups.setdefault(source["source_version"], []).append(source)
+    if len(requested) < 2:
+        return {version: sources for version, sources in groups.items() if sources}
+    return groups
+
+
 def show_answer_citations(record):
     if record["status"] != "answer":
         return
-    by_version = {}
-    for source in record["citations"]:
-        by_version.setdefault(source["source_version"], []).append(source)
-    requested = record["requested_versions"]
-    comparing = len(set(requested)) > 1
-    for version in dict.fromkeys([*requested, *by_version]):
+    comparing = len(set(record["requested_versions"])) > 1
+    for version, sources in _citation_groups(record).items():
         if comparing:
             st.markdown(f"**Nguồn trích từ tài liệu Python {version}**")
-            if version not in by_version:
-                st.caption(f"Câu trả lời chưa trích đoạn nào từ tài liệu Python {version}.")
-        for source in by_version.get(version, []):
+            if not sources:
+                st.caption(MISSING_CITATION.format(version))
+        for source in sources:
             note = None
             if source.get("evidence_role") == "history_note":
                 saved_targets = source.get("history_targets")
                 targets = ", ".join(v for v in saved_targets if isinstance(v, str)) if isinstance(saved_targets, list) else ""
                 note = f"Ghi chú lịch sử áp dụng cho Python {targets}." if targets else "Ghi chú lịch sử."
             _show_source(source, f"{source['chunk_id']} · Python {version} · {source['section']}", note=note)
+
+
+def _markdown_text(value):
+    return _MARKDOWN_PUNCTUATION.sub(r"\\\1", redact(value))
+
+
+def _append_verification_report(report, record):
+    raw_verdicts = record.get("verification")
+    if not isinstance(raw_verdicts, list):
+        raw_verdicts = []
+    verdicts = [item for item in raw_verdicts if isinstance(item, dict)
+                and isinstance(item.get("claim_id"), str) and isinstance(item.get("label"), str)
+                and item["label"] in _VERDICT_LABELS]
+    coverage = record.get("question_coverage")
+    has_coverage = isinstance(coverage, dict) and type(coverage.get("complete")) is bool
+    if not verdicts and not has_coverage:
+        return
+
+    report.extend(("", "### Kiểm chứng của C", ""))
+    if has_coverage:
+        label = "Đủ ý" if coverage["complete"] else "Chưa đủ ý"
+        reason = coverage.get("reason")
+        report.append(f"Độ phủ câu hỏi · {label}")
+        if isinstance(reason, str) and reason:
+            report.extend(("", _markdown_text(reason)))
+        report.append("")
+
+    published = record.get("claims") if record["status"] == "answer" else None
+    if not isinstance(published, list):
+        published = []
+    claims = {item["claim_id"]: item["text"] for item in published if isinstance(item, dict)
+              and isinstance(item.get("claim_id"), str) and isinstance(item.get("text"), str)}
+    for verdict in verdicts:
+        claim_id = verdict["claim_id"]
+        label = _VERDICT_LABELS[verdict["label"]]
+        result = f"- Nhận định {_markdown_text(claim_id)} · **{label}**"
+        if verdict["label"] == "supported" and claim_id in claims:
+            result += " · " + _markdown_text(" ".join(claims[claim_id].split()))
+        report.append(result)
+        reason = verdict.get("reason")
+        if isinstance(reason, str) and reason:
+            report.append("  " + _markdown_text(" ".join(reason.split())))
+
+
+def _result_report(records, *, markdown, pending_verification, saved_attempt=False, comparison=False):
+    text = _markdown_text if markdown else str
+    versions = ", ".join(records[0]["requested_versions"])
+    report = ["# Câu hỏi", ""] if markdown else ["Câu hỏi"]
+    if comparison:
+        report = ["# Đối chiếu hai lần đã lưu", "", "## Câu hỏi", ""]
+    report.extend((text(records[0]["question"]), "", text(f"Phiên bản Python · {versions or 'Chưa chọn'}")))
+    if pending_verification:
+        report.extend(("", PENDING_VERIFICATION))
+    for number, record in enumerate(records, 1):
+        docs = record["mode"] == DOCUMENTATION_MODE
+        label = "Đối chiếu trực tiếp tài liệu" if docs else f"Cấu hình {record['mode']}"
+        section = f"{label} · {RESULT_LABELS[record['status']]}"
+        if comparison:
+            section = f"Lần {number} · {section}"
+        report.extend(("", f"## {text(section)}", "") if markdown else ("", section))
+        report.append(text(f"Mã lượt · {record['run_id']}"))
+        if saved_attempt:
+            report.append(text(f"Thời điểm · {record['created_at']}"))
+        report.extend(("", text(record["answer"])))
+        if markdown and record["mode"] == "C":
+            _append_verification_report(report, record)
+        if record["status"] != "answer":
+            continue
+        if docs:
+            for paragraph in record["documentation_excerpts"]:
+                ids = " ".join(f"[{cid}]" for cid in paragraph["ids"])
+                report.extend(("", text(paragraph["text"]), text(ids)))
+        for version, sources in _citation_groups(record).items():
+            heading = f"Nguồn trích từ tài liệu Python {version}"
+            report.extend(("", f"### {text(heading)}", "") if markdown else ("", heading))
+            if not sources:
+                report.append(text(MISSING_CITATION.format(version)))
+            for source in sources:
+                if markdown:
+                    url = quote(redact(source["url"]), safe=":/?#[]@!$&'()*+,;=%")
+                    report.append(f"- [{text(source['chunk_id'])}](<{url}>) · {text(source['section'])}")
+                else:
+                    report.extend((f"[{source['chunk_id']}] {source['section']}", source["url"]))
+    return redact("\n".join(report) + "\n")
+
+
+def show_comparison_download(first, second):
+    st.download_button("Tải bản đối chiếu (.md)",
+                       data=_result_report([first, second], markdown=True, pending_verification=False,
+                                           saved_attempt=True, comparison=True),
+                       file_name="doi-chieu-hai-lan-thu.md", mime="text/markdown", on_click="ignore")
+
+
+def show_result_download(records, *, pending_verification=False, saved_attempt=False):
+    if not records:
+        return
+    filename = "ket-qua-hoi-dap"
+    label = "Tải kết quả hỏi đáp"
+    if saved_attempt:
+        record = records[0]
+        run_name = re.sub(r"[^a-zA-Z0-9_-]", "_", record["run_id"])[:32]
+        filename = f"ket-qua-lan-luu-{record['mode'].lower()}-{run_name}"
+        label = "Tải lần đã lưu"
+    if len(records) > 1:
+        all_results = "Tất cả"
+        scope = st.radio("Kết quả cần tải", [all_results, *(r["mode"] for r in records)], horizontal=True)
+        if scope != all_results:
+            records = [r for r in records if r["mode"] == scope]
+            filename += "-" + scope.lower()
+            pending_verification = pending_verification and scope == "B"
+    txt, md = st.columns(2)
+    with txt:
+        st.download_button(f"{label} (.txt)",
+                           data=_result_report(records, markdown=False, pending_verification=pending_verification,
+                                               saved_attempt=saved_attempt),
+                           file_name=filename + ".txt", mime="text/plain", on_click="ignore")
+    with md:
+        st.download_button(f"{label} (.md)",
+                           data=_result_report(records, markdown=True, pending_verification=pending_verification,
+                                               saved_attempt=saved_attempt),
+                           file_name=filename + ".md", mime="text/markdown", on_click="ignore")
 
 
 def show_documentation_answer(record):

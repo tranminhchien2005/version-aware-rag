@@ -1,5 +1,7 @@
 """Older history remains searchable and replayable across record/page boundaries."""
+import csv
 import importlib.util
+import io
 import json
 import unittest
 from unittest.mock import Mock, patch
@@ -142,6 +144,29 @@ class HistoryPaginationUiTests(PaginationFixture, unittest.TestCase):
         self.click(app, "Xóa bộ lọc")
         self.assertEqual(app.number_input[0].value, 1)
         self.assertEqual(len(app.selectbox[0].options), 25)
+
+    def test_filtered_csv_includes_all_matching_pages_and_quotes_text(self):
+        import streamlit as st
+
+        rows = [saved_record(i, question=f"Đọc tệp {i}") for i in range(30)]
+        rows[0]["question"] = '=CONCAT("Đọc tệp", " cũ")'
+        rows.append(saved_record("excluded", question="Ghi tệp"))
+        write_jsonl(self.log, rows)
+        before = self.log.read_bytes()
+        with patch("src.history_ui.st.download_button", wraps=st.download_button) as download:
+            app = self.app()
+            app.text_input[0].input("doc tep").run()
+            self.assertFalse(app.exception)
+            self.assertEqual(len(app.selectbox[0].options), 25)
+            export = next(call for call in reversed(download.call_args_list)
+                          if call.args[0] == "Tải danh sách đã lọc (.csv)")
+            data = export.kwargs["data"]()
+            records = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
+            self.assertTrue(data.startswith(b"\xef\xbb\xbf"))
+            self.assertEqual([r["Mã lượt"] for r in records], [f"record-{i}" for i in reversed(range(30))])
+            self.assertEqual(records[-1]["Câu hỏi"], "'" + rows[0]["question"])
+            self.assertEqual(records[-1]["Trạng thái"], "answer")
+        self.assertEqual(self.log.read_bytes(), before)
 
     def test_retry_on_old_page_moves_to_new_result_on_first_page_without_another_request(self):
         failed = self.initial([busy(), draft()]).run("old target failure", ["3.11"])

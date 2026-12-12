@@ -1,5 +1,6 @@
 """Latest-result filtering and explicit retries must agree about visible state."""
 import copy
+from datetime import date
 import importlib.util
 import unittest
 import unicodedata
@@ -67,6 +68,29 @@ class HistoryFilterTests(unittest.TestCase):
         self.assertEqual(matches, [mixed])
         self.assertEqual(len(matches[0]["records"]), 3)
 
+    def test_mode_and_status_must_match_the_same_current_result(self):
+        mixed = self.entries[2]
+        self.assertEqual(filter_history(self.entries, modes=["C"]), [mixed])
+        self.assertEqual(filter_history([mixed], modes=["A"], statuses=["error"]), [])
+        self.assertEqual(filter_history([mixed], modes=["A", "C"], statuses=["error"]), [mixed])
+
+    def test_run_id_lookup_takes_priority_over_question_text(self):
+        saved = self.entries[0]
+        saved["attempts"] = [{"run_id": "Compare Tomllib"}]
+        self.assertEqual(filter_history(self.entries, "  Mã lượt · Compare Tomllib  "), [saved])
+        self.assertEqual(filter_history(self.entries, "Compare Tomllib", versions=["3.11"]), [])
+
+    def test_date_bounds_include_both_ends_and_skip_unknown_times_only_when_filtered(self):
+        start, end = date(2026, 12, 3), date(2026, 12, 5)
+        rows = [dict(row, created_at=stamp) for row, stamp in zip(self.entries, (
+            "2026-12-02T23:59:59", "2026-12-03T00:00:00", "2026-12-05T23:59:59",
+            "2026-12-06T00:00:00", "bad timestamp",
+        ))]
+        self.assertEqual(filter_history(rows, start_date=start, end_date=end), rows[1:3])
+        self.assertEqual(filter_history(rows, start_date=start), rows[1:4])
+        self.assertEqual(filter_history(rows, end_date=end), rows[:3])
+        self.assertEqual(filter_history(rows), rows)
+
     def test_empty_filters_keep_order_and_no_match_returns_empty(self):
         self.assertEqual(filter_history(self.entries), self.entries)
         self.assertEqual(filter_history(self.entries, versions=["3.10"], statuses=["clarify"]), [])
@@ -80,9 +104,9 @@ class HistoryFilterUiTests(RetryFixture, unittest.TestCase):
         log_patch.start()
         self.addCleanup(log_patch.stop)
 
-    def save(self, name, versions, status):
+    def save(self, name, versions, status, *, created_at="2026-11-26T00:00:00+00:00"):
         append_jsonl(self.log, {"run_id": name, "question": name, "answer": "saved " + name,
-                               "created_at": "2026-11-26T00:00:00+00:00", "requested_versions": versions,
+                               "created_at": created_at, "requested_versions": versions,
                                "mode": "B", "status": status, "citations": []})
 
     def app(self):
@@ -120,14 +144,41 @@ class HistoryFilterUiTests(RetryFixture, unittest.TestCase):
         app.text_input[0].input("old").run()
         app.multiselect[0].set_value(["3.10"]).run()
         app.multiselect[1].set_value(["Lỗi xử lý"]).run()
+        app.multiselect[2].set_value(["C"]).run()
         self.assertFalse(app.text)
         self.assertFalse(app.selectbox)
         self.assertFalse(app.subheader)
         self.assertTrue(app.info)
         self.click(app, "Xóa bộ lọc")
         self.assertEqual(app.text_input[0].value, "")
-        self.assertEqual([widget.value for widget in app.multiselect], [[], []])
+        self.assertEqual([widget.value for widget in app.multiselect], [[], [], []])
         self.assertEqual(len(app.selectbox[0].options), 2)
+
+    def test_pasting_a_run_id_opens_the_matching_old_attempt_offline(self):
+        pipeline = self.initial([busy(), draft()])
+        failed = pipeline.run("Câu hỏi đã thử lại", ["3.11"])
+        recovered = pipeline.retry_generation(failed)
+        self.save("Lượt hỏi khác", ["3.11"], "answer")
+        before = self.log.read_bytes()
+        with patch("src.runtime.make_pipeline") as factory, patch("src.runtime.make_retriever") as index:
+            app = self.app()
+            app.text_input[0].input(f"Mã lượt · {failed['run_id']}").run()
+            self.assertFalse(app.exception)
+            self.assertEqual(len(app.selectbox[0].options), 1)
+            self.assertIn("Câu hỏi đã thử lại", [item.value for item in app.text])
+            attempts = next(item for item in app.expander if item.label == "Các lần đã lưu của câu hỏi này")
+            self.assertTrue(attempts.proto.expanded)
+            self.assertTrue(app.selectbox[1].value.endswith(" · B · Lỗi xử lý"))
+            self.assertEqual(sum("Khớp mã lượt tìm kiếm" in item.value for item in app.caption), 1)
+            app.run()
+            self.assertTrue(app.selectbox[1].value.endswith(" · B · Lỗi xử lý"))
+            app.text_input[0].input(recovered["run_id"]).run()
+            self.assertFalse(app.exception)
+            self.assertTrue(app.selectbox[1].value.endswith(" · B · Có câu trả lời"))
+            self.assertEqual(sum("Khớp mã lượt tìm kiếm" in item.value for item in app.caption), 1)
+            factory.assert_not_called()
+            index.assert_not_called()
+        self.assertEqual(self.log.read_bytes(), before)
 
     def test_unaccented_search_displays_original_question(self):
         self.save("Đọc tệp TOML", ["3.11"], "answer")
@@ -137,6 +188,27 @@ class HistoryFilterUiTests(RetryFixture, unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual(len(app.selectbox[0].options), 1)
         self.assertIn("Đọc tệp TOML", [t.value for t in app.text])
+
+    def test_date_widgets_combine_with_filters_and_clear_invalid_ranges(self):
+        self.save("before", ["3.11"], "answer", created_at="2026-12-02T23:59:59")
+        self.save("target", ["3.11"], "answer", created_at="2026-12-03T23:59:59")
+        self.save("wrong version", ["3.10"], "answer", created_at="2026-12-03T14:00:00")
+        self.save("after", ["3.11"], "answer", created_at="2026-12-04T00:00:00")
+        app = self.app()
+        day = date(2026, 12, 3)
+        app.date_input[0].set_value(day).run()
+        app.date_input[1].set_value(day).run()
+        app.multiselect[0].set_value(["3.11"]).run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.selectbox[0].options), 1)
+        self.assertIn("target", [item.value for item in app.text])
+        app.date_input[1].set_value(date(2026, 12, 2)).run()
+        self.assertFalse(app.selectbox)
+        self.assertFalse(app.get("download_button"))
+        self.assertTrue(any("Ngày bắt đầu" in item.value for item in app.warning))
+        self.click(app, "Xóa bộ lọc")
+        self.assertEqual([widget.value for widget in app.date_input], [None, None])
+        self.assertEqual(len(app.selectbox[0].options), 4)
 
     def test_comparison_unversioned_and_unknown_versions_are_visible(self):
         self.save("single", ["3.10"], "answer")
@@ -159,11 +231,13 @@ class HistoryFilterUiTests(RetryFixture, unittest.TestCase):
             app.text_input[0].input("target").run()
             app.multiselect[0].set_value(["3.11"]).run()
             app.multiselect[1].set_value(["Lỗi xử lý"]).run()
+            app.multiselect[2].set_value(["B"]).run()
             self.click(app, "Thử lại tạo câu trả lời B")
             self.assertTrue(app.success)
             self.assertEqual(app.text_input[0].value, "target")
             self.assertEqual(app.multiselect[0].value, ["3.11"])
             self.assertEqual(app.multiselect[1].value, [])
+            self.assertEqual(app.multiselect[2].value, ["B"])
             self.assertTrue(any("bỏ bộ lọc trạng thái" in info.value for info in app.info))
             self.assertEqual(self.entry()["records"][0]["generation_retry_of"], failed["run_id"])
             app.run()

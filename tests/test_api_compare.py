@@ -274,6 +274,8 @@ class LifecycleQuestionTests(unittest.TestCase):
             self.assertTrue(all(entry["requested_mode"] == DOCUMENTATION_MODE for entry in history["entries"]))
 
     def test_streamlit_routes_default_lifecycle_questions_and_reopens_them_from_history(self):
+        import streamlit as st
+
         with TemporaryDirectory() as temporary:
             root = Path(temporary)
             write_document_index(root, [passage("new", "3.11", "demo.method()\n\nNew in version 3.11.")])
@@ -283,6 +285,7 @@ class LifecycleQuestionTests(unittest.TestCase):
             with (patch("src.common.ROOT", root), patch("src.cloud_corpus.cloud_corpus_enabled", return_value=False),
                   patch("src.runtime.make_pipeline", return_value=pipeline),
                   patch("src.history_ui.APPLICATION_LOG", log),
+                  patch("src.source_ui.st.download_button", wraps=st.download_button) as download,
                   patch.object(pipeline, "run_paired", return_value=[]) as paired):
                 app = AppTest.from_file(str(ROOT / "app.py")).run()
                 question = "demo.method được thêm từ bản nào?"
@@ -292,6 +295,10 @@ class LifecycleQuestionTests(unittest.TestCase):
                 answer = "demo.method được thêm từ Python 3.11."
                 self.assertIn(answer, [item.value for item in app.text])
                 self.assertIn("New in version 3.11.", [item.value for item in app.text])
+                exported, markdown = [call.kwargs["data"] for call in download.call_args_list[-2:]]
+                self.assertIn("New in version 3.11.", exported)
+                self.assertIn("[new]", exported)
+                self.assertIn("[new](<", markdown)
                 self.assertEqual(app.session_state["records"][0]["mode"], DOCUMENTATION_MODE)
                 paired.assert_not_called()
 
@@ -303,6 +310,7 @@ class LifecycleQuestionTests(unittest.TestCase):
                 self.assertFalse(app.exception or app.error)
                 self.assertIn(answer, [item.value for item in app.text])
                 self.assertTrue(any("[new]" in item.value for item in app.markdown))
+                self.assertEqual([call.kwargs["data"] for call in download.call_args_list[-2:]], [exported, markdown])
                 next(b for b in app.button if b.label == "Đưa câu hỏi vào biểu mẫu").click().run()
                 self.assertFalse(app.exception or app.error)
                 self.assertIn(question, [item.value for item in app.text_area])
