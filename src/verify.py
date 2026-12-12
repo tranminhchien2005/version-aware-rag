@@ -178,7 +178,7 @@ SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items"
 
 
 def prompt_version():
-    return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_proposition_units_v2_current_acceptance_v3_iso_scope_v1_exception_transition_v1_citation_continuation_v1_iso_answer_scope_v2_scenario_v3_bisect_position_v4",
+    return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_proposition_units_v2_current_acceptance_v4_iso_scope_v1_exception_transition_v1_citation_continuation_v1_iso_answer_scope_v2_scenario_v3_bisect_position_v4",
                    "worked_examples": "chainmap_read_and_trunc_choice_v4", "zip_citations": 3,
                    "counter_citations": 3, "exp2_literal": 1, "affix_direction": 1, "affix_no_match": 1})
 
@@ -330,6 +330,7 @@ FUTURE = re.compile(r"\b(?:trong tương lai|sẽ|sắp|dự kiến|dự định
 NOTICE = re.compile(r"\b(?:cảnh báo|ghi chú|khuyến cáo|thông báo|deprecat(?:ed|ion|e)|warning|notice)\b", re.I)
 PRESENT_RESET = re.compile(r"\b(?:nhưng|tuy nhiên|but|however)\s+|\b(?:hiện nay|hiện tại|currently|at present)\s+", re.I)
 SCOPE_LIMIT = re.compile(r"\b(?:giới hạn ở|giới hạn trong|limited to|restricted to)\b", re.I)
+ARGUMENT_REQUIREMENT = re.compile(r"\b(?:yêu cầu truyền|phải truyền|cho phép bỏ qua|cho phép bỏ|không cần truyền)\b", re.I)
 REMOVAL = re.compile(r"\b(?:(?:đã|chưa)\s+(?:(?:bị|được)\s+)?(?:loại bỏ|gỡ bỏ)|"
                      r"(?:has|have|had)\s+(?:not\s+)?been\s+removed|(?:was|were)\s+(?:not\s+)?removed)\b", re.I)
 UNCERTAIN_REMOVAL = re.compile(r"\b(?:nếu|liệu|có thể|có lẽ|không rõ|chưa rõ|chưa biết|không biết|"
@@ -374,7 +375,10 @@ def current_behavior_coverage(question, versions, claims):
                 removal = REMOVAL.search(direct)
                 direct_removal = (removal and not UNCERTAIN_REMOVAL.search(direct[:removal.start()])
                                   and not FUTURE.search(clause))
-                if acceptance_predicate(direct) or SCOPE_LIMIT.search(direct) or direct_removal:
+                argument_requirement = ARGUMENT_REQUIREMENT.search(direct)
+                direct_requirement = (argument_requirement and not UNCERTAIN_REMOVAL.search(direct[:argument_requirement.start()])
+                                      and not FUTURE.search(clause))
+                if acceptance_predicate(direct) or SCOPE_LIMIT.search(direct) or direct_removal or direct_requirement:
                     for version in versions:
                         if version in claim["applies_to"] and claim["claim_id"] not in conclusions[version]:
                             conclusions[version].append(claim["claim_id"])

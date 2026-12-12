@@ -114,7 +114,7 @@ SCHEMA = {"type": "object", "properties": {
 LOCALIZE = """Viết lại các claim được liệt kê trong claims_to_localize bằng tiếng Việt.
 Giữ nguyên nội dung, thứ tự, số claim, applies_to và evidence_ids. Giữ chính xác tên
 API, tên ngoại lệ, giá trị Python và mã nguồn. Giữ cách đặt backtick trong bản nháp.
-Các claim còn lại chép nguyên văn.
+Sửa dấu tiếng Việt bị lặp trong phần diễn giải. Các claim còn lại chép nguyên văn.
 Chỉ dùng claim_id để xác định vị trí. Trả lại JSON theo schema đã cho."""
 
 _CODE_SPANS = re.compile(
@@ -142,6 +142,11 @@ def _has_vietnamese(text):
     return bool(_VIETNAMESE_MARK.search(unicodedata.normalize("NFD", text)) or _VIETNAMESE_ASCII.search(text))
 
 
+def _has_repeated_mark(prose):
+    return re.search(r"([\u0300\u0301\u0302\u0303\u0306\u0309\u031b\u0323])\1",
+                     unicodedata.normalize("NFD", prose)) is not None
+
+
 def claims_to_localize(question, claims):
     """Flag clearly English prose in Vietnamese requests, excluding Python snippets."""
     if not _has_vietnamese(_prose(question)):
@@ -149,7 +154,7 @@ def claims_to_localize(question, claims):
     flagged = []
     for claim in claims:
         prose = _prose(_VERSION_LEAD.sub("", claim["text"]))
-        if not _has_vietnamese(prose) and (
+        if _has_repeated_mark(prose) or not _has_vietnamese(prose) and (
             _SHORT_ENGLISH_PREDICATE.search(prose) or len(set(_ENGLISH_WORD.findall(prose))) >= 3
         ):
             flagged.append(claim["claim_id"])
@@ -167,7 +172,10 @@ def validate_localization(original, localized, flagged):
         if (any(before[field] != after[field] for field in ("applies_to", "evidence_ids"))
                 or _CODE_SPANS.findall(before["text"]) != _CODE_SPANS.findall(after["text"])):
             raise DataError("Bản diễn giải tiếng Việt thay đổi phiên bản, nguồn hoặc mã Python")
-        if not _has_vietnamese(_prose(_VERSION_LEAD.sub("", after["text"]))):
+        prose = _prose(_VERSION_LEAD.sub("", after["text"]))
+        if _has_repeated_mark(prose):
+            raise DataError("Bản diễn giải vẫn còn dấu tiếng Việt bị lặp")
+        if not _has_vietnamese(prose):
             raise DataError("Bản diễn giải vẫn thiếu phần tiếng Việt")
 
 

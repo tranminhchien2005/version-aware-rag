@@ -1,6 +1,7 @@
 """Read saved application results without models, network calls or log mutation."""
 from collections import deque
 import json
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -12,9 +13,14 @@ UNSPECIFIED_VERSION_FILTER = "Chưa chọn phiên bản"
 RECORD_MODES = ("A", "B", "C", DOCUMENTATION_MODE)
 
 
+def history_search_key(text):
+    decomposed = unicodedata.normalize("NFD", text.strip().casefold().replace("đ", "d"))
+    return "".join(char for char in decomposed if not unicodedata.combining(char))
+
+
 def filter_history(entries, query="", versions=(), statuses=()):
     """Combine dimensions with AND; alternatives within one dimension use OR."""
-    query = query.strip().casefold()
+    query = history_search_key(query)
     versions, statuses = set(versions), set(statuses)
     matches = []
     for entry in entries:
@@ -23,7 +29,7 @@ def filter_history(entries, query="", versions=(), statuses=()):
                            or (COMPARISON_FILTER in versions and actual == {"3.10", "3.11"})
                            or (UNSPECIFIED_VERSION_FILTER in versions and not actual))
         status_matches = not statuses or any(r["status"] in statuses for r in entry["records"])
-        if query in entry["question"].casefold() and version_matches and status_matches:
+        if version_matches and status_matches and (not query or query in history_search_key(entry["question"])):
             matches.append(entry)
     return matches
 

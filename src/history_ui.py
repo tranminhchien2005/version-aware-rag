@@ -5,9 +5,10 @@ import streamlit as st
 
 from .api_lifecycle import DOCUMENTATION_MODE
 from .common import ROOT, DataError, load_environment, redact
-from .history import COMPARISON_FILTER, UNSPECIFIED_VERSION_FILTER, filter_history, load_history, paginate_history
+from .history import (COMPARISON_FILTER, UNSPECIFIED_VERSION_FILTER, filter_history,
+                      history_search_key, load_history, paginate_history)
 from .history_actions import retry_options, retry_saved_result
-from .source_ui import show_documentation_answer, show_retrieved_sources
+from .source_ui import show_answer_citations, show_documentation_answer, show_retrieved_sources
 
 APPLICATION_LOG = ROOT / "results/runs/application.jsonl"
 LABELS = {"answer": "Có câu trả lời", "error": "Lỗi xử lý", "clarify": "Cần làm rõ",
@@ -47,11 +48,7 @@ def show_record(record):
         if record["status"] == "error" and isinstance(error, dict) and isinstance(error.get("message"), str):
             st.info(error["message"])
         show_retrieved_sources(record)
-        if record["status"] == "answer":
-            for citation in record["citations"]:
-                with st.expander(f"{citation['chunk_id']} · Python {citation['source_version']} · {citation['section']}"):
-                    st.text(citation["text"])
-                    st.link_button("Mở tài liệu gốc", citation["url"])
+        show_answer_citations(record)
     with st.expander("Chi tiết lượt đã lưu"):
         st.json({key: record[key] for key in ("run_id", "paired_b_run_id", "generation_retry_of", "verification_retry_of",
                                             "usage", "verification", "question_coverage") if key in record})
@@ -99,7 +96,7 @@ def show_history():
             st.info("Đã bỏ bộ lọc trạng thái để hiển thị kết quả vừa thử lại.")
     if notice:
         (st.warning if notice["failed"] else st.success)(notice["message"])
-    query = st.text_input("Tìm câu hỏi", key="history_search")
+    query = st.text_input("Tìm câu hỏi", key="history_search", placeholder="Nhập từ khóa có dấu hoặc không dấu")
     observed = {version for entry in history["entries"] for version in entry["versions"] if version}
     version_options = ["3.10", "3.11", COMPARISON_FILTER, UNSPECIFIED_VERSION_FILTER]
     version_options.extend(sorted(observed - set(version_options)))
@@ -110,7 +107,7 @@ def show_history():
     st.button("Xóa bộ lọc", on_click=reset_filters, disabled=not (query.strip() or versions or statuses))
     entries = filter_history(history["entries"], query, versions, [status_keys[label] for label in statuses])
     st.caption(f"Tìm thấy {len(entries)}/{len(history['entries'])} lượt hỏi.")
-    signature = (query.strip().casefold(), tuple(sorted(versions)), tuple(sorted(statuses)))
+    signature = (history_search_key(query), tuple(sorted(versions)), tuple(sorted(statuses)))
     if st.session_state.get("history_filter_signature") != signature:
         st.session_state["history_filter_signature"] = signature
         st.session_state["history_page"] = 1

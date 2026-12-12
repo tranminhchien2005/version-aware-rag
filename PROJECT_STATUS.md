@@ -1,4 +1,31 @@
-# Trạng thái dự án ngày 01/12/2026
+# Kế hoạch mở rộng trong hai tuần, 11–24/12/2026
+
+Mục tiêu là giúp người dùng tìm lại câu hỏi tiếng Việt và kiểm tra được từng nguồn khi so sánh Python 3.10 với 3.11. Chia công việc thành sáu mốc. Mỗi mốc hoàn thành khi đạt tiêu chí ở cột cuối.
+
+| Ngày | Công việc | Tiêu chí hoàn thành |
+|---|---|---|
+| 11/12 | Sửa tìm kiếm lịch sử với Unicode tổ hợp, bổ sung tìm không dấu. | Tìm được cùng câu bằng cả hai dạng Unicode và từ khóa không dấu qua giao diện. Chạy lại bộ test và kiểm tra phụ thuộc. |
+| 12–14/12 | Đối chiếu nguồn theo từng phiên bản cho câu so sánh về `asyncio.wait`, rồi thêm hai câu phát triển có đáp án từ corpus. | Với cả ba câu, lưu đoạn nguồn, URL và nhận định mong đợi riêng cho 3.10 và 3.11. |
+| 15–17/12 | Kiểm tra C khi câu trả lời B thiếu một vế so sánh hoặc gán nguồn sai phiên bản. Sửa các trường hợp lọt. | Chạy ba câu của mốc trước với bản B đúng và hai biến thể sai mỗi câu. C phải giữ ba bản đúng và chặn sáu bản sai. |
+| 18–20/12 | Hiển thị nguồn theo phiên bản trong kết quả so sánh và khi mở lại lịch sử. | Kiểm thử giao diện cho kết quả có đủ hai nguồn và trường hợp thiếu một nguồn. Mỗi trích dẫn mở đúng URL đã lưu. |
+| 21–22/12 | Chạy ba câu so sánh với Gemini thật qua A/B/C, đối chiếu từng nhận định với đoạn nguồn. | Có chín kết quả, ghi riêng lỗi dịch vụ và lần thử lại. Báo cáo số câu đúng và số câu đủ nguồn hai phiên bản. |
+| 23–24/12 | Sửa lỗi còn tái hiện, chạy toàn bộ hồi quy, đóng gói và thử cài từ thư mục trống. | Bộ test đạt, ứng dụng khởi động được và mở lại được một kết quả so sánh từ lịch sử. Lưu biên bản cho đúng bản đóng gói. |
+
+### Kết quả tuần 1
+
+Đã hoàn thành ba mốc đầu. Tìm kiếm lịch sử nhận cả từ khóa không dấu và tiếng Việt dùng dấu tổ hợp. Bộ so sánh phát triển có ba câu về `asyncio.wait()`, `asyncio.wait_for()` và `int.to_bytes()`. Mỗi câu lưu hai đoạn từ corpus cùng mã đoạn, URL và đáp án mong đợi cho từng phiên bản. [Ba câu và sáu đoạn nguồn](data/comparison_dev_20261211.json)
+
+Ở lần chạy đầu, C loại nhầm câu trả lời đúng về tham số bắt buộc và mặc định của `int.to_bytes()`. Sau khi sửa quy tắc đọc câu tiếng Việt, kiểm thử offline giữ 3/3 bản đúng, chặn 3/3 bản thiếu nhận định cho Python 3.11 và 3/3 bản dùng nguồn 3.10 cho nhận định về 3.11. Phản hồi mô hình trong các ca này được giả lập để kiểm tra quyết định của C. [Kiểm thử so sánh](tests/test_comparison_coverage.py)
+
+### Kết quả tuần 2
+
+Đã hoàn thành hai trong ba mốc của tuần. Kết quả A/B/C và lịch sử hỏi đáp nhóm trích dẫn theo phiên bản tài liệu, kèm URL gốc. Nếu bản trả lời chỉ dẫn nguồn cho một phiên bản, giao diện ghi rõ phiên bản còn thiếu.
+
+Gemini thật trả lời đúng nội dung ở 8/9 kết quả ban đầu. A từ chối câu về ngoại lệ của `asyncio.wait_for()`. Sau khi ưu tiên đoạn mô tả trực tiếp ngoại lệ, chạy lại riêng câu đó cho ba kết quả đúng, đều có URL nguồn 3.10 và 3.11. Riêng A có lỗi dấu tiếng Việt; bước diễn giải đã sửa đúng trên bản nháp lưu lại và giữ nguyên tên ngoại lệ, phiên bản, mã nguồn trích dẫn. Hai câu còn lại dùng kết quả của lượt đầu. Tổng cộng 17 yêu cầu HTTP, gồm 4 lần tự thử lại. Đây là ba câu phát triển được Codex đối chiếu với sáu đoạn nguồn.
+
+Tiến độ đợt mở rộng đạt 5/6 mốc. Mốc còn lại gồm đóng gói bản mới, cài từ thư mục trống và mở lại kết quả so sánh trong lịch sử.
+
+## Trạng thái dự án ngày 01/12/2026
 
 Ứng viên bàn giao ngày 30/11 đã được đóng gói kèm corpus đang hoạt động và model embedding. Giải nén sang thư mục riêng, chạy `setup.ps1` hai lần với môi trường Python mới đều thành công, giữ nguyên file khóa và khớp đủ 85 gói. Bản giải nén đạt 356/356 test, truy xuất thật, phát lại kết quả và mở lịch sử trong phiên mới. Streamlit trả HTTP 200. Toàn bộ 1.251 tệp trong gói giữ nguyên nội dung sau kiểm tra.
 

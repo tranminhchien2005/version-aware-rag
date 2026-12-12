@@ -24,7 +24,7 @@ class AppWorkflowTests(unittest.TestCase):
         self.index.search = Mock(wraps=self.index.search)
         self.client = QueueClient([])
         factory = patch("src.runtime.make_pipeline", side_effect=lambda **kwargs:
-                        Pipeline(self.index, self.client, CONFIG, self.log))
+                        Pipeline(self.index, self.client, CONFIG, self.log, kwargs.get("interaction_id")))
         self.factory = factory.start()
         self.addCleanup(factory.stop)
         self.app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
@@ -77,8 +77,33 @@ class AppWorkflowTests(unittest.TestCase):
         self.assertEqual(rows[2]["paired_b_run_id"], rows[1]["run_id"])
         self.assertEqual(rows[2]["draft_claims"], rows[1]["draft_claims"])
         self.assertEqual(rows[2]["evidence"], rows[1]["evidence"])
-        self.assertEqual(len(self.app.get("link_button")), 6)
+        def check_comparison():
+            expected = [chunk("d310", "3.10")["url"], chunk()["url"]]
+            self.assertEqual([link.proto.url for link in self.app.get("link_button")], expected * 3)
+            for version in ("3.10", "3.11"):
+                self.assertEqual([item.value for item in self.app.markdown].count(
+                    f"**Nguồn trích từ tài liệu Python {version}**"), 3)
+
+        check_comparison()
+        with patch("src.history_ui.APPLICATION_LOG", self.log):
+            self.app.sidebar.radio[0].set_value("Lịch sử hỏi đáp").run()
+            self.assertFalse(self.app.exception)
+            check_comparison()
         self.assertEqual([c["purpose"] for c in self.client.calls], ["generate", "generate", "verify"])
+
+    def test_missing_comparison_citation_on_screen_and_in_saved_history(self):
+        self.client.responses.append(draft())
+        self.submit("q", version="So sánh 3.10 và 3.11")
+        def check_sources():
+            self.assertIn("Câu trả lời chưa trích đoạn nào từ tài liệu Python 3.10.",
+                          [item.value for item in self.app.caption])
+            self.assertEqual([link.proto.url for link in self.app.get("link_button")], [chunk()["url"]])
+
+        check_sources()
+        with patch("src.history_ui.APPLICATION_LOG", self.log):
+            self.app.sidebar.radio[0].set_value("Lịch sử hỏi đáp").run()
+            self.assertFalse(self.app.exception)
+            check_sources()
 
     def test_input_policy_replaces_answers_without_calling_services(self):
         self.client.responses.append(draft())

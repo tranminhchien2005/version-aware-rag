@@ -209,6 +209,20 @@ class VerifierTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_repair_duplicate_vietnamese_mark_in_prose_preserves_code(self):
+        original = draft()
+        code = "`'ê\u0302'`"
+        original["claims"][0]["text"] = f"Trê\u0302n Python, giá trị là {code}."
+        repaired = draft()
+        repaired["claims"][0]["text"] = f"Trên Python, giá trị là {code}."
+        for reply, status in ((original, "error"), (repaired, "answer")):
+            client = QueueClient([original, reply])
+            result = Pipeline(retriever(), client, CONFIG).run("Giá trị là gì?", ["3.11"], "B")
+            self.assertEqual(result["status"], status)
+            self.assertEqual(len(client.calls), 2)
+            if status == "answer":
+                self.assertIn(repaired["claims"][0]["text"], result["answer"])
+
     def test_vietnamese_generation_repairs_english_prose_and_keeps_python(self):
         code = "`str.removeprefix('xy')`"
         original = draft()

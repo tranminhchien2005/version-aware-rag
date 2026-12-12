@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import unittest
+import unicodedata
 from unittest.mock import patch
 
 from src.common import ROOT, append_jsonl
@@ -36,6 +37,15 @@ class HistoryFilterTests(unittest.TestCase):
                          ["Tomllib old", "Compare Tomllib"])
         self.assertEqual([e["id"] for e in filter_history(self.entries, versions=["3.10", "3.11"])],
                          ["Tomllib old", "Tomllib failed", "Compare Tomllib"])
+
+    def test_vietnamese_search_handles_composed_decomposed_and_unaccented_input(self):
+        question = "Đọc tệp bằng tomllib.load"
+        for form in ("NFC", "NFD"):
+            saved = entry(unicodedata.normalize(form, question), ["3.11"], ["answer"])
+            for query in ("DOC TEP", unicodedata.normalize("NFD", "ĐỌC TỆP"), "đọc tệp"):
+                with self.subTest(form=form, query=query):
+                    self.assertEqual(filter_history([saved], query), [saved])
+            self.assertEqual(filter_history([saved], "tomllib_load"), [])
 
     def test_comparison_filter_is_exact(self):
         entries = self.entries + [entry("Extra version", ["3.10", "3.11", "3.12"], ["out_of_scope"])]
@@ -118,6 +128,15 @@ class HistoryFilterUiTests(RetryFixture, unittest.TestCase):
         self.assertEqual(app.text_input[0].value, "")
         self.assertEqual([widget.value for widget in app.multiselect], [[], []])
         self.assertEqual(len(app.selectbox[0].options), 2)
+
+    def test_unaccented_search_displays_original_question(self):
+        self.save("Đọc tệp TOML", ["3.11"], "answer")
+        self.save("Ghi tệp TOML", ["3.11"], "answer")
+        app = self.app()
+        app.text_input[0].input("doc tep").run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.selectbox[0].options), 1)
+        self.assertIn("Đọc tệp TOML", [t.value for t in app.text])
 
     def test_comparison_unversioned_and_unknown_versions_are_visible(self):
         self.save("single", ["3.10"], "answer")

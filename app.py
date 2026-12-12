@@ -16,7 +16,7 @@ from src.history_actions import claim_retry
 from src.pipeline import can_retry_generation
 from src.retrieve import lookup_sources
 from src.runtime import index_files, make_pipeline, make_retriever
-from src.source_ui import show_documentation_answer, show_passages, show_retrieved_sources
+from src.source_ui import show_answer_citations, show_documentation_answer, show_passages, show_retrieved_sources
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 uses_cloud_corpus = cloud_corpus_enabled(ROOT)
@@ -214,12 +214,7 @@ for record in st.session_state.get("records", []):
         st.caption(f"Đã thử lại bước tạo câu trả lời {record['generation_attempt'] - 1} lần.")
     if record["mode"] == "C" and record["status"] == "answer":
         st.caption("Bộ kiểm chứng đánh giá các nhận định là có căn cứ. Hãy đối chiếu tài liệu gốc khi sử dụng.")
-    for source in record["citations"]:
-        with st.expander("{} · Python {} · {}".format(source["chunk_id"], source["source_version"], source["section"])):
-            st.link_button("Mở tài liệu gốc", source["url"])
-            st.text(source["text"])
-            if source["evidence_role"] == "history_note":
-                st.caption("Ghi chú lịch sử; chỉ dùng cho sự kiện đã được rà soát.")
+    show_answer_citations(record)
     with st.expander("Chi tiết truy xuất và kiểm chứng"):
         st.write("Thời gian: {:.0f} ms".format(record["latency_ms"]))
         if record.get("question_coverage"):

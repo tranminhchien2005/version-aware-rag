@@ -15,6 +15,18 @@ SUPPLEMENT = "regular expression match whole string"
 
 
 class VietnameseQueryTermsTests(unittest.TestCase):
+    def test_wait_for_timeout_comparison_keeps_the_exception_from_each_version(self):
+        versions = ["3.10", "3.11"]
+        docs = [api_chunk(f"{v}-{i}", "asyncio.wait_for", v) for v in versions for i in range(10)]
+        for version, exception in zip(versions, ("asyncio.TimeoutError", "TimeoutError")):
+            docs.append(dict(api_chunk(version, "asyncio.wait_for", version),
+                             text=f"If a timeout occurs, it cancels the task and raises {exception} ."))
+        config = dict(CONFIG, retrieval_ranking="api_anchor_context", retrieval_query_expansion=VI_API_HINTS)
+        index = retriever(docs, config=config)
+        for mode in ("A", "B"):
+            rows = index.search("Khi hết thời gian chờ, asyncio.wait_for() phát sinh ngoại lệ nào?", versions, mode)
+            self.assertTrue(set(versions) <= {row["chunk_id"] for row in rows})
+
     def test_affix_lookup_reserves_both_definitions_in_each_requested_version(self):
         versions = ("3.10", "3.11")
         definitions = {

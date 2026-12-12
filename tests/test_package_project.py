@@ -11,6 +11,20 @@ from tests.fixtures import CONFIG
 
 
 class PackageTests(unittest.TestCase):
+    def test_cloud_mode_and_bundled_workflow_tests_keep_their_input_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "app"
+            workflow = root / ".github/workflows/compatibility.yml"
+            workflow.parent.mkdir(parents=True)
+            workflow.write_text("name: Python compatibility", encoding="utf-8")
+            write_json(root / "cloud_corpus.json", {"fixture": True})
+            bundle = Path(temporary) / "release.zip"
+            with patch("scripts.package_project.ROOT", root), patch("sys.argv", ["package_project", "--out", str(bundle)]):
+                main()
+            with ZipFile(bundle) as archive:
+                for file in (workflow, root / "cloud_corpus.json"):
+                    self.assertEqual(archive.read("app/" + file.relative_to(root).as_posix()), file.read_bytes())
+
     def test_staging_and_baseline_corpus_snapshots_are_not_duplicated_in_bundle(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "app"

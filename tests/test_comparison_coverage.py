@@ -1,11 +1,47 @@
+import json
 import unittest
 
 from src import verify
+from src.common import ROOT
 from src.pipeline import Pipeline
 from tests.fixtures import CONFIG, QueueClient, chunk, draft, retriever, verdict, verification
 
 
 class ComparisonCoverageTests(unittest.TestCase):
+    def test_versioned_comparisons_with_missing_or_misattributed_evidence(self):
+        cases = json.loads((ROOT / "data/comparison_dev_20261211.json").read_text(encoding="utf-8"))
+        versions = ["3.10", "3.11"]
+        for case in cases:
+            sources = [row["source"] for row in case["references"]]
+            self.assertEqual([source["source_version"] for source in sources], versions)
+            for variant in ("complete", "missing", "wrong_source"):
+                with self.subTest(question=case["id"], variant=variant):
+                    rows = case["references"][:1] if variant == "missing" else case["references"]
+                    claims = []
+                    votes = []
+                    for index, row in enumerate(rows):
+                        source = sources[0] if variant == "wrong_source" else row["source"]
+                        cid = source["chunk_id"]
+                        claims.append({"text": row["expected"], "applies_to": [versions[index]],
+                                       "evidence_ids": [cid]})
+                        votes.append(verdict(cid=f"c{index + 1}", eid=cid))
+                    client = QueueClient([{"status": "answer", "claims": claims}, verification(*votes)])
+                    b, c = Pipeline(retriever(sources), client, CONFIG).run_verified(case["question"], versions)
+                    self.assertEqual(b["status"], "answer")
+                    self.assertEqual(c["paired_b_run_id"], b["run_id"])
+                    self.assertEqual(c["draft_claims"], b["draft_claims"])
+                    if variant == "complete":
+                        self.assertEqual(c["status"], "answer")
+                        self.assertEqual({s["chunk_id"] for s in c["citations"]},
+                                         {s["chunk_id"] for s in sources})
+                    else:
+                        self.assertEqual(c["status"], "insufficient_evidence")
+                        if variant == "missing":
+                            self.assertEqual(c["missing_versions"], ["3.11"])
+                        else:
+                            self.assertTrue(any(v["claim_id"] == "c2" and v.get("rule_override")
+                                                for v in c["verification"]))
+
     def test_affix_comparison_checks_the_no_match_result_for_every_version(self):
         question = "Bỏ đúng tiền tố khỏi chuỗi khác gì bỏ ký tự đầu theo tập ký tự?"
         old = dict(draft("d310", "3.10")["claims"][0],

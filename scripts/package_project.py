@@ -46,10 +46,13 @@ def main():
     if target.exists():
         raise DataError("Gói đã tồn tại. Dùng --out để chọn tên mới.")
     allowed_roots = {"src", "scripts", "tests", "notes", "data", "results", "examples", "pages", ".streamlit"}
-    allowed_files = {"README.md", "config.json", "requirements.txt", "requirements.lock.txt", "setup.ps1", "run_app.cmd", "app.py", ".gitignore", ".gitattributes", ".env.example"}
+    allowed_files = {"README.md", "config.json", "cloud_corpus.json", "requirements.txt", "requirements.lock.txt", "setup.ps1", "run_app.cmd", "app.py", ".gitignore", ".gitattributes", ".env.example"}
     secrets = [os.environ.get(k, "").encode("utf-8") for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY") if os.environ.get(k)]
     allowed_files.update({"PROJECT_STATUS.md", "NEXT_STEPS.md"})
     selected = []
+    workflow = ROOT / ".github/workflows/compatibility.yml"
+    if workflow.is_file():
+        selected.append((workflow, ROOT.name + "/.github/workflows/compatibility.yml"))
     model_names = set()
     if args.include_embedding_model:
         snapshot = embedding_snapshot(ROOT, load_config(ROOT))

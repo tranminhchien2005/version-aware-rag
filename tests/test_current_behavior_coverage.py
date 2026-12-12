@@ -34,6 +34,12 @@ class CurrentBehaviorCoverageTests(unittest.TestCase):
     def test_present_before_warning_is_enough(self):
         self.assertIsNone(self.gap("Trong Python 3.10 vẫn nhận set nhưng đã deprecated từ 3.9 và sẽ bị bỏ trong tương lai."))
 
+    def test_uncertain_or_reported_argument_requirements_leave_a_gap(self):
+        for text in ("Không rõ API có yêu cầu truyền length.",
+                     "API sẽ cho phép bỏ length.", "Cảnh báo ghi rằng phải truyền length."):
+            with self.subTest(text=text):
+                self.assertEqual(self.gap(text)["missing_current_behavior_versions"], ["3.10"])
+
     def test_present_after_introductory_warning_is_enough(self):
         for text in ["Mặc dù deprecated từ 3.9, nhưng vẫn nhận set ở bản này.",
                      "Có cảnh báo về tương lai; hiện tại vẫn nhận set.",

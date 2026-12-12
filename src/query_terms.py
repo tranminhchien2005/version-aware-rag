@@ -224,6 +224,9 @@ def affix_source_facets(question):
 def answer_source_facets(question):
     text = _normalized(question)
     rules = (
+        ("asyncio.wait_for", (r"\basyncio\.wait_for\b", r"hết (?:thời gian|hạn)|timeout",
+                             r"ngoại lệ|exception|raises?"),
+         ("raises asyncio.timeouterror", "raises timeouterror")),
         ("math.trunc", (r"(?:bỏ|cắt|loại bỏ) phần (?:lẻ|thập phân)", r"số âm|làm tròn|phần nguyên"),
          ("fractional part removed",)),
         ("statistics.pstdev", (r"quần thể|tổng thể", r"độ lệch chuẩn|căn bậc hai của phương sai"),

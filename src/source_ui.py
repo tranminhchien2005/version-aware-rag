@@ -18,6 +18,28 @@ def show_excerpt(paragraph, urls):
     st.markdown(" · ".join(f"[{cid}]({urls[cid]})" for cid in paragraph["ids"]))
 
 
+def show_answer_citations(record):
+    if record["status"] != "answer":
+        return
+    by_version = {}
+    for source in record["citations"]:
+        by_version.setdefault(source["source_version"], []).append(source)
+    requested = record["requested_versions"]
+    comparing = len(set(requested)) > 1
+    for version in dict.fromkeys([*requested, *by_version]):
+        if comparing:
+            st.markdown(f"**Nguồn trích từ tài liệu Python {version}**")
+            if version not in by_version:
+                st.caption(f"Câu trả lời chưa trích đoạn nào từ tài liệu Python {version}.")
+        for source in by_version.get(version, []):
+            note = None
+            if source.get("evidence_role") == "history_note":
+                saved_targets = source.get("history_targets")
+                targets = ", ".join(v for v in saved_targets if isinstance(v, str)) if isinstance(saved_targets, list) else ""
+                note = f"Ghi chú lịch sử áp dụng cho Python {targets}." if targets else "Ghi chú lịch sử."
+            _show_source(source, f"{source['chunk_id']} · Python {version} · {source['section']}", note=note)
+
+
 def show_documentation_answer(record):
     if record["status"] != "answer":
         display = st.error if record["status"] == "error" else st.info
