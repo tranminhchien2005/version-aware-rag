@@ -2,12 +2,12 @@
 import re
 import unicodedata
 
-from .common import ROOT, DataError, digest, read_json
+from .common import ROOT, PILOT_MODULES, DataError, digest, read_json
 from .query_terms import described_section, expand_vietnamese_query
 from .version_policy import EXPLICIT_VERSION_RE, NEXT_VERSION_RE, VERSION_END
 
 
-MODULES = ("itertools", "json", "math", "pathlib", "statistics", "tomllib")
+MODULES = PILOT_MODULES
 INDEX = ROOT / "data/qa312/library.json"
 BASE = "https://docs.python.org/3.12/library/"
 _BARE_OLDER_VERSION = re.compile(r"(?:^\s*|\b(?:trong|bản|trên|từ|ở)\s+)3\.(?:10|11)(?:\.\d+)?" + VERSION_END, re.I)

@@ -15,7 +15,8 @@ from .version_policy import prepare, validate_chunk
 def saved_context_complete(record):
     """Older or malformed records may be viewed but must not trigger requests."""
     try:
-        request = prepare(record["question"], record["requested_versions"], record["mode"])
+        pilot = isinstance(record.get("config"), dict) and record["config"].get("pilot_312") is True
+        request = prepare(record["question"], record["requested_versions"], record["mode"], pilot=pilot)
         if request["status"] != "ready" or request["versions"] != record["requested_versions"]:
             return False
         if (not isinstance(record["config"], dict) or digest(record["config"]) != record["config_version"]
@@ -126,7 +127,11 @@ def _retry_from_entry(path, entry, run_id, pipeline_factory):
     if pipeline_factory is None:
         from .runtime import make_pipeline
         pipeline_factory = make_pipeline
-    pipeline = pipeline_factory(log_path=path)
+    kwargs = {}
+    if option["record"].get("config", {}).get("pilot_312"):
+        from .common import corpus_root
+        kwargs["root"] = corpus_root(option["record"]["config"])
+    pipeline = pipeline_factory(log_path=path, **kwargs)
     try:
         if option["kind"] == "generate":
             retried = pipeline.retry_generation(option["record"])

@@ -30,7 +30,7 @@ def validate_response(response, version):
     return inspect_html(response.content, version)
 
 
-def collect(sources, root=ROOT, refresh=False, session=None):
+def collect(sources, root=ROOT, refresh=False, session=None, *, versions=("3.10", "3.11")):
     import requests
     root = Path(root)
     manifest_path = root / "data/manifest.json"
@@ -43,8 +43,8 @@ def collect(sources, root=ROOT, refresh=False, session=None):
         if not re.fullmatch(r"[A-Za-z0-9_\-]+", source_id) or source_id in seen_source_ids:
             raise DataError("source_id trùng hoặc không hợp lệ")
         seen_source_ids.add(source_id)
-        if not valid_source_url(url, version) or version not in ("3.10", "3.11"):
-            raise DataError("Chỉ chấp nhận docs.python.org/3.10/ hoặc /3.11/")
+        if not valid_source_url(url, version) or version not in versions:
+            raise DataError("Nguồn phải thuộc docs.python.org và đúng phiên bản cấu hình.")
         previous_source = manifest_by_source.get(source_id)
         if previous_source and not refresh:
             if previous_source["url"] != url or previous_source["source_version"] != version or previous_source["module"] != source_spec["module"]:

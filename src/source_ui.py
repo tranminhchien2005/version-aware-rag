@@ -41,6 +41,7 @@ def _citation_groups(record):
 
 
 def show_answer_citations(record):
+    show_claim_review(record)
     if record["status"] != "answer":
         return
     comparing = len(set(record["requested_versions"])) > 1
@@ -56,6 +57,70 @@ def show_answer_citations(record):
                 targets = ", ".join(v for v in saved_targets if isinstance(v, str)) if isinstance(saved_targets, list) else ""
                 note = f"Ghi chú lịch sử áp dụng cho Python {targets}." if targets else "Ghi chú lịch sử."
             _show_source(source, f"{source['chunk_id']} · Python {version} · {source['section']}", note=note)
+
+
+def _items(value):
+    return [item for item in value if isinstance(item, dict)] if isinstance(value, list) else []
+
+
+def _strings(value):
+    return [v for v in value if isinstance(v, str)] if isinstance(value, list) else []
+
+
+def show_claim_review(record):
+    """Explain saved verdicts without publishing rejected draft text or calling a model."""
+    status = record.get("status")
+    if status not in ("answer", "insufficient_evidence"):
+        return
+    verified = record.get("mode") == "C"
+    coverage = record.get("question_coverage")
+    if verified and isinstance(coverage, dict) and coverage.get("complete") is False:
+        st.warning("Bản nháp chưa trả lời đủ ý.")
+        if isinstance(coverage.get("reason"), str):
+            st.text(redact(coverage["reason"]))
+    verdicts = {v["claim_id"]: v for v in _items(record.get("verification"))
+                if isinstance(v.get("claim_id"), str) and isinstance(v.get("label"), str)
+                and v["label"] in _VERDICT_LABELS} if verified else {}
+    claims = _items(record.get("claims" if status == "answer" else "draft_claims"))
+    if status != "answer":
+        claims = [c for c in claims if isinstance(c.get("claim_id"), str) and c["claim_id"] in verdicts]
+    if not claims:
+        return
+    sources = {}
+    for item in _items(record.get("evidence")):
+        try:
+            validate_chunk(item)
+        except DataError:
+            continue
+        sources[item["chunk_id"]] = item
+    st.markdown("**Đối chiếu từng ý**")
+    if status != "answer":
+        st.caption("Bản nháp không được công bố. Các đoạn dưới đây dùng để kiểm tra lý do từ chối.")
+    for number, claim in enumerate(claims, 1):
+        cid = claim.get("claim_id")
+        verdict = verdicts.get(cid, {}) if isinstance(cid, str) else {}
+        label = _VERDICT_LABELS.get(verdict.get("label"), "Chưa kiểm chứng")
+        versions = ", ".join(_strings(claim.get("applies_to")))
+        title = f"Ý {number} · {label}" + (f" · Python {versions}" if versions else "")
+        with st.expander(title):
+            if status == "answer" and isinstance(claim.get("text"), str):
+                st.text(claim["text"])
+            if isinstance(verdict.get("reason"), str):
+                st.text(redact(verdict["reason"]))
+            chosen = _strings(verdict.get("evidence_ids")) if verdict else _strings(claim.get("evidence_ids"))
+            missing = _strings(verdict.get("missing_evidence_ids"))
+            if not chosen:
+                st.caption("Không có đoạn nguồn được chọn cho ý này.")
+            for key in dict.fromkeys(chosen + missing):
+                item = sources.get(key)
+                if item is None:
+                    st.caption("Không tìm thấy đoạn gốc trong lượt đã lưu.")
+                    continue
+                note = "Đoạn còn thiếu trong trích dẫn" if key in missing else "Đoạn được đối chiếu"
+                st.caption(f"{note} · Python {item['source_version']} · {key}")
+                st.text(item["text"])
+                url = quote(item["url"], safe="/:#?&=%._-")
+                st.markdown(f"[Xem đoạn trong tài liệu Python](<{url}>)")
 
 
 def _markdown_text(value):

@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from .affix_comparison import affix_no_match_gap
 from .bisect_scope import bisect_position_check
-from .citation_continuation import counter_missing_citations, zip_missing_citations
+from .citation_continuation import citation_gap, counter_missing_citations, zip_missing_citations
 from .common import DataError, digest
 from .claim_scope import iso_answer_scope_gap, iso_scope_issue
 from .exception_transition import future_exception_issue
@@ -179,7 +179,7 @@ SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items"
 
 def prompt_version():
     return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_proposition_units_v2_current_acceptance_v4_iso_scope_v1_exception_transition_v1_citation_continuation_v1_iso_answer_scope_v2_scenario_v3_bisect_position_v4",
-                   "worked_examples": "chainmap_read_and_trunc_choice_v4", "zip_citations": 3,
+                   "citation_gap": 1, "worked_examples": "chainmap_read_and_trunc_choice_v4", "zip_citations": 3,
                    "counter_citations": 3, "exp2_literal": 1, "affix_direction": 1, "affix_no_match": 1})
 
 
@@ -493,6 +493,9 @@ def aggregate_propositions(claims, units, parents, verdicts):
             "evidence_ids": list(dict.fromkeys(eid for row in rows for eid in row["evidence_ids"])),
             "reason": " ".join(row["claim_id"] + ": " + row["reason"] for row in rows),
             "propositions": [dict(row, text=by_id[row["claim_id"]]["text"]) for row in rows]})
+        missing = [key for row in rows for key in row.get("missing_evidence_ids", [])]
+        if missing:
+            result[-1]["missing_evidence_ids"] = list(dict.fromkeys(missing))
     return result
 
 
@@ -664,6 +667,11 @@ def validate_verdicts(data, claims, evidence, rule_issues):
             transition_issue = future_exception_issue(claims_by_id[claim_id], evidence_by_id)
             if transition_issue and verdict['label'] != transition_issue['label']:
                 verdict = dict(transition_issue, claim_id=claim_id, rule_override=True, semantic_verdict=dict(verdict))
+        if verdict["label"] == "supported":
+            gap = citation_gap(claims_by_id[claim_id], evidence, verdict["evidence_ids"])
+            if gap:
+                verdict = dict(verdict, label="insufficient", rule_override=True,
+                               semantic_verdict=verdict, **gap)
         verdicts.append(verdict)
     if seen_claim_ids != set(claims_by_id):
         raise DataError("Verifier thiếu verdict")

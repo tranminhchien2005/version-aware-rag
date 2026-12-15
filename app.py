@@ -8,7 +8,8 @@ import streamlit as st
 from src.api_compare_ui import show_api_compare
 from src.api_lifecycle import DOCUMENTATION_MODE, lifecycle_question
 from src.cloud_corpus import cloud_corpus_enabled, provision_cloud_corpus
-from src.common import ROOT, DataError, load_config, redact
+from src.common import (ROOT, PILOT_MODULES, PILOT_ROOT, PILOT_VERSIONS, STDLIB_ROOT,
+                        DataError, corpus_root, load_config, read_json, redact)
 from src.document_index import document_index_files, load_document_index
 from src.file_cache import cached_file_hash
 from src.compatibility_ui import show_scanner
@@ -16,6 +17,7 @@ from src.history_actions import claim_retry
 from src.pipeline import can_retry_generation
 from src.retrieve import lookup_sources
 from src.runtime import index_files, make_pipeline, make_retriever
+from src.search_mode import MODES, STANDARD, advanced_available, saved_mode, search_config
 from src.source_ui import (RESULT_LABELS, show_answer_citations, show_documentation_answer,
                            show_passages, show_result_download, show_retrieved_sources)
 
@@ -57,10 +59,12 @@ def get_source_index():
     return get_document_index(root)
 
 
-@st.cache_resource
+@st.cache_resource(max_entries=3)
 def cached_retriever(config_json, chunks_hash, vectors_hash, meta_hash, symbols_hash=None):
     # Every source of index identity is part of the cache key. Answers are not cached.
-    return make_retriever(json.loads(config_json), get_document_index=lambda: get_document_index(ROOT))
+    config = json.loads(config_json)
+    root = corpus_root(config)
+    return make_retriever(config, root=root, get_document_index=lambda: get_document_index(root))
 
 
 @st.cache_resource
@@ -70,11 +74,12 @@ def cached_cloud_retriever(config_json, manifest_text):
                           get_document_index=lambda: get_document_index(root))
 
 
-def get_retriever():
-    config_json = json.dumps(load_config(), sort_keys=True)
+def get_retriever(config=None):
+    config = load_config() if config is None else config
+    config_json = json.dumps(config, sort_keys=True)
     if uses_cloud_corpus:
         return cached_cloud_retriever(config_json, (ROOT / "cloud_corpus.json").read_text(encoding="utf-8"))
-    paths = index_files(ROOT)
+    paths = index_files(corpus_root(config))
     symbol_files = document_index_files(paths[0].parents[1])[2:]
     hashes = file_revisions(paths)
     return cached_retriever(config_json, *hashes,
@@ -103,32 +108,101 @@ if view == "So sánh API":
     show_api_compare(get_source_index)
     st.stop()
 
+def switch_corpus():
+    for key in ("records", "b_drafts", "source_lookup", "requested_version"):
+        st.session_state.pop(key, None)
+
+
+def pilot_ready(root):
+    try:
+        checks = read_json(root / "checks.json")
+        snapshot = read_json(root / "snapshot.json")
+        expected = 36 if root == STDLIB_ROOT else 24
+        return (len(checks["rows"]) == expected and all(row["passed"] for row in checks["rows"])
+                and checks["corpus"] == snapshot["corpus_version"]
+                and snapshot.get("index_version", checks["corpus"]) == read_json(root / "data/index/meta.json")["corpus_version"]
+                and all(p.is_file() for p in index_files(root))
+                and (root != STDLIB_ROOT or (root / "data/index/api_symbols.json").is_file()))
+    except (OSError, ValueError, KeyError, TypeError, DataError):
+        return False
+
+
 st.title("Tra cứu nguồn" if sources_only else "Hỏi đáp tài liệu Python")
-st.caption("Tìm đoạn tài liệu theo phiên bản." if sources_only
-           else "Tra cứu Python 3.10 và 3.11 • Câu trả lời kèm bằng chứng gốc")
+full_ready = not uses_cloud_corpus and pilot_ready(STDLIB_ROOT)
+small_ready = not uses_cloud_corpus and pilot_ready(PILOT_ROOT)
+pilot = (full_ready or small_ready) and st.toggle(
+    "Thử kho Python 3.10 – 3.12", key="pilot_312", on_change=switch_corpus,
+    help="Tắt để quay lại kho đầy đủ Python 3.10 và 3.11. Đổi kho sẽ xóa kết quả đang hiển thị.")
+options = ["Chưa chọn", "3.10", "3.11", "So sánh 3.10 và 3.11"]
+active_root = ROOT
+if pilot:
+    small = small_ready and (not full_ready or st.toggle(
+        "Dùng kho rút gọn 6 mô đun", key="small_312", on_change=switch_corpus))
+    active_root = PILOT_ROOT if small else STDLIB_ROOT
+    options.insert(3, PILOT_VERSIONS[-1])
+    options.extend(["So sánh 3.10 và 3.12", "So sánh 3.11 và 3.12"])
+    if small:
+        st.caption("Kho rút gọn · " + ", ".join(PILOT_MODULES)
+                   + ". Chưa có trang tomllib cho 3.10. Chọn một bản hoặc một cặp.")
+    else:
+        st.caption("Thư viện chuẩn Python · 320 trang của 3.12. Chọn một phiên bản hoặc một cặp để đối chiếu.")
+else:
+    if st.session_state.get("requested_version") not in (None, *options):
+        st.session_state.pop("requested_version", None)
+    st.caption("Tìm đoạn tài liệu theo phiên bản." if sources_only
+               else "Tra cứu Python 3.10 và 3.11 • Câu trả lời kèm bằng chứng gốc")
 with st.form("question_form"):
     placeholder = ("Nhập tên API như random.sample hoặc câu hỏi về tài liệu" if sources_only
                    else "Ví dụ: tomllib trong Python 3.11 có ghi được file TOML không?")
     question = st.text_area("Câu hỏi", placeholder=placeholder, key="question_text")
-    version_field, mode_field = (st, None) if sources_only else st.columns(2)
-    selection = version_field.selectbox("Phiên bản", ["Chưa chọn", "3.10", "3.11", "So sánh 3.10 và 3.11"], key="requested_version")
+    fields = st.columns(2 if sources_only else 3)
+    version_field = fields[0]
+    selection = version_field.selectbox("Phiên bản", options, key="requested_version")
     if not sources_only:
-        mode_label = mode_field.selectbox("Cách trả lời", ["B — Lọc phiên bản", "C — Lọc và kiểm chứng", "A — Kho chung"], key="answer_mode")
+        mode_label = fields[1].selectbox("Cách trả lời", ["B — Lọc phiên bản", "C — Lọc và kiểm chứng", "A — Kho chung"], key="answer_mode")
+    available = advanced_available()
+    if not available and st.session_state.get("search_mode") not in (None, STANDARD):
+        st.session_state["search_mode"] = STANDARD
+    search_mode = fields[-1].selectbox(
+        "Tìm kiếm", MODES, key="search_mode",
+        disabled=not available,
+        help="Tiêu chuẩn dùng cấu hình mặc định. Nâng cao dùng ViT5 và thuật ngữ tiếng Việt để tìm API khi bạn chưa biết tên hàm.")
+    if available:
+        st.caption("Nâng cao hỗ trợ câu mô tả tiếng Việt không dấu. Chế độ này có thể chậm hơn và bỏ sót nguồn.")
+    elif uses_cloud_corpus:
+        st.caption("Bản demo này chỉ có tìm kiếm Tiêu chuẩn vì chưa cài ViT5.")
+    else:
+        st.caption("Đang dùng Tiêu chuẩn. Để bật Nâng cao, tải ViT5 bằng `python -m src.vi_accents` rồi tải lại trang.")
+    if not sources_only:
         compare = st.checkbox("Chạy cả A, B, C để so sánh trên cùng câu hỏi", key="compare_modes")
     submitted = st.form_submit_button("Tra cứu", type="primary")
 
-versions = [] if selection == "Chưa chọn" else (["3.10", "3.11"] if selection.startswith("So sánh") else [selection])
+versions = [] if selection == "Chưa chọn" else selection.removeprefix("So sánh ").split(" và ")
+
+
+def active_config():
+    return load_config(active_root) if pilot else load_config()
+
+
 if sources_only:
     if submitted:
         try:
-            st.session_state["source_lookup"] = lookup_sources(question, versions, "B", get_retriever,
-                                                              get_document_index=get_source_index)
+            config = search_config(active_config(), search_mode)
+            with st.spinner("Đang tìm tài liệu…"):
+                result = lookup_sources(question, versions, "B", lambda: get_retriever(config),
+                                        get_document_index=(lambda: get_document_index(active_root)) if pilot else get_source_index,
+                                        pilot=pilot)
+            st.session_state["source_lookup"] = dict(result, search_mode=search_mode)
         except Exception as exc:
             st.session_state.pop("source_lookup", None)
             st.error(redact(str(exc)))
     result = st.session_state.get("source_lookup")
     if result:
         st.write(result["question"])
+        if result.get("symbol"):
+            st.caption("Tra cứu trực tiếp theo tên API")
+        elif result["status"] == "ready":
+            st.caption("Tìm kiếm · " + result.get("search_mode", STANDARD))
         show_passages(result)
     st.stop()
 
@@ -136,10 +210,11 @@ if submitted:
     mode = mode_label[0]
     pipeline = None
     try:
-        pipeline = make_pipeline(retriever_factory=get_retriever, interaction_id=uuid.uuid4().hex,
-                                 save_history=not uses_cloud_corpus)
+        config = search_config(active_config(), search_mode)
+        pipeline = make_pipeline(retriever_factory=lambda: get_retriever(config), config=config,
+                                 interaction_id=uuid.uuid4().hex, save_history=not uses_cloud_corpus)
         with st.spinner("Đang tìm bằng chứng và xử lý câu hỏi..."):
-            if not compare and mode == "B" and (intent := lifecycle_question(question)):
+            if not pilot and not compare and mode == "B" and (intent := lifecycle_question(question)):
                 records = [pipeline.run_documentation(question, versions, intent, get_source_index)]
                 st.session_state["b_drafts"] = {}
             elif not compare and mode == "C":
@@ -158,6 +233,9 @@ if submitted:
             pipeline.close()
 
 current_records = st.session_state.get("records", [])
+if current_records and current_records[0]["mode"] != DOCUMENTATION_MODE:
+    corpus_label = " · Kho thử nghiệm 3.10 – 3.12" if current_records[0].get("config", {}).get("pilot_312") else ""
+    st.caption("Tìm kiếm · " + saved_mode(current_records[0]) + corpus_label)
 show_result_download(current_records)
 for record in current_records:
     if record["mode"] == DOCUMENTATION_MODE:
@@ -184,7 +262,7 @@ for record in current_records:
         if failed_generation and st.button("Thử lại tạo câu trả lời", key="generate_retry_" + record["run_id"]):
             pipeline = None
             try:
-                pipeline = make_pipeline(save_history=not uses_cloud_corpus)
+                pipeline = make_pipeline(config=active_config(), save_history=not uses_cloud_corpus)
                 guard = nullcontext() if uses_cloud_corpus else claim_retry(pipeline.log_path, failed_generation["run_id"])
                 with guard, st.spinner("Đang thử lại với các đoạn nguồn đã lấy..."):
                     retry_generation(pipeline, failed_generation)
@@ -199,7 +277,7 @@ for record in current_records:
             if st.button("Thử lại kiểm chứng", key="retry_" + record["run_id"]):
                 pipeline = None
                 try:
-                    pipeline = make_pipeline(save_history=not uses_cloud_corpus)
+                    pipeline = make_pipeline(config=active_config(), save_history=not uses_cloud_corpus)
                     guard = nullcontext() if uses_cloud_corpus else claim_retry(pipeline.log_path, record["run_id"])
                     with guard, st.spinner("Đang kiểm chứng lại câu trả lời đã lưu..."):
                         retried = pipeline.verify_b(b_record, previous_c=record)

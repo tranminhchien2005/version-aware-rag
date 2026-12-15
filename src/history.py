@@ -61,6 +61,8 @@ def filter_history(entries, query="", versions=(), statuses=(), *, modes=(), sta
         actual = set(entry["versions"])
         version_matches = (not versions or bool(versions & actual)
                            or (COMPARISON_FILTER in versions and actual == {"3.10", "3.11"})
+                           or (len(actual) == 2 and "3.12" in actual and
+                               "So sánh " + " và ".join(sorted(actual)) in versions)
                            or (UNSPECIFIED_VERSION_FILTER in versions and not actual))
         result_matches = not (modes or statuses) or any(
             (not modes or r["mode"] in modes) and (not statuses or r["status"] in statuses)

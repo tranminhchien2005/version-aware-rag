@@ -13,15 +13,26 @@ import numpy as np
 from .common import ROOT, VERSIONS, DataError, digest, file_hash, load_config, read_json, read_jsonl, write_json
 from .document_index import (QUALIFIED_NAME, api_sections, exact_api_name, exact_api_passages, load_document_index,
                              validate_document_chunks)
-from .evidence import adjacent_passages, chunk_body
+from .evidence import PassageNeighbors, adjacent_passages, chunk_body
+from .fact_ranking import FactIndex, fact_terms
+from .api_discovery import DefinitionIndex, discovery_terms
+from .api_candidates import APICandidates
+from .passage_reranker import rerank
+from .cross_encoder import LocalCrossEncoder
+from .vi_accents import AccentRestorer
+from .accent_dictionary import restore_hybrid
+from .semantic_api import SemanticAPI
 from .generate import evidence_for_prompt
 from .keyword_index import CANDIDATE_COUNT, KeywordIndex, reciprocal_rank_fusion
 from .query_terms import (QUERY_EXPANSION_CONFIG, VI_API_HINTS, VI_HYBRID, VI_HYBRID_CONTEXT, VI_TECHNICAL_TERMS,
                           VI_DEFINITION_COMPARE, VI_SECTION_COMPARE, clause_api_hints, comparison_clauses,
-                          VI_TYPED_COMPARE, definition_terms, english_keyword_terms, operation_cues,
+                          VI_TYPED_COMPARE, VI_HYBRID_V2, VI_HYBRID_FACTS, VI_DISCOVERY, VI_E5, VI_E5_FALLBACK,
+                          VI_COVERAGE, VI_CONTIGUOUS, VI_ACCENTS, VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE, VI_FUSION, VI_RERANK, VI_CROSS, VI_TRANSLATE, vietnamese_concepts,
+                          definition_terms, english_keyword_terms, operation_cues,
                           expand_vietnamese_query, comparison_api_pair, described_section, behavior_phrases,
                           section_facets, affix_source_facets, answer_source_facets)
 from .version_policy import eligible, prepare, validate_chunk
+from .vi_translation import LocalTranslator, translatable, english_terms
 
 
 QUERY_SYMBOL = re.compile(r"(?<![\w.])[A-Za-z_]\w*(?:(?:\.[A-Za-z_]\w*)+|(?=\s*\())")
@@ -169,18 +180,38 @@ def _top_by_similarity(scores, indices, count):
     return sorted(indices.tolist(), key=lambda i: (-float(scores[i]), i))
 
 
+def _hybrid_context(chunks, base, original, allowed):
+    """Rescue vector hits in a section also found by hybrid search."""
+    sections = {(chunks[i]["url"], chunks[i].get("parent_id")) for i in base}
+    shared = [i for i in original if i not in base and chunks[i].get("parent_id")
+              and (chunks[i]["url"], chunks[i]["parent_id"]) in sections]
+    # Protect one slot even when the context only fits the first five passages.
+    ranked = list(dict.fromkeys(base[:-1] + shared[:1] + base[-1:]))
+    neighbors = []
+    for i in base:
+        for j in (i + 1, i - 1):
+            if not 0 <= j < len(chunks) or not allowed(j) or j in ranked:
+                continue
+            other = chunks[j]
+            if (other["evidence_role"] == "ordinary" and not other.get("atomic_version_note")
+                    and adjacent_passages(chunks[min(i, j)], chunks[max(i, j)])):
+                neighbors.append(j)
+    candidates = list(dict.fromkeys(ranked + shared + neighbors + original))
+    return candidates[:len(base)], candidates[len(base):]
+
+
 class Retriever:
     """Search a validated corpus snapshot. Reload when corpus metadata changes."""
 
     def __init__(self, chunks, vectors, embedder, meta, config, symbol_sections=None, symbol_map_version=None,
-                 symbol_focus=None, *, section_index=None):
+                 symbol_focus=None, *, section_index=None, root=ROOT):
         self.chunks, self.vectors, self.embedder = chunks, np.asarray(vectors), embedder
         self.meta, self.config = meta, config
         validate_index_data(chunks, self.vectors, meta)
         self.all_indices = np.arange(len(chunks))
         self.version_masks = {
             version: np.fromiter((eligible(chunk, version) for chunk in chunks), dtype=bool, count=len(chunks))
-            for version in VERSIONS
+            for version in config.get("supported_versions", VERSIONS)
         }
         self.version_indices = {version: np.flatnonzero(mask) for version, mask in self.version_masks.items()}
         self.corpus_version = meta["corpus_version"]
@@ -191,11 +222,30 @@ class Retriever:
         if self.ranking not in ("cosine", "api_anchor", "api_anchor_context"):
             raise DataError("Kiểu xếp hạng truy xuất không hợp lệ")
         self.query_expansion = config.get(QUERY_EXPANSION_CONFIG)
+        self.accents = AccentRestorer() if self.query_expansion in (VI_ACCENTS, VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE) else None
+        self.cross_encoder = LocalCrossEncoder() if self.query_expansion == VI_CROSS else None
+        self.neighbors = PassageNeighbors(chunks) if self.query_expansion in (VI_CONTIGUOUS, VI_ACCENTS, VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE, VI_FUSION, VI_RERANK, VI_CROSS) else None
         self.compare_sections = self.query_expansion in (VI_SECTION_COMPARE, VI_DEFINITION_COMPARE, VI_TYPED_COMPARE)
         self.with_context = self.query_expansion == VI_HYBRID_CONTEXT or self.compare_sections
-        if not self.with_context and self.query_expansion not in (None, VI_TECHNICAL_TERMS, VI_API_HINTS, VI_HYBRID):
+        use_e5 = self.query_expansion in (VI_E5, VI_E5_FALLBACK, VI_FUSION, VI_RERANK, VI_CROSS)
+        discover = self.query_expansion in (VI_DISCOVERY, VI_COVERAGE, VI_CONTIGUOUS, VI_ACCENTS, VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE, VI_FUSION, VI_RERANK, VI_CROSS, VI_TRANSLATE) or use_e5
+        self.translator = LocalTranslator() if self.query_expansion == VI_TRANSLATE else None
+        self.fact_index = FactIndex(chunks) if discover or self.query_expansion == VI_HYBRID_FACTS else None
+        self.discovery = DefinitionIndex(chunks, self.fact_index.sections) if discover else None
+        self.sparse = None
+        if self.query_expansion == VI_SPARSE:
+            from .sparse_api import SparseAPI
+            self.sparse = SparseAPI(self.discovery, chunks)
+        if self.query_expansion in (VI_FUSION, VI_RERANK, VI_CROSS):
+            self.fusion_leads = {}
+            for i in self.discovery.intros:
+                self.fusion_leads.setdefault(chunks[i]["url"], i)
+        self.semantic_api = SemanticAPI(root, chunks, self.fact_index.sections) if use_e5 else None
+        self.hybrid_v2 = self.query_expansion == VI_HYBRID_V2 or self.fact_index is not None
+        hybrid = self.query_expansion == VI_HYBRID or self.hybrid_v2
+        if not self.with_context and not hybrid and self.query_expansion not in (None, VI_TECHNICAL_TERMS, VI_API_HINTS):
             raise DataError("Kiểu bổ sung thuật ngữ truy xuất không hợp lệ")
-        self.keyword_index = KeywordIndex(chunks) if self.with_context or self.query_expansion == VI_HYBRID else None
+        self.keyword_index = KeywordIndex(chunks) if self.with_context or hybrid else None
         self.api_sections = {}
         if self.ranking != "cosine":
             self.api_sections = section_index if section_index is not None else api_sections(chunks, symbol_sections)
@@ -250,9 +300,9 @@ class Retriever:
             raise DataError("Mô hình hoặc tokenizer khác lúc lập chỉ mục")
         return cls(index.chunks, np.load(root / path, allow_pickle=False), embedder, meta, config,
                    symbol_map_version=index.symbol_map_version, symbol_focus=index.symbol_focus,
-                   section_index=index.api_sections)
+                   section_index=index.api_sections, root=root)
 
-    def search(self, question, versions, mode):
+    def search(self, question, versions, mode, *, diagnostics=None):
         explicit_names = QUERY_SYMBOL.findall(question)
         if self.ranking == "api_anchor_context" and explicit_names:
             bindings = {}
@@ -272,6 +322,25 @@ class Retriever:
             names = [name for name in BARE_SYMBOL.findall(question) if name not in assigned]
         names = dict.fromkeys(names)
         matching_names = [name for name in names if name in self.api_sections]
+        if self.config.get("pilot_312"):
+            # Do not substitute another API or version when the pilot lacks a requested definition.
+            for name in explicit_names:
+                if "." not in name:
+                    continue
+                group = self.api_sections.get(name, ())
+                if any(not any(self.version_masks[v][i] for i in group) for v in versions):
+                    return []
+        concepts = ()
+        fact_parts, module = [], None
+        if self.hybrid_v2 and self.ranking == "api_anchor_context" and not explicit_names:
+            concepts = vietnamese_concepts(question)
+            if self.fact_index and re.search(r"[?;]|\.\s", question.rstrip(" ?")):
+                fact_parts = question_parts(question, (), descriptive=True)
+                module = self.fact_index.module(question)
+            # Literals and type names in a description are often operands.
+            if concepts or (module and fact_parts):
+                matching_names = [n for n in matching_names if n not in {"True", "False", "None", "bytes", "str", "token"}
+                                  and not re.search(rf"\btrong\s+{re.escape(n)}\s*,", question, re.I)]
         clauses = (comparison_clauses(question) if self.compare_sections and self.ranking == "api_anchor_context"
                    and not explicit_names else [])
         pair = comparison_api_pair(clauses) if self.query_expansion == VI_TYPED_COMPARE else []
@@ -299,7 +368,7 @@ class Retriever:
                 if inferred in self.api_sections:
                     matching_names = [inferred]
                     conditions = {inferred: behavior_phrases(question)}
-        elif (self.query_expansion == VI_API_HINTS and self.ranking == "api_anchor_context" and not explicit_names
+        elif ((self.query_expansion == VI_API_HINTS or self.hybrid_v2) and self.ranking == "api_anchor_context" and not explicit_names
               and set(matching_names) <= {"str", "bytes", "bytearray"}):
             facets = affix_source_facets(question)
             if facets and all(name in self.api_sections for name in facets):
@@ -319,11 +388,16 @@ class Retriever:
         parts = question_parts(question, matching_names) if (
             self.ranking == "api_anchor_context" and matching_sections) else []
         supplement, hints = None, ()
+        original_supplement = None
         keywords = ()
         if self.query_expansion and self.ranking == "api_anchor_context" and not explicit_names and not matching_sections:
             supplement, hints = expand_vietnamese_query(question, api_hints=self.query_expansion != VI_TECHNICAL_TERMS)
             if self.keyword_index is not None and not hints:
-                keywords = english_keyword_terms(question)
+                if self.hybrid_v2:
+                    original_supplement = supplement
+                    keywords = concepts
+                else:
+                    keywords = english_keyword_terms(question)
                 if keywords:
                     supplement = " ".join(keywords)
         compare = len(clauses) == 2 and not matching_sections
@@ -331,6 +405,23 @@ class Retriever:
                        and not matching_sections and not explicit_names and (compare or not hints))
         if descriptive:
             parts = clauses if compare else question_parts(question, (), descriptive=True)
+        discovery = ()
+        api_scores = None
+        can_discover = (self.discovery is not None and self.ranking == "api_anchor_context" and not explicit_names
+                        and not matching_sections and not hints and not self.fact_index.module(question))
+        if can_discover:
+            discovery = discovery_terms(question)
+            if self.query_expansion == VI_E5:
+                api_scores = self.semantic_api.scores(question)
+            if discovery and not supplement:
+                supplement = " ".join(discovery)
+        facts = []
+        if fact_parts and not matching_sections and (module or not hints):
+            facts = [fact_terms(part) for part in fact_parts]
+            if not any(facts):
+                facts = []
+            else:
+                parts = [" ".join(terms) or part for part, terms in zip(fact_parts, facts)]
         clause_hints = [(name,) for name in pair] if pair else [clause_api_hints(p) for p in clauses]
         clause_sections = [[i for name in hints_for_part for i in self.api_sections.get(name, ())
                             if self.chunks[i]["evidence_role"] == "ordinary" and not self.chunks[i].get("atomic_version_note")]
@@ -363,7 +454,19 @@ class Retriever:
         hinted_indices = {i for name in hints for i in self.api_sections.get(name, ())
                           if self.chunks[i]["evidence_role"] == "ordinary"
                           and not self.chunks[i].get("atomic_version_note")}
-        queries = [question, *parts]
+        vector_question = question
+        if self.accents and not explicit_names:
+            if self.query_expansion in (VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE):
+                restored = restore_hybrid(question, self.accents, self.fact_index.modules, diagnostics)
+            else:
+                restored = self.accents.restore(question, self.fact_index.modules)
+            if restored != question and self.embedder.token_count(restored) <= self.embedder.max_seq_length:
+                vector_question = restored
+                if diagnostics is not None:
+                    diagnostics["restored_query"] = restored
+        queries = [vector_question, *parts]
+        if original_supplement and original_supplement != supplement:
+            queries.append(original_supplement)
         if supplement:
             queries.append(supplement)
         query_vectors = np.asarray(self.embedder.encode(queries))
@@ -375,12 +478,33 @@ class Retriever:
         similarity_scores = scores[:, 0]
         if supplement:
             similarity_scores = (similarity_scores + scores[:, -1]) / 2
+        original_scores = scores[:, 0]
+        if original_supplement:
+            original_scores = (similarity_scores if original_supplement == supplement
+                               else (original_scores + scores[:, -2]) / 2)
 
         extra_by_version = []
 
-        def ranked(indices, top_k, mask=None, version=None):
+        fallback_scores = None
+
+        def initial_rank(indices, top_k, mask=None, version=None):
             def allowed(i):
                 return mask is None or mask[i]
+
+            def fallback(base, lexical=(), original=()):
+                nonlocal fallback_scores
+                if not can_discover or self.query_expansion != VI_E5_FALLBACK:
+                    return base
+                # Agreement on an API matters even when the two passages differ.
+                urls = {self.chunks[i]["url"] for i in lexical[:2]}
+                if any(self.chunks[i]["url"] in urls for i in original):
+                    return base
+                if fallback_scores is None:
+                    fallback_scores = self.semantic_api.scores(question)
+                if diagnostics is not None:
+                    diagnostics.setdefault("e5_passes", []).append(version or "all")
+                lead = self.semantic_api.candidates(fallback_scores, allowed, limit=1)
+                return list(dict.fromkeys(base[:top_k - 1] + lead + base))[:top_k]
 
             if not matching_sections:
                 if descriptive:
@@ -441,14 +565,56 @@ class Retriever:
                                     extra.append(neighbor)
                     extra_by_version.append(list(dict.fromkeys(i for i in completions + extra if i not in base)))
                     return base
+                discovered = self.discovery.candidates(discovery, similarity_scores, allowed) if discovery else []
+                if api_scores is not None:
+                    # Retain the first lexical match even when E5 disagrees.
+                    leads = self.semantic_api.candidates(api_scores, allowed)
+                    discovered = list(dict.fromkeys(discovered[:1] + leads + discovered))
+                if facts:
+                    semantic = _top_by_similarity(similarity_scores, indices, CANDIDATE_COUNT)
+                    terms = tuple(dict.fromkeys(t for group in facts for t in group))
+                    lexical = self.keyword_index.search(terms, version)
+                    pool = reciprocal_rank_fusion(semantic, lexical, 2 * CANDIDATE_COUNT)
+                    preferred = self.fact_index.rerank(self.chunks, pool + discovered, module, facts, scores, allowed)
+                    # Keep the original hybrid ranking as the fallback. If the
+                    # section already leads and some clauses lack translations,
+                    # avoid displacing its supporting passages on weak evidence.
+                    fallback = pool
+                    if not module and keywords:
+                        fallback = reciprocal_rank_fusion(
+                            semantic, self.keyword_index.search(keywords, version), top_k)
+                        if (preferred and fallback and not all(facts)
+                                and self.chunks[preferred[0]]["url"] == self.chunks[fallback[0]]["url"]):
+                            preferred = []
+                    base = list(dict.fromkeys(preferred + fallback))[:top_k]
+                    original = _top_by_similarity(original_scores, indices, top_k)
+                    base, extra = _hybrid_context(self.chunks, base, original, allowed)
+                    extra_by_version.append(extra)
+                    return base
+                if discovered:
+                    semantic = _top_by_similarity(similarity_scores, indices, CANDIDATE_COUNT)
+                    lexical = self.keyword_index.search(keywords or discovery, version)
+                    pool = reciprocal_rank_fusion(semantic, lexical, top_k)
+                    slots = 3 if api_scores is not None else 2
+                    base = list(dict.fromkeys(discovered[:slots] + pool + discovered))[:top_k]
+                    original = _top_by_similarity(original_scores, indices, top_k)
+                    base, extra = _hybrid_context(self.chunks, base, original, allowed)
+                    extra_by_version.append(extra)
+                    return fallback(base, discovered, original)
                 if keywords and (lexical := self.keyword_index.search(keywords, version)):
                     semantic = _top_by_similarity(similarity_scores, indices, CANDIDATE_COUNT)
-                    return reciprocal_rank_fusion(semantic, lexical, top_k)
+                    base = reciprocal_rank_fusion(semantic, lexical, top_k)
+                    if self.hybrid_v2:
+                        original = _top_by_similarity(original_scores, indices, top_k)
+                        base, extra = _hybrid_context(self.chunks, base, original, allowed)
+                        extra_by_version.append(extra)
+                        return fallback(base, lexical, original)
+                    return base
                 semantic = _top_by_similarity(similarity_scores, indices, top_k)
                 hinted = max((i for i in hinted_indices if allowed(i)),
                              key=lambda i: (float(similarity_scores[i]), -i), default=None)
                 if hinted is None:
-                    return semantic
+                    return fallback(semantic)
                 # Reserve one slot per ranking pass, even if several API hints match.
                 return [hinted, *(i for i in semantic if i != hinted)][:top_k]
 
@@ -552,6 +718,91 @@ class Retriever:
                 preferred.extend(remaining)
             return fill(preferred)
 
+        def coverage_rank(indices, top_k, mask=None, version=None):
+            base = initial_rank(indices, top_k, mask, version)
+            if (self.query_expansion not in (VI_COVERAGE, VI_CONTIGUOUS, VI_ACCENTS, VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE, VI_FUSION, VI_RERANK, VI_CROSS, VI_TRANSLATE) or self.ranking != "api_anchor_context"
+                    or explicit_names or matching_sections or hints):
+                return base
+            terms = discovery or discovery_terms(question)
+            if not terms:
+                return base
+            scope = self.fact_index.module(question)
+            def allowed(i):
+                return (mask is None or mask[i]) and (not scope or self.chunks[i]["module"] == scope)
+            pool = self.discovery.candidates(terms, similarity_scores, allowed, limit=64)
+            preferred = self.discovery.coverage(terms, pool, behavior=self.query_expansion in (VI_BEHAVIOR, VI_DETAIL, VI_SPARSE))
+            if diagnostics is not None:
+                diagnostics.setdefault("api_candidates", []).append({
+                    "version": version, "initial": [self.chunks[i]["chunk_id"] for i in base],
+                    "pool": [self.chunks[i]["chunk_id"] for i in pool],
+                    "preferred": [self.chunks[i]["chunk_id"] for i in preferred[:2]]})
+            if not preferred or preferred[0] in base:
+                return base
+            # Reserve both preferred slots, even if a preferred lead was last.
+            # Keep displaced passages available if the token budget permits.
+            result = list(dict.fromkeys(base[:top_k - len(preferred[:2])] + preferred[:2] + base))
+            if len(result) > top_k:
+                extra_by_version.append(result[top_k:])
+            return result[:top_k]
+
+        translated_terms = ()
+        if self.translator and can_discover and translatable(question):
+            english = self.translator.translate(question)
+            if english and self.embedder.token_count(english) <= self.embedder.max_seq_length:
+                translated_terms = english_terms(english)
+                if len(translated_terms) >= 2:
+                    translated_scores = self.vectors @ self.embedder.encode([english])[0]
+                    if diagnostics is not None:
+                        diagnostics["translation"] = english
+
+        fusion = None
+        offers = []
+        fusion_scores = None
+        if self.query_expansion in (VI_FUSION, VI_RERANK, VI_CROSS) and can_discover:
+            fusion = APICandidates(self, self.semantic_api)
+            if translatable(question):
+                fusion_scores = self.semantic_api.scores(question)
+
+        def ranked(indices, top_k, mask=None, version=None):
+            base = coverage_rank(indices, top_k, mask, version)
+            if self.sparse and can_discover and len(versions) == 1:
+                pool = self.sparse.rank(question, discovery, similarity_scores,
+                                        lambda i: mask is None or mask[i])
+                if diagnostics is not None:
+                    diagnostics["sparse_ids"] = [self.chunks[i]["chunk_id"] for i in pool]
+                if pool and pool[0] not in base:
+                    merged = list(dict.fromkeys(base[:3] + pool[:1] + base))
+                    extra_by_version.insert(0, merged[top_k:])
+                    return merged[:top_k]
+            if fusion is not None:
+                if self.query_expansion in (VI_RERANK, VI_CROSS):
+                    urls = fusion.proposals(question, version, scores[:, 0], fusion_scores, 5)
+                    leads = [self.fusion_leads[url] for url in urls]
+                    offers.append((version, [i for i in leads if mask is None or mask[i]]))
+                    if diagnostics is not None:
+                        diagnostics.setdefault("fusion_urls", []).append(urls)
+                    return base
+                base, extra, urls = fusion.select(question, version, scores[:, 0], fusion_scores, base, top_k)
+                if extra:
+                    extra_by_version.append(extra)
+                if diagnostics is not None:
+                    diagnostics.setdefault("fusion_urls", []).append(urls)
+                return base
+            if len(translated_terms) < 2:
+                return base
+            def allowed(i):
+                return mask is None or mask[i]
+            pool = self.discovery.candidates(translated_terms, translated_scores, allowed, limit=64)
+            preferred = self.discovery.coverage(translated_terms, pool)
+            if diagnostics is not None:
+                diagnostics.setdefault("translation_leads", []).append(
+                    [self.chunks[i]["chunk_id"] for i in preferred[:2]])
+            if not preferred or preferred[0] in base:
+                return base
+            # Keep the original top-k intact. Only use spare context for translation.
+            extra_by_version.insert(0, preferred[:1])
+            return base
+
         if mode == "A":
             selected_indices = ranked(self.all_indices, 5 * len(versions))
         elif mode in ("B", "C"):
@@ -569,6 +820,25 @@ class Retriever:
             raise DataError("Chế độ truy xuất không hợp lệ")
         # Admit original hits first under the existing token limit. Interleave extra
         # passages across versions just as for the original comparison ranking.
+        neighbors = []
+        details = {}
+        if self.neighbors and self.ranking == "api_anchor_context":
+            terms = tuple(dict.fromkeys((*fact_terms(question), *discovery_terms(question))))
+            api_seeds = [i for i in selected_indices
+                         if QUALIFIED_NAME.fullmatch(urlsplit(self.chunks[i]["url"]).fragment)]
+            neighbors = self.neighbors.candidates(api_seeds, terms)
+            neighbors = [i for i in neighbors if mode == "A" or any(
+                self.version_masks[v][i] for v in versions if v in self.version_masks)]
+            if self.query_expansion in (VI_DETAIL, VI_SPARSE):
+                details = self.neighbors.detail_links(api_seeds, terms)
+                neighbors = [i for i in neighbors if i not in details]
+                selected_indices = self.neighbors.order_details(
+                    selected_indices, details, single_version=len(versions) == 1)
+                if diagnostics is not None:
+                    diagnostics["detail_ids"] = [self.chunks[i]["chunk_id"] for i in details]
+            selected_indices.extend(neighbors)
+            if diagnostics is not None:
+                diagnostics["adjacent_ids"] = [self.chunks[i]["chunk_id"] for i in neighbors]
         seen = set(selected_indices)
         for rank in range(max(map(len, extra_by_version), default=0)):
             for extra in extra_by_version:
@@ -576,22 +846,49 @@ class Retriever:
                     selected_indices.append(extra[rank])
                     seen.add(extra[rank])
         context_token_limit = self.config["context_tokens_single" if len(versions) == 1 else "context_tokens_compare"]
+        if diagnostics is not None:
+            diagnostics["pre_context_ids"] = [self.chunks[i]["chunk_id"] for i in selected_indices]
+            diagnostics["context_limit"] = context_token_limit
+            diagnostics["context_skips"] = []
         evidence = []
         prompt_evidence = []
+        admitted = set()
         for chunk_index in selected_indices:
+            if chunk_index in details and details[chunk_index] not in admitted:
+                if diagnostics is not None:
+                    diagnostics["context_skips"].append({
+                        "id": self.chunks[chunk_index]["chunk_id"], "reason": "missing_seed"})
+                continue
+            if (chunk_index in neighbors
+                    and self.neighbors.left.get(chunk_index) not in admitted
+                    and self.neighbors.right.get(chunk_index) not in admitted):
+                if diagnostics is not None:
+                    diagnostics["context_skips"].append({
+                        "id": self.chunks[chunk_index]["chunk_id"], "reason": "missing_neighbor"})
+                continue
             item = dict(self.chunks[chunk_index], score=float(similarity_scores[chunk_index]))
             # Budget counts all serialized evidence (incl. metadata), using the same
             # embedding tokenizer for A/B. It is NOT the provider's billing tokenizer.
             prompt_item = evidence_for_prompt([item])[0]
             serialized = json.dumps(prompt_evidence + [prompt_item], ensure_ascii=False)
-            if self.embedder.token_count(serialized) <= context_token_limit:
+            trial_tokens = self.embedder.token_count(serialized)
+            if trial_tokens <= context_token_limit:
                 evidence.append(item)
+                admitted.add(chunk_index)
                 prompt_evidence.append(prompt_item)
+            elif diagnostics is not None:
+                diagnostics["context_skips"].append({
+                    "id": item["chunk_id"], "reason": "budget", "trial_tokens": trial_tokens})
+        for version, leads in offers:
+            candidates = [dict(self.chunks[i], score=float(similarity_scores[i])) for i in leads]
+            pair_score = (lambda items: self.cross_encoder.score(question, items)) if self.cross_encoder else None
+            evidence = rerank(evidence, candidates, terms, version, context_token_limit,
+                              self.embedder.token_count, diagnostics, pair_score=pair_score)
         return evidence
 
 
-def lookup_sources(question, versions, mode, get_retriever, *, get_document_index=None):
-    request = prepare(question, versions, mode)
+def lookup_sources(question, versions, mode, get_retriever, *, get_document_index=None, pilot=False):
+    request = prepare(question, versions, mode, pilot=pilot)
     result = {**request, "question": question, "evidence": []}
     if request["status"] != "ready":
         return result

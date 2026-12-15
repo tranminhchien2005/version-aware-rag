@@ -7,6 +7,7 @@ from .common import ROOT, DataError, load_environment, redact
 from .history import (COMPARISON_FILTER, UNSPECIFIED_VERSION_FILTER, filter_history, find_history_run,
                       history_search_key, load_history, local_record_time, paginate_history, render_history_csv)
 from .history_actions import retry_options, retry_saved_result
+from .search_mode import saved_mode
 from .source_ui import (PENDING_VERIFICATION, RESULT_LABELS, show_answer_citations,
                         show_comparison_download, show_documentation_answer, show_result_download,
                         show_retrieved_sources)
@@ -19,16 +20,26 @@ def record_time(value):
     return local_time.strftime("%d/%m/%Y %H:%M:%S") if local_time else "Không rõ thời điểm"
 
 
+def _pilot_entry(entry):
+    config = entry["records"][0].get("config")
+    return isinstance(config, dict) and config.get("pilot_312") is True
+
+
 def prepare_question(entry):
     versions = entry["versions"]
+    pilot = _pilot_entry(entry)
     selection = versions[0] if len(versions) == 1 and versions[0] in ("3.10", "3.11") else "Chưa chọn"
     if set(versions) == {"3.10", "3.11"}:
         selection = "So sánh 3.10 và 3.11"
+    if pilot and "3.12" in versions and len(versions) <= 2 and set(versions) <= {"3.10", "3.11", "3.12"}:
+        selection = "3.12" if len(versions) == 1 else "So sánh " + " và ".join(sorted(versions))
     compare = entry["requested_mode"] == "ABC"
     mode = "B" if compare or entry["requested_mode"] == DOCUMENTATION_MODE else entry["requested_mode"]
     labels = {"A": "A — Kho chung", "B": "B — Lọc phiên bản", "C": "C — Lọc và kiểm chứng"}
     st.session_state.update(app_view="Hỏi đáp tài liệu", question_text=entry["question"],
-                            requested_version=selection, answer_mode=labels[mode], compare_modes=compare)
+                            requested_version=selection, answer_mode=labels[mode], compare_modes=compare,
+                            search_mode=saved_mode(entry["records"][0]), pilot_312=pilot,
+                            small_312=pilot and not entry["records"][0]["config"].get("stdlib_312"))
     for key in ("records", "b_drafts", "source_lookup"):
         st.session_state.pop(key, None)
 
@@ -117,6 +128,9 @@ def show_history():
     observed = {version for entry in history["entries"] for version in entry["versions"] if version}
     version_options = ["3.10", "3.11", COMPARISON_FILTER, UNSPECIFIED_VERSION_FILTER]
     version_options.extend(sorted(observed - set(version_options)))
+    for other in ("3.10", "3.11"):
+        if any(set(entry["versions"]) == {other, "3.12"} for entry in history["entries"]):
+            version_options.append(f"So sánh {other} và 3.12")
     version_column, status_column, mode_column = st.columns(3)
     versions = version_column.multiselect("Phiên bản Python", version_options, key="history_versions")
     statuses = status_column.multiselect("Trạng thái kết quả", list(RESULT_LABELS.values()), key="history_statuses")
@@ -171,7 +185,12 @@ def show_history():
     selected = st.selectbox("Câu hỏi đã lưu", list(choices), key="history_entry")
     entry = choices[selected]
     st.text(entry["question"])
+    if _pilot_entry(entry):
+        st.caption("Thư viện chuẩn Python 3.10 – 3.12" if entry["records"][0]["config"].get("stdlib_312")
+                   else "Kho rút gọn Python 3.10 – 3.12")
     st.caption("Python " + (", ".join(entry["versions"]) or "chưa chọn"))
+    if entry["requested_mode"] != DOCUMENTATION_MODE:
+        st.caption("Tìm kiếm · " + saved_mode(entry["records"][0]))
     st.button("Đưa câu hỏi vào biểu mẫu", on_click=prepare_question, args=(entry,))
     show_result_download(entry["records"], pending_verification=entry["pending_verification"])
     if entry["pending_verification"]:

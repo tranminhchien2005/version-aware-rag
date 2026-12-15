@@ -119,17 +119,21 @@ class EvaluationCliTests(unittest.TestCase):
                           requested_versions=["3.11"], expected_action="answer", gold_claims=["fixture"],
                           acceptable_evidence_sets=[["d1", "d3"], ["d2"]])
         missing = dict(answerable, question_id="q3", question="Python 3.11: missing?",
-                       acceptable_evidence_sets=[["d6"]])
+                         acceptable_evidence_sets=[["d6"]], source_urls=[chunk("d6")["url"]])
         write_jsonl(self.folder / "data/dev.jsonl", [base, answerable, missing])
         target = self.folder / "retrieval.json"
         searcher = retriever([chunk(f"d{i}") for i in range(1, 7)])
         with patch("scripts.evaluate.ROOT", self.folder), patch("src.runtime.make_retriever", return_value=searcher):
-            retrieval_report(Namespace(split="dev", ranking=None, out=target))
+            retrieval_report(Namespace(split="dev", ranking=None, out=target, profile=True))
         data = read_json(target)
         for mode in "AB":
             self.assertEqual(data["hits_at_delivered_context"][mode]["value"], 0.5)
             self.assertEqual(data["rows"][1]["modes"][mode]["first_complete_rank"], 2)
+            self.assertGreater(data["rows"][1]["modes"][mode]["tokens"], 0)
+            self.assertGreaterEqual(data["rows"][1]["modes"][mode]["ms"], 0)
             self.assertIsNone(data["rows"][2]["modes"][mode]["first_complete_rank"])
+            self.assertEqual(data["rows"][2]["modes"][mode]["first_source_url_rank"], 1)
+            self.assertEqual(data["any_source_url_at_delivered_context"][mode]["numerator"], 1)
         self.assertFalse(data["rows"][0]["modes"])
 
     def test_separate_draft_retrieval_keeps_version_validation_and_reports_config(self):

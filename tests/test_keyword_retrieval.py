@@ -1,4 +1,5 @@
 import sqlite3
+import unicodedata
 import unittest
 from unittest.mock import Mock, patch
 
@@ -6,9 +7,11 @@ import numpy as np
 
 from src.keyword_index import KeywordIndex, reciprocal_rank_fusion
 from src.query_terms import (QUERY_EXPANSION_CONFIG, VI_DEFINITION_COMPARE, VI_HYBRID, VI_HYBRID_CONTEXT, VI_SECTION_COMPARE,
+                             VI_HYBRID_V2, vietnamese_concepts,
                              VI_TYPED_COMPARE, comparison_api_pair, comparison_clauses, english_keyword_terms,
                              operation_cues, text_codec_pair, described_section, section_facets)
 from tests.fixtures import CONFIG, chunk, retriever
+from src.retrieve import _hybrid_context
 from tests.test_api_retrieval import api_chunk
 
 
@@ -17,6 +20,43 @@ HYBRID_CONFIG = dict(CONFIG, retrieval_ranking="api_anchor_context", **{QUERY_EX
 
 
 class KeywordRetrievalTests(unittest.TestCase):
+    def test_v2_accents_and_unaccented_ambiguity(self):
+        question = "Hàm nào tính giai thừa của số nguyên?"
+        for q in (question, unicodedata.normalize("NFD", question), "HAM NAO tinh giai thua cua so nguyen?"):
+            self.assertEqual(vietnamese_concepts(q), ("factorial", "integer", "function"))
+        for q in ("Trong Python có hàm nào giải mã Base64?", "Trong Python co ham nao giai ma Base64?"):
+            self.assertEqual(vietnamese_concepts(q), ("decode", "Base64", "function"))
+        self.assertFalse(vietnamese_concepts("How to decode Base64 into Unicode?"))
+
+    def test_v2_keeps_original_hit_in_same_section_before_cutoff(self):
+        docs = [dict(chunk(str(i)), parent_id=str(i)) for i in range(7)]
+        docs[6]["parent_id"] = docs[1]["parent_id"]
+        selected, extra = _hybrid_context(docs, list(range(5)), [5, 6, 0], lambda i: True)
+        self.assertEqual(selected, [0, 1, 2, 3, 6])
+        self.assertEqual(extra, [4, 5])
+
+    def test_v2_neighbors_require_verifiable_contiguity_and_available_budget(self):
+        docs = [chunk(str(i)) for i in range(7)]
+        for i in (4, 5, 6):
+            docs[i].update(parent_id="p", parent_start=i, parent_end=i+1, source_sha256="source")
+        config = dict(HYBRID_CONFIG, retrieval_query_expansion=VI_HYBRID_V2)
+        searcher = retriever(docs, config=config)
+        with patch.object(searcher.keyword_index, "search", return_value=[0, 1, 2, 3, 4]):
+            def ids():
+                return [x["chunk_id"] for x in searcher.search(QUESTION, ["3.11"], "B")]
+            self.assertEqual(ids(), list("012345"))
+            with patch.object(searcher.embedder, "token_count", side_effect=lambda text: text.count('"chunk_id"')), \
+                    patch.dict(config, context_tokens_single=5):
+                self.assertEqual(ids(), list("01234"))
+            docs[5]["source_sha256"] = "different"
+            self.assertEqual(ids(), list("01234"))
+
+    def test_v2_explicit_apis_bypass_keyword_search(self):
+        config = dict(HYBRID_CONFIG, retrieval_query_expansion=VI_HYBRID_V2)
+        searcher = retriever([api_chunk("named", "example.normalize")], config=config)
+        with patch.object(searcher.keyword_index, "search", side_effect=AssertionError):
+            self.assertEqual(searcher.search("example.normalize chuẩn hóa chuỗi Unicode?", ["3.11"], "B")[0]["chunk_id"], "named")
+
     def test_character_and_separator_paraphrases_require_document_context(self):
         for question, sections in (
             ("Xuất văn bản JSON với chữ có dấu, có cách giữ nguyên không?", ["json.dumps", "json.dump"]),

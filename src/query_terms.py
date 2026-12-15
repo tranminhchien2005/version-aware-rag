@@ -8,6 +8,22 @@ QUERY_EXPANSION_CONFIG = "retrieval_query_expansion"
 VI_TECHNICAL_TERMS = "vi_technical_v1"
 VI_API_HINTS = "vi_technical_v2"
 VI_HYBRID = "vi_hybrid_v1"
+VI_HYBRID_V2 = "vi_hybrid_v2"
+VI_HYBRID_FACTS = "vi_hybrid_facts_v1"
+VI_DISCOVERY = "vi_discovery_v1"
+VI_E5 = "vi_discovery_e5_v1"
+VI_E5_FALLBACK = "vi_e5_fallback_v1"
+VI_COVERAGE = "vi_api_coverage_v1"
+VI_CONTIGUOUS = "vi_contiguous_v1"
+VI_ACCENTS = "vi_accents_v1"
+VI_ACCENTS_HYBRID = "vi_accents_hybrid_v1"
+VI_BEHAVIOR = "vi_api_behavior_v1"
+VI_DETAIL = "vi_api_detail_v1"
+VI_SPARSE = "vi_api_sparse_v1"
+VI_FUSION = "vi_api_fusion_v1"
+VI_RERANK = "vi_passage_rerank_v1"
+VI_CROSS = "vi_cross_encoder_v1"
+VI_TRANSLATE = "vi_translate_v1"
 VI_HYBRID_CONTEXT = "vi_hybrid_context_v1"
 VI_SECTION_COMPARE = "vi_section_compare_v1"
 VI_DEFINITION_COMPARE = "vi_definition_compare_v1"
@@ -430,6 +446,62 @@ def _phrase_pattern(phrases):
 _PATTERN = _phrase_pattern(_PHRASES)
 _GUIDED_PATTERN = _phrase_pattern(_GUIDED_PHRASES)
 _KEYWORD_PATTERN = _phrase_pattern(_KEYWORD_PHRASES)
+
+
+def _fold_vietnamese(text):
+    decomposed = unicodedata.normalize("NFD", text.casefold().replace("đ", "d"))
+    return " ".join("".join(c for c in decomposed if not unicodedata.combining(c)).split())
+
+
+# General concepts, not a mapping from questions to API symbols.
+_CONCEPTS = {
+    "giai thừa": "factorial", "ước chung lớn nhất": "greatest common divisor",
+    "bội chung nhỏ nhất": "least common multiple", "số hữu hạn": "finite",
+    "vô cực": "infinity", "số thập phân": "decimal", "số mũ": "exponent",
+    "hệ số": "coefficient", "độ chính xác": "precision", "âm": "negative",
+    "dung lượng ổ đĩa": "disk usage", "còn trống": "free", "đã dùng": "used",
+    "thư mục hiện tại": "current directory", "tệp tạm": "temporary files",
+    "đồng hồ": "clock", "giây": "seconds", "chạy lùi": "go backwards",
+    "thập lục phân": "hexadecimal", "ngẫu nhiên": "random", "dãy": "sequence",
+    "lớn nhất": "largest", "nhỏ nhất": "smallest", "cách đều": "evenly spaced",
+    "ký tự đặc biệt": "special characters", "nguyên văn": "literal",
+    "khớp": "match", "mẫu": "pattern", "tên tệp": "filename",
+    "phân biệt chữ hoa thường": "case sensitive", "ký tự đại diện": "wildcard",
+    "dấu chấm": "period", "phần gốc": "root", "bảng chữ cái": "alphabet",
+    "giải mã": "decode", "chuỗi ngẫu nhiên": "random text string",
+    "đối tượng python": "python object", "nén dữ liệu": "compress",
+}
+
+
+_CONCEPT_PHRASES = {**_KEYWORD_PHRASES, **{k: (v, True) for k, v in _CONCEPTS.items()}}
+_CONCEPT_PATTERN = _phrase_pattern(_CONCEPT_PHRASES)
+
+
+def _folded_phrases():
+    # Ambiguous unaccented spellings must not silently select the last meaning.
+    meanings = {}
+    for phrase, value in _CONCEPT_PHRASES.items():
+        if phrase in {"cờ", "trống", "đóng", "âm"}:
+            continue  # co/trong/dong/am also occur as unrelated common words
+        meanings.setdefault(_fold_vietnamese(phrase), set()).add(value)
+    return {k: next(iter(v)) for k, v in meanings.items() if len(v) == 1}
+
+
+_FOLDED = _folded_phrases()
+_FOLDED_PATTERN = _phrase_pattern(_FOLDED)
+
+
+def vietnamese_concepts(question):
+    text = _normalized(question)
+    if text.isascii():
+        if not re.search(r"\b(?:ham|nao|muon|lam|gi|tim|dung|trong|kiem tra)\b", text):
+            return ()
+        matches = _matched_terms(text, _FOLDED_PATTERN, _FOLDED)
+    else:
+        matches = _matched_terms(text, _CONCEPT_PATTERN, _CONCEPT_PHRASES)
+    if len(matches) < 2 or not any(matches.values()):
+        return ()
+    return tuple(sorted(matches, key=lambda term: not matches[term])[:10])
 
 
 def _normalized(question):

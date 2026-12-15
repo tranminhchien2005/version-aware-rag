@@ -5,6 +5,50 @@ from urllib.parse import urlsplit
 from .evidence import adjacent_passages, chunk_body
 from .worked_examples import counter_subtract_example
 
+
+_SUBJECT = re.compile(r"^(?:(?:Hàm|Phương thức|Lớp)\s+)?`?([a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)+)")
+_CONDITION = re.compile(r"\b(?:nếu|khi|if|when)\b", re.I)
+
+
+def citation_gap(claim, evidence, selected_ids):
+    """Check a named operation against the verifier's actual citations, never expand B."""
+    text = claim["text"].strip()
+    match = _SUBJECT.match(text)
+    if not match:
+        return None
+    name = match[1]
+    if set(re.findall(r"[a-zA-Z_]\w*(?:\.[a-zA-Z_]\w*)+", text)) != {name}:
+        return None
+    selected = set(selected_ids)
+    for version in claim["applies_to"]:
+        candidates = [p for p in evidence if p["source_version"] == version
+                      and p["evidence_role"] == "ordinary" and not p.get("atomic_version_note")
+                      and urlsplit(p["url"]).fragment == name]
+        if not candidates:
+            continue
+        cited = [p for p in evidence if p["chunk_id"] in selected]
+        if all(p["evidence_role"] == "ordinary" and p["module"] != candidates[0]["module"]
+               and name not in chunk_body(p) for p in cited):
+            return {"reason": f"Nguồn được chọn thuộc mô đun khác và không đề cập {name}."}
+        if not _CONDITION.search(text):
+            continue
+        for first in candidates:
+            head = chunk_body(first).strip()
+            if not re.search(r"(?:^|[.!?]\s+)If\s+[^.!?]+$", head) or head.endswith((":", ";")):
+                continue
+            for second in candidates:
+                if not adjacent_passages(first, second):
+                    continue
+                tail = chunk_body(second).lstrip()
+                if not tail[:1].islower():
+                    continue
+                pair = [first["chunk_id"], second["chunk_id"]]
+                if len(selected.intersection(pair)) == 1:
+                    return {"reason": f"Câu điều kiện của {name} trong Python {version} bị tách giữa hai đoạn. "
+                                      "Nguồn được chọn mới có một phần của câu.",
+                            "missing_evidence_ids": [cid for cid in pair if cid not in selected]}
+    return None
+
 SQLITE_BUILD_MODE_CLAIM = re.compile(
     r"(?:Trong Python 3\.11,\s+)?(?:Thuộc tính\s+)?sqlite3\.threadsafety\s+"
     r"(?:(?:được (?:đặt|thiết lập|xác định)(?: động)? (?:dựa trên|theo))|phụ thuộc vào)\s+"

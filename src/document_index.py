@@ -42,7 +42,10 @@ def api_sections(chunks, symbol_sections=None):
     sections = {}
     for index, chunk in enumerate(chunks):
         anchor = urlsplit(chunk["url"]).fragment
-        if QUALIFIED_NAME.fullmatch(anchor) or (chunk["module"] == "builtins" and re.fullmatch(r"[A-Za-z_]\w*", anchor)):
+        builtin_page = chunk["module"] == "builtins" or (
+            chunk.get("source_version") == "3.12"
+            and chunk["module"] in {"functions", "exceptions", "stdtypes", "constants"})
+        if QUALIFIED_NAME.fullmatch(anchor) or (builtin_page and re.fullmatch(r"[A-Za-z_]\w*", anchor)):
             sections.setdefault(anchor, set()).add(index)
             if "." not in anchor:
                 sections.setdefault("builtins." + anchor, set()).add(index)

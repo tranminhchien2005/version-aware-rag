@@ -7,13 +7,14 @@ import json
 import os
 import random
 import sys
+import time
 from pathlib import Path
 
 from src.common import (ROOT, DataError, append_jsonl, digest, file_hash, load_environment, parse_jsonl, read_json,
                         read_jsonl, utc_now, write_json, write_jsonl)
 from src.evaluation import corpus_for_review, question_has_human_review, ratio, summarize, validate_dataset
 from src.query_terms import (QUERY_EXPANSION_CONFIG, VI_API_HINTS, VI_DEFINITION_COMPARE, VI_HYBRID,
-                             VI_HYBRID_CONTEXT, VI_SECTION_COMPARE, VI_TECHNICAL_TERMS, VI_TYPED_COMPARE)
+                             VI_HYBRID_CONTEXT, VI_HYBRID_V2, VI_HYBRID_FACTS, VI_DISCOVERY, VI_E5, VI_E5_FALLBACK, VI_COVERAGE, VI_CONTIGUOUS, VI_ACCENTS, VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE, VI_FUSION, VI_RERANK, VI_CROSS, VI_TRANSLATE, VI_SECTION_COMPARE, VI_TECHNICAL_TERMS, VI_TYPED_COMPARE)
 from src.version_policy import prepare
 from src.generate import prompt_version as generation_version
 from src.verify import prompt_version as verification_version
@@ -70,6 +71,7 @@ def clause_alignment(pair, positions):
 
 def retrieval_report(args):
     from src.common import load_config
+    from src.generate import evidence_for_prompt
     from src.runtime import make_retriever
 
     dataset_path = getattr(args, "questions", None)
@@ -95,6 +97,9 @@ def retrieval_report(args):
     retriever = make_retriever(config)
     validate_dataset(questions, require_review=not allow_draft,
                      chunks_by_id={c["chunk_id"]: c for c in retriever.chunks})
+    profile = getattr(args, "profile", False)
+    if profile:
+        retriever.search("Hàm nào chuẩn hóa chuỗi Unicode?", ["3.11"], "B")
     hits = {"A": 0, "B": 0}
     alignment_counts = {mode: dict(ordered=0, reversed=0, incomplete=0, top_two=0) for mode in hits}
     answerable = sum(q["expected_action"] == "answer" for q in questions)
@@ -105,12 +110,28 @@ def retrieval_report(args):
                "expected_action": q["expected_action"], "modes": {}}
         if request["status"] == "ready":
             for mode in hits:
-                evidence = retriever.search(q["question"], request["versions"], mode)
+                started = time.perf_counter() if profile else None
+                details = {}
+                if profile and config.get(QUERY_EXPANSION_CONFIG) == VI_E5_FALLBACK:
+                    details["diagnostics"] = {"e5_passes": []}
+                if profile and config.get(QUERY_EXPANSION_CONFIG) in (VI_COVERAGE, VI_CONTIGUOUS, VI_ACCENTS, VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE, VI_FUSION, VI_RERANK, VI_CROSS, VI_TRANSLATE):
+                    details["diagnostics"] = {"api_candidates": []}
+                evidence = retriever.search(q["question"], request["versions"], mode, **details)
+                if profile:
+                    elapsed_ms = (time.perf_counter() - started) * 1000
                 ids = [e["chunk_id"] for e in evidence]
                 positions = {cid: rank for rank, cid in enumerate(ids, 1)}
                 rank = min((max(positions[cid] for cid in group) for group in q["acceptable_evidence_sets"]
                             if all(cid in positions for cid in group)), default=None)
                 row["modes"][mode] = {"ranked_ids": ids, "first_complete_rank": rank}
+                if profile:
+                    serialized = json.dumps(evidence_for_prompt(evidence), ensure_ascii=False)
+                    row["modes"][mode].update(ms=elapsed_ms, tokens=retriever.embedder.token_count(serialized),
+                                              **details.get("diagnostics", {}))
+                    if q.get("source_urls") and q["expected_action"] == "answer":
+                        # Diagnostic only. Matching an anchor does not imply complete evidence.
+                        row["modes"][mode]["first_source_url_rank"] = next(
+                            (i for i, item in enumerate(evidence, 1) if item["url"] in q["source_urls"]), None)
                 hits[mode] += q["expected_action"] == "answer" and rank is not None
         if "ordered_evidence_ids" in q:
             for mode in hits:
@@ -127,6 +148,21 @@ def retrieval_report(args):
     report_data = {"split": args.split, "questions_sha256": questions_hash,
                    "corpus_version": retriever.corpus_version, "config": config,
                    "hits_at_delivered_context": summary, "rows": rows}
+    if config.get(QUERY_EXPANSION_CONFIG) in (VI_ACCENTS, VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE):
+        report_data["accent_model"] = retriever.accents.identity
+    if config.get(QUERY_EXPANSION_CONFIG) == VI_CROSS:
+        report_data["cross_encoder"] = retriever.cross_encoder.identity
+    if config.get(QUERY_EXPANSION_CONFIG) == VI_TRANSLATE:
+        from src.vi_translation import MODEL, REVISION
+        report_data["translation_model"] = {"name": MODEL, "revision": REVISION}
+    if config.get(QUERY_EXPANSION_CONFIG) in (VI_E5, VI_E5_FALLBACK, VI_FUSION, VI_RERANK, VI_CROSS):
+        report_data["semantic_api"] = retriever.semantic_api.identity
+    if profile:
+        annotated_urls = [row for q, row in zip(questions, rows)
+                          if q.get("source_urls") and q["expected_action"] == "answer"]
+        report_data["any_source_url_at_delivered_context"] = {
+            mode: ratio(sum(row["modes"].get(mode, {}).get("first_source_url_rank") is not None
+                            for row in annotated_urls), len(annotated_urls)) for mode in hits}
     annotated = sum("ordered_evidence_ids" in q for q in questions)
     if annotated:
         report_data["clause_alignment"] = {"annotated_questions": annotated, "modes": alignment_counts}
@@ -361,12 +397,14 @@ def main():
     command_parser.add_argument("--split", choices=["dev", "test"], default="dev")
     command_parser.add_argument("--questions", type=Path, help="Kiểm tra tập JSONL riêng với corpus và split đối diện")
     command_parser = subcommands.add_parser("retrieval", help="Đo độ phủ nguồn bằng embedding cục bộ")
+    command_parser.add_argument("--profile", action="store_true",
+                                help="Đo thời gian tìm sau khởi động và token ngữ cảnh theo tokenizer embedding")
     command_parser.add_argument("--split", choices=["dev", "test"], default="dev")
     command_parser.add_argument("--questions", type=Path, help="Đo riêng một bộ câu hỏi JSONL cho split đã chọn")
     command_parser.add_argument("--allow-draft", action="store_true",
                                 help="Cho phép đo offline tập riêng đang chờ người duyệt")
     command_parser.add_argument("--ranking", choices=["cosine", "api_anchor", "api_anchor_context"])
-    command_parser.add_argument("--query-expansion", choices=["off", VI_TECHNICAL_TERMS, VI_API_HINTS, VI_HYBRID, VI_HYBRID_CONTEXT, VI_SECTION_COMPARE, VI_DEFINITION_COMPARE, VI_TYPED_COMPARE],
+    command_parser.add_argument("--query-expansion", choices=["off", VI_TECHNICAL_TERMS, VI_API_HINTS, VI_HYBRID, VI_HYBRID_CONTEXT, VI_HYBRID_V2, VI_HYBRID_FACTS, VI_DISCOVERY, VI_E5, VI_E5_FALLBACK, VI_COVERAGE, VI_CONTIGUOUS, VI_ACCENTS, VI_ACCENTS_HYBRID, VI_BEHAVIOR, VI_DETAIL, VI_SPARSE, VI_FUSION, VI_RERANK, VI_CROSS, VI_TRANSLATE, VI_SECTION_COMPARE, VI_DEFINITION_COMPARE, VI_TYPED_COMPARE],
                                 help="Chọn cách bổ sung thuật ngữ cho lượt đo này")
     command_parser.add_argument("--out", help="Ghi JSON gồm thứ hạng nguồn của từng câu")
     command_parser = subcommands.add_parser("freeze")

@@ -22,9 +22,10 @@ def make_retriever(config, root=ROOT, *, allow_model_download=False, get_documen
                           get_document_index=get_document_index)
 
 
-def make_pipeline(root=ROOT, retriever_factory=None, log_path=None, interaction_id=None, *, save_history=True):
+def make_pipeline(root=ROOT, retriever_factory=None, log_path=None, interaction_id=None, *, save_history=True,
+                  config=None):
     load_environment(root)
-    config = load_config(root)
+    config = load_config(root) if config is None else dict(config)
     history_path = (log_path or root / "results/runs/application.jsonl") if save_history else None
     return Pipeline(retriever_factory or (lambda: make_retriever(config, root)), lambda: GeminiClient(config), config,
                     log_path=history_path, interaction_id=interaction_id)

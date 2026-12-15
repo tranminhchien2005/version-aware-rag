@@ -10,6 +10,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = ("3.10", "3.11")
+PILOT_VERSIONS = (*VERSIONS, "3.12")
+PILOT_MODULES = ("itertools", "json", "math", "pathlib", "statistics", "tomllib")
+PILOT_ROOT = ROOT / "data/p13_312"
+STDLIB_ROOT = ROOT / "data/p13_stdlib"
+
+
+def corpus_root(config):
+    if config.get("stdlib_312"):
+        return STDLIB_ROOT
+    return PILOT_ROOT if config.get("pilot_312") else ROOT
+
+
 STATUSES = ("answer", "clarify", "insufficient_evidence", "out_of_scope", "error")
 _append_lock = threading.Lock()
 
@@ -109,8 +121,9 @@ def redact(value):
 
 def load_config(root=ROOT):
     config = read_json(Path(root) / "config.json")
-    if config.get("supported_versions") != list(VERSIONS):
-        raise DataError("Bản này chỉ hỗ trợ Python 3.10 và 3.11")
+    versions = PILOT_VERSIONS if config.get("pilot_312") is True else VERSIONS
+    if config.get("supported_versions") != list(versions):
+        raise DataError("Cấu hình không khớp phiên bản của kho tài liệu")
     if config.get("top_k") != 5:
         raise DataError("Thực nghiệm ban đầu cố định top_k=5")
     for name in ("chunk_tokens", "context_tokens_single", "context_tokens_compare", "llm_max_output_tokens"):

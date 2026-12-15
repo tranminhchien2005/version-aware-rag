@@ -155,7 +155,7 @@ class Pipeline:
             record["requested_mode"] = requested_mode
         started = time.perf_counter()
         try:
-            request = prepare(question, versions, mode)
+            request = prepare(question, versions, mode, pilot=self.config.get("pilot_312", False))
             record["requested_versions"] = request["versions"]
             if request["status"] != "ready":
                 record.update(status=request["status"], answer=request["message"])
@@ -166,11 +166,19 @@ class Pipeline:
             record["corpus_version"] = retriever.corpus_version
             search_started = time.perf_counter()
             evidence = retriever.search(question, request["versions"], mode)
+            if self.config.get("pilot_312") and mode != "A":
+                if any(c["source_version"] not in request["versions"] for c in evidence):
+                    raise DataError("Đoạn truy xuất nằm ngoài phiên bản đã chọn.")
+                if not all(any(c["source_version"] == v for c in evidence) for v in request["versions"]):
+                    evidence = []
             record["stage_ms"]["retrieve"] = (time.perf_counter() - search_started) * 1000
             record["evidence"] = evidence
             record["retrieved_ids"] = [e["chunk_id"] for e in evidence]
             if not evidence:
                 self._set_insufficient_evidence(record)
+                if self.config.get("pilot_312"):
+                    record["answer"] = ("Kho thử nghiệm chưa có đủ đoạn phù hợp cho các phiên bản được hỏi. "
+                                        "Chưa thể kết luận API có tồn tại trong từng phiên bản hay không.")
                 return record
             self._generate(record)
         except Exception as exc:

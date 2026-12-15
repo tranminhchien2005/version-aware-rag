@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from urllib.parse import urlsplit
 
-from .common import DataError, VERSIONS
+from .common import DataError, PILOT_VERSIONS, VERSIONS
 
 # A trailing full stop is punctuation; a dot followed by a word character
 # continues a dotted name or number (e.g. 3.11.module or 3.11.4.2).
@@ -18,7 +18,7 @@ NEXT_VERSION_RE = re.compile(
     r"\s*" + VERSION_NUMBER, re.IGNORECASE)
 
 
-def prepare(question, requested_versions, mode):
+def prepare(question, requested_versions, mode, *, pilot=False):
     if mode not in ("A", "B", "C"):
         raise DataError("mode phải là A, B hoặc C")
     if not isinstance(question, str) or not question.strip():
@@ -31,6 +31,8 @@ def prepare(question, requested_versions, mode):
     # Technical questions often contain decimals (TOML 1.0, sqrt(2.0)).
     # Recognize unsupported versions only when explicitly marked as versions.
     mentioned_set = set(VERSION_RE.findall(question))
+    if pilot and re.search(r"(?<![\w.])3\.12(?:\.\d+)?" + VERSION_END, question):
+        mentioned_set.add("3.12")
     for first in EXPLICIT_VERSION_RE.finditer(question):
         mentioned_set.add(first.group(1))
         end = first.end()
@@ -38,6 +40,16 @@ def prepare(question, requested_versions, mode):
             mentioned_set.add(following.group(1))
             end = following.end()
     mentioned = sorted(mentioned_set)
+    if pilot:
+        if any(v not in PILOT_VERSIONS for v in selected + mentioned):
+            return dict(status="out_of_scope", message="Kho thử nghiệm chỉ có Python 3.10, 3.11 và 3.12.", versions=selected)
+        if len(selected) > 2 or len(mentioned) > 2:
+            return dict(status="clarify", message="Bạn muốn so sánh cặp phiên bản nào trong ba bản?", versions=selected)
+        if selected and mentioned and selected != mentioned:
+            return dict(status="clarify", message="Phiên bản trong câu hỏi khác lựa chọn. Bạn muốn dùng bản nào?", versions=selected)
+        if not selected and not mentioned:
+            return dict(status="clarify", message="Bạn muốn hỏi Python 3.10, 3.11 hay 3.12?", versions=[])
+        return dict(status="ready", message="", versions=selected or mentioned)
     if any(v not in VERSIONS for v in selected + mentioned):
         return {"status": "out_of_scope", "message": "Hiện chỉ hỗ trợ tài liệu Python 3.10 và 3.11.", "versions": selected}
     if mentioned and selected and mentioned != selected:
@@ -63,8 +75,12 @@ def validate_chunk(chunk):
     if any(not isinstance(chunk.get(k), str) or not chunk[k].strip() for k in required):
         raise DataError("Chunk thiếu metadata hoặc text: " + str(chunk.get("chunk_id")))
     version = chunk["source_version"]
-    if version not in VERSIONS or not valid_source_url(chunk["url"], version):
+    if version not in PILOT_VERSIONS or not valid_source_url(chunk["url"], version):
         raise DataError("Nguồn chunk không đúng phiên bản/miền")
+    if version == "3.12" and (not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]*", chunk["module"])
+                              or urlsplit(chunk["url"]).path != f"/3.12/library/{chunk['module']}.html"
+                              or chunk["evidence_role"] != "ordinary"):
+        raise DataError("Đoạn nguồn nằm ngoài kho thử nghiệm 3.12")
     targets = chunk.get("history_targets")
     if not isinstance(targets, list) or any(v not in VERSIONS for v in targets):
         raise DataError("history_targets không hợp lệ")

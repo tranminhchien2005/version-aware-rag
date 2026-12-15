@@ -83,7 +83,8 @@ tmp/
 
 # Local research drafts and superseded files
 /data/local/
-/notes/
+/notes/*
+!/notes/LO_TRINH_P1.md
 /NEXT_STEPS.md
 /data/dev_review_proposal.jsonl
 /data/sources_extended.json

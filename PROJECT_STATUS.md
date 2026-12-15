@@ -1,4 +1,18 @@
-# Kế hoạch mở rộng trong hai tuần, 11–24/12/2026
+# P1 · Mở rộng dự án từ ngày 13/12/2026
+
+Tập trung truy xuất tiếng Việt. [Tìm API khi chưa biết module](data/p1_discovery/README.md) giúp B lấy đủ nguồn cho 29/32 cách hỏi phát triển và 10/16 cách hỏi thuộc nhóm API khác. B giữ 11/12 câu phát triển nhiều ý và 7/24 câu kiểm tra chéo cũ. Giữ cấu hình P0 làm mặc định. Xem [công việc tiếp theo](NEXT_STEPS.md).
+
+Trên [12 họ module mới](data/p1_discovery_families/README.md), B giảm từ 7/24 xuống 5/24 cách hỏi đủ bằng chứng. Chưa chọn cấu hình thử nghiệm làm mặc định.
+
+## Kết quả P0 ngày 13/12/2026
+
+Đã chọn mã ứng dụng `7b46464` và kho 80.803 đoạn. Windows đạt 685 ca qua hai lượt, gồm 3 ca tích hợp. Gói P0 đã qua 7/7 luồng demo dùng phản hồi mô phỏng. [Kế hoạch, giới hạn và biên bản P0](data/final24_20261212/README.md)
+
+Đã duyệt 24 câu và chạy Gemini thật đủ 72 lượt. AI đề xuất điểm cho 47 lượt trả lời, người dùng xác nhận theo lô. Trên 20 câu cần trả lời, A đạt 14, B đạt 15 và C đạt 14. C gặp một lỗi 503. Cả ba đạt 8/8 câu so sánh và 0/4 câu mô tả theo tiêu chí đủ ý. Với 4 câu mô tả, mỗi cấu hình từ chối 3 câu và trả lời thiếu ý 1 câu. Mẫu này còn nhỏ.
+
+Hồ sơ cục bộ gồm [snapshot P0](results/frozen/p0_20261213/freeze.json) và [phân tích theo cặp](results/runs/p0_20261212/batch_confirmation_20261213/metrics.md). Mốc 6/6 dưới đây chỉ đo tiến độ mở rộng tính năng trước P0.
+
+## Kế hoạch mở rộng trong hai tuần, 11–24/12/2026
 
 Mục tiêu là giúp người dùng tìm lại câu hỏi tiếng Việt và kiểm tra được từng nguồn khi so sánh Python 3.10 với 3.11. Chia công việc thành sáu mốc. Mỗi mốc hoàn thành khi đạt tiêu chí ở cột cuối.
 

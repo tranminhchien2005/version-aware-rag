@@ -2,7 +2,66 @@
 
 Đồ án RAG hỏi đáp bằng tiếng Việt trên tài liệu Python 3.10 và 3.11. Dự án có ba cấu hình: A tìm trong kho chung, B lọc nguồn theo phiên bản, C kiểm chứng từng nhận định trong đúng bản nháp của B. Tên API và nội dung mã giữ nguyên. Không huấn luyện hay fine-tuning LLM.
 
-## Kết quả đã xác minh
+## Thử Python 3.12 trong luồng chính
+
+Trên máy cục bộ, vào **Tra cứu nguồn** hoặc **Hỏi đáp tài liệu** rồi bật **Thử kho Python 3.10 – 3.12**. Chọn một phiên bản hoặc một cặp để đối chiếu. [Kho thư viện chuẩn](data/p13_stdlib/README.md) có 950 trang và 91.280 đoạn. Thử tìm `random.binomialvariate` ở 3.12 hoặc so sánh `pathlib.Path.glob` giữa 3.11 và 3.12.
+
+Bật **Dùng kho rút gọn 6 mô đun** để quay lại [bản thử 17 trang](data/p13_312/README.md). Nếu máy chỉ có bản rút gọn, giao diện hiển thị tên sáu mô đun ngay khi bật thử. Tắt **Thử kho Python 3.10 – 3.12** để dùng kho gốc 3.10 và 3.11.
+
+## Chọn cách tìm tài liệu Python 3.10 và 3.11
+
+Trong **Hỏi đáp tài liệu** hoặc **Tra cứu nguồn**, chọn **Tìm kiếm** rồi nhấn **Tra cứu**. Lựa chọn này độc lập với cách trả lời A, B hoặc C.
+
+- **Tiêu chuẩn** dùng cấu hình mặc định của dự án (`vi_technical_v2`).
+- **Nâng cao (thử nghiệm)** dùng `vi_api_sparse_v1` để tìm API qua mô tả tiếng Việt, kể cả câu không dấu. Chế độ này có thể chậm hơn và bỏ sót bằng chứng. Xem [kết quả trên câu mới](data/p1_sparse_transfer_20261215/README.md).
+
+Để thử mà không gọi Gemini, vào **Tra cứu nguồn**, chọn Python 3.10 và nhập `Ham nao kiem tra mot duong dan co phai lien ket tuong trung khong?`. So sánh các đoạn nguồn của hai chế độ. Khi nhập chính xác tên API, ứng dụng ưu tiên tra cứu trực tiếp. Trong lịch sử hỏi đáp, nút **Đưa câu hỏi vào biểu mẫu** khôi phục chế độ đã dùng nếu máy có đủ mô hình.
+
+Nếu chưa có ViT5, ứng dụng vẫn chạy Tiêu chuẩn. Để tải mô hình trên máy cục bộ, chạy `.venv\Scripts\python.exe -m src.vi_accents` từ thư mục dự án có kết nối mạng rồi tải lại trang. Lần tra cứu đầu tiên có thể mất thêm thời gian nạp mô hình. Thao tác đổi chế độ không sửa `config.json`.
+
+## Đối chiếu từng ý
+
+Trong **Hỏi đáp tài liệu** và **Lịch sử hỏi đáp**, mở từng ý để kiểm tra phiên bản, đoạn gốc và liên kết nguồn. Chọn **C — Lọc và kiểm chứng** để xem lý do C chấp nhận hoặc từ chối. [Phạm vi quy tắc và 24 ca thử ngoại tuyến](data/p12_claims_20261215/README.md).
+
+## [P1 · Lộ trình mở rộng](notes/LO_TRINH_P1.md)
+
+P1 tập trung tìm API bằng mô tả tiếng Việt. Xem [tìm API khi chưa biết module](data/p1_discovery/README.md), [xếp hạng theo từng ý](data/p1_vi_multi_dev/README.md) và [bản thử vi_hybrid_v2](data/p1_vi_dev/README.md). Mặc định vẫn là `vi_technical_v2`.
+
+Đã [thử E5 đa ngôn ngữ trên bảy bộ câu](data/p1_discovery/E5.md). [Xếp hạng lại định nghĩa API](data/p1_discovery/COVERAGE.md) đạt 77/82 lượt đủ nguồn ở B trên bốn bộ phát triển, nhưng chỉ đạt [2/24 trên bộ chuyển giao mới](data/p1_transfer_20261213/README.md).
+
+[Bản thử dịch Việt–Anh cục bộ](data/p1_discovery/TRANSLATION.md) giữ B ở 101/170 trên tám bộ câu, chưa được bật mặc định.
+
+[Ưu tiên đoạn liền kề cùng API](data/p1_discovery/CONTIGUOUS.md) tăng B từ 101 lên 102/170 và đạt 12/12 câu phát triển nhiều ý. Chế độ này vẫn là tùy chọn.
+
+[Đo khả năng tìm API trước khi chọn đoạn](data/p1_candidates_20261214/README.md) cho thấy kết hợp có chọn lọc tăng số lượt tìm đúng API trong top 5 từ 22 lên 29/64 trên ba bộ kiểm tra chéo.
+
+[Ghép ứng viên vào ngữ cảnh](data/p1_candidates_20261214/FUSION.md) tăng B từ 102 lên 103/170 lượt đủ bằng chứng, còn A giảm từ 88 xuống 87/170. Giữ nguyên cấu hình mặc định.
+
+[Xếp hạng lại từng đoạn](data/p1_candidates_20261214/RERANK.md) giữ đủ 233 cặp đoạn liền kề ở B nhưng chỉ đạt 101/170 lượt đủ bằng chứng. Chưa bật mặc định.
+
+[Cross-Encoder đa ngôn ngữ](data/p1_candidates_20261214/CROSS_ENCODER.md) đạt 103/170 lượt đủ nguồn ở B, bằng ghép trực tiếp. Trung vị thời gian truy xuất B tăng từ 202 lên 414 ms so với bộ tính điểm thủ công.
+
+[Khôi phục dấu bằng ViT5](data/p1_candidates_20261214/ACCENTS.md) tăng B từ 102 lên 108/170 so với cấu hình ưu tiên đoạn liền kề. Trên 56 câu đủ điều kiện, trung vị thời gian B tăng từ 126 lên 1.075 ms. Tính năng chưa bật mặc định.
+
+[Kết hợp từ điển với ViT5](data/p1_candidates_20261214/ACCENTS_HYBRID.md) giảm trung vị thời gian B từ 1.066 xuống 192 ms trên 56 câu đủ điều kiện. Độ phủ B giảm từ 108 xuống 106/170 so với ViT5. Giữ nguyên mặc định.
+
+[Phân tích 82 câu phát triển](data/p1_candidates_20261214/CONTEXT_TRACE.md) cho thấy ở B kết hợp, ba lượt mất URL đích trước khi xét giới hạn token và một lượt vượt giới hạn.
+
+[Xếp hạng theo hành vi API](data/p1_candidates_20261214/BEHAVIOR.md) tăng B từ 78 lên 80/82 câu phát triển. Hai câu còn lại đã tìm đúng API nhưng thiếu đoạn thứ ba trong cùng mục tài liệu.
+
+[Lấy mô tả ở đoạn thứ ba của mục API](data/p1_candidates_20261214/DETAIL.md) tăng B từ 80 lên 82/82 lượt đủ nguồn trên bộ phát triển, A giữ 68/82. Bản thử chưa được đánh giá độc lập và chưa bật mặc định.
+
+[Kiểm tra chuyển giao trên 12 nhu cầu mới](data/p1_holdout_20261215/README.md) cho thấy B bản thử đạt 0/24 lượt đủ nguồn, mặc định đạt 2/24. Câu hỏi do AI soạn, chưa được duyệt độc lập. Giữ nguyên mặc định.
+
+[Kết luận P1.1 ngày 15/12](data/p1_sparse_transfer_20261215/README.md) giữ mặc định. Bản thử ưu tiên thuật ngữ hiếm đạt 91/106 lượt B trên bộ phát triển và 5/24 trên bộ mới, ngang bản trước ở bộ mới. [Xem đối chiếu từng câu](data/p1_sparse_transfer_20261215/DOI_CHIEU.html).
+
+## Nghiệm thu ngày 12/12/2026
+
+Bản ứng dụng `7b46464` dùng 933 trang tài liệu và 80.803 đoạn. Trên Windows, 682 ca kiểm thử chính và 3 ca tích hợp với đủ ba trình thông dịch đều đạt. Gói P0 đã qua 7/7 luồng demo với kho thật và phản hồi Gemini giả lập. [Biên bản kiểm tra gói](data/final24_20261212/package_acceptance.json)
+
+[Bộ 24 câu P0](data/final24_20261212/README.md) đã chạy đủ 72 lượt ngày 13/12. Xem [kết quả và cách chấm](PROJECT_STATUS.md). Trang kết quả Streamlit phát lại lượt 24/11. Các kết quả bên dưới ghi theo ngày thực hiện.
+
+## Các mốc đã xác minh trước đó
 
 Ngày **01/12/2026**, bản checkout sạch đạt **421/421 kiểm thử phần mềm** và mở được cả hai trang Streamlit phát lại dữ liệu đã lưu. [Trạng thái dự án](PROJECT_STATUS.md)
 

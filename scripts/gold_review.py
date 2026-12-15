@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 from textwrap import indent
 
-from src.common import ROOT, DataError, digest, file_hash, parse_jsonl, read_json, read_jsonl, write_jsonl
+from src.common import ROOT, STDLIB_ROOT, DataError, digest, file_hash, parse_jsonl, read_json, read_jsonl, write_jsonl
 from src.evaluation import corpus_for_review, validate_dataset
 from src.version_policy import validate_chunk
 
@@ -38,7 +38,8 @@ def claim_evidence(question, evidence):
 def load_review(root, questions_path, split):
     original = questions_path.read_bytes()
     questions = parse_jsonl(original.decode("utf-8-sig"), questions_path)
-    opposite = read_jsonl(root / "data" / ("test.jsonl" if split == "dev" else "dev.jsonl"))
+    split_root = ROOT if root == STDLIB_ROOT else root
+    opposite = read_jsonl(split_root / "data" / ("test.jsonl" if split == "dev" else "dev.jsonl"))
     if not questions or any(q.get("split") != split for q in questions) or any(q.get("split") == split for q in opposite):
         raise DataError("Tập câu hỏi rỗng hoặc sai split")
     chunks = corpus_for_review(root)
@@ -140,6 +141,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     for action in ("prepare", "apply"):
         command = commands.add_parser(action)
+        command.add_argument("--stdlib", action="store_true", help="Dùng kho thư viện chuẩn 3.10–3.12")
         command.add_argument("--split", choices=("dev", "test"), required=True)
         command.add_argument("--questions", type=Path, required=True)
         command.add_argument("--out", type=Path, required=True, help="Thư mục đầu ra mới")
@@ -147,7 +149,7 @@ def main():
             command.add_argument("--reviews", type=Path, required=True)
     args = parser.parse_args()
     try:
-        {"prepare": prepare, "apply": apply}[args.command](ROOT, args)
+        {"prepare": prepare, "apply": apply}[args.command](STDLIB_ROOT if args.stdlib else ROOT, args)
     except (DataError, OSError) as error:
         parser.exit(1, f"{error}\n")
 

@@ -217,6 +217,9 @@ def evidence_for_prompt(evidence):
 def payload_for(question, versions, evidence):
     payload = {"question": question, "requested_versions": versions,
                "evidence": evidence_for_prompt(evidence)}
+    if "3.12" in versions or any(c.get("source_version") == "3.12" for c in evidence):
+        payload["corpus_scope"] = ("Chỉ dùng các đoạn thư viện được cấp. Không suy ra API không tồn tại "
+                                   "từ việc thiếu tài liệu. Nếu thiếu nguồn cho một bản, chọn insufficient_evidence.")
     examples = pairwise_examples(question, versions, evidence)
     if examples:
         payload["derived_pairwise_outputs"] = examples
