@@ -1,6 +1,6 @@
 # P1 · Mở rộng dự án từ ngày 13/12/2026
 
-Tập trung truy xuất tiếng Việt. [Tìm API khi chưa biết module](data/p1_discovery/README.md) giúp B lấy đủ nguồn cho 29/32 cách hỏi phát triển và 10/16 cách hỏi thuộc nhóm API khác. B giữ 11/12 câu phát triển nhiều ý và 7/24 câu kiểm tra chéo cũ. Giữ cấu hình P0 làm mặc định. Xem [công việc tiếp theo](NEXT_STEPS.md).
+Tập trung truy xuất tiếng Việt. [Tìm API khi chưa biết module](data/p1_discovery/README.md) giúp B lấy đủ nguồn cho 29/32 cách hỏi phát triển và 10/16 cách hỏi thuộc nhóm API khác. B giữ 11/12 câu phát triển nhiều ý và 7/24 câu kiểm tra chéo cũ. Giữ cấu hình P0 làm mặc định.
 
 Trên [12 họ module mới](data/p1_discovery_families/README.md), B giảm từ 7/24 xuống 5/24 cách hỏi đủ bằng chứng. Chưa chọn cấu hình thử nghiệm làm mặc định.
 

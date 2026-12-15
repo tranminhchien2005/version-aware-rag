@@ -2,6 +2,20 @@
 
 Đồ án RAG hỏi đáp bằng tiếng Việt trên tài liệu Python 3.10 và 3.11. Dự án có ba cấu hình: A tìm trong kho chung, B lọc nguồn theo phiên bản, C kiểm chứng từng nhận định trong đúng bản nháp của B. Tên API và nội dung mã giữ nguyên. Không huấn luyện hay fine-tuning LLM.
 
+## Bắt đầu ở đâu trong repo
+
+| Bạn muốn xem | Mở ở đây |
+| --- | --- |
+| Chạy ứng dụng trên Windows | [Hướng dẫn cài đặt](#1-cài-môi-trường-trên-windows) và [run_app.cmd](run_app.cmd) |
+| Giao diện và các trang demo | [app.py](app.py) và [pages/](pages/) |
+| Cách tìm nguồn và trả lời | [retrieve.py](src/retrieve.py) tìm đoạn tài liệu. [pipeline.py](src/pipeline.py) điều phối A/B/C. |
+| Kiểm thử | [tests/](tests/) và [check_demo.py](scripts/check_demo.py) |
+| P0, bộ đề 24 câu | [Hồ sơ bộ đề P0](data/final24_20261212/README.md) |
+| P1.4, bộ đề 48 câu | [Câu hỏi đã duyệt](data/p14_48_20261215/approved/questions.jsonl) và [phiếu duyệt nguồn](data/p14_48_20261215/DUYET_NGUON.md) |
+| Python 3.12 | [Kho rút gọn 6 mô đun](data/p13_312/README.md) và [kho thư viện chuẩn](data/p13_stdlib/README.md) |
+
+Tên như `final24_20261212` ghi số câu và ngày tạo bộ đề. Chữ số trong `p13` và `p14` chỉ các mốc P1.3 và P1.4. Thư mục `data/` có bộ đề và danh mục nguồn. Thư mục `results/` chứa báo cáo và dữ liệu phát lại. Dùng ZIP bàn giao hoặc làm theo hướng dẫn cài đặt để có chỉ mục và mô hình tìm kiếm.
+
 ## Thử Python 3.12 trong luồng chính
 
 Trên máy cục bộ, vào **Tra cứu nguồn** hoặc **Hỏi đáp tài liệu** rồi bật **Thử kho Python 3.10 – 3.12**. Chọn một phiên bản hoặc một cặp để đối chiếu. [Kho thư viện chuẩn](data/p13_stdlib/README.md) có 950 trang và 91.280 đoạn. Thử tìm `random.binomialvariate` ở 3.12 hoặc so sánh `pathlib.Path.glob` giữa 3.11 và 3.12.
