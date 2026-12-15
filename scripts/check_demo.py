@@ -82,8 +82,8 @@ class DemoChecks:
         self.log_path = log_path
         self.client = DemoClient()
 
-    def pipeline(self, *, retriever_factory=None, interaction_id=None, save_history=True):
-        return Pipeline(retriever_factory, self.client, load_config(),
+    def pipeline(self, *, retriever_factory=None, interaction_id=None, save_history=True, config=None):
+        return Pipeline(retriever_factory, self.client, load_config() if config is None else dict(config),
                         log_path=self.log_path if save_history else None, interaction_id=interaction_id)
 
     def open(self, view=None):

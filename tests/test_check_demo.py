@@ -9,6 +9,16 @@ from src.common import DataError
 
 
 class DemoCommandTests(unittest.TestCase):
+    def test_demo_pipeline_uses_selected_config_for_questions_and_retries(self):
+        checks = check_demo.DemoChecks(45, None)
+        config = {"pilot_312": True, "stdlib_312": True}
+        with patch.object(check_demo, "load_config", return_value={"pilot_312": False}):
+            self.assertFalse(checks.pipeline().config["pilot_312"])
+            for factory in (None, lambda: object()):
+                pipeline = checks.pipeline(config=config, retriever_factory=factory)
+                self.assertEqual(pipeline.config, config)
+                self.assertIsNot(pipeline.config, config)
+
     def test_json_keeps_all_results_and_returns_failure_if_any_flow_fails(self):
         rows = [{"name": "Tra cứu nguồn", "passed": True, "detail": "Tìm được nguồn.", "seconds": 0.1},
                 {"name": "Hỏi đáp", "passed": False, "detail": "Thiếu nguồn.", "seconds": 0.2}]
