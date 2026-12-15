@@ -32,3 +32,6 @@ data/verifier_scenario_transfer_20261203.json -text whitespace=cr-at-eol
 data/p1_*/**/*.jsonl -text whitespace=cr-at-eol
 data/p14_48_20261215/**/*.jsonl -text whitespace=cr-at-eol
 data/final24_20261212/questions.jsonl -text whitespace=cr-at-eol
+data/final24_20261212/approved/*.jsonl -text whitespace=cr-at-eol
+# Generated excerpts retain spaces at the original chunk boundaries.
+data/p14_48_20261215/**/review/REVIEW.md whitespace=-blank-at-eol

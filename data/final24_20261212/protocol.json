@@ -1,0 +1,93 @@
+{
+  "prepared_at": "2026-12-12T14:19:45.400967+00:00",
+  "commit": "7b464643828656807fa22cf77c332fd28243fe97",
+  "package": {
+    "old": "rag_phien_ban_tuan14_20261212.zip",
+    "old_sha256": "6886ccca9dacd19a5776fb36ec2e4056f1d86c0ecde1e5d9ac5a1891112f4ec2",
+    "new": "rag_phien_ban_P0_7b46464_20261212.zip",
+    "new_sha256": "4deeeb59a6bed5b72337f000a0dbeaabebdb755ec929fe2bab61d9f87d861a9f",
+    "changed": [
+      "rag_phien_ban/data/chunk_meta.json"
+    ],
+    "reason": "Align SHA-256 of empty history_reviews.json with its actual CRLF bytes. No corpus, index, code or configuration changes.",
+    "files_equal_to_preflight": 1055,
+    "at": "2026-12-12T14:21:27.825164+00:00"
+  },
+  "software_fingerprint": "c71ebe5883e3678d266a8a022b923596e5e9192b5774e0480773c451c030eed5",
+  "config": {
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "embedding_device": "cpu",
+    "chunk_tokens": 100,
+    "context_tokens_single": 1500,
+    "context_tokens_compare": 3000,
+    "top_k": 5,
+    "retrieval_ranking": "api_anchor_context",
+    "retrieval_query_expansion": "vi_technical_v2",
+    "llm_max_output_tokens": 4096,
+    "llm_temperature": null,
+    "supported_versions": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  "files": {
+    "data/manifest.json": "1e4e91efa085250e31603fe43356d24d4eef0090919e71779d1806fc1600ad28",
+    "data/chunks.jsonl": "f59ba5fe255b9c60aa035800fcfaac6928647436a54b56d01e222615c948419c",
+    "data/chunk_meta.json": "6e4306828a3304007d02c983d90d0f3bf425876dd682ed294bfd356fa435dc00",
+    "data/index/meta.json": "f54711189dbaee15291a37741af09e7bbcb9dd8ed95898c1be286dc42b6d8c67",
+    "data/index/vectors.npy": "a7ff794a23c6092acfb6a72d360c2898e4427b9165e8b21c1fa33bf66bd9588e",
+    "data/index/api_symbols.json": "66c139fe587f21d36da2656695b4c88d4820a5b1eed95d465e9d492efa3df24b",
+    "data/history_reviews.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "config.json": "4bdebe39c35363647f400374296db08ec53079d71e8c20f4ad3b93dfc65322e4",
+    "requirements.lock.txt": "22b8c9e0f4985e6876cf4c529b920cad340638271232bea2ed21098275cb69b2"
+  },
+  "environment": {
+    "python": "3.11.17 (main, Oct 14 2026, 01:04:22) [MSC v.1944 64 bit (AMD64)]",
+    "model_id": "gemini-3.5-flash-lite",
+    "llm_timeout_seconds": "60",
+    "llm_max_attempts": "3",
+    "llm_total_timeout_seconds": "180",
+    "llm_min_interval_seconds": "5",
+    "prompts": {
+      "generate": "297466e975eecf7f304dde4dc40db22239206b2e749493f0b430c246146d5342",
+      "verify": "35f7fbca6ca503fce3c66e46223372903a5a1f5eff5f0dc788c8bbf34e52e8a9"
+    }
+  },
+  "repeats": 1,
+  "seed": 2026,
+  "modes": [
+    "A",
+    "B",
+    "C"
+  ],
+  "questions_sha256": "21cc6091137b8ee24046414d8c4aedd1891b69f049315bd3dcb410b7c79e0945",
+  "review_sha256": "2b4dc2648bd53ed22673e72286888d3c9a61f8adb0dc13403aa8e0b2ef4e6a03",
+  "scanned_files": 56,
+  "overlap": {
+    "questions_sha256": "21cc6091137b8ee24046414d8c4aedd1891b69f049315bd3dcb410b7c79e0945",
+    "new_questions": 24,
+    "distinct_text": 24,
+    "subjects": 21,
+    "distinct_ids": 100,
+    "source_pages": 28,
+    "prior_distinct_questions": 235,
+    "same_text": 0,
+    "shared_gold_ids": [],
+    "shared_url_anchors": [],
+    "prior_named_matches": [],
+    "wording": {
+      "named_api": 16,
+      "description": 4,
+      "policy": 4
+    },
+    "action": {
+      "answer": 20,
+      "clarify": 2,
+      "out_of_scope": 1,
+      "insufficient_evidence": 1
+    }
+  },
+  "review_stage": "proposal",
+  "expected_records": 72
+}

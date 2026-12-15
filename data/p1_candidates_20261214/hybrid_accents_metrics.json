@@ -1,0 +1,467 @@
+{
+  "model": {
+    "name": "hao0256/vit5-vietnamese-diacritics",
+    "revision": "6eb5cfe2c63fab3561c15673c6f2279d4da82e50",
+    "weights_sha256": "54690e97b60ea46944c824711fa2e97b0d1304fcdfa6ca29fc8b0eadc23cd62c",
+    "tokenizer_sha256": "c631bac7146a7709603fb3f08495de235eb41a5ed23980f64fbff989cd935117"
+  },
+  "corpus": "2bef020113a2555a811e53beb49a53d3b8cf2048c7f74d5ceededb6cf8985e4d",
+  "totals": {
+    "A": {
+      "n": 170,
+      "baseline": 92,
+      "restored": 89,
+      "used": 56,
+      "changed": 19,
+      "ascii_n": 60,
+      "ascii_before": 32,
+      "ascii_after": 29,
+      "dictionary": 29,
+      "vit5": 27,
+      "paired": 48,
+      "prior_exact": 12,
+      "exact": 21,
+      "paired_changed": 48,
+      "paired_before": 24,
+      "paired_after": 22,
+      "timing_ms": {
+        "baseline": {
+          "n": 170,
+          "median": 188,
+          "p95": 1345
+        },
+        "restored": {
+          "n": 170,
+          "median": 141,
+          "p95": 1271
+        },
+        "baseline_eligible": {
+          "n": 56,
+          "median": 994,
+          "p95": 1446
+        },
+        "restored_eligible": {
+          "n": 56,
+          "median": 192,
+          "p95": 1507
+        }
+      },
+      "dictionary_results": {
+        "n": 29,
+        "before": 20,
+        "after": 18,
+        "median_before_ms": 977,
+        "median_after_ms": 115
+      },
+      "vit5_results": {
+        "n": 27,
+        "before": 9,
+        "after": 8,
+        "median_before_ms": 1073,
+        "median_after_ms": 1098
+      }
+    },
+    "B": {
+      "n": 170,
+      "baseline": 108,
+      "restored": 106,
+      "used": 56,
+      "changed": 27,
+      "ascii_n": 60,
+      "ascii_before": 37,
+      "ascii_after": 35,
+      "dictionary": 29,
+      "vit5": 27,
+      "paired": 48,
+      "prior_exact": 12,
+      "exact": 21,
+      "paired_changed": 48,
+      "paired_before": 27,
+      "paired_after": 25,
+      "timing_ms": {
+        "baseline": {
+          "n": 170,
+          "median": 197,
+          "p95": 1381
+        },
+        "restored": {
+          "n": 170,
+          "median": 139,
+          "p95": 1304
+        },
+        "baseline_eligible": {
+          "n": 56,
+          "median": 1066,
+          "p95": 1623
+        },
+        "restored_eligible": {
+          "n": 56,
+          "median": 192,
+          "p95": 1529
+        }
+      },
+      "dictionary_results": {
+        "n": 29,
+        "before": 22,
+        "after": 20,
+        "median_before_ms": 996,
+        "median_after_ms": 120
+      },
+      "vit5_results": {
+        "n": 27,
+        "before": 11,
+        "after": 11,
+        "median_before_ms": 1147,
+        "median_after_ms": 1143
+      }
+    }
+  },
+  "sets": {
+    "dev": {
+      "A": {
+        "n": 32,
+        "baseline": 30,
+        "restored": 29,
+        "used": 16,
+        "changed": 7,
+        "gains": [],
+        "losses": [
+          "discovery_14_ascii"
+        ],
+        "ascii_n": 16,
+        "ascii_before": 15,
+        "ascii_after": 14,
+        "dictionary": 15,
+        "vit5": 1,
+        "paired": 16,
+        "prior_exact": 6,
+        "exact": 13,
+        "paired_changed": 16,
+        "paired_before": 15,
+        "paired_after": 14
+      },
+      "B": {
+        "n": 32,
+        "baseline": 32,
+        "restored": 31,
+        "used": 16,
+        "changed": 7,
+        "gains": [],
+        "losses": [
+          "discovery_09_ascii"
+        ],
+        "ascii_n": 16,
+        "ascii_before": 16,
+        "ascii_after": 15,
+        "dictionary": 15,
+        "vit5": 1,
+        "paired": 16,
+        "prior_exact": 6,
+        "exact": 13,
+        "paired_changed": 16,
+        "paired_before": 16,
+        "paired_after": 15
+      }
+    },
+    "families": {
+      "A": {
+        "n": 24,
+        "baseline": 6,
+        "restored": 5,
+        "used": 12,
+        "changed": 4,
+        "gains": [],
+        "losses": [
+          "family_09_ascii"
+        ],
+        "ascii_n": 12,
+        "ascii_before": 3,
+        "ascii_after": 2,
+        "dictionary": 4,
+        "vit5": 8,
+        "paired": 12,
+        "prior_exact": 1,
+        "exact": 1,
+        "paired_changed": 12,
+        "paired_before": 3,
+        "paired_after": 2
+      },
+      "B": {
+        "n": 24,
+        "baseline": 6,
+        "restored": 5,
+        "used": 12,
+        "changed": 6,
+        "gains": [],
+        "losses": [
+          "family_09_ascii"
+        ],
+        "ascii_n": 12,
+        "ascii_before": 3,
+        "ascii_after": 2,
+        "dictionary": 4,
+        "vit5": 8,
+        "paired": 12,
+        "prior_exact": 1,
+        "exact": 1,
+        "paired_changed": 12,
+        "paired_before": 3,
+        "paired_after": 2
+      }
+    },
+    "new": {
+      "A": {
+        "n": 24,
+        "baseline": 2,
+        "restored": 2,
+        "used": 12,
+        "changed": 4,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 12,
+        "ascii_before": 1,
+        "ascii_after": 1,
+        "dictionary": 2,
+        "vit5": 10,
+        "paired": 12,
+        "prior_exact": 3,
+        "exact": 2,
+        "paired_changed": 12,
+        "paired_before": 1,
+        "paired_after": 1
+      },
+      "B": {
+        "n": 24,
+        "baseline": 4,
+        "restored": 4,
+        "used": 12,
+        "changed": 5,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 12,
+        "ascii_before": 2,
+        "ascii_after": 2,
+        "dictionary": 2,
+        "vit5": 10,
+        "paired": 12,
+        "prior_exact": 3,
+        "exact": 2,
+        "paired_changed": 12,
+        "paired_before": 2,
+        "paired_after": 2
+      }
+    },
+    "old": {
+      "A": {
+        "n": 24,
+        "baseline": 5,
+        "restored": 5,
+        "used": 0,
+        "changed": 0,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 0,
+        "ascii_before": 0,
+        "ascii_after": 0,
+        "dictionary": 0,
+        "vit5": 0,
+        "paired": 0,
+        "prior_exact": 0,
+        "exact": 0,
+        "paired_changed": 0,
+        "paired_before": 0,
+        "paired_after": 0
+      },
+      "B": {
+        "n": 24,
+        "baseline": 7,
+        "restored": 7,
+        "used": 0,
+        "changed": 0,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 0,
+        "ascii_before": 0,
+        "ascii_after": 0,
+        "dictionary": 0,
+        "vit5": 0,
+        "paired": 0,
+        "prior_exact": 0,
+        "exact": 0,
+        "paired_changed": 0,
+        "paired_before": 0,
+        "paired_after": 0
+      }
+    },
+    "p1_vi_dev": {
+      "A": {
+        "n": 24,
+        "baseline": 20,
+        "restored": 19,
+        "used": 8,
+        "changed": 3,
+        "gains": [],
+        "losses": [
+          "p1_vi_10"
+        ],
+        "ascii_n": 12,
+        "ascii_before": 8,
+        "ascii_after": 7,
+        "dictionary": 6,
+        "vit5": 2,
+        "paired": 0,
+        "prior_exact": 0,
+        "exact": 0,
+        "paired_changed": 0,
+        "paired_before": 0,
+        "paired_after": 0
+      },
+      "B": {
+        "n": 24,
+        "baseline": 22,
+        "restored": 22,
+        "used": 8,
+        "changed": 6,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 12,
+        "ascii_before": 10,
+        "ascii_after": 10,
+        "dictionary": 6,
+        "vit5": 2,
+        "paired": 0,
+        "prior_exact": 0,
+        "exact": 0,
+        "paired_changed": 0,
+        "paired_before": 0,
+        "paired_after": 0
+      }
+    },
+    "p1_vi_multi_dev": {
+      "A": {
+        "n": 12,
+        "baseline": 8,
+        "restored": 8,
+        "used": 0,
+        "changed": 0,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 0,
+        "ascii_before": 0,
+        "ascii_after": 0,
+        "dictionary": 0,
+        "vit5": 0,
+        "paired": 0,
+        "prior_exact": 0,
+        "exact": 0,
+        "paired_changed": 0,
+        "paired_before": 0,
+        "paired_after": 0
+      },
+      "B": {
+        "n": 12,
+        "baseline": 12,
+        "restored": 12,
+        "used": 0,
+        "changed": 0,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 0,
+        "ascii_before": 0,
+        "ascii_after": 0,
+        "dictionary": 0,
+        "vit5": 0,
+        "paired": 0,
+        "prior_exact": 0,
+        "exact": 0,
+        "paired_changed": 0,
+        "paired_before": 0,
+        "paired_after": 0
+      }
+    },
+    "transfer": {
+      "A": {
+        "n": 16,
+        "baseline": 11,
+        "restored": 11,
+        "used": 8,
+        "changed": 1,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 8,
+        "ascii_before": 5,
+        "ascii_after": 5,
+        "dictionary": 2,
+        "vit5": 6,
+        "paired": 8,
+        "prior_exact": 2,
+        "exact": 5,
+        "paired_changed": 8,
+        "paired_before": 5,
+        "paired_after": 5
+      },
+      "B": {
+        "n": 16,
+        "baseline": 12,
+        "restored": 12,
+        "used": 8,
+        "changed": 3,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 8,
+        "ascii_before": 6,
+        "ascii_after": 6,
+        "dictionary": 2,
+        "vit5": 6,
+        "paired": 8,
+        "prior_exact": 2,
+        "exact": 5,
+        "paired_changed": 8,
+        "paired_before": 6,
+        "paired_after": 6
+      }
+    },
+    "vietnamese_hybrid_dev_20261202": {
+      "A": {
+        "n": 14,
+        "baseline": 10,
+        "restored": 10,
+        "used": 0,
+        "changed": 0,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 0,
+        "ascii_before": 0,
+        "ascii_after": 0,
+        "dictionary": 0,
+        "vit5": 0,
+        "paired": 0,
+        "prior_exact": 0,
+        "exact": 0,
+        "paired_changed": 0,
+        "paired_before": 0,
+        "paired_after": 0
+      },
+      "B": {
+        "n": 14,
+        "baseline": 13,
+        "restored": 13,
+        "used": 0,
+        "changed": 0,
+        "gains": [],
+        "losses": [],
+        "ascii_n": 0,
+        "ascii_before": 0,
+        "ascii_after": 0,
+        "dictionary": 0,
+        "vit5": 0,
+        "paired": 0,
+        "prior_exact": 0,
+        "exact": 0,
+        "paired_changed": 0,
+        "paired_before": 0,
+        "paired_after": 0
+      }
+    }
+  }
+}

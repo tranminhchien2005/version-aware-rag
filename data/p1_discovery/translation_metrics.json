@@ -1,0 +1,234 @@
+{
+  "dev": {
+    "A": {
+      "n": 32,
+      "baseline": 29,
+      "translated": 29,
+      "uses": 15,
+      "changed": 4,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        91,
+        612
+      ]
+    },
+    "B": {
+      "n": 32,
+      "baseline": 31,
+      "translated": 31,
+      "uses": 15,
+      "changed": 4,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        92,
+        655
+      ]
+    }
+  },
+  "families": {
+    "A": {
+      "n": 24,
+      "baseline": 5,
+      "translated": 5,
+      "uses": 12,
+      "changed": 5,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        101,
+        602
+      ]
+    },
+    "B": {
+      "n": 24,
+      "baseline": 5,
+      "translated": 7,
+      "uses": 12,
+      "changed": 5,
+      "gains": [
+        "family_08_accented",
+        "family_12_accented"
+      ],
+      "losses": [],
+      "median_ms_used": [
+        116,
+        596
+      ]
+    }
+  },
+  "new": {
+    "A": {
+      "n": 24,
+      "baseline": 1,
+      "translated": 1,
+      "uses": 12,
+      "changed": 9,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        111,
+        742
+      ]
+    },
+    "B": {
+      "n": 24,
+      "baseline": 2,
+      "translated": 2,
+      "uses": 12,
+      "changed": 8,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        106,
+        741
+      ]
+    }
+  },
+  "old": {
+    "A": {
+      "n": 24,
+      "baseline": 5,
+      "translated": 4,
+      "uses": 22,
+      "changed": 16,
+      "gains": [],
+      "losses": [
+        "vi_holdout_temporary_tree"
+      ],
+      "median_ms_used": [
+        235,
+        1140
+      ]
+    },
+    "B": {
+      "n": 24,
+      "baseline": 7,
+      "translated": 5,
+      "uses": 22,
+      "changed": 14,
+      "gains": [],
+      "losses": [
+        "vi_holdout_group_runs",
+        "vi_holdout_temporary_tree"
+      ],
+      "median_ms_used": [
+        249,
+        1155
+      ]
+    }
+  },
+  "p1_vi_dev": {
+    "A": {
+      "n": 24,
+      "baseline": 20,
+      "translated": 20,
+      "uses": 4,
+      "changed": 2,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        93,
+        730
+      ]
+    },
+    "B": {
+      "n": 24,
+      "baseline": 22,
+      "translated": 22,
+      "uses": 4,
+      "changed": 2,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        92,
+        660
+      ]
+    }
+  },
+  "p1_vi_multi_dev": {
+    "A": {
+      "n": 12,
+      "baseline": 7,
+      "translated": 7,
+      "uses": 2,
+      "changed": 1,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        132,
+        734
+      ]
+    },
+    "B": {
+      "n": 12,
+      "baseline": 11,
+      "translated": 11,
+      "uses": 2,
+      "changed": 1,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        124,
+        822
+      ]
+    }
+  },
+  "transfer": {
+    "A": {
+      "n": 16,
+      "baseline": 10,
+      "translated": 10,
+      "uses": 7,
+      "changed": 4,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        123,
+        561
+      ]
+    },
+    "B": {
+      "n": 16,
+      "baseline": 10,
+      "translated": 10,
+      "uses": 7,
+      "changed": 3,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        138,
+        517
+      ]
+    }
+  },
+  "vietnamese_hybrid_dev_20261202": {
+    "A": {
+      "n": 14,
+      "baseline": 10,
+      "translated": 10,
+      "uses": 13,
+      "changed": 5,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        129,
+        973
+      ]
+    },
+    "B": {
+      "n": 14,
+      "baseline": 13,
+      "translated": 13,
+      "uses": 13,
+      "changed": 4,
+      "gains": [],
+      "losses": [],
+      "median_ms_used": [
+        147,
+        1088
+      ]
+    }
+  }
+}

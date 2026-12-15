@@ -1,0 +1,379 @@
+{
+  "dev": {
+    "A": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 32,
+          "hits": 30,
+          "url_hits": 30,
+          "groups_any": 15,
+          "groups_all": 15,
+          "accented": 15,
+          "ascii": 15,
+          "median_ms": 135,
+          "p95_ms": 282,
+          "tokens": 45110,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 32,
+          "hits": 30,
+          "url_hits": 30,
+          "groups_any": 15,
+          "groups_all": 15,
+          "accented": 15,
+          "ascii": 15,
+          "median_ms": 147,
+          "p95_ms": 187,
+          "tokens": 45262,
+          "sparse_top5": 15
+        },
+        "gains": [],
+        "losses": []
+      }
+    },
+    "B": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 32,
+          "hits": 32,
+          "url_hits": 32,
+          "groups_any": 16,
+          "groups_all": 16,
+          "accented": 16,
+          "ascii": 16,
+          "median_ms": 135,
+          "p95_ms": 160,
+          "tokens": 45985,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 32,
+          "hits": 32,
+          "url_hits": 32,
+          "groups_any": 16,
+          "groups_all": 16,
+          "accented": 16,
+          "ascii": 16,
+          "median_ms": 143,
+          "p95_ms": 198,
+          "tokens": 45985,
+          "sparse_top5": 15
+        },
+        "gains": [],
+        "losses": []
+      }
+    }
+  },
+  "p1_vi_multi_dev": {
+    "A": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 12,
+          "hits": 8,
+          "url_hits": 9,
+          "groups_any": 8,
+          "groups_all": 8,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 176,
+          "p95_ms": 202,
+          "tokens": 17404,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 12,
+          "hits": 8,
+          "url_hits": 9,
+          "groups_any": 8,
+          "groups_all": 8,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 189,
+          "p95_ms": 229,
+          "tokens": 17341,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      }
+    },
+    "B": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 12,
+          "hits": 12,
+          "url_hits": 12,
+          "groups_any": 12,
+          "groups_all": 12,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 178,
+          "p95_ms": 223,
+          "tokens": 17389,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 12,
+          "hits": 12,
+          "url_hits": 12,
+          "groups_any": 12,
+          "groups_all": 12,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 190,
+          "p95_ms": 219,
+          "tokens": 17324,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      }
+    }
+  },
+  "p1_vi_dev": {
+    "A": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 24,
+          "hits": 20,
+          "url_hits": 21,
+          "groups_any": 11,
+          "groups_all": 10,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 128,
+          "p95_ms": 1120,
+          "tokens": 32288,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 24,
+          "hits": 20,
+          "url_hits": 21,
+          "groups_any": 11,
+          "groups_all": 10,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 145,
+          "p95_ms": 1868,
+          "tokens": 32288,
+          "sparse_top5": 3
+        },
+        "gains": [],
+        "losses": []
+      }
+    },
+    "B": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 24,
+          "hits": 24,
+          "url_hits": 24,
+          "groups_any": 14,
+          "groups_all": 14,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 131,
+          "p95_ms": 1408,
+          "tokens": 31424,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 24,
+          "hits": 24,
+          "url_hits": 24,
+          "groups_any": 14,
+          "groups_all": 14,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 152,
+          "p95_ms": 1597,
+          "tokens": 31424,
+          "sparse_top5": 3
+        },
+        "gains": [],
+        "losses": []
+      }
+    }
+  },
+  "vietnamese_hybrid_dev_20261202": {
+    "A": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 14,
+          "hits": 10,
+          "url_hits": 12,
+          "groups_any": 10,
+          "groups_all": 10,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 216,
+          "p95_ms": 282,
+          "tokens": 19727,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 14,
+          "hits": 10,
+          "url_hits": 12,
+          "groups_any": 10,
+          "groups_all": 10,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 190,
+          "p95_ms": 275,
+          "tokens": 19623,
+          "sparse_top5": 6
+        },
+        "gains": [],
+        "losses": []
+      }
+    },
+    "B": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 14,
+          "hits": 14,
+          "url_hits": 14,
+          "groups_any": 14,
+          "groups_all": 14,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 202,
+          "p95_ms": 373,
+          "tokens": 19358,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 14,
+          "hits": 14,
+          "url_hits": 14,
+          "groups_any": 14,
+          "groups_all": 14,
+          "accented": 0,
+          "ascii": 0,
+          "median_ms": 199,
+          "p95_ms": 363,
+          "tokens": 19427,
+          "sparse_top5": 7
+        },
+        "gains": [],
+        "losses": []
+      }
+    }
+  },
+  "candidates": {
+    "A": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 24,
+          "hits": 4,
+          "url_hits": 4,
+          "groups_any": 2,
+          "groups_all": 2,
+          "accented": 2,
+          "ascii": 2,
+          "median_ms": 273,
+          "p95_ms": 2026,
+          "tokens": 32445,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 24,
+          "hits": 6,
+          "url_hits": 6,
+          "groups_any": 3,
+          "groups_all": 3,
+          "accented": 3,
+          "ascii": 3,
+          "median_ms": 366,
+          "p95_ms": 2293,
+          "tokens": 33595,
+          "sparse_top5": 10
+        },
+        "gains": [
+          "candidate_07_accented",
+          "candidate_07_ascii"
+        ],
+        "losses": []
+      }
+    },
+    "B": {
+      "vi_api_detail_v1": {
+        "summary": {
+          "n": 24,
+          "hits": 6,
+          "url_hits": 6,
+          "groups_any": 4,
+          "groups_all": 2,
+          "accented": 3,
+          "ascii": 3,
+          "median_ms": 269,
+          "p95_ms": 1976,
+          "tokens": 32137,
+          "sparse_top5": 0
+        },
+        "gains": [],
+        "losses": []
+      },
+      "vi_api_sparse_v1": {
+        "summary": {
+          "n": 24,
+          "hits": 9,
+          "url_hits": 9,
+          "groups_any": 5,
+          "groups_all": 4,
+          "accented": 4,
+          "ascii": 5,
+          "median_ms": 452,
+          "p95_ms": 2225,
+          "tokens": 33604,
+          "sparse_top5": 11
+        },
+        "gains": [
+          "candidate_07_ascii",
+          "candidate_08_accented",
+          "candidate_08_ascii"
+        ],
+        "losses": []
+      }
+    }
+  }
+}

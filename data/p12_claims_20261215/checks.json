@@ -1,0 +1,1001 @@
+{
+  "corpus_sha256": "f59ba5fe255b9c60aa035800fcfaac6928647436a54b56d01e222615c948419c",
+  "synthetic": true,
+  "kept": 12,
+  "blocked": 12,
+  "rows": [
+    {
+      "api": "math.gcd",
+      "kind": "split",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_43a8174579137aef7835",
+        "ch_051832a654b4f3b814e0"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "math.gcd nếu có đối số khác không thì trả ước chung dương lớn nhất.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_43a8174579137aef7835",
+            "ch_051832a654b4f3b814e0"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_43a8174579137aef7835",
+            "ch_051832a654b4f3b814e0"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "math.gcd",
+      "kind": "split",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_43a8174579137aef7835",
+        "ch_051832a654b4f3b814e0"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "math.gcd nếu có đối số khác không thì trả ước chung dương lớn nhất.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_43a8174579137aef7835"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "insufficient",
+          "evidence_ids": [
+            "ch_43a8174579137aef7835"
+          ],
+          "reason": "Câu điều kiện của math.gcd trong Python 3.11 bị tách giữa hai đoạn. Nguồn được chọn mới có một phần của câu.",
+          "rule_override": true,
+          "semantic_verdict": {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_43a8174579137aef7835"
+            ],
+            "reason": "Phản hồi giả lập luôn đồng ý."
+          },
+          "missing_evidence_ids": [
+            "ch_051832a654b4f3b814e0"
+          ]
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "itertools.groupby",
+      "kind": "split",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_9c3297b54213017b07a7",
+        "ch_1b3ca24061a595cd53a0"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "itertools.groupby khi không chỉ định key thì giữ nguyên phần tử làm khóa.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_9c3297b54213017b07a7",
+            "ch_1b3ca24061a595cd53a0"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_9c3297b54213017b07a7",
+            "ch_1b3ca24061a595cd53a0"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "itertools.groupby",
+      "kind": "split",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_9c3297b54213017b07a7",
+        "ch_1b3ca24061a595cd53a0"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "itertools.groupby khi không chỉ định key thì giữ nguyên phần tử làm khóa.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_9c3297b54213017b07a7"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "insufficient",
+          "evidence_ids": [
+            "ch_9c3297b54213017b07a7"
+          ],
+          "reason": "Câu điều kiện của itertools.groupby trong Python 3.11 bị tách giữa hai đoạn. Nguồn được chọn mới có một phần của câu.",
+          "rule_override": true,
+          "semantic_verdict": {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_9c3297b54213017b07a7"
+            ],
+            "reason": "Phản hồi giả lập luôn đồng ý."
+          },
+          "missing_evidence_ids": [
+            "ch_1b3ca24061a595cd53a0"
+          ]
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "collections.ChainMap",
+      "kind": "split",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_8f028cba0b6fe21a4b87",
+        "ch_6884a6a9169ca657f880"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "collections.ChainMap nếu không có ánh xạ nào thì cung cấp một từ điển rỗng.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_8f028cba0b6fe21a4b87",
+            "ch_6884a6a9169ca657f880"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_8f028cba0b6fe21a4b87",
+            "ch_6884a6a9169ca657f880"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "collections.ChainMap",
+      "kind": "split",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_8f028cba0b6fe21a4b87",
+        "ch_6884a6a9169ca657f880"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "collections.ChainMap nếu không có ánh xạ nào thì cung cấp một từ điển rỗng.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_8f028cba0b6fe21a4b87"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "insufficient",
+          "evidence_ids": [
+            "ch_8f028cba0b6fe21a4b87"
+          ],
+          "reason": "Câu điều kiện của collections.ChainMap trong Python 3.11 bị tách giữa hai đoạn. Nguồn được chọn mới có một phần của câu.",
+          "rule_override": true,
+          "semantic_verdict": {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_8f028cba0b6fe21a4b87"
+            ],
+            "reason": "Phản hồi giả lập luôn đồng ý."
+          },
+          "missing_evidence_ids": [
+            "ch_6884a6a9169ca657f880"
+          ]
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "random.choice",
+      "kind": "version",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_f338ce283d501b08c092",
+        "ch_39198ffc79aa298a9aca"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "random.choice trả một phần tử ngẫu nhiên của dãy không rỗng.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_f338ce283d501b08c092"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_f338ce283d501b08c092"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "random.choice",
+      "kind": "version",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_f338ce283d501b08c092",
+        "ch_39198ffc79aa298a9aca"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "random.choice trả một phần tử ngẫu nhiên của dãy không rỗng.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_39198ffc79aa298a9aca"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "contradicted",
+          "evidence_ids": [
+            "ch_39198ffc79aa298a9aca"
+          ],
+          "reason": "Nguồn không hợp lệ cho phiên bản claim áp dụng.",
+          "rule_override": true
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "os.getcwd",
+      "kind": "version",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_a200adc29829d8e9d56a",
+        "ch_58ee9733eec5323dba2d"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "os.getcwd trả chuỗi biểu diễn thư mục làm việc hiện tại.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_a200adc29829d8e9d56a"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_a200adc29829d8e9d56a"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "os.getcwd",
+      "kind": "version",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_a200adc29829d8e9d56a",
+        "ch_58ee9733eec5323dba2d"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "os.getcwd trả chuỗi biểu diễn thư mục làm việc hiện tại.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_58ee9733eec5323dba2d"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "contradicted",
+          "evidence_ids": [
+            "ch_58ee9733eec5323dba2d"
+          ],
+          "reason": "Nguồn không hợp lệ cho phiên bản claim áp dụng.",
+          "rule_override": true
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "pathlib.Path.is_dir",
+      "kind": "version",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_824768cacd82a8d3e2e1",
+        "ch_198bcefab6249e01152e"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "pathlib.Path.is_dir trả True cho đường dẫn trỏ đến thư mục.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_824768cacd82a8d3e2e1"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_824768cacd82a8d3e2e1"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "pathlib.Path.is_dir",
+      "kind": "version",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_824768cacd82a8d3e2e1",
+        "ch_198bcefab6249e01152e"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "pathlib.Path.is_dir trả True cho đường dẫn trỏ đến thư mục.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_198bcefab6249e01152e"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "contradicted",
+          "evidence_ids": [
+            "ch_198bcefab6249e01152e"
+          ],
+          "reason": "Nguồn không hợp lệ cho phiên bản claim áp dụng.",
+          "rule_override": true
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "shutil.copyfile",
+      "kind": "comparison",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_ba6be20658713e2801a4",
+        "ch_4353ce343e58ead1d5aa"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "shutil.copyfile sao chép nội dung tệp mà không sao chép siêu dữ liệu.",
+          "applies_to": [
+            "3.10"
+          ],
+          "evidence_ids": [
+            "ch_4353ce343e58ead1d5aa"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "text": "shutil.copyfile sao chép nội dung tệp mà không sao chép siêu dữ liệu.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_ba6be20658713e2801a4"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_4353ce343e58ead1d5aa"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        },
+        {
+          "claim_id": "c2",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_ba6be20658713e2801a4"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "shutil.copyfile",
+      "kind": "comparison",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_ba6be20658713e2801a4",
+        "ch_4353ce343e58ead1d5aa"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "shutil.copyfile sao chép nội dung tệp mà không sao chép siêu dữ liệu.",
+          "applies_to": [
+            "3.10"
+          ],
+          "evidence_ids": [
+            "ch_4353ce343e58ead1d5aa"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_4353ce343e58ead1d5aa"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": false,
+        "rule_override": true,
+        "reason": "Bản nháp thiếu nhận định cho Python 3.11."
+      }
+    },
+    {
+      "api": "statistics.mean",
+      "kind": "comparison",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_7b0c98a91084cf7ff019",
+        "ch_efd39105d0a800e1031d"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "statistics.mean trả trung bình cộng của dữ liệu.",
+          "applies_to": [
+            "3.10"
+          ],
+          "evidence_ids": [
+            "ch_efd39105d0a800e1031d"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "text": "statistics.mean trả trung bình cộng của dữ liệu.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_7b0c98a91084cf7ff019"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_efd39105d0a800e1031d"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        },
+        {
+          "claim_id": "c2",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_7b0c98a91084cf7ff019"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "statistics.mean",
+      "kind": "comparison",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_7b0c98a91084cf7ff019",
+        "ch_efd39105d0a800e1031d"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "statistics.mean trả trung bình cộng của dữ liệu.",
+          "applies_to": [
+            "3.10"
+          ],
+          "evidence_ids": [
+            "ch_efd39105d0a800e1031d"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_efd39105d0a800e1031d"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": false,
+        "rule_override": true,
+        "reason": "Bản nháp thiếu nhận định cho Python 3.11."
+      }
+    },
+    {
+      "api": "re.escape",
+      "kind": "comparison",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_4703935112fdacdcab2b",
+        "ch_450667ce408f511f81d6"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "re.escape thêm ký tự thoát cho ký tự đặc biệt trong mẫu.",
+          "applies_to": [
+            "3.10"
+          ],
+          "evidence_ids": [
+            "ch_450667ce408f511f81d6"
+          ]
+        },
+        {
+          "claim_id": "c2",
+          "text": "re.escape thêm ký tự thoát cho ký tự đặc biệt trong mẫu.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_4703935112fdacdcab2b"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_450667ce408f511f81d6"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        },
+        {
+          "claim_id": "c2",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_4703935112fdacdcab2b"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "re.escape",
+      "kind": "comparison",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_4703935112fdacdcab2b",
+        "ch_450667ce408f511f81d6"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "re.escape thêm ký tự thoát cho ký tự đặc biệt trong mẫu.",
+          "applies_to": [
+            "3.10"
+          ],
+          "evidence_ids": [
+            "ch_450667ce408f511f81d6"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_450667ce408f511f81d6"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": false,
+        "rule_override": true,
+        "reason": "Bản nháp thiếu nhận định cho Python 3.11."
+      }
+    },
+    {
+      "api": "bisect.bisect_left",
+      "kind": "unrelated",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_7e8907fc4720a0cc781d",
+        "ch_a200adc29829d8e9d56a"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "bisect.bisect_left tìm vị trí chèn để duy trì thứ tự.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_7e8907fc4720a0cc781d"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_7e8907fc4720a0cc781d"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "bisect.bisect_left",
+      "kind": "unrelated",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_7e8907fc4720a0cc781d",
+        "ch_a200adc29829d8e9d56a"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "bisect.bisect_left tìm vị trí chèn để duy trì thứ tự.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_a200adc29829d8e9d56a"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "insufficient",
+          "evidence_ids": [
+            "ch_a200adc29829d8e9d56a"
+          ],
+          "reason": "Nguồn được chọn thuộc mô đun khác và không đề cập bisect.bisect_left.",
+          "rule_override": true,
+          "semantic_verdict": {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_a200adc29829d8e9d56a"
+            ],
+            "reason": "Phản hồi giả lập luôn đồng ý."
+          }
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "datetime.date.today",
+      "kind": "unrelated",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_bd6447597404bd2b3191",
+        "ch_a200adc29829d8e9d56a"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "datetime.date.today trả ngày hiện tại theo giờ địa phương.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_bd6447597404bd2b3191"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_bd6447597404bd2b3191"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "datetime.date.today",
+      "kind": "unrelated",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_bd6447597404bd2b3191",
+        "ch_a200adc29829d8e9d56a"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "datetime.date.today trả ngày hiện tại theo giờ địa phương.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_a200adc29829d8e9d56a"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "insufficient",
+          "evidence_ids": [
+            "ch_a200adc29829d8e9d56a"
+          ],
+          "reason": "Nguồn được chọn thuộc mô đun khác và không đề cập datetime.date.today.",
+          "rule_override": true,
+          "semantic_verdict": {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_a200adc29829d8e9d56a"
+            ],
+            "reason": "Phản hồi giả lập luôn đồng ý."
+          }
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "functools.reduce",
+      "kind": "unrelated",
+      "faulty": false,
+      "status": "answer",
+      "input_ids": [
+        "ch_30b597b353c0172c7e3c",
+        "ch_a200adc29829d8e9d56a"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "functools.reduce áp dụng tích lũy một hàm hai đối số.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_30b597b353c0172c7e3c"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_30b597b353c0172c7e3c"
+          ],
+          "reason": "Phản hồi giả lập luôn đồng ý."
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    },
+    {
+      "api": "functools.reduce",
+      "kind": "unrelated",
+      "faulty": true,
+      "status": "insufficient_evidence",
+      "input_ids": [
+        "ch_30b597b353c0172c7e3c",
+        "ch_a200adc29829d8e9d56a"
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "text": "functools.reduce áp dụng tích lũy một hàm hai đối số.",
+          "applies_to": [
+            "3.11"
+          ],
+          "evidence_ids": [
+            "ch_a200adc29829d8e9d56a"
+          ]
+        }
+      ],
+      "verdicts": [
+        {
+          "claim_id": "c1",
+          "label": "insufficient",
+          "evidence_ids": [
+            "ch_a200adc29829d8e9d56a"
+          ],
+          "reason": "Nguồn được chọn thuộc mô đun khác và không đề cập functools.reduce.",
+          "rule_override": true,
+          "semantic_verdict": {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_a200adc29829d8e9d56a"
+            ],
+            "reason": "Phản hồi giả lập luôn đồng ý."
+          }
+        }
+      ],
+      "coverage": {
+        "complete": true,
+        "reason": "Giả lập."
+      }
+    }
+  ]
+}

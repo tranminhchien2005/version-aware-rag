@@ -52,7 +52,9 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(filter_history(entries, versions=["So sánh 3.10 và 3.12"]), entries[:1])
 
 
-@unittest.skipUnless(importlib.util.find_spec("streamlit") and (PILOT_ROOT / "checks.json").exists(),
+@unittest.skipUnless(importlib.util.find_spec("streamlit") and all(
+    (PILOT_ROOT / path).is_file() for path in ("checks.json", "snapshot.json", "config.json",
+                                               "data/chunks.jsonl", "data/index/meta.json", "data/index/vectors.npy")),
                      "Requires Streamlit and the local pilot index")
 class PilotAppTests(unittest.TestCase):
     def test_qa_verified_then_history_and_rollback(self):
