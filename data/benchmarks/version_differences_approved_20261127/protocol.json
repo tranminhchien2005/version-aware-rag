@@ -1,0 +1,57 @@
+{
+  "kind": "owner_authorized_finalized_reference_dataset",
+  "source_proposal": "data/version_differences_20261127",
+  "corpus_root": "D:\\LLM\\rag_phien_ban\\data\\corpora\\version_diff_history_final_20261127",
+  "frozen_root": "D:\\LLM\\rag_phien_ban\\results\\frozen\\version_diff_history_final_20261127",
+  "snapshot_ids": {
+    "dev": "e731395a49a4f2bcf8008fd22741111fbe3851ba532609a33f25b049078abad8",
+    "test": "62dde3c9b1d3c07d102abc84a9cb01a8956a2325b04ec1231abfd8c38af5e8a5"
+  },
+  "questions": 36,
+  "events": 12,
+  "splits": {
+    "dev": 12,
+    "test": 24
+  },
+  "expected_actions": {
+    "answer": 36
+  },
+  "approved_history_notes": 5,
+  "gold_source_checked_by": "Codex",
+  "independent_human_source_check": false,
+  "human_scored_model_answers": false,
+  "review_policy": "Owner authorized publication of five proposed notes and the A/B/C run; Codex finalized reference answers. This is not independent human gold.",
+  "lineage": {
+    "created_at": "2026-11-27T08:33:53.628599+00:00",
+    "base_corpus_version": "30e0f5618baf12b72e5231705f32c17fca529cecdec02c53af4762513fa357a8",
+    "base_chunks": 80803,
+    "new_chunks": 80808,
+    "added_history_ids": [
+      "hist_a6ea77850135eed74974",
+      "hist_1ce818dd417e60615765",
+      "hist_8502938dfbf49aa5c939",
+      "hist_f3e523be8c1a88558243",
+      "hist_2b32ca10cdfb42f71f5a"
+    ],
+    "base_chunks_unchanged": true,
+    "base_vectors_unchanged": true,
+    "proposal_validation": {
+      "questions": 36,
+      "events": 12,
+      "families": 8,
+      "splits": {
+        "dev": 12,
+        "test": 24
+      },
+      "current_actions": {
+        "answer": 26,
+        "insufficient_evidence": 10
+      },
+      "pending_questions": 36,
+      "pending_history": 12,
+      "pending_required_history": 5,
+      "history_promoted": 0,
+      "protected_files_unchanged": 72
+    }
+  }
+}

@@ -1,0 +1,136 @@
+﻿<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Phiếu chấm ẩn cấu hình · RAG Python</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182b41;font:16px/1.52 "Segoe UI",sans-serif}main,header>div{max-width:1130px;margin:auto;padding:18px 24px}header{background:#12283e;color:#fff}
+h1{font-size:23px;margin:0 0 4px}h2{font-size:21px;line-height:1.4;margin:5px 0 13px}h3{font-size:17px;margin:6px 0}p{margin:7px 0 12px}
+section,article{background:white;border:1px solid #d8e1e9;padding:20px;border-radius:10px;margin-bottom:14px}button,input,textarea,select{font:inherit;padding:8px 12px;border:1px solid #a6b4c6;color:inherit;background:white;border-radius:6px}button{font-weight:600;cursor:pointer}button:hover{border-color:#087960}button:disabled{opacity:.5;cursor:auto}.primary{background:#086451;color:#fff;border-color:#086451}
+select{max-width:100%}textarea{display:block;width:100%}a{color:#025d88}summary{cursor:pointer;overflow-wrap:anywhere;color:#06566b;font-weight:600}details{margin:10px 0}summary:focus,button:focus-visible{outline:3px solid #db8720}
+small,.muted{color:#50627b}.label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0a6b5f}.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{background:#f3f6fa;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere}label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}li{margin:5px 0}
+footer{position:sticky;bottom:0;background:#f4f6fa;border-top:1px solid #d9e2ef;padding:12px 0}.notice{font-weight:600;color:#91391c;overflow-wrap:anywhere}.ok{color:#086451}.badge{background:#e3eef8;padding:4px 9px;border-radius:5px;font-size:14px}
+progress{width:100%;accent-color:#087963;height:12px}#jump{max-width:300px}#who{width:185px}#file{max-width:100%} [hidden]{display:none!important}@media(max-width:760px){.grid{display:block}main,header>div{padding:12px}section,article{padding:14px}body,select{font-size:15px}}
+</style>
+<header><div><h1>Chấm câu trả lời RAG Python</h1>Ẩn cấu hình khi chấm · Người chấm là chủ dự án</div></header>
+<main>
+<section>
+<div class="bar between"><input type="file" id="file" accept=".jsonl,.txt" aria-label="Chọn phiếu JSONL"><label>Người chấm <input id="who" value="Chủ dự án" required></label></div>
+<p id="intro">Chọn tệp <b>blind_reviews.jsonl</b> hoặc bản chấm dở đã xuất. Tệp chỉ được đọc tại máy. Bấm “Lưu điểm” sau khi đọc từng câu. Trước khi đóng trang, hãy xuất tệp để có bản sao.</p>
+<details><summary>Quy tắc chấm</summary>
+<p>Chọn đúng và đủ khi câu trả lời nêu tất cả ý chuẩn, đúng điều kiện, không có nhận định bổ sung sai. Thiếu một vế so sánh làm mất điểm đủ ý. Chỉ đánh dấu nhầm phiên bản nếu hệ thống gán một thông tin cho sai phiên bản.</p>
+<p>Đọc từng đoạn được dẫn. Kiểm tra xem đoạn đó có hỗ trợ nhận định trong đúng phiên bản và nhận định có đủ căn cứ khi đọc chung các đoạn hay không. Nếu trích dẫn đúng nhưng câu trả lời thiếu ý, vẫn chấm đúng cho trích dẫn đó.</p>
+<p>Các lượt hỏi lại, từ chối và lỗi do công cụ đếm theo trạng thái. Chỉ các câu có trả lời cần chấm nội dung. Độ đủ nguồn truy xuất sẽ được đối chiếu tự động theo bộ ID đã khóa. Nếu thấy nguồn tương đương khác, ghi vào nhận xét để đối chiếu riêng.</p></details>
+<div class="notice" role="status" id="msg"></div>
+</section>
+<div id="work" hidden>
+<div class="bar between"><strong id="count"></strong><button id="export">Xuất tệp điểm JSONL</button></div>
+<progress id="prog" max="1" value="0"></progress>
+<div class="bar between" style="margin:8px 0 14px"><button id="prev">← Trước</button><select aria-label="Chọn câu" id="jump"></select><button id="next">Sau →</button><button id="pending">Chưa chấm</button></div>
+<section><div class="bar between"><span class="label" id="id"></span><span class="badge" id="versions"></span></div><h2 id="question"></h2>
+<div class="grid"><div><h3>Ý trả lời chuẩn</h3><ol id="gold"></ol></div><div><h3>Trả lời của hệ thống</h3><div id="answer"></div></div></div></section>
+<div id="claims"></div>
+<section><h2>Đánh giá cả câu</h2><div id="whole"></div><p>Nhận xét và căn cứ nếu có bất đồng</p><textarea id="notes" rows="3" aria-label="Nhận xét"></textarea>
+<details><summary>Đọc toàn bộ ngữ cảnh được cấp</summary><div id="context"></div></details></section>
+<footer class="bar between"><span class="notice" id="feedback" role="status"></span><button class="primary" id="save">Lưu điểm và đến câu chưa chấm</button></footer>
+</div>
+</main>
+<script id="packet" type="application/json">[]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+let rows=[],answers=[],pos=0,dirty=false,unsaved=false;
+const done=r=>r.review_status==='human_reviewed';
+const say=(message,ok=false)=>{$('feedback').textContent=message;$('feedback').className='notice'+(ok?' ok':'')};
+function source(e,id,open){
+ const box=node('details');box.open=open;
+ box.append(node('summary',e?'Python '+e.source_version+' · '+e.section+' · '+id:'Không tìm thấy '+id));
+ if(e){
+   box.append(node('div',e.text,'source'));
+   if(/^https:\/\/docs\.python\.org\//.test(e.url)){let a=node('a','Mở tài liệu gốc ↗');a.href=e.url;a.target='_blank';a.rel='noopener noreferrer';box.append(a)}
+ }
+ return box;
+}
+function vote(parent,title,key,value,yes='Có',no='Không'){
+ let label=node('label',title),s=node('select');s.id=key;s.required=true;
+ s.add(new Option('Chọn…',''));s.add(new Option(yes,'yes'));s.add(new Option(no,'no'));
+ s.value=value===true?'yes':value===false?'no':'';label.append(s);parent.append(label);
+}
+function update(){
+ let n=answers.filter(done).length;
+ $('prog').max=answers.length;$('prog').value=n;
+ $('count').textContent=n+' / '+answers.length+' câu có trả lời đã chấm · '+(rows.length-answers.length)+' lượt còn lại chấm theo trạng thái';
+ $('jump').replaceChildren(...answers.map((r,i)=>new Option((done(r)?'✓ ':'')+(i+1)+' / '+answers.length+' · '+r.question_id,String(i))));
+ $('jump').value=String(pos);
+}
+function show(i){
+ pos=i;let r=answers[i];dirty=false;update();say(done(r)?'Đã lưu điểm cho câu này':'',true);
+ $('prev').disabled=i===0;$('next').disabled=i===answers.length-1;
+ $('id').textContent='Phiếu '+(i+1)+' · '+r.question_id;
+ $('versions').textContent='Phiên bản đã chọn · '+(r.requested_versions.join(' và ')||'Chưa chọn');
+ $('question').textContent=r.question;$('answer').textContent=r.system_answer;
+ $('gold').replaceChildren(...r.gold_claims.map(t=>node('li',t)));
+ if(!r.gold_claims.length)$('gold').append(node('li','Hành động mong đợi — '+r.expected_action));
+ $('context').replaceChildren(...r.evidence.map(e=>source(e,e.chunk_id,false)));
+ $('claims').replaceChildren();$('whole').replaceChildren();$('notes').value=r.notes||'';
+ r.claims.forEach((c,j)=>{
+   let b=node('article'),mark=r.claim_marks?.[j];
+   b.append(node('div','Nhận định '+(j+1)+' · '+c.applies_to.join(', '),'label'),node('p',c.text));
+   c.evidence_ids.forEach((id,k)=>{
+    b.append(source(r.evidence.find(x=>x.chunk_id===id),id,true));
+    vote(b,'Đoạn '+(k+1)+' hỗ trợ nhận định đúng phiên bản?','c'+j+'e'+k,mark?.links?.[k]);
+   });
+   vote(b,'Đọc chung các đoạn, nhận định có đủ căn cứ?','c'+j,mark?.supported);
+   $('claims').append(b);
+ });
+ vote($('whole'),'Nội dung đúng và đủ các ý?','correct',r.answer_correct,'Đúng và đủ','Sai hoặc thiếu');
+ vote($('whole'),'Có gán sai phiên bản?','version',r.version_error);
+}
+function load(data){
+ if(!data.length||new Set(data.map(r=>r.run_id)).size!==data.length||data.some(r=>!r.run_id||'mode' in r||!r.system_status||!Array.isArray(r.claims)||!Array.isArray(r.evidence)||!Array.isArray(r.gold_claims)||!Array.isArray(r.requested_versions)))throw Error('Cần phiếu ẩn cấu hình hợp lệ, không trùng mã lượt.');
+ let chosen=data.filter(r=>r.system_status==='answer');
+ if(!chosen.length)throw Error('Tệp này không có câu trả lời cần chấm nội dung.');
+ if(chosen.some(r=>r.claims.length!==r.claims_total||r.claims.some(c=>!Array.isArray(c.applies_to)||!Array.isArray(c.evidence_ids))||r.claims.reduce((n,c)=>n+c.evidence_ids.length,0)!==r.citation_links_total))throw Error('Số nhận định hoặc trích dẫn không khớp.');
+ rows=data;answers=chosen;unsaved=false;$('msg').textContent='';$('work').hidden=false;
+ show(Math.max(0,answers.findIndex(r=>!done(r))));
+}
+function discard(){return !dirty||confirm('Câu này chưa lưu. Bỏ thay đổi?')}
+function go(i){if(!discard()){$('jump').value=String(pos);return}show(i);$('count').scrollIntoView()}
+function nextPending(){
+ for(let k=1;k<=answers.length;k++){let i=(pos+k)%answers.length;if(!done(answers[i]))return i}
+ return -1;
+}
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ if((unsaved||dirty)&&!confirm('Có thay đổi chưa xuất. Bỏ và mở tệp mới?'))return;
+ try{load((await f.text()).trim().split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x)))}
+ catch(e){$('msg').textContent='Không mở được tệp. '+e.message}
+ $('file').value='';
+};
+$('work').addEventListener('input',e=>{if(e.target.id!=='jump'){dirty=true;say('Chưa lưu thay đổi.')}});
+$('prev').onclick=()=>go(pos-1);$('next').onclick=()=>go(pos+1);$('jump').onchange=()=>go(Number($('jump').value));
+$('pending').onclick=()=>{let i=nextPending();if(i>=0)go(i);else say('Đã chấm đủ. Hãy xuất tệp điểm.',true)};
+$('save').onclick=()=>{
+ const r=answers[pos],reviewer=$('who').value.trim();
+ const missing=[...document.querySelectorAll('#work select[required]')].find(s=>!s.value);
+ if(!reviewer||missing){say('Hãy điền tên và chọn đủ nhận xét cho từng ý.');(reviewer?missing:$('who')).focus();return}
+ const yes=id=>$(id).value==='yes';
+ if(yes('correct')&&yes('version')){say('Không thể vừa đúng và đủ vừa gán sai phiên bản.');return}
+ const marks=r.claims.map((c,j)=>({supported:yes('c'+j),links:c.evidence_ids.map((_,k)=>yes('c'+j+'e'+k))}));
+ if(marks.some(m=>m.supported&&!m.links.some(Boolean))){say('Nhận định đủ căn cứ cần ít nhất một đoạn hỗ trợ.');return}
+ Object.assign(r,{claim_marks:marks,answer_correct:yes('correct'),version_error:yes('version'),claims_supported:marks.filter(m=>m.supported).length,citation_links_correct:marks.flatMap(m=>m.links).filter(Boolean).length,reviewer,reviewed_at:new Date().toISOString(),review_status:'human_reviewed',notes:$('notes').value.trim()});
+ dirty=false;unsaved=true;update();let i=nextPending();if(i>=0)go(i);else say('Đã chấm đủ. Hãy xuất tệp điểm.',true);
+};
+$('export').onclick=()=>{
+ if(dirty){say('Bấm Lưu điểm trước khi xuất tệp.');$('save').focus();return}
+ let blob=new Blob([rows.map(x=>JSON.stringify(x)).join('\n')+'\n'],{type:'application/x-ndjson'});
+ let a=node('a');a.href=URL.createObjectURL(blob);a.download='phieu_'+(answers.every(done)?'da_cham':'dang_cham')+'.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ unsaved=false;$('msg').textContent='Đã yêu cầu tải tệp. Kiểm tra thư mục tải xuống trước khi đóng trang.';
+};
+window.addEventListener('beforeunload',e=>{if(unsaved||dirty){e.preventDefault();e.returnValue=''}});
+const preset=JSON.parse($('packet').textContent);if(preset.length)load(preset);
+</script>
+</html>

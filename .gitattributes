@@ -13,25 +13,8 @@
 *.zip binary
 *.png binary
 
-# Keep the exact bytes used by the saved demo's SHA-256 check.
-results/dev_retrieval_scope_fix_20261124.jsonl -text whitespace=cr-at-eol
-
-# Keep the exact bytes used by the archived verifier regression suite.
-results/version_differences_runs_20261127.jsonl -text whitespace=cr-at-eol
-results/answer_audits/version_differences_20261128/codex_reviews.jsonl -text whitespace=cr-at-eol
-
-# Preserve the byte hashes recorded by the Vietnamese retrieval and verifier runs.
-data/vietnamese_holdout_20261202/questions.jsonl -text whitespace=cr-at-eol
-data/vietnamese_hybrid_dev_20261202/questions.jsonl -text whitespace=cr-at-eol
-data/vietnamese_json_split_paraphrases/questions.jsonl -text whitespace=cr-at-eol
-data/verifier_bisect_orientation_20261203.json -text whitespace=cr-at-eol
-data/verifier_bisect_parameters_20261203.json -text whitespace=cr-at-eol
-data/verifier_scenario_transfer_20261203.json -text whitespace=cr-at-eol
-
-# Preserve question and review hashes across Windows and Linux.
-data/p1_*/**/*.jsonl -text whitespace=cr-at-eol
-data/p14_48_20261215/**/*.jsonl -text whitespace=cr-at-eol
-data/final24_20261212/questions.jsonl -text whitespace=cr-at-eol
-data/final24_20261212/approved/*.jsonl -text whitespace=cr-at-eol
-# Generated excerpts retain spaces at the original chunk boundaries.
-data/p14_48_20261215/**/review/REVIEW.md whitespace=-blank-at-eol
+# Preserve exact bytes used by frozen experiments on both Windows and Linux.
+data/** -text whitespace=cr-at-eol
+results/** -text whitespace=cr-at-eol
+# Excerpts include spaces from the original chunk boundaries.
+data/benchmarks/p14_48_20261215/**/review/REVIEW.md whitespace=-blank-at-eol,cr-at-eol

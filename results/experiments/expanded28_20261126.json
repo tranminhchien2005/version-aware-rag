@@ -1,0 +1,111 @@
+{
+  "created_at": "2026-11-26T16:30:17.192837+00:00",
+  "snapshot_id": "efdc7a4aab928e113844179e4d11c3d4019b01ed0b5ec4d2447dd1160e1330a9",
+  "corpus_version": "30e0f5618baf12b72e5231705f32c17fca529cecdec02c53af4762513fa357a8",
+  "questions": 28,
+  "records": 84,
+  "modes": {
+    "A": {
+      "statuses": {
+        "answer": 19,
+        "clarify": 2,
+        "out_of_scope": 2,
+        "insufficient_evidence": 5
+      },
+      "gold_evidence_hits": 14,
+      "answerable_questions": 24,
+      "policy_actions_correct": 4,
+      "answer_accuracy": null,
+      "human_reviewed": false
+    },
+    "B": {
+      "statuses": {
+        "answer": 21,
+        "clarify": 2,
+        "out_of_scope": 2,
+        "insufficient_evidence": 3
+      },
+      "gold_evidence_hits": 15,
+      "answerable_questions": 24,
+      "policy_actions_correct": 4,
+      "answer_accuracy": null,
+      "human_reviewed": false
+    },
+    "C": {
+      "statuses": {
+        "answer": 20,
+        "clarify": 2,
+        "out_of_scope": 2,
+        "insufficient_evidence": 4
+      },
+      "gold_evidence_hits": 15,
+      "answerable_questions": 24,
+      "policy_actions_correct": 4,
+      "answer_accuracy": null,
+      "human_reviewed": false
+    }
+  },
+  "http_calls": 73,
+  "paired_b_c_verified": true,
+  "human_reviewed": false,
+  "notice": "Exploratory source-authored Codex grading, not human-approved scores or an independent benchmark. Official accuracy remains null. No C verdict was used as a correctness label.",
+  "model_id": "gemini-3.5-flash-lite",
+  "codex_provisional_scores": {
+    "A": {
+      "correct_answerable": 16,
+      "answerable_denominator": 24,
+      "correct_policy": 4,
+      "policy_denominator": 4,
+      "human_reviewed": false
+    },
+    "B": {
+      "correct_answerable": 18,
+      "answerable_denominator": 24,
+      "correct_policy": 4,
+      "policy_denominator": 4,
+      "human_reviewed": false
+    },
+    "C": {
+      "correct_answerable": 18,
+      "answerable_denominator": 24,
+      "correct_policy": 4,
+      "policy_denominator": 4,
+      "human_reviewed": false
+    }
+  },
+  "timing": {
+    "A": {
+      "median_seconds": 4.636814649998996,
+      "max_seconds": 8.482817699994484
+    },
+    "B": {
+      "median_seconds": 4.514311400002043,
+      "max_seconds": 16.852958800001943
+    },
+    "C": {
+      "median_seconds": 9.646713349997299,
+      "max_seconds": 43.42656010000064
+    }
+  },
+  "paired_C_on_answered_B": {
+    "B_correct__C_answer": 18,
+    "B_incomplete_or_incorrect__C_answer": 2,
+    "B_incomplete_or_incorrect__C_insufficient_evidence": 1
+  },
+  "final_run_errors": 0,
+  "physical_call_records": 69,
+  "limitations": [
+    "Source-authored exploratory questions, not an independent benchmark.",
+    "Several APIs appeared in prior retrieval smoke tests. No ranking/prompt tuning after this freeze.",
+    "The 24 answerable test questions share 8 API groups; they are not 24 independent events.",
+    "Version comparisons test documented common behavior, not changed-version feature detection."
+  ],
+  "files": {
+    "results/expanded28_runs_20261126.jsonl": "3f1f8c90bf23453839c9f0004d6a91d405c4661aedece56a8b1d350e91b80298",
+    "results/expanded28_freeze_20261126.json": "aefc73a17d48b595f9848df6557e1db06373bf89347c3959332777f1ca8e0bbf",
+    "results/expanded28_review_20261126.jsonl": "588634e772de7843e45288eb7558cf311488c3015ee37ac9a34975562888a693",
+    "results/expanded28_codex_scores_20261126.jsonl": "80af8128eb1bba4d13233671cdf8ab7fcc526444edeb3cf130b82fce6be2b7bd"
+  },
+  "source_protocol_unchanged": true,
+  "old_gold_and_frozen_unchanged": true
+}

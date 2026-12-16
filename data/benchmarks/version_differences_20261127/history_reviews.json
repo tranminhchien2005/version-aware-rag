@@ -1,0 +1,410 @@
+[
+  {
+    "source_id": "py311_asyncio_task",
+    "source_version": "3.11",
+    "module": "asyncio",
+    "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+    "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait",
+    "candidate_id": "hist_aa31a0b642523550ffa8",
+    "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nChanged in version 3.11: Passing coroutine objects to wait() directly is forbidden.",
+    "source_sha256": "88df51d94406e96fc5dec58b1bdbb6a4c4598db7468630a3c2352463ec0af14f",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "asyncio.wait",
+    "ordinary_note_id": "note_16c13df261be4350998d",
+    "proposed_scope": {
+      "3.10": [
+        "Mốc cấm truyền trực tiếp coroutine object vào wait là Python 3.11."
+      ],
+      "3.11": [
+        "Mốc cấm truyền trực tiếp coroutine object vào wait là Python 3.11."
+      ]
+    },
+    "scope_caution": "Không đồng nhất deprecated ở 3.10 với đã bị cấm. Ghi chú lịch sử chỉ chứng minh mốc thay đổi, không thay mọi điều kiện sử dụng wait.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_asyncio_task",
+    "source_version": "3.11",
+    "module": "asyncio",
+    "section": "coroutine asyncio.wait_for(aw, timeout)",
+    "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for",
+    "candidate_id": "hist_4ae667dbdfce71e9df83",
+    "text": "coroutine asyncio.wait_for(aw, timeout)\nChanged in version 3.11: Raises TimeoutError instead of asyncio.TimeoutError .",
+    "source_sha256": "88df51d94406e96fc5dec58b1bdbb6a4c4598db7468630a3c2352463ec0af14f",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "asyncio.wait_for",
+    "ordinary_note_id": "note_5f68deb6941c8af9d028",
+    "proposed_scope": {
+      "3.10": [
+        "Python 3.11 đổi ngoại lệ timeout từ asyncio.TimeoutError thành TimeoutError."
+      ],
+      "3.11": [
+        "Python 3.11 đổi ngoại lệ timeout từ asyncio.TimeoutError thành TimeoutError."
+      ]
+    },
+    "scope_caution": "Không chấm sai chỉ vì đáp án nói asyncio.TimeoutError ở 3.11 vẫn là bí danh tương thích, nếu nêu rõ TimeoutError. Ghi chú đổi ngoại lệ không chứng minh cơ chế hủy task; ý này cần nguồn thường đúng bản.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_f8d02d869c718381",
+    "source_version": "3.11",
+    "module": "random",
+    "section": "random.sample(population, k, *, counts=None)",
+    "url": "https://docs.python.org/3.11/library/random.html#random.sample",
+    "candidate_id": "hist_2339bca9f47159ced1b3",
+    "text": "random.sample(population, k, *, counts=None)\nChanged in version 3.11: The population must be a sequence.  Automatic conversion of sets\nto lists is no longer supported.",
+    "source_sha256": "4d563732eed4725b0196dbcfbd20451babcb111a74a55d583f4b00c62e4de82f",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "random.sample",
+    "ordinary_note_id": "note_cbb6359ebe264efea72c",
+    "proposed_scope": {
+      "3.10": [
+        "Python 3.11 yêu cầu population là sequence và bỏ việc tự chuyển set thành list."
+      ],
+      "3.11": [
+        "Python 3.11 yêu cầu population là sequence và bỏ việc tự chuyển set thành list."
+      ]
+    },
+    "scope_caution": "Không suy luận rằng mọi iterable đều được nhận. Không dùng thay đổi này để gán ValueError hoặc loại lỗi cụ thể nếu nguồn được cấp chưa chứng minh.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_f8d02d869c718381",
+    "source_version": "3.11",
+    "module": "random",
+    "section": "random.shuffle(x)",
+    "url": "https://docs.python.org/3.11/library/random.html#random.shuffle",
+    "candidate_id": "hist_e0c250bd1506e1732ad0",
+    "text": "random.shuffle(x)\nChanged in version 3.11: Removed the optional parameter random .",
+    "source_sha256": "4d563732eed4725b0196dbcfbd20451babcb111a74a55d583f4b00c62e4de82f",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "random.shuffle",
+    "ordinary_note_id": "note_6308c0c0f432c0438b0e",
+    "proposed_scope": {
+      "3.10": [
+        "Tham số random tùy chọn bị loại bỏ trong Python 3.11."
+      ],
+      "3.11": [
+        "Tham số random tùy chọn bị loại bỏ trong Python 3.11."
+      ]
+    },
+    "scope_caution": "Phân biệt tham số random của shuffle với module random và các cách tạo instance Random; không khẳng định cả module bị loại bỏ.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_68a866709b112bc4",
+    "source_version": "3.11",
+    "module": "datetime",
+    "section": "classmethod date.fromisoformat(date_string)",
+    "url": "https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat",
+    "candidate_id": "hist_6f3b0d199f15c1d4304a",
+    "text": "classmethod date.fromisoformat(date_string)\nChanged in version 3.11: Previously, this method only supported the format YYYY-MM-DD .",
+    "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "datetime.date.fromisoformat",
+    "ordinary_note_id": "note_96266b7ee4266da3f559",
+    "proposed_scope": {
+      "3.10": [
+        "Trước thay đổi ở 3.11, chỉ hỗ trợ YYYY-MM-DD; từ 3.11 không còn chỉ giới hạn ở dạng đó."
+      ],
+      "3.11": [
+        "Trước thay đổi ở 3.11, chỉ hỗ trợ YYYY-MM-DD; từ 3.11 không còn chỉ giới hạn ở dạng đó."
+      ]
+    },
+    "scope_caution": "Không nói hỗ trợ mọi dạng ISO 8601: 3.11 vẫn có ngoại lệ như ngày độ chính xác giảm, năm mở rộng và ordinal date.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_68a866709b112bc4",
+    "source_version": "3.11",
+    "module": "datetime",
+    "section": "classmethod datetime.fromisoformat(date_string)",
+    "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+    "candidate_id": "hist_78e58b06a2630915c9f2",
+    "text": "classmethod datetime.fromisoformat(date_string)\nChanged in version 3.11: Previously, this method only supported formats that could be emitted by date.isoformat() or datetime.isoformat() .",
+    "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "datetime.datetime.fromisoformat",
+    "ordinary_note_id": "note_6fc40d97fefb2ad91161",
+    "proposed_scope": {
+      "3.10": [
+        "Trước thay đổi ở 3.11, chỉ hỗ trợ dạng do date.isoformat và datetime.isoformat xuất ra; từ 3.11 không còn chỉ giới hạn ở các dạng đó."
+      ],
+      "3.11": [
+        "Trước thay đổi ở 3.11, chỉ hỗ trợ dạng do date.isoformat và datetime.isoformat xuất ra; từ 3.11 không còn chỉ giới hạn ở các dạng đó."
+      ]
+    },
+    "scope_caution": "Không biến mở rộng phạm vi thành hỗ trợ toàn bộ ISO 8601. Không gán cùng một quy tắc cho date.fromisoformat nếu chưa dẫn nguồn của date.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_eb633b19cfac81f8",
+    "source_version": "3.11",
+    "module": "sqlite3",
+    "section": "sqlite3.threadsafety",
+    "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+    "candidate_id": "hist_c3db60e8923c96794a8c",
+    "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .",
+    "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "sqlite3.threadsafety",
+    "ordinary_note_id": "note_83a515c06a96fcff2af1",
+    "proposed_scope": {
+      "3.10": [
+        "Python 3.11 chuyển sang xác định threadsafety động thay cho đặt cứng bằng 1."
+      ],
+      "3.11": [
+        "Python 3.11 chuyển sang xác định threadsafety động thay cho đặt cứng bằng 1."
+      ]
+    },
+    "scope_caution": "Không đoán giá trị trên máy người dùng là 3; không đồng nhất DB-API threadsafety với SQLITE_THREADSAFE hoặc check_same_thread.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_28ec32821f7abf81",
+    "source_version": "3.11",
+    "module": "math",
+    "section": "math.pow(x, y)",
+    "url": "https://docs.python.org/3.11/library/math.html#math.pow",
+    "candidate_id": "hist_a6ea77850135eed74974",
+    "text": "math.pow(x, y)\nChanged in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were\nchanged to return inf instead of raising ValueError ,\nfor consistency with IEEE 754.",
+    "source_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "math.pow",
+    "ordinary_note_id": "note_58416cbebd84116aa574",
+    "proposed_scope": {
+      "3.10": [
+        "Cả hai trường hợp gây ValueError trong Python 3.10."
+      ],
+      "3.11": [
+        "Cả hai trường hợp trả inf thay vì gây ValueError từ Python 3.11."
+      ]
+    },
+    "scope_caution": "Mô tả 3.10 không nêu riêng hai trường hợp này. Không lấy điều kiện cả hai đối số hữu hạn để chứng minh trường hợp số mũ -inf; kết luận cũ dựa vào ghi chú lịch sử 3.11 đã được duyệt.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_5531a1ebff4c1668",
+    "source_version": "3.11",
+    "module": "enum",
+    "section": "class enum.StrEnum",
+    "url": "https://docs.python.org/3.11/library/enum.html#enum.StrEnum",
+    "candidate_id": "hist_1ce818dd417e60615765",
+    "text": "class enum.StrEnum\nNew in version 3.11.",
+    "source_sha256": "25b9be6a784efe7cc4a65f42841e964dfbca796b7702f02e37cc10545739dafc",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "enum.StrEnum",
+    "ordinary_note_id": "note_ee77483076bc9b7cd63a",
+    "proposed_scope": {
+      "3.10": [
+        "enum.StrEnum chưa có trong thư viện chuẩn Python 3.10."
+      ],
+      "3.11": [
+        "enum.StrEnum được bổ sung trong Python 3.11."
+      ]
+    },
+    "scope_caution": "Không suy ra Python 3.10 không thể tự xây enum kết hợp str. StrEnum không tương đương exact str ở mọi vị trí kiểm tra type(x) == str.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_d3b1e4e57971e67f",
+    "source_version": "3.11",
+    "module": "contextlib",
+    "section": "contextlib.chdir(path)",
+    "url": "https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir",
+    "candidate_id": "hist_8502938dfbf49aa5c939",
+    "text": "contextlib.chdir(path)\nNew in version 3.11.",
+    "source_sha256": "fb2fdbe6a207f0bfca8faa19fb595743629992a57d12ab8af7b5e27ab079e134",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "contextlib.chdir",
+    "ordinary_note_id": "note_27032dde1977a0556854",
+    "proposed_scope": {
+      "3.10": [
+        "contextlib.chdir chưa có trong thư viện chuẩn Python 3.10."
+      ],
+      "3.11": [
+        "contextlib.chdir được bổ sung trong Python 3.11."
+      ]
+    },
+    "scope_caution": "Ghi chú New chỉ chứng minh mốc có mặt. Cách đổi/khôi phục thư mục cần mô tả thường 3.11; không nói context manager này an toàn cho mọi luồng/async.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_949a6997071b3c20",
+    "source_version": "3.11",
+    "module": "typing",
+    "section": "typing.Self",
+    "url": "https://docs.python.org/3.11/library/typing.html#typing.Self",
+    "candidate_id": "hist_f3e523be8c1a88558243",
+    "text": "typing.Self\nNew in version 3.11.",
+    "source_sha256": "f3e7a2cb930b12eb7f9cdaaca90dcc47ab844430250e4074377e6388c3be828f",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "typing.Self",
+    "ordinary_note_id": "note_10e46313ce2d547c861e",
+    "proposed_scope": {
+      "3.10": [
+        "typing.Self chưa có trong thư viện chuẩn Python 3.10."
+      ],
+      "3.11": [
+        "typing.Self được bổ sung trong Python 3.11."
+      ]
+    },
+    "scope_caution": "Chỉ hỏi module typing của thư viện chuẩn; không phủ nhận typing_extensions có thể cung cấp backport. Không khẳng định runtime tự kiểm tra kiểu.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  },
+  {
+    "source_id": "py311_28ec32821f7abf81",
+    "source_version": "3.11",
+    "module": "math",
+    "section": "math.cbrt(x)",
+    "url": "https://docs.python.org/3.11/library/math.html#math.cbrt",
+    "candidate_id": "hist_2b32ca10cdfb42f71f5a",
+    "text": "math.cbrt(x)\nNew in version 3.11.",
+    "source_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13",
+    "history_targets": [],
+    "review_status": "needs_human_review",
+    "reviewer": "",
+    "reviewed_at": "",
+    "human_reviewed": false,
+    "decision": null,
+    "proposed_history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "event_api": "math.cbrt",
+    "ordinary_note_id": "note_4a8dd411043cda5da3bc",
+    "proposed_scope": {
+      "3.10": [
+        "math.cbrt chưa có trong thư viện chuẩn Python 3.10."
+      ],
+      "3.11": [
+        "math.cbrt được bổ sung trong Python 3.11."
+      ]
+    },
+    "scope_caution": "Không suy ra Python 3.10 không thể tính căn bậc ba bằng cách khác. Ghi chú New không chứng minh các tính chất số học chưa được nêu trong nguồn.",
+    "source_checked_by": "Codex",
+    "source_checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "review_notes": ""
+  }
+]

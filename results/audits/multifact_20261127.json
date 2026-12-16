@@ -1,0 +1,1936 @@
+{
+  "created_at": "2026-11-27T05:26:39.845019+00:00",
+  "kind": "post_hoc_development_regression_not_independent_benchmark",
+  "reviewer": "Codex",
+  "human_reviewed": false,
+  "source_hashes": {
+    "src/retrieve.py": "513d164b70156aa610f360111c9d4ca6cd10dbcc7974249ddcace2303776f926",
+    "src/evidence.py": "a3f9af5384e3dec9cdd7cf54df9f352769a3c6ef76c1ab7c9c25df2d6dc2dc57",
+    "src/generate.py": "453b4c49f74536cc1e859a71803a7fea6589d34805b6beb8763226241d21a789",
+    "src/verify.py": "e94267aa8b86b833dd9cb37bdcf101218573262692df602242f2e28af1b29be9",
+    "src/pipeline.py": "98b2bd5b0fad420603638fac711a0405d96e0a370db1e70ff906dff1bad3cc50"
+  },
+  "prompts": {
+    "generate": "c0c64359de83e73a79da05cd8499ba04472203e8960dd17c36f5741b302e89b7",
+    "verify": "6be6d1c818bf219001e6e2d8f503dabee3582cfbda39a271bd9e0b80a9137f1b"
+  },
+  "source_runs_sha256": "3f1f8c90bf23453839c9f0004d6a91d405c4661aedece56a8b1d350e91b80298",
+  "corpus_version": "30e0f5618baf12b72e5231705f32c17fca529cecdec02c53af4762513fa357a8",
+  "config": {
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "embedding_device": "cpu",
+    "chunk_tokens": 100,
+    "context_tokens_single": 1500,
+    "context_tokens_compare": 3000,
+    "top_k": 5,
+    "retrieval_ranking": "api_anchor_context",
+    "llm_max_output_tokens": 4096,
+    "llm_temperature": null,
+    "supported_versions": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  "tests": {
+    "checked_at": "2026-11-27T05:25:48.985429+00:00",
+    "tests_run": 231,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true,
+    "elapsed_seconds": 18.73968990000003
+  },
+  "retrieval_summary": {
+    "A": {
+      "all_complete_gold_ids": 25,
+      "all_questions": 36,
+      "test_before": 14,
+      "test_after": 15,
+      "test_questions": 24,
+      "regressions": [
+        "expanded_urllib_parse_urlsplit_311",
+        "expanded_math_isclose_311"
+      ]
+    },
+    "B": {
+      "all_complete_gold_ids": 36,
+      "all_questions": 36,
+      "test_before": 15,
+      "test_after": 24,
+      "test_questions": 24,
+      "regressions": []
+    }
+  },
+  "retrieval_rows": [
+    {
+      "question_id": "expanded_re_fullmatch_310",
+      "mode": "A",
+      "ids": [
+        "ch_9051b3a495957ee87059",
+        "ch_8679d221b0b8cdda1d58",
+        "note_d85f9e2c38244e6377dd",
+        "note_a207d5aa63cda823ac0c",
+        "ch_b581aeca0da1f448e83d"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 957
+    },
+    {
+      "question_id": "expanded_re_fullmatch_310",
+      "mode": "B",
+      "ids": [
+        "ch_8679d221b0b8cdda1d58",
+        "note_d85f9e2c38244e6377dd",
+        "ch_b581aeca0da1f448e83d",
+        "ch_5a7383456cd2b0451794",
+        "ch_a89481103515b800013e"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1048
+    },
+    {
+      "question_id": "expanded_re_fullmatch_311",
+      "mode": "A",
+      "ids": [
+        "ch_9051b3a495957ee87059",
+        "ch_8679d221b0b8cdda1d58",
+        "note_d85f9e2c38244e6377dd",
+        "note_a207d5aa63cda823ac0c",
+        "ch_b581aeca0da1f448e83d"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 957
+    },
+    {
+      "question_id": "expanded_re_fullmatch_311",
+      "mode": "B",
+      "ids": [
+        "ch_9051b3a495957ee87059",
+        "note_a207d5aa63cda823ac0c",
+        "ch_4e37e8d89f1cf67c6365",
+        "ch_8ca82dce7ce49231e6f8",
+        "ch_629adc32e97804055184"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1042
+    },
+    {
+      "question_id": "expanded_re_fullmatch_compare",
+      "mode": "A",
+      "ids": [
+        "ch_9051b3a495957ee87059",
+        "ch_8679d221b0b8cdda1d58",
+        "note_d85f9e2c38244e6377dd",
+        "note_a207d5aa63cda823ac0c",
+        "ch_5a7383456cd2b0451794",
+        "ch_8ca82dce7ce49231e6f8",
+        "ch_b581aeca0da1f448e83d",
+        "ch_4e37e8d89f1cf67c6365",
+        "ch_7c1c3aab49adfd77e781",
+        "ch_62565cb97e960a7c1162"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 2119
+    },
+    {
+      "question_id": "expanded_re_fullmatch_compare",
+      "mode": "B",
+      "ids": [
+        "ch_8679d221b0b8cdda1d58",
+        "ch_9051b3a495957ee87059",
+        "note_d85f9e2c38244e6377dd",
+        "note_a207d5aa63cda823ac0c",
+        "ch_5a7383456cd2b0451794",
+        "ch_8ca82dce7ce49231e6f8",
+        "ch_b581aeca0da1f448e83d",
+        "ch_4e37e8d89f1cf67c6365",
+        "ch_62565cb97e960a7c1162",
+        "ch_7c1c3aab49adfd77e781"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 2119
+    },
+    {
+      "question_id": "expanded_json_loads_310",
+      "mode": "A",
+      "ids": [
+        "ch_b5a40ca89f83040adc11",
+        "ch_e8bbd700c738d41efd52",
+        "ch_8979f3c750a5baba4d80",
+        "ch_d0ce319736a0552bdfe1",
+        "ch_3ea91afc954cd73b0594"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1416
+    },
+    {
+      "question_id": "expanded_json_loads_310",
+      "mode": "B",
+      "ids": [
+        "ch_b5a40ca89f83040adc11",
+        "ch_e8bbd700c738d41efd52",
+        "ch_8979f3c750a5baba4d80",
+        "ch_d0ce319736a0552bdfe1",
+        "ch_0fdaf882cfc88fecd0ce"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1419
+    },
+    {
+      "question_id": "expanded_json_loads_311",
+      "mode": "A",
+      "ids": [
+        "ch_b5a40ca89f83040adc11",
+        "ch_e8bbd700c738d41efd52",
+        "ch_8979f3c750a5baba4d80",
+        "ch_d0ce319736a0552bdfe1",
+        "ch_3ea91afc954cd73b0594"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1416
+    },
+    {
+      "question_id": "expanded_json_loads_311",
+      "mode": "B",
+      "ids": [
+        "ch_6b5bbadb3480e24e31a6",
+        "ch_3ea91afc954cd73b0594",
+        "ch_4284b117dc9ae64ff1ed",
+        "ch_ff1773a5c5169da56e80",
+        "ch_49b5e96c231372e68b33"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1416
+    },
+    {
+      "question_id": "expanded_json_loads_compare",
+      "mode": "A",
+      "ids": [
+        "ch_b5a40ca89f83040adc11",
+        "ch_e8bbd700c738d41efd52",
+        "ch_8979f3c750a5baba4d80",
+        "ch_d0ce319736a0552bdfe1",
+        "ch_3ea91afc954cd73b0594",
+        "ch_ff1773a5c5169da56e80",
+        "ch_0fdaf882cfc88fecd0ce",
+        "ch_49b5e96c231372e68b33",
+        "ch_5a7b8a1f7b0d2c274be0",
+        "ch_f4332377308cbc14e1df"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 2844
+    },
+    {
+      "question_id": "expanded_json_loads_compare",
+      "mode": "B",
+      "ids": [
+        "ch_b5a40ca89f83040adc11",
+        "ch_6b5bbadb3480e24e31a6",
+        "ch_e8bbd700c738d41efd52",
+        "ch_3ea91afc954cd73b0594",
+        "ch_8979f3c750a5baba4d80",
+        "ch_4284b117dc9ae64ff1ed",
+        "ch_d0ce319736a0552bdfe1",
+        "ch_ff1773a5c5169da56e80",
+        "ch_0fdaf882cfc88fecd0ce",
+        "ch_49b5e96c231372e68b33"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 2832
+    },
+    {
+      "question_id": "expanded_heapq_heapify_310",
+      "mode": "A",
+      "ids": [
+        "ch_888870a7eb9edb2e7531",
+        "ch_189cf5b854b74d4e251a",
+        "ch_6c570f0b52c8509a3cff",
+        "ch_becbad5342c307246550",
+        "ch_3a5504f1ee893398ac77"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1029
+    },
+    {
+      "question_id": "expanded_heapq_heapify_310",
+      "mode": "B",
+      "ids": [
+        "ch_888870a7eb9edb2e7531",
+        "ch_6c570f0b52c8509a3cff",
+        "ch_3a5504f1ee893398ac77",
+        "ch_539c9e2816847b1c0a7a",
+        "ch_0ea5b995ed35997aed43"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1092
+    },
+    {
+      "question_id": "expanded_heapq_heapify_311",
+      "mode": "A",
+      "ids": [
+        "ch_888870a7eb9edb2e7531",
+        "ch_189cf5b854b74d4e251a",
+        "ch_3a5504f1ee893398ac77",
+        "ch_c23de1649fdc78441bce",
+        "ch_6c570f0b52c8509a3cff"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1032
+    },
+    {
+      "question_id": "expanded_heapq_heapify_311",
+      "mode": "B",
+      "ids": [
+        "ch_189cf5b854b74d4e251a",
+        "ch_c23de1649fdc78441bce",
+        "ch_becbad5342c307246550",
+        "ch_04430d9da2906b3763b2",
+        "ch_3d8bac5f0896b604da43"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1067
+    },
+    {
+      "question_id": "expanded_heapq_heapify_compare",
+      "mode": "A",
+      "ids": [
+        "ch_888870a7eb9edb2e7531",
+        "ch_189cf5b854b74d4e251a",
+        "ch_6c570f0b52c8509a3cff",
+        "ch_becbad5342c307246550",
+        "ch_fcf65d672fedaad5183b",
+        "ch_42e5b431c6462b49e303",
+        "ch_0937a7b19d0c20ea85c9",
+        "ch_b43d0f7ecb1f6a62540c",
+        "ch_98d637d3b61e47850ecf",
+        "ch_b9a3d23b26cc6cb9d764"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 2020
+    },
+    {
+      "question_id": "expanded_heapq_heapify_compare",
+      "mode": "B",
+      "ids": [
+        "ch_888870a7eb9edb2e7531",
+        "ch_189cf5b854b74d4e251a",
+        "ch_6c570f0b52c8509a3cff",
+        "ch_becbad5342c307246550",
+        "ch_fcf65d672fedaad5183b",
+        "ch_42e5b431c6462b49e303",
+        "ch_0937a7b19d0c20ea85c9",
+        "ch_b43d0f7ecb1f6a62540c",
+        "ch_98d637d3b61e47850ecf",
+        "ch_b9a3d23b26cc6cb9d764"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 2020
+    },
+    {
+      "question_id": "expanded_pathlib_Path_read_text_310",
+      "mode": "A",
+      "ids": [
+        "ch_c9741b77e64837dc8034",
+        "ch_228ebc8fa63c492e7647",
+        "ch_15780a7a2953df785bdd",
+        "ch_ac92b86d6479d772b96f",
+        "ch_2bfafaf58a02c023afa0"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1130
+    },
+    {
+      "question_id": "expanded_pathlib_Path_read_text_310",
+      "mode": "B",
+      "ids": [
+        "ch_c9741b77e64837dc8034",
+        "ch_228ebc8fa63c492e7647",
+        "ch_15780a7a2953df785bdd",
+        "note_df62152dea3c1ac1e461",
+        "ch_37eec0ca074ba9bc2816"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1080
+    },
+    {
+      "question_id": "expanded_pathlib_Path_read_text_311",
+      "mode": "A",
+      "ids": [
+        "ch_c9741b77e64837dc8034",
+        "ch_228ebc8fa63c492e7647",
+        "ch_15780a7a2953df785bdd",
+        "ch_ac92b86d6479d772b96f",
+        "ch_2bfafaf58a02c023afa0"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1130
+    },
+    {
+      "question_id": "expanded_pathlib_Path_read_text_311",
+      "mode": "B",
+      "ids": [
+        "ch_2bfafaf58a02c023afa0",
+        "ch_ac92b86d6479d772b96f",
+        "ch_500e0c11837c11fb03b8",
+        "note_c0f86e96cb1f97d73bbe",
+        "ch_e0441129eece1222184e"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 1076
+    },
+    {
+      "question_id": "expanded_pathlib_Path_read_text_compare",
+      "mode": "A",
+      "ids": [
+        "ch_c9741b77e64837dc8034",
+        "ch_228ebc8fa63c492e7647",
+        "ch_15780a7a2953df785bdd",
+        "ch_ac92b86d6479d772b96f",
+        "ch_2bfafaf58a02c023afa0",
+        "note_df62152dea3c1ac1e461",
+        "note_c0f86e96cb1f97d73bbe",
+        "ch_500e0c11837c11fb03b8",
+        "ch_37eec0ca074ba9bc2816",
+        "ch_e0441129eece1222184e"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 2153
+    },
+    {
+      "question_id": "expanded_pathlib_Path_read_text_compare",
+      "mode": "B",
+      "ids": [
+        "ch_c9741b77e64837dc8034",
+        "ch_2bfafaf58a02c023afa0",
+        "ch_228ebc8fa63c492e7647",
+        "ch_ac92b86d6479d772b96f",
+        "ch_15780a7a2953df785bdd",
+        "ch_500e0c11837c11fb03b8",
+        "note_df62152dea3c1ac1e461",
+        "note_c0f86e96cb1f97d73bbe",
+        "ch_37eec0ca074ba9bc2816",
+        "ch_e0441129eece1222184e"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": null,
+      "context_tokens": 2153
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_310",
+      "mode": "A",
+      "ids": [
+        "ch_c37d7acde82027431b80",
+        "ch_daa5c49238dc1e161936",
+        "ch_af75e19e9deaa48740e1",
+        "ch_36ebd22c43423615cfd8",
+        "ch_7b73b8a12b4078a6209c"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1225
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_310",
+      "mode": "B",
+      "ids": [
+        "ch_c37d7acde82027431b80",
+        "ch_daa5c49238dc1e161936",
+        "ch_af75e19e9deaa48740e1",
+        "ch_36ebd22c43423615cfd8",
+        "ch_a3537cf57f4a5ee11665"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1185
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_311",
+      "mode": "A",
+      "ids": [
+        "ch_c37d7acde82027431b80",
+        "ch_daa5c49238dc1e161936",
+        "ch_af75e19e9deaa48740e1",
+        "ch_36ebd22c43423615cfd8",
+        "ch_7b73b8a12b4078a6209c"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1225
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_311",
+      "mode": "B",
+      "ids": [
+        "ch_dde766fc39c9d6e9b37a",
+        "ch_2b19e0d276c86bf5ff5f",
+        "ch_7b73b8a12b4078a6209c",
+        "ch_7fd8a05970a3368e6339",
+        "ch_c72ccc91cc3bf53e5500"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1186
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_compare",
+      "mode": "A",
+      "ids": [
+        "ch_c37d7acde82027431b80",
+        "ch_daa5c49238dc1e161936",
+        "ch_af75e19e9deaa48740e1",
+        "ch_36ebd22c43423615cfd8",
+        "ch_7b73b8a12b4078a6209c",
+        "ch_7fd8a05970a3368e6339",
+        "ch_2b19e0d276c86bf5ff5f",
+        "ch_a3537cf57f4a5ee11665",
+        "ch_c72ccc91cc3bf53e5500",
+        "ch_dde766fc39c9d6e9b37a"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2368
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_compare",
+      "mode": "B",
+      "ids": [
+        "ch_c37d7acde82027431b80",
+        "ch_dde766fc39c9d6e9b37a",
+        "ch_daa5c49238dc1e161936",
+        "ch_2b19e0d276c86bf5ff5f",
+        "ch_af75e19e9deaa48740e1",
+        "ch_7b73b8a12b4078a6209c",
+        "ch_36ebd22c43423615cfd8",
+        "ch_7fd8a05970a3368e6339",
+        "ch_a3537cf57f4a5ee11665",
+        "ch_c72ccc91cc3bf53e5500"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2368
+    },
+    {
+      "question_id": "expanded_contextlib_suppress_310",
+      "mode": "A",
+      "ids": [
+        "ch_de06dbdafb70952201c3",
+        "ch_115ddc99c40fd6068677",
+        "ch_55880e3d328cecb2a426",
+        "ch_065253f38665d3ddc27c",
+        "ch_e65f258d506e97981935"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1217
+    },
+    {
+      "question_id": "expanded_contextlib_suppress_310",
+      "mode": "B",
+      "ids": [
+        "ch_de06dbdafb70952201c3",
+        "ch_115ddc99c40fd6068677",
+        "ch_55880e3d328cecb2a426",
+        "note_d7830c5155acb45308e3",
+        "ch_34aea02b3604f1e6316c"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1094
+    },
+    {
+      "question_id": "expanded_contextlib_suppress_311",
+      "mode": "A",
+      "ids": [
+        "ch_de06dbdafb70952201c3",
+        "ch_115ddc99c40fd6068677",
+        "ch_55880e3d328cecb2a426",
+        "ch_065253f38665d3ddc27c",
+        "ch_e65f258d506e97981935"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1217
+    },
+    {
+      "question_id": "expanded_contextlib_suppress_311",
+      "mode": "B",
+      "ids": [
+        "ch_e65f258d506e97981935",
+        "ch_065253f38665d3ddc27c",
+        "ch_a9f5804f2f8e4bc16c35",
+        "note_256a9a14fa67c0237d2d",
+        "ch_a7f2fc797f78340d47f1"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1095
+    },
+    {
+      "question_id": "expanded_contextlib_suppress_compare",
+      "mode": "A",
+      "ids": [
+        "ch_de06dbdafb70952201c3",
+        "ch_115ddc99c40fd6068677",
+        "ch_55880e3d328cecb2a426",
+        "ch_065253f38665d3ddc27c",
+        "note_d7830c5155acb45308e3",
+        "note_256a9a14fa67c0237d2d",
+        "ch_e65f258d506e97981935",
+        "ch_34aea02b3604f1e6316c",
+        "ch_a7f2fc797f78340d47f1",
+        "ch_a9f5804f2f8e4bc16c35"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2186
+    },
+    {
+      "question_id": "expanded_contextlib_suppress_compare",
+      "mode": "B",
+      "ids": [
+        "ch_de06dbdafb70952201c3",
+        "ch_e65f258d506e97981935",
+        "ch_115ddc99c40fd6068677",
+        "ch_065253f38665d3ddc27c",
+        "ch_55880e3d328cecb2a426",
+        "ch_a9f5804f2f8e4bc16c35",
+        "note_d7830c5155acb45308e3",
+        "note_256a9a14fa67c0237d2d",
+        "ch_34aea02b3604f1e6316c",
+        "ch_a7f2fc797f78340d47f1"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2186
+    },
+    {
+      "question_id": "expanded_shutil_copy2_310",
+      "mode": "A",
+      "ids": [
+        "ch_bab7096da9a0a9e649a1",
+        "ch_1fe58c093001c0cc59c2",
+        "ch_c65df654dee0d87755ae",
+        "ch_e94e66d67ef9bde53a2f",
+        "ch_67688f41ec8ab5831528"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1205
+    },
+    {
+      "question_id": "expanded_shutil_copy2_310",
+      "mode": "B",
+      "ids": [
+        "ch_bab7096da9a0a9e649a1",
+        "ch_1fe58c093001c0cc59c2",
+        "ch_c65df654dee0d87755ae",
+        "ch_e94e66d67ef9bde53a2f",
+        "ch_f6add1c3f9d91b579218"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1179
+    },
+    {
+      "question_id": "expanded_shutil_copy2_311",
+      "mode": "A",
+      "ids": [
+        "ch_bab7096da9a0a9e649a1",
+        "ch_1fe58c093001c0cc59c2",
+        "ch_c65df654dee0d87755ae",
+        "ch_e94e66d67ef9bde53a2f",
+        "ch_67688f41ec8ab5831528"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1205
+    },
+    {
+      "question_id": "expanded_shutil_copy2_311",
+      "mode": "B",
+      "ids": [
+        "ch_c68db6fe706ddcb8fc46",
+        "ch_67688f41ec8ab5831528",
+        "ch_5a7d92c8e464f3eff4c5",
+        "ch_01db2dc7a70faa672732",
+        "ch_b7fe89c702d57301cb20"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1169
+    },
+    {
+      "question_id": "expanded_shutil_copy2_compare",
+      "mode": "A",
+      "ids": [
+        "ch_c68db6fe706ddcb8fc46",
+        "ch_1fe58c093001c0cc59c2",
+        "ch_c65df654dee0d87755ae",
+        "ch_e94e66d67ef9bde53a2f",
+        "ch_67688f41ec8ab5831528",
+        "ch_bab7096da9a0a9e649a1",
+        "ch_5a7d92c8e464f3eff4c5",
+        "ch_f6add1c3f9d91b579218",
+        "note_47924327d6b2e11f7887",
+        "ch_b7fe89c702d57301cb20"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 2308
+    },
+    {
+      "question_id": "expanded_shutil_copy2_compare",
+      "mode": "B",
+      "ids": [
+        "ch_bab7096da9a0a9e649a1",
+        "ch_c68db6fe706ddcb8fc46",
+        "ch_1fe58c093001c0cc59c2",
+        "ch_67688f41ec8ab5831528",
+        "ch_c65df654dee0d87755ae",
+        "ch_5a7d92c8e464f3eff4c5",
+        "ch_e94e66d67ef9bde53a2f",
+        "ch_01db2dc7a70faa672732",
+        "ch_f6add1c3f9d91b579218",
+        "ch_b7fe89c702d57301cb20"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 2345
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_310",
+      "mode": "A",
+      "ids": [
+        "ch_fda9034d91c48a5811c0",
+        "ch_0c98f9ff100c3e8bbd77",
+        "ch_44b29c70684137bff7e5",
+        "ch_9b24bd49deb4a7bd34dd",
+        "ch_4d0750b56485321542a9"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1150
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_310",
+      "mode": "B",
+      "ids": [
+        "ch_fda9034d91c48a5811c0",
+        "ch_0c98f9ff100c3e8bbd77",
+        "ch_44b29c70684137bff7e5",
+        "ch_9b24bd49deb4a7bd34dd",
+        "ch_4d0750b56485321542a9"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1150
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_311",
+      "mode": "A",
+      "ids": [
+        "ch_fda9034d91c48a5811c0",
+        "ch_0c98f9ff100c3e8bbd77",
+        "ch_44b29c70684137bff7e5",
+        "ch_9b24bd49deb4a7bd34dd",
+        "ch_4d0750b56485321542a9"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1150
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_311",
+      "mode": "B",
+      "ids": [
+        "ch_e88f304736df83e7b2b4",
+        "ch_ba68b26f1a330ca7d750",
+        "ch_f39485730cda4d1b7671",
+        "ch_d8de83f4d9b68b996763",
+        "ch_636bea81ff0ced408cfb"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1227
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_compare",
+      "mode": "A",
+      "ids": [
+        "ch_e88f304736df83e7b2b4",
+        "ch_0c98f9ff100c3e8bbd77",
+        "ch_44b29c70684137bff7e5",
+        "ch_9b24bd49deb4a7bd34dd",
+        "ch_4d0750b56485321542a9",
+        "ch_930cef124b3a26e90669",
+        "ch_2a387847160f9d578c5e",
+        "ch_3cd1b95e5d81ae6f895a",
+        "ch_807f1fd0a5702ad54056",
+        "ch_db1ac7b778c9017c0074"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 2324
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_compare",
+      "mode": "B",
+      "ids": [
+        "ch_fda9034d91c48a5811c0",
+        "ch_e88f304736df83e7b2b4",
+        "ch_0c98f9ff100c3e8bbd77",
+        "ch_ba68b26f1a330ca7d750",
+        "ch_44b29c70684137bff7e5",
+        "ch_f39485730cda4d1b7671",
+        "ch_9b24bd49deb4a7bd34dd",
+        "ch_d8de83f4d9b68b996763",
+        "ch_4d0750b56485321542a9",
+        "ch_636bea81ff0ced408cfb"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 2374
+    },
+    {
+      "question_id": "expanded_statistics_mean_310",
+      "mode": "A",
+      "ids": [
+        "ch_24f7846c1906c4ba91e8",
+        "ch_529a6eabe123b24fef4f",
+        "ch_efd39105d0a800e1031d",
+        "ch_ae1d6c485a64ef48b151",
+        "ch_f8bfe8876f90fe3fb4b7"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1194
+    },
+    {
+      "question_id": "expanded_statistics_mean_310",
+      "mode": "B",
+      "ids": [
+        "ch_24f7846c1906c4ba91e8",
+        "ch_ae1d6c485a64ef48b151",
+        "ch_efd39105d0a800e1031d",
+        "ch_49e052d0017e91bcaa15",
+        "ch_b44138dfcee1b79b672c"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1145
+    },
+    {
+      "question_id": "expanded_statistics_mean_311",
+      "mode": "A",
+      "ids": [
+        "ch_24f7846c1906c4ba91e8",
+        "ch_529a6eabe123b24fef4f",
+        "ch_efd39105d0a800e1031d",
+        "ch_ae1d6c485a64ef48b151",
+        "ch_f8bfe8876f90fe3fb4b7"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1194
+    },
+    {
+      "question_id": "expanded_statistics_mean_311",
+      "mode": "B",
+      "ids": [
+        "ch_f8bfe8876f90fe3fb4b7",
+        "ch_529a6eabe123b24fef4f",
+        "ch_7b0c98a91084cf7ff019",
+        "ch_e49e48590b20f848ae70",
+        "ch_409f5419df34f9092843"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1143
+    },
+    {
+      "question_id": "expanded_statistics_mean_compare",
+      "mode": "A",
+      "ids": [
+        "ch_24f7846c1906c4ba91e8",
+        "ch_529a6eabe123b24fef4f",
+        "ch_efd39105d0a800e1031d",
+        "ch_ae1d6c485a64ef48b151",
+        "ch_f8bfe8876f90fe3fb4b7",
+        "ch_49e052d0017e91bcaa15",
+        "ch_e49e48590b20f848ae70",
+        "ch_7b0c98a91084cf7ff019",
+        "ch_b44138dfcee1b79b672c",
+        "ch_409f5419df34f9092843"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2285
+    },
+    {
+      "question_id": "expanded_statistics_mean_compare",
+      "mode": "B",
+      "ids": [
+        "ch_24f7846c1906c4ba91e8",
+        "ch_f8bfe8876f90fe3fb4b7",
+        "ch_ae1d6c485a64ef48b151",
+        "ch_529a6eabe123b24fef4f",
+        "ch_efd39105d0a800e1031d",
+        "ch_7b0c98a91084cf7ff019",
+        "ch_49e052d0017e91bcaa15",
+        "ch_e49e48590b20f848ae70",
+        "ch_b44138dfcee1b79b672c",
+        "ch_409f5419df34f9092843"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2285
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_310",
+      "mode": "A",
+      "ids": [
+        "ch_87fb5a6f4378aad46be6",
+        "ch_c2fc007f8924440f099a",
+        "ch_920b10c3f67e2c07ee48",
+        "ch_1ec0c89b9141d284d2d7",
+        "ch_058258c3992e3a6002fe"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1251
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_310",
+      "mode": "B",
+      "ids": [
+        "ch_87fb5a6f4378aad46be6",
+        "ch_c2fc007f8924440f099a",
+        "ch_920b10c3f67e2c07ee48",
+        "ch_1ec0c89b9141d284d2d7",
+        "ch_058258c3992e3a6002fe"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1251
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_311",
+      "mode": "A",
+      "ids": [
+        "ch_87fb5a6f4378aad46be6",
+        "ch_c2fc007f8924440f099a",
+        "ch_920b10c3f67e2c07ee48",
+        "ch_1ec0c89b9141d284d2d7",
+        "ch_058258c3992e3a6002fe"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1251
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_311",
+      "mode": "B",
+      "ids": [
+        "ch_7e8907fc4720a0cc781d",
+        "ch_6a1a89db2781ac06f0e8",
+        "ch_d4288e3450fefc33a7a6",
+        "ch_1a67ea926a5b9b6effc8",
+        "ch_dbdb82d7d70771897eb2"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 1248
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_compare",
+      "mode": "A",
+      "ids": [
+        "ch_87fb5a6f4378aad46be6",
+        "ch_c2fc007f8924440f099a",
+        "ch_920b10c3f67e2c07ee48",
+        "ch_1ec0c89b9141d284d2d7",
+        "ch_058258c3992e3a6002fe",
+        "ch_7e8907fc4720a0cc781d",
+        "note_ed71fe9b8836463ebb4c",
+        "note_8ac45d97e5eceafdbc31",
+        "ch_6a1a89db2781ac06f0e8",
+        "ch_1a67ea926a5b9b6effc8"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 2371
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_compare",
+      "mode": "B",
+      "ids": [
+        "ch_87fb5a6f4378aad46be6",
+        "ch_7e8907fc4720a0cc781d",
+        "ch_c2fc007f8924440f099a",
+        "ch_6a1a89db2781ac06f0e8",
+        "ch_920b10c3f67e2c07ee48",
+        "ch_d4288e3450fefc33a7a6",
+        "ch_1ec0c89b9141d284d2d7",
+        "ch_1a67ea926a5b9b6effc8",
+        "ch_058258c3992e3a6002fe",
+        "ch_dbdb82d7d70771897eb2"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": false,
+      "context_tokens": 2496
+    },
+    {
+      "question_id": "expanded_urllib_parse_urlsplit_310",
+      "mode": "A",
+      "ids": [
+        "ch_893f2f9ba468b54456b0",
+        "ch_7f6a8a03dfb19da48b7a",
+        "ch_35ccd7158c83d518dea2",
+        "ch_08443d4b596c2dadca43",
+        "ch_c5ae22ef7289b64ce6ad"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1302
+    },
+    {
+      "question_id": "expanded_urllib_parse_urlsplit_310",
+      "mode": "B",
+      "ids": [
+        "ch_893f2f9ba468b54456b0",
+        "ch_7f6a8a03dfb19da48b7a",
+        "ch_35ccd7158c83d518dea2",
+        "ch_08443d4b596c2dadca43",
+        "ch_c5ae22ef7289b64ce6ad"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1302
+    },
+    {
+      "question_id": "expanded_urllib_parse_urlsplit_311",
+      "mode": "A",
+      "ids": [
+        "ch_893f2f9ba468b54456b0",
+        "ch_7f6a8a03dfb19da48b7a",
+        "ch_35ccd7158c83d518dea2",
+        "ch_08443d4b596c2dadca43",
+        "ch_c5ae22ef7289b64ce6ad"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1302
+    },
+    {
+      "question_id": "expanded_urllib_parse_urlsplit_311",
+      "mode": "B",
+      "ids": [
+        "ch_8593ae7c3cbead0ae8ca",
+        "ch_22976d7a47305b6e6aa1",
+        "ch_f41d34fbed92945a4125",
+        "ch_1b04635da620aba4d4dd",
+        "ch_6073637713d613fc8c2a"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1294
+    },
+    {
+      "question_id": "expanded_urllib_parse_urlsplit_compare",
+      "mode": "A",
+      "ids": [
+        "ch_893f2f9ba468b54456b0",
+        "ch_7f6a8a03dfb19da48b7a",
+        "ch_35ccd7158c83d518dea2",
+        "ch_08443d4b596c2dadca43",
+        "ch_c5ae22ef7289b64ce6ad",
+        "ch_6096f1acfb94dffcb4e6",
+        "ch_22976d7a47305b6e6aa1",
+        "ch_8593ae7c3cbead0ae8ca",
+        "note_44a366afe5920f9c41c7",
+        "note_1c76d6fe23bea0c36504"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2504
+    },
+    {
+      "question_id": "expanded_urllib_parse_urlsplit_compare",
+      "mode": "B",
+      "ids": [
+        "ch_893f2f9ba468b54456b0",
+        "ch_8593ae7c3cbead0ae8ca",
+        "ch_7f6a8a03dfb19da48b7a",
+        "ch_22976d7a47305b6e6aa1",
+        "ch_35ccd7158c83d518dea2",
+        "ch_f41d34fbed92945a4125",
+        "ch_08443d4b596c2dadca43",
+        "ch_1b04635da620aba4d4dd",
+        "ch_c5ae22ef7289b64ce6ad",
+        "ch_6073637713d613fc8c2a"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2593
+    },
+    {
+      "question_id": "expanded_math_isclose_310",
+      "mode": "A",
+      "ids": [
+        "ch_84f96f35c10ebd321b45",
+        "ch_9285829b0e4fd1b82f70",
+        "ch_de5c7cbe0bd2af1fc2d7",
+        "ch_6ec1dad4eed302825433",
+        "ch_7fe4449c865f27376b45"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1201
+    },
+    {
+      "question_id": "expanded_math_isclose_310",
+      "mode": "B",
+      "ids": [
+        "ch_84f96f35c10ebd321b45",
+        "ch_9285829b0e4fd1b82f70",
+        "ch_de5c7cbe0bd2af1fc2d7",
+        "ch_6ec1dad4eed302825433",
+        "ch_7fe4449c865f27376b45"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1201
+    },
+    {
+      "question_id": "expanded_math_isclose_311",
+      "mode": "A",
+      "ids": [
+        "ch_84f96f35c10ebd321b45",
+        "ch_9285829b0e4fd1b82f70",
+        "ch_de5c7cbe0bd2af1fc2d7",
+        "ch_6ec1dad4eed302825433",
+        "ch_7fe4449c865f27376b45"
+      ],
+      "complete_gold_ids": false,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1201
+    },
+    {
+      "question_id": "expanded_math_isclose_311",
+      "mode": "B",
+      "ids": [
+        "ch_9535280c49a0045cd01d",
+        "ch_6821adcdf20fcd09d0dc",
+        "ch_4c6c3b1579a457a96b62",
+        "ch_d53aa9338be70d95bb13",
+        "ch_a63f6b33df473eeeb2a6"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 1199
+    },
+    {
+      "question_id": "expanded_math_isclose_compare",
+      "mode": "A",
+      "ids": [
+        "ch_84f96f35c10ebd321b45",
+        "ch_9285829b0e4fd1b82f70",
+        "ch_de5c7cbe0bd2af1fc2d7",
+        "ch_6ec1dad4eed302825433",
+        "ch_7fe4449c865f27376b45",
+        "ch_9535280c49a0045cd01d",
+        "ch_6821adcdf20fcd09d0dc",
+        "ch_4c6c3b1579a457a96b62",
+        "note_5d61a80fb6340ef4de0d",
+        "note_cf1be5181669a6059915"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2250
+    },
+    {
+      "question_id": "expanded_math_isclose_compare",
+      "mode": "B",
+      "ids": [
+        "ch_84f96f35c10ebd321b45",
+        "ch_9535280c49a0045cd01d",
+        "ch_9285829b0e4fd1b82f70",
+        "ch_6821adcdf20fcd09d0dc",
+        "ch_de5c7cbe0bd2af1fc2d7",
+        "ch_4c6c3b1579a457a96b62",
+        "ch_6ec1dad4eed302825433",
+        "ch_d53aa9338be70d95bb13",
+        "ch_7fe4449c865f27376b45",
+        "ch_a63f6b33df473eeeb2a6"
+      ],
+      "complete_gold_ids": true,
+      "previous_complete_gold_ids": true,
+      "context_tokens": 2397
+    }
+  ],
+  "new_drafts": [
+    {
+      "question_id": "expanded_dataclasses_asdict_310",
+      "run_id": "de7520804eda46748804e4f4f53f93a7",
+      "mode": "A",
+      "status": "answer",
+      "answer": "[Python 3.10] dataclasses.asdict chuyển cấu trúc lồng nhau bằng cách đệ quy vào các dataclasses, dicts, lists, và tuples. [ch_c37d7acde82027431b80] [ch_af75e19e9deaa48740e1]\n\n[Python 3.10] Các đối tượng khác được sao chép bằng copy.deepcopy(). [ch_af75e19e9deaa48740e1]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_310",
+      "run_id": "e020f82a62d84511b6ffff7af7d48efc",
+      "mode": "B",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, dataclasses.asdict chuyển đổi dataclass obj thành một dict gồm các trường dạng cặp name: value bằng cách sử dụng hàm factory dict_factory. [ch_c37d7acde82027431b80]\n\n[Python 3.10] Trong Python 3.10, dataclasses, dicts, lists, và tuples được xử lý đệ quy. [ch_af75e19e9deaa48740e1]\n\n[Python 3.10] Trong Python 3.10, các đối tượng khác được sao chép bằng copy.deepcopy(). [ch_af75e19e9deaa48740e1]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_310",
+      "run_id": "02bcbe288dca4d9988d6f75bcf28b165",
+      "mode": "C",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, dataclasses.asdict chuyển đổi dataclass obj thành một dict gồm các trường dạng cặp name: value bằng cách sử dụng hàm factory dict_factory. [ch_c37d7acde82027431b80]\n\n[Python 3.10] Trong Python 3.10, dataclasses, dicts, lists, và tuples được xử lý đệ quy. [ch_af75e19e9deaa48740e1]\n\n[Python 3.10] Trong Python 3.10, các đối tượng khác được sao chép bằng copy.deepcopy(). [ch_af75e19e9deaa48740e1]",
+      "error": null,
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ cách dataclasses.asdict xử lý cấu trúc lồng nhau và các đối tượng khác."
+      }
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_311",
+      "run_id": "4b622feeb2a84a32a2ac5897cdd52d48",
+      "mode": "A",
+      "status": "insufficient_evidence",
+      "answer": "Chưa đủ bằng chứng trong kho để xác nhận câu trả lời.",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_311",
+      "run_id": "cb79268c9f454d4c82b10b332abb9706",
+      "mode": "B",
+      "status": "answer",
+      "answer": "[Python 3.11] dataclasses.asdict chuyển đổi dataclasses, dicts, lists, và tuples lồng nhau bằng cách đệ quy vào trong chúng. [ch_dde766fc39c9d6e9b37a] [ch_7b73b8a12b4078a6209c]\n\n[Python 3.11] Các đối tượng khác ngoài dataclasses, dicts, lists, và tuples được sao chép bằng hàm copy.deepcopy(). [ch_7b73b8a12b4078a6209c]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_311",
+      "run_id": "9e35bbf3ae784b6585e38a4998d40768",
+      "mode": "C",
+      "status": "answer",
+      "answer": "[Python 3.11] dataclasses.asdict chuyển đổi dataclasses, dicts, lists, và tuples lồng nhau bằng cách đệ quy vào trong chúng. [ch_dde766fc39c9d6e9b37a] [ch_7b73b8a12b4078a6209c]\n\n[Python 3.11] Các đối tượng khác ngoài dataclasses, dicts, lists, và tuples được sao chép bằng hàm copy.deepcopy(). [ch_7b73b8a12b4078a6209c]",
+      "error": null,
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ cách dataclasses.asdict xử lý cấu trúc lồng nhau và các đối tượng khác trong Python 3.11."
+      }
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_compare",
+      "run_id": "ed740d58da2b464e96b7859628454266",
+      "mode": "A",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, dataclasses, dicts, lists, và tuples được xử lý đệ quy (recursed into). [ch_c37d7acde82027431b80] [ch_af75e19e9deaa48740e1]\n\n[Python 3.10] Trong Python 3.10, các đối tượng khác được sao chép bằng copy.deepcopy() . [ch_af75e19e9deaa48740e1]\n\n[Python 3.11] Trong Python 3.11, dataclasses, dicts, lists, và tuples được xử lý đệ quy (recursed into). [ch_7b73b8a12b4078a6209c] [ch_dde766fc39c9d6e9b37a]\n\n[Python 3.11] Trong Python 3.11, các đối tượng khác được sao chép bằng copy.deepcopy() . [ch_7b73b8a12b4078a6209c]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_compare",
+      "run_id": "0430dfeb2b2c4c349e8584c65eaeca75",
+      "mode": "B",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, các dataclasses, dicts, lists và tuples được xử lý đệ quy (recursed into), trong khi các đối tượng khác được sao chép bằng copy.deepcopy(). [ch_c37d7acde82027431b80] [ch_af75e19e9deaa48740e1]\n\n[Python 3.11] Trong Python 3.11, các dataclasses, dicts, lists và tuples được xử lý đệ quy (recursed into), trong khi các đối tượng khác được sao chép bằng copy.deepcopy(). [ch_dde766fc39c9d6e9b37a] [ch_7b73b8a12b4078a6209c]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_dataclasses_asdict_compare",
+      "run_id": "338b48c42e194b4d850996e4e2be7b20",
+      "mode": "C",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, các dataclasses, dicts, lists và tuples được xử lý đệ quy (recursed into), trong khi các đối tượng khác được sao chép bằng copy.deepcopy(). [ch_c37d7acde82027431b80] [ch_af75e19e9deaa48740e1]\n\n[Python 3.11] Trong Python 3.11, các dataclasses, dicts, lists và tuples được xử lý đệ quy (recursed into), trong khi các đối tượng khác được sao chép bằng copy.deepcopy(). [ch_dde766fc39c9d6e9b37a] [ch_7b73b8a12b4078a6209c]",
+      "error": null,
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ cách xử lý cấu trúc lồng nhau và đối tượng khác cho cả hai phiên bản 3.10 và 3.11."
+      }
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_310",
+      "run_id": "eb26671cb2964520b4ef92a9a9991fad",
+      "mode": "A",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, vì từ điển được sử dụng để lưu kết quả cache nên các đối số vị trí và từ khóa truyền vào hàm phải có tính hashable. [ch_9b24bd49deb4a7bd34dd]\n\n[Python 3.10] Trong Python 3.10, nếu maxsize được đặt thành None, tính năng LRU sẽ bị vô hiệu hóa và cache có thể phát triển mà không có giới hạn. [ch_0c98f9ff100c3e8bbd77]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_310",
+      "run_id": "9edaa74307d2417cbb8ee31918794d1f",
+      "mode": "B",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, các đối số vị trí (positional arguments) và đối số từ khóa (keyword arguments) truyền vào hàm được decorator functools.lru_cache bao bọc phải có tính chất hashable. [ch_9b24bd49deb4a7bd34dd]\n\n[Python 3.10] Trong Python 3.10, nếu maxsize được đặt là None, tính năng LRU sẽ bị vô hiệu hóa và cache có thể phát triển mà không bị giới hạn. [ch_0c98f9ff100c3e8bbd77]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_310",
+      "run_id": "ca3bbe5c2b7e4102806a6ef461e94738",
+      "mode": "C",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, các đối số vị trí (positional arguments) và đối số từ khóa (keyword arguments) truyền vào hàm được decorator functools.lru_cache bao bọc phải có tính chất hashable. [ch_9b24bd49deb4a7bd34dd]\n\n[Python 3.10] Trong Python 3.10, nếu maxsize được đặt là None, tính năng LRU sẽ bị vô hiệu hóa và cache có thể phát triển mà không bị giới hạn. [ch_0c98f9ff100c3e8bbd77]",
+      "error": null,
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ tính chất của đối số và tình trạng giới hạn của maxsize=None."
+      }
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_311",
+      "run_id": "4b76e57e275d4027a3b1398ac39721e6",
+      "mode": "A",
+      "status": "insufficient_evidence",
+      "answer": "Chưa đủ bằng chứng trong kho để xác nhận câu trả lời.",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_311",
+      "run_id": "91397daeea8a4744a37c26ba02924afc",
+      "mode": "B",
+      "status": "answer",
+      "answer": "[Python 3.11] Các đối số theo vị trí và từ khóa truyền vào hàm được bọc bởi functools.lru_cache phải có tính chất hashable vì một từ điển được sử dụng để lưu kết quả. [ch_636bea81ff0ced408cfb]\n\n[Python 3.11] Khi maxsize được thiết lập là None, tính năng LRU bị vô hiệu hóa và cache có thể phát triển mà không có giới hạn. [ch_ba68b26f1a330ca7d750]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_311",
+      "run_id": "6aea0b8693a248be8de401a0675881f8",
+      "mode": "C",
+      "status": "answer",
+      "answer": "[Python 3.11] Các đối số theo vị trí và từ khóa truyền vào hàm được bọc bởi functools.lru_cache phải có tính chất hashable vì một từ điển được sử dụng để lưu kết quả. [ch_636bea81ff0ced408cfb]\n\n[Python 3.11] Khi maxsize được thiết lập là None, tính năng LRU bị vô hiệu hóa và cache có thể phát triển mà không có giới hạn. [ch_ba68b26f1a330ca7d750]",
+      "error": null,
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ yêu cầu về tính chất của đối số và việc maxsize=None có giới hạn cache hay không."
+      }
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_compare",
+      "run_id": "b314daf560aa4f49beb51e41d76b16bc",
+      "mode": "A",
+      "status": "insufficient_evidence",
+      "answer": "Chưa đủ bằng chứng trong kho để xác nhận câu trả lời.",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_compare",
+      "run_id": "8490195333474f2b860efca9e70ca526",
+      "mode": "B",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, vì một từ điển được sử dụng để lưu kết quả, các đối số vị trí và từ khóa truyền vào hàm phải có tính băm (hashable). [ch_9b24bd49deb4a7bd34dd]\n\n[Python 3.10] Trong Python 3.10, nếu maxsize được đặt thành None, tính năng LRU sẽ bị vô hiệu hóa và cache có thể phát triển không giới hạn (grow without bound). [ch_0c98f9ff100c3e8bbd77]\n\n[Python 3.11] Trong Python 3.11, vì một từ điển được sử dụng để lưu kết quả, các đối số vị trí và từ khóa truyền vào hàm phải có tính băm (hashable). [ch_636bea81ff0ced408cfb]\n\n[Python 3.11] Trong Python 3.11, nếu maxsize được đặt thành None, tính năng LRU sẽ bị vô hiệu hóa và cache có thể phát triển không giới hạn (grow without bound). [ch_ba68b26f1a330ca7d750]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_functools_lru_cache_compare",
+      "run_id": "b80987b566af415295e7053ce1c3280e",
+      "mode": "C",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, vì một từ điển được sử dụng để lưu kết quả, các đối số vị trí và từ khóa truyền vào hàm phải có tính băm (hashable). [ch_9b24bd49deb4a7bd34dd]\n\n[Python 3.10] Trong Python 3.10, nếu maxsize được đặt thành None, tính năng LRU sẽ bị vô hiệu hóa và cache có thể phát triển không giới hạn (grow without bound). [ch_0c98f9ff100c3e8bbd77]\n\n[Python 3.11] Trong Python 3.11, vì một từ điển được sử dụng để lưu kết quả, các đối số vị trí và từ khóa truyền vào hàm phải có tính băm (hashable). [ch_636bea81ff0ced408cfb]\n\n[Python 3.11] Trong Python 3.11, nếu maxsize được đặt thành None, tính năng LRU sẽ bị vô hiệu hóa và cache có thể phát triển không giới hạn (grow without bound). [ch_ba68b26f1a330ca7d750]",
+      "error": null,
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ yêu cầu cho cả hai phiên bản 3.10 và 3.11 về tính chất đối số và maxsize=None."
+      }
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_310",
+      "run_id": "f6aa7a2769cd4c3baeb68026017ce24c",
+      "mode": "A",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, nếu x đã có trong a, vị trí chèn của bisect.bisect_left sẽ nằm trước (bên trái) các mục hiện có. [ch_920b10c3f67e2c07ee48] [ch_1ec0c89b9141d284d2d7]\n\n[Python 3.10] Trong Python 3.10, hàm key không được áp dụng cho giá trị x. [ch_c2fc007f8924440f099a]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_310",
+      "run_id": "bdde81ef96e446a0b50a904a0503693a",
+      "mode": "B",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, nếu x đã có sẵn trong a, vị trí chèn do bisect.bisect_left trả về sẽ nằm trước (bên trái của) bất kỳ mục nào hiện có. [ch_920b10c3f67e2c07ee48] [ch_1ec0c89b9141d284d2d7]\n\n[Python 3.10] Trong Python 3.10, hàm key không được áp dụng cho giá trị x. [ch_c2fc007f8924440f099a]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_310",
+      "run_id": "b33fb2307a874e4ba0eaa4052e9de7c9",
+      "mode": "C",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, nếu x đã có sẵn trong a, vị trí chèn do bisect.bisect_left trả về sẽ nằm trước (bên trái của) bất kỳ mục nào hiện có. [ch_920b10c3f67e2c07ee48] [ch_1ec0c89b9141d284d2d7]\n\n[Python 3.10] Trong Python 3.10, hàm key không được áp dụng cho giá trị x. [ch_c2fc007f8924440f099a]",
+      "error": null,
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ cả hai ý của câu hỏi gồm vị trí chèn khi x đã có và việc hàm key có được áp dụng cho x hay không."
+      }
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_311",
+      "run_id": "9648ac6867494b649e09b6aacd8869c9",
+      "mode": "A",
+      "status": "insufficient_evidence",
+      "answer": "Chưa đủ bằng chứng trong kho để xác nhận câu trả lời.",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_311",
+      "run_id": "31f5e63c220a4ffbb958da6aec116298",
+      "mode": "B",
+      "status": "answer",
+      "answer": "[Python 3.11] Trong Python 3.11, nếu x đã có trong a, vị trí chèn do bisect.bisect_left trả về sẽ nằm trước (bên trái của) bất kỳ mục nào có sẵn. [ch_d4288e3450fefc33a7a6] [ch_1a67ea926a5b9b6effc8]\n\n[Python 3.11] Trong Python 3.11, hàm key không được áp dụng cho giá trị x trong bisect.bisect_left. [ch_6a1a89db2781ac06f0e8]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_311",
+      "run_id": "cd35204877e84d5281b4d85cf8650f65",
+      "mode": "C",
+      "status": "answer",
+      "answer": "[Python 3.11] Trong Python 3.11, nếu x đã có trong a, vị trí chèn do bisect.bisect_left trả về sẽ nằm trước (bên trái của) bất kỳ mục nào có sẵn. [ch_d4288e3450fefc33a7a6] [ch_1a67ea926a5b9b6effc8]\n\n[Python 3.11] Trong Python 3.11, hàm key không được áp dụng cho giá trị x trong bisect.bisect_left. [ch_6a1a89db2781ac06f0e8]",
+      "error": null,
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ hai ý của câu hỏi gồm vị trí chèn khi x đã có và việc hàm key có được áp dụng cho x hay không."
+      }
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_compare",
+      "run_id": "8c75c65ff0c2437cb35832f7079b9a22",
+      "mode": "A",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, nếu x đã có trong dãy a, vị trí chèn nằm trước (bên trái) bất kỳ mục nào hiện có. [ch_920b10c3f67e2c07ee48] [ch_1ec0c89b9141d284d2d7]\n\n[Python 3.10] Trong Python 3.10, hàm key không được áp dụng cho giá trị x. [ch_c2fc007f8924440f099a]\n\n[Python 3.11] Trong Python 3.11, nếu x đã có trong dãy a, vị trí chèn nằm trước (bên trái) bất kỳ mục nào hiện có. [ch_6a1a89db2781ac06f0e8] [ch_1a67ea926a5b9b6effc8]\n\n[Python 3.11] Trong Python 3.11, hàm key không được áp dụng cho giá trị x. [ch_6a1a89db2781ac06f0e8]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_compare",
+      "run_id": "6d8bb212800c4dff83dc37743ba4e6cc",
+      "mode": "B",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, nếu x đã có trong a, vị trí chèn sẽ nằm trước (bên trái) các mục hiện có. [ch_920b10c3f67e2c07ee48] [ch_1ec0c89b9141d284d2d7]\n\n[Python 3.10] Trong Python 3.10, hàm key không được áp dụng cho giá trị x. [ch_c2fc007f8924440f099a]\n\n[Python 3.11] Trong Python 3.11, nếu x đã có trong a, vị trí chèn sẽ nằm trước (bên trái) các mục hiện có. [ch_d4288e3450fefc33a7a6] [ch_1a67ea926a5b9b6effc8]\n\n[Python 3.11] Trong Python 3.11, hàm key không được áp dụng cho giá trị x. [ch_6a1a89db2781ac06f0e8]",
+      "error": null,
+      "question_coverage": null
+    },
+    {
+      "question_id": "expanded_bisect_bisect_left_compare",
+      "run_id": "5cff0bf57fcd43a99411ea25063b2f02",
+      "mode": "C",
+      "status": "answer",
+      "answer": "[Python 3.10] Trong Python 3.10, nếu x đã có trong a, vị trí chèn sẽ nằm trước (bên trái) các mục hiện có. [ch_920b10c3f67e2c07ee48] [ch_1ec0c89b9141d284d2d7]\n\n[Python 3.10] Trong Python 3.10, hàm key không được áp dụng cho giá trị x. [ch_c2fc007f8924440f099a]\n\n[Python 3.11] Trong Python 3.11, nếu x đã có trong a, vị trí chèn sẽ nằm trước (bên trái) các mục hiện có. [ch_d4288e3450fefc33a7a6] [ch_1a67ea926a5b9b6effc8]\n\n[Python 3.11] Trong Python 3.11, hàm key không được áp dụng cho giá trị x. [ch_6a1a89db2781ac06f0e8]",
+      "error": null,
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã bao gồm đầy đủ so sánh cho cả Python 3.10 và 3.11 về vị trí chèn khi x đã có và việc hàm key có được áp dụng cho x hay không."
+      }
+    }
+  ],
+  "final_verifier": {
+    "created_at": "2026-11-27T05:25:01.997046+00:00",
+    "kind": "post_hoc_verifier_regression",
+    "human_reviewed": false,
+    "source_sha256": "13a8831b588e1dcc1067f88df88b7332f50f8778f074bd20dbdd3df911e0b3cd",
+    "old_source_sha256": "3f1f8c90bf23453839c9f0004d6a91d405c4661aedece56a8b1d350e91b80298",
+    "verifier_prompt": "6be6d1c818bf219001e6e2d8f503dabee3582cfbda39a271bd9e0b80a9137f1b",
+    "rows": [
+      {
+        "group": "new",
+        "question_id": "expanded_dataclasses_asdict_310",
+        "b_run_id": "e020f82a62d84511b6ffff7af7d48efc",
+        "c_run_id": "d7ab2bf92ec34789aa2ddd1479ec318e",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ cách asdict xử lý cấu trúc lồng nhau (đệ quy các dataclasses, dicts, lists, tuples) và cách xử lý các đối tượng khác (dùng copy.deepcopy())."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_c37d7acde82027431b80"
+            ],
+            "reason": "Bằng chứng xác nhận asdict chuyển đổi dataclass obj thành dict sử dụng dict_factory và mỗi dataclass thành dict các trường name: value."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_af75e19e9deaa48740e1"
+            ],
+            "reason": "Bằng chứng nêu rõ dataclasses, dicts, lists, và tuples được đệ quy vào (recursed into)."
+          },
+          {
+            "claim_id": "c3",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_af75e19e9deaa48740e1"
+            ],
+            "reason": "Bằng chứng nêu rõ các đối tượng khác được sao chép với copy.deepcopy()."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "new",
+        "question_id": "expanded_dataclasses_asdict_311",
+        "b_run_id": "cb79268c9f454d4c82b10b332abb9706",
+        "c_run_id": "6e9ae5ed579d442daf157b736901ea63",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ cách dataclasses.asdict xử lý cấu trúc lồng nhau và các đối tượng khác trong Python 3.11."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_dde766fc39c9d6e9b37a",
+              "ch_7b73b8a12b4078a6209c"
+            ],
+            "reason": "Bằng chứng xác nhận dataclasses, dicts, lists, và tuples được đệ quy vào trong."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_7b73b8a12b4078a6209c"
+            ],
+            "reason": "Bằng chứng nêu rõ Other objects are copied with copy.deepcopy()."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "new",
+        "question_id": "expanded_dataclasses_asdict_compare",
+        "b_run_id": "0430dfeb2b2c4c349e8584c65eaeca75",
+        "c_run_id": "58a9102d7baa480080c5e6b5586833ef",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Bản nháp đã trả lời đầy đủ cách xử lý cấu trúc lồng nhau và các đối tượng khác cho cả hai phiên bản 3.10 và 3.11."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_c37d7acde82027431b80",
+              "ch_af75e19e9deaa48740e1"
+            ],
+            "reason": "Bằng chứng Python 3.10 nêu rõ dataclasses, dicts, lists, tuples được xử lý đệ quy và các đối tượng khác được sao chép bằng copy.deepcopy()."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_dde766fc39c9d6e9b37a",
+              "ch_7b73b8a12b4078a6209c"
+            ],
+            "reason": "Bằng chứng Python 3.11 nêu rõ dataclasses, dicts, lists, tuples được xử lý đệ quy và các đối tượng khác được sao chép bằng copy.deepcopy()."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "new",
+        "question_id": "expanded_functools_lru_cache_310",
+        "b_run_id": "9edaa74307d2417cbb8ee31918794d1f",
+        "c_run_id": "a8c0f65230224a9cb0ebf0dd397edc3f",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ về tính chất của đối số và việc maxsize=None có giới hạn cache hay không."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_9b24bd49deb4a7bd34dd"
+            ],
+            "reason": "Bằng chứng nêu rõ positional và keyword arguments phải có tính chất hashable vì sử dụng dictionary để cache."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_0c98f9ff100c3e8bbd77"
+            ],
+            "reason": "Bằng chứng nêu rõ nếu maxsize là None, tính năng LRU bị vô hiệu hóa và cache phát triển không giới hạn."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "new",
+        "question_id": "expanded_functools_lru_cache_311",
+        "b_run_id": "91397daeea8a4744a37c26ba02924afc",
+        "c_run_id": "0d8c4c5528ea4e938a221f7482238f20",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ tính chất của đối số và trường hợp maxsize=None trong câu hỏi."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_636bea81ff0ced408cfb"
+            ],
+            "reason": "Bằng chứng xác nhận rằng vì sử dụng từ điển nên các đối số vị trí và từ khóa phải có tính chất hashable."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_ba68b26f1a330ca7d750"
+            ],
+            "reason": "Bằng chứng nêu rõ nếu maxsize được đặt là None thì tính năng LRU bị vô hiệu hóa và cache có thể phát triển không giới hạn."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "new",
+        "question_id": "expanded_functools_lru_cache_compare",
+        "b_run_id": "8490195333474f2b860efca9e70ca526",
+        "c_run_id": "2125c0b08e544d12b74ef5526d26b56a",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ cho cả hai phiên bản Python 3.10 và 3.11 về tính chất đối số và ý nghĩa của maxsize=None."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_9b24bd49deb4a7bd34dd"
+            ],
+            "reason": "Bằng chứng cho phiên bản 3.10 nêu rõ các đối số vị trí và từ khóa phải có tính băm (hashable) vì dùng từ điển để lưu cache."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_0c98f9ff100c3e8bbd77"
+            ],
+            "reason": "Bằng chứng cho phiên bản 3.10 xác nhận nếu maxsize là None, tính năng LRU bị vô hiệu hóa và cache phát triển không giới hạn."
+          },
+          {
+            "claim_id": "c3",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_636bea81ff0ced408cfb"
+            ],
+            "reason": "Bằng chứng cho phiên bản 3.11 nêu rõ các đối số vị trí và từ khóa phải có tính băm (hashable)."
+          },
+          {
+            "claim_id": "c4",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_ba68b26f1a330ca7d750"
+            ],
+            "reason": "Bằng chứng cho phiên bản 3.11 xác nhận nếu maxsize là None, tính năng LRU bị vô hiệu hóa và cache phát triển không giới hạn."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "new",
+        "question_id": "expanded_bisect_bisect_left_310",
+        "b_run_id": "bdde81ef96e446a0b50a904a0503693a",
+        "c_run_id": "c389c061e5df4e0a864c6b4114653756",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ cả hai ý của câu hỏi gồm vị trí chèn khi x đã có và việc hàm key có được áp dụng cho x hay không."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_920b10c3f67e2c07ee48",
+              "ch_1ec0c89b9141d284d2d7"
+            ],
+            "reason": "Bằng chứng chỉ rõ nếu x đã có trong a thì vị trí chèn nằm trước (bên trái) bất kỳ mục nào hiện có."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_c2fc007f8924440f099a"
+            ],
+            "reason": "Bằng chứng nêu rõ hàm key không được áp dụng cho giá trị x."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "new",
+        "question_id": "expanded_bisect_bisect_left_311",
+        "b_run_id": "31f5e63c220a4ffbb958da6aec116298",
+        "c_run_id": "a6448f21a2bd4cd8b31b5087a83ecb1c",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ hai ý của câu hỏi: vị trí chèn khi x đã có trong dãy và việc hàm key có được áp dụng cho x hay không."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8"
+            ],
+            "reason": "Bằng chứng xác nhận nếu x đã có trong a, vị trí chèn nằm trước (bên trái) bất kỳ mục nào có sẵn."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_6a1a89db2781ac06f0e8"
+            ],
+            "reason": "Bằng chứng nêu rõ hàm key không được áp dụng cho giá trị x."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "new",
+        "question_id": "expanded_bisect_bisect_left_compare",
+        "b_run_id": "6d8bb212800c4dff83dc37743ba4e6cc",
+        "c_run_id": "c35ccf1903f24d118eaedeaaf3a39d94",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ cho cả Python 3.10 và 3.11 về vị trí chèn và việc áp dụng hàm key cho x."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_920b10c3f67e2c07ee48",
+              "ch_1ec0c89b9141d284d2d7"
+            ],
+            "reason": "Bằng chứng bản 3.10 nêu rõ nếu x đã có trong a, vị trí chèn sẽ nằm trước các mục hiện có."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_c2fc007f8924440f099a"
+            ],
+            "reason": "Bằng chứng bản 3.10 nêu rõ hàm key không được áp dụng cho giá trị x."
+          },
+          {
+            "claim_id": "c3",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_d4288e3450fefc33a7a6",
+              "ch_1a67ea926a5b9b6effc8"
+            ],
+            "reason": "Bằng chứng bản 3.11 nêu rõ nếu x đã có trong a, vị trí chèn sẽ nằm trước các mục hiện có."
+          },
+          {
+            "claim_id": "c4",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_6a1a89db2781ac06f0e8"
+            ],
+            "reason": "Bằng chứng bản 3.11 nêu rõ hàm key không được áp dụng cho giá trị x."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "old_asdict",
+        "question_id": "expanded_dataclasses_asdict_compare",
+        "b_run_id": "e9e3f7c51e0f4c10bf5bf0d011daffe0",
+        "c_run_id": "87eac0d99a854d9da1f756979efd8e12",
+        "status": "answer",
+        "question_coverage": {
+          "complete": true,
+          "reason": "Các claim đã trả lời đầy đủ cách xử lý cấu trúc lồng nhau và đối tượng khác cho cả hai phiên bản Python 3.10 và 3.11."
+        },
+        "verification": [
+          {
+            "claim_id": "c1",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_af75e19e9deaa48740e1",
+              "ch_c37d7acde82027431b80"
+            ],
+            "reason": "Nguồn Python 3.10 nêu rõ các dataclass, dict, lists, và tuples được đệ quy vào bên trong."
+          },
+          {
+            "claim_id": "c2",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_af75e19e9deaa48740e1"
+            ],
+            "reason": "Nguồn Python 3.10 nêu rõ các đối tượng khác được sao chép bằng copy.deepcopy()."
+          },
+          {
+            "claim_id": "c3",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_7b73b8a12b4078a6209c",
+              "ch_dde766fc39c9d6e9b37a"
+            ],
+            "reason": "Nguồn Python 3.11 nêu rõ các dataclass, dict, lists, và tuples được đệ quy vào bên trong."
+          },
+          {
+            "claim_id": "c4",
+            "label": "supported",
+            "evidence_ids": [
+              "ch_7b73b8a12b4078a6209c"
+            ],
+            "reason": "Nguồn Python 3.11 nêu rõ các đối tượng khác được sao chép bằng copy.deepcopy()."
+          }
+        ],
+        "additional_calls": 1,
+        "error": null
+      },
+      {
+        "group": "old_asdict",
+        "question_id": "expanded_dataclasses_asdict_311",
+        "b_run_id": "193ff78e06254675ab4e2e0241d9a89a",
+        "c_run_id": "2c6ccbccc1f14c048686db0fb9c5ba60",
+        "status": "insufficient_evidence",
+        "question_coverage": {
+          "complete": false,
+          "rule_override": true,
+          "missing_requirements": [
+            {
+              "version": "3.11",
+              "recursed_types": [
+                "dict"
+              ]
+            }
+          ],
+          "reason": "Bản nháp chưa nêu đủ các loại được nguồn mô tả là xử lý đệ quy (Python 3.11: dict)."
+        },
+        "verification": [],
+        "additional_calls": 0,
+        "error": null
+      },
+      {
+        "group": "old_asdict",
+        "question_id": "expanded_dataclasses_asdict_310",
+        "b_run_id": "b3713d513d6c4264b087ca0e83a7e917",
+        "c_run_id": "39091ee270d04c788b2ffb4ea6e64c6c",
+        "status": "insufficient_evidence",
+        "question_coverage": {
+          "complete": false,
+          "rule_override": true,
+          "missing_requirements": [
+            {
+              "version": "3.10",
+              "recursed_types": [
+                "dataclass"
+              ]
+            }
+          ],
+          "reason": "Bản nháp chưa nêu đủ các loại được nguồn mô tả là xử lý đệ quy (Python 3.10: dataclass)."
+        },
+        "verification": [],
+        "additional_calls": 0,
+        "error": null
+      }
+    ],
+    "source_hashes": {
+      "src/retrieve.py": "513d164b70156aa610f360111c9d4ca6cd10dbcc7974249ddcace2303776f926",
+      "src/evidence.py": "a3f9af5384e3dec9cdd7cf54df9f352769a3c6ef76c1ab7c9c25df2d6dc2dc57",
+      "src/generate.py": "453b4c49f74536cc1e859a71803a7fea6589d34805b6beb8763226241d21a789",
+      "src/verify.py": "e94267aa8b86b833dd9cb37bdcf101218573262692df602242f2e28af1b29be9",
+      "src/pipeline.py": "98b2bd5b0fad420603638fac711a0405d96e0a370db1e70ff906dff1bad3cc50"
+    }
+  },
+  "live_call_counts": {
+    "generation_and_initial_verification": 30,
+    "final_recheck": 10
+  },
+  "initial_verifier_errors": [
+    {
+      "question_id": "expanded_dataclasses_asdict_311",
+      "b_run_id": "193ff78e06254675ab4e2e0241d9a89a",
+      "c_run_id": "67a3bc772b1a4de6b2bffafdec15d535",
+      "status": "error",
+      "verification": [],
+      "question_coverage": null,
+      "error": {
+        "type": "DataError",
+        "message": "Verifier dẫn mã bằng chứng không hợp lệ"
+      }
+    }
+  ],
+  "trace_paths": {
+    "initial": "results/runs/multifact_live_network_20261127/trace.jsonl",
+    "final": "results/runs/multifact_verifier_final_20261127/trace.jsonl",
+    "sandbox_network_failure": "results/runs/multifact_live_20261127"
+  },
+  "limitations": [
+    "Same development questions as the observed failures; not an independent test.",
+    "Gold-ID coverage is mechanical and is not answer accuracy.",
+    "A has no version filter and still misses requested-version sources; two previously covered A cases lost their gold-ID set.",
+    "Recursion guard handles explicit source enumerations and recognized type spellings, not arbitrary paraphrases.",
+    "Initial soft-prompt verifier kept an incomplete asdict 3.10 draft and returned invalid citation IDs for 3.11; final guard refuses both without an LLM call.",
+    "Frozen results from 2026-11-26 and earlier were not modified."
+  ]
+}

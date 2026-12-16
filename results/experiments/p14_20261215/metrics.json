@@ -1,0 +1,797 @@
+{
+  "all": {
+    "A": {
+      "requests": 48,
+      "answered": 34,
+      "human_scored_answers": 34,
+      "accuracy_gold_answerable": {
+        "numerator": 30,
+        "denominator": 48,
+        "value": 0.625,
+        "pending_review": 0
+      },
+      "accuracy_when_answered": {
+        "numerator": 30,
+        "denominator": 34,
+        "value": 0.8823529411764706,
+        "pending_review": 0
+      },
+      "coverage_all": {
+        "numerator": 34,
+        "denominator": 48,
+        "value": 0.7083333333333334
+      },
+      "coverage_gold_answerable": {
+        "numerator": 34,
+        "denominator": 48,
+        "value": 0.7083333333333334
+      },
+      "version_error_rate": {
+        "numerator": 1,
+        "denominator": 34,
+        "value": 0.029411764705882353,
+        "pending_review": 0
+      },
+      "citation_precision": {
+        "numerator": 73,
+        "denominator": 79,
+        "value": 0.9240506329113924,
+        "pending_review": 0
+      },
+      "citation_completeness": {
+        "numerator": 61,
+        "denominator": 65,
+        "value": 0.9384615384615385,
+        "pending_review": 0
+      },
+      "action_accuracy": {
+        "numerator": 34,
+        "denominator": 48,
+        "value": 0.7083333333333334
+      },
+      "retrieval_sufficient": {
+        "numerator": 34,
+        "denominator": 48,
+        "value": 0.7083333333333334,
+        "pending_review": 0
+      },
+      "retrieval_single_source": {
+        "numerator": 23,
+        "denominator": 34,
+        "value": 0.6764705882352942
+      },
+      "retrieval_multiple_sources": {
+        "numerator": 11,
+        "denominator": 14,
+        "value": 0.7857142857142857
+      },
+      "error_rate": {
+        "numerator": 3,
+        "denominator": 48,
+        "value": 0.0625
+      },
+      "latency_median_ms": 7038.576850000027,
+      "latency_p95_ms": 56075.773200000185,
+      "usage_complete": false,
+      "recorded_tokens": {
+        "input_tokens": 143740,
+        "output_tokens": 7813,
+        "thought_tokens": 0,
+        "total_tokens": 151553,
+        "calls": 73
+      },
+      "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ"
+    },
+    "B": {
+      "requests": 48,
+      "answered": 35,
+      "human_scored_answers": 35,
+      "accuracy_gold_answerable": {
+        "numerator": 33,
+        "denominator": 48,
+        "value": 0.6875,
+        "pending_review": 0
+      },
+      "accuracy_when_answered": {
+        "numerator": 33,
+        "denominator": 35,
+        "value": 0.9428571428571428,
+        "pending_review": 0
+      },
+      "coverage_all": {
+        "numerator": 35,
+        "denominator": 48,
+        "value": 0.7291666666666666
+      },
+      "coverage_gold_answerable": {
+        "numerator": 35,
+        "denominator": 48,
+        "value": 0.7291666666666666
+      },
+      "version_error_rate": {
+        "numerator": 0,
+        "denominator": 35,
+        "value": 0.0,
+        "pending_review": 0
+      },
+      "citation_precision": {
+        "numerator": 75,
+        "denominator": 76,
+        "value": 0.9868421052631579,
+        "pending_review": 0
+      },
+      "citation_completeness": {
+        "numerator": 61,
+        "denominator": 62,
+        "value": 0.9838709677419355,
+        "pending_review": 0
+      },
+      "action_accuracy": {
+        "numerator": 35,
+        "denominator": 48,
+        "value": 0.7291666666666666
+      },
+      "retrieval_sufficient": {
+        "numerator": 40,
+        "denominator": 48,
+        "value": 0.8333333333333334,
+        "pending_review": 0
+      },
+      "retrieval_single_source": {
+        "numerator": 26,
+        "denominator": 34,
+        "value": 0.7647058823529411
+      },
+      "retrieval_multiple_sources": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1.0
+      },
+      "error_rate": {
+        "numerator": 6,
+        "denominator": 48,
+        "value": 0.125
+      },
+      "latency_median_ms": 5434.003049999774,
+      "latency_p95_ms": 74807.57489999996,
+      "usage_complete": false,
+      "recorded_tokens": {
+        "input_tokens": 129739,
+        "output_tokens": 7571,
+        "thought_tokens": 0,
+        "total_tokens": 137310,
+        "calls": 76
+      },
+      "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ"
+    },
+    "C": {
+      "requests": 48,
+      "answered": 33,
+      "human_scored_answers": 33,
+      "accuracy_gold_answerable": {
+        "numerator": 31,
+        "denominator": 48,
+        "value": 0.6458333333333334,
+        "pending_review": 0
+      },
+      "accuracy_when_answered": {
+        "numerator": 31,
+        "denominator": 33,
+        "value": 0.9393939393939394,
+        "pending_review": 0
+      },
+      "coverage_all": {
+        "numerator": 33,
+        "denominator": 48,
+        "value": 0.6875
+      },
+      "coverage_gold_answerable": {
+        "numerator": 33,
+        "denominator": 48,
+        "value": 0.6875
+      },
+      "version_error_rate": {
+        "numerator": 0,
+        "denominator": 33,
+        "value": 0.0,
+        "pending_review": 0
+      },
+      "citation_precision": {
+        "numerator": 68,
+        "denominator": 69,
+        "value": 0.9855072463768116,
+        "pending_review": 0
+      },
+      "citation_completeness": {
+        "numerator": 58,
+        "denominator": 59,
+        "value": 0.9830508474576272,
+        "pending_review": 0
+      },
+      "action_accuracy": {
+        "numerator": 33,
+        "denominator": 48,
+        "value": 0.6875
+      },
+      "retrieval_sufficient": {
+        "numerator": 40,
+        "denominator": 48,
+        "value": 0.8333333333333334,
+        "pending_review": 0
+      },
+      "retrieval_single_source": {
+        "numerator": 26,
+        "denominator": 34,
+        "value": 0.7647058823529411
+      },
+      "retrieval_multiple_sources": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1.0
+      },
+      "error_rate": {
+        "numerator": 8,
+        "denominator": 48,
+        "value": 0.16666666666666666
+      },
+      "latency_median_ms": 21401.5303999995,
+      "latency_p95_ms": 78961.17539999977,
+      "usage_complete": false,
+      "recorded_tokens": {
+        "input_tokens": 278083,
+        "output_tokens": 15462,
+        "thought_tokens": 0,
+        "total_tokens": 293545,
+        "calls": 130
+      },
+      "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ",
+      "paired_verification": {
+        "correct": {
+          "answer": 31,
+          "insufficient_evidence": 0,
+          "error": 2
+        },
+        "incorrect": {
+          "answer": 2,
+          "insufficient_evidence": 0,
+          "error": 0
+        },
+        "pending_review": {
+          "answer": 0,
+          "insufficient_evidence": 0,
+          "error": 0
+        }
+      }
+    }
+  },
+  "shared": {
+    "A": {
+      "requests": 30,
+      "answered": 19,
+      "human_scored_answers": 19,
+      "accuracy_gold_answerable": {
+        "numerator": 18,
+        "denominator": 30,
+        "value": 0.6,
+        "pending_review": 0
+      },
+      "accuracy_when_answered": {
+        "numerator": 18,
+        "denominator": 19,
+        "value": 0.9473684210526315,
+        "pending_review": 0
+      },
+      "coverage_all": {
+        "numerator": 19,
+        "denominator": 30,
+        "value": 0.6333333333333333
+      },
+      "coverage_gold_answerable": {
+        "numerator": 19,
+        "denominator": 30,
+        "value": 0.6333333333333333
+      },
+      "version_error_rate": {
+        "numerator": 0,
+        "denominator": 19,
+        "value": 0.0,
+        "pending_review": 0
+      },
+      "citation_precision": {
+        "numerator": 41,
+        "denominator": 45,
+        "value": 0.9111111111111111,
+        "pending_review": 0
+      },
+      "citation_completeness": {
+        "numerator": 34,
+        "denominator": 36,
+        "value": 0.9444444444444444,
+        "pending_review": 0
+      },
+      "action_accuracy": {
+        "numerator": 19,
+        "denominator": 30,
+        "value": 0.6333333333333333
+      },
+      "retrieval_sufficient": {
+        "numerator": 20,
+        "denominator": 30,
+        "value": 0.6666666666666666,
+        "pending_review": 0
+      },
+      "retrieval_single_source": {
+        "numerator": 16,
+        "denominator": 26,
+        "value": 0.6153846153846154
+      },
+      "retrieval_multiple_sources": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "error_rate": {
+        "numerator": 2,
+        "denominator": 30,
+        "value": 0.06666666666666667
+      },
+      "latency_median_ms": 8859.7206000004,
+      "latency_p95_ms": 58963.47910000077,
+      "usage_complete": false,
+      "recorded_tokens": {
+        "input_tokens": 86001,
+        "output_tokens": 4247,
+        "thought_tokens": 0,
+        "total_tokens": 90248,
+        "calls": 48
+      },
+      "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ"
+    },
+    "B": {
+      "requests": 30,
+      "answered": 18,
+      "human_scored_answers": 18,
+      "accuracy_gold_answerable": {
+        "numerator": 17,
+        "denominator": 30,
+        "value": 0.5666666666666667,
+        "pending_review": 0
+      },
+      "accuracy_when_answered": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444,
+        "pending_review": 0
+      },
+      "coverage_all": {
+        "numerator": 18,
+        "denominator": 30,
+        "value": 0.6
+      },
+      "coverage_gold_answerable": {
+        "numerator": 18,
+        "denominator": 30,
+        "value": 0.6
+      },
+      "version_error_rate": {
+        "numerator": 0,
+        "denominator": 18,
+        "value": 0.0,
+        "pending_review": 0
+      },
+      "citation_precision": {
+        "numerator": 33,
+        "denominator": 34,
+        "value": 0.9705882352941176,
+        "pending_review": 0
+      },
+      "citation_completeness": {
+        "numerator": 28,
+        "denominator": 29,
+        "value": 0.9655172413793104,
+        "pending_review": 0
+      },
+      "action_accuracy": {
+        "numerator": 18,
+        "denominator": 30,
+        "value": 0.6
+      },
+      "retrieval_sufficient": {
+        "numerator": 22,
+        "denominator": 30,
+        "value": 0.7333333333333333,
+        "pending_review": 0
+      },
+      "retrieval_single_source": {
+        "numerator": 18,
+        "denominator": 26,
+        "value": 0.6923076923076923
+      },
+      "retrieval_multiple_sources": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "error_rate": {
+        "numerator": 5,
+        "denominator": 30,
+        "value": 0.16666666666666666
+      },
+      "latency_median_ms": 5483.628600000884,
+      "latency_p95_ms": 74807.57489999996,
+      "usage_complete": false,
+      "recorded_tokens": {
+        "input_tokens": 73163,
+        "output_tokens": 3567,
+        "thought_tokens": 0,
+        "total_tokens": 76730,
+        "calls": 48
+      },
+      "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ"
+    },
+    "C": {
+      "requests": 30,
+      "answered": 16,
+      "human_scored_answers": 16,
+      "accuracy_gold_answerable": {
+        "numerator": 15,
+        "denominator": 30,
+        "value": 0.5,
+        "pending_review": 0
+      },
+      "accuracy_when_answered": {
+        "numerator": 15,
+        "denominator": 16,
+        "value": 0.9375,
+        "pending_review": 0
+      },
+      "coverage_all": {
+        "numerator": 16,
+        "denominator": 30,
+        "value": 0.5333333333333333
+      },
+      "coverage_gold_answerable": {
+        "numerator": 16,
+        "denominator": 30,
+        "value": 0.5333333333333333
+      },
+      "version_error_rate": {
+        "numerator": 0,
+        "denominator": 16,
+        "value": 0.0,
+        "pending_review": 0
+      },
+      "citation_precision": {
+        "numerator": 26,
+        "denominator": 27,
+        "value": 0.9629629629629629,
+        "pending_review": 0
+      },
+      "citation_completeness": {
+        "numerator": 25,
+        "denominator": 26,
+        "value": 0.9615384615384616,
+        "pending_review": 0
+      },
+      "action_accuracy": {
+        "numerator": 16,
+        "denominator": 30,
+        "value": 0.5333333333333333
+      },
+      "retrieval_sufficient": {
+        "numerator": 22,
+        "denominator": 30,
+        "value": 0.7333333333333333,
+        "pending_review": 0
+      },
+      "retrieval_single_source": {
+        "numerator": 18,
+        "denominator": 26,
+        "value": 0.6923076923076923
+      },
+      "retrieval_multiple_sources": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0
+      },
+      "error_rate": {
+        "numerator": 7,
+        "denominator": 30,
+        "value": 0.23333333333333334
+      },
+      "latency_median_ms": 21558.902650000164,
+      "latency_p95_ms": 74807.57520000043,
+      "usage_complete": false,
+      "recorded_tokens": {
+        "input_tokens": 141159,
+        "output_tokens": 6983,
+        "thought_tokens": 0,
+        "total_tokens": 148142,
+        "calls": 77
+      },
+      "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ",
+      "paired_verification": {
+        "correct": {
+          "answer": 15,
+          "insufficient_evidence": 0,
+          "error": 2
+        },
+        "incorrect": {
+          "answer": 1,
+          "insufficient_evidence": 0,
+          "error": 0
+        },
+        "pending_review": {
+          "answer": 0,
+          "insufficient_evidence": 0,
+          "error": 0
+        }
+      }
+    }
+  },
+  "includes_312": {
+    "A": {
+      "requests": 18,
+      "answered": 15,
+      "human_scored_answers": 15,
+      "accuracy_gold_answerable": {
+        "numerator": 12,
+        "denominator": 18,
+        "value": 0.6666666666666666,
+        "pending_review": 0
+      },
+      "accuracy_when_answered": {
+        "numerator": 12,
+        "denominator": 15,
+        "value": 0.8,
+        "pending_review": 0
+      },
+      "coverage_all": {
+        "numerator": 15,
+        "denominator": 18,
+        "value": 0.8333333333333334
+      },
+      "coverage_gold_answerable": {
+        "numerator": 15,
+        "denominator": 18,
+        "value": 0.8333333333333334
+      },
+      "version_error_rate": {
+        "numerator": 1,
+        "denominator": 15,
+        "value": 0.06666666666666667,
+        "pending_review": 0
+      },
+      "citation_precision": {
+        "numerator": 32,
+        "denominator": 34,
+        "value": 0.9411764705882353,
+        "pending_review": 0
+      },
+      "citation_completeness": {
+        "numerator": 27,
+        "denominator": 29,
+        "value": 0.9310344827586207,
+        "pending_review": 0
+      },
+      "action_accuracy": {
+        "numerator": 15,
+        "denominator": 18,
+        "value": 0.8333333333333334
+      },
+      "retrieval_sufficient": {
+        "numerator": 14,
+        "denominator": 18,
+        "value": 0.7777777777777778,
+        "pending_review": 0
+      },
+      "retrieval_single_source": {
+        "numerator": 7,
+        "denominator": 8,
+        "value": 0.875
+      },
+      "retrieval_multiple_sources": {
+        "numerator": 7,
+        "denominator": 10,
+        "value": 0.7
+      },
+      "error_rate": {
+        "numerator": 1,
+        "denominator": 18,
+        "value": 0.05555555555555555
+      },
+      "latency_median_ms": 4976.48449999997,
+      "latency_p95_ms": 54267.59160000074,
+      "usage_complete": false,
+      "recorded_tokens": {
+        "input_tokens": 57739,
+        "output_tokens": 3566,
+        "thought_tokens": 0,
+        "total_tokens": 61305,
+        "calls": 25
+      },
+      "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ"
+    },
+    "B": {
+      "requests": 18,
+      "answered": 17,
+      "human_scored_answers": 17,
+      "accuracy_gold_answerable": {
+        "numerator": 16,
+        "denominator": 18,
+        "value": 0.8888888888888888,
+        "pending_review": 0
+      },
+      "accuracy_when_answered": {
+        "numerator": 16,
+        "denominator": 17,
+        "value": 0.9411764705882353,
+        "pending_review": 0
+      },
+      "coverage_all": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "coverage_gold_answerable": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "version_error_rate": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0,
+        "pending_review": 0
+      },
+      "citation_precision": {
+        "numerator": 42,
+        "denominator": 42,
+        "value": 1.0,
+        "pending_review": 0
+      },
+      "citation_completeness": {
+        "numerator": 33,
+        "denominator": 33,
+        "value": 1.0,
+        "pending_review": 0
+      },
+      "action_accuracy": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "retrieval_sufficient": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0,
+        "pending_review": 0
+      },
+      "retrieval_single_source": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "retrieval_multiple_sources": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "error_rate": {
+        "numerator": 1,
+        "denominator": 18,
+        "value": 0.05555555555555555
+      },
+      "latency_median_ms": 5434.003049999774,
+      "latency_p95_ms": 77064.9099000002,
+      "usage_complete": false,
+      "recorded_tokens": {
+        "input_tokens": 56576,
+        "output_tokens": 4004,
+        "thought_tokens": 0,
+        "total_tokens": 60580,
+        "calls": 28
+      },
+      "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ"
+    },
+    "C": {
+      "requests": 18,
+      "answered": 17,
+      "human_scored_answers": 17,
+      "accuracy_gold_answerable": {
+        "numerator": 16,
+        "denominator": 18,
+        "value": 0.8888888888888888,
+        "pending_review": 0
+      },
+      "accuracy_when_answered": {
+        "numerator": 16,
+        "denominator": 17,
+        "value": 0.9411764705882353,
+        "pending_review": 0
+      },
+      "coverage_all": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "coverage_gold_answerable": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "version_error_rate": {
+        "numerator": 0,
+        "denominator": 17,
+        "value": 0.0,
+        "pending_review": 0
+      },
+      "citation_precision": {
+        "numerator": 42,
+        "denominator": 42,
+        "value": 1.0,
+        "pending_review": 0
+      },
+      "citation_completeness": {
+        "numerator": 33,
+        "denominator": 33,
+        "value": 1.0,
+        "pending_review": 0
+      },
+      "action_accuracy": {
+        "numerator": 17,
+        "denominator": 18,
+        "value": 0.9444444444444444
+      },
+      "retrieval_sufficient": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0,
+        "pending_review": 0
+      },
+      "retrieval_single_source": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0
+      },
+      "retrieval_multiple_sources": {
+        "numerator": 10,
+        "denominator": 10,
+        "value": 1.0
+      },
+      "error_rate": {
+        "numerator": 1,
+        "denominator": 18,
+        "value": 0.05555555555555555
+      },
+      "latency_median_ms": 20957.052349999685,
+      "latency_p95_ms": 130524.8978999989,
+      "usage_complete": false,
+      "recorded_tokens": {
+        "input_tokens": 136924,
+        "output_tokens": 8479,
+        "thought_tokens": 0,
+        "total_tokens": 145403,
+        "calls": 53
+      },
+      "cost": "Chưa đo: cần đơn giá theo model, thời điểm, loại token và usage đầy đủ",
+      "paired_verification": {
+        "correct": {
+          "answer": 16,
+          "insufficient_evidence": 0,
+          "error": 0
+        },
+        "incorrect": {
+          "answer": 1,
+          "insufficient_evidence": 0,
+          "error": 0
+        },
+        "pending_review": {
+          "answer": 0,
+          "insufficient_evidence": 0,
+          "error": 0
+        }
+      }
+    }
+  }
+}

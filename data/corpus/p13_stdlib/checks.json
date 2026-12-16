@@ -1,0 +1,1723 @@
+{
+  "synthetic_generation": true,
+  "corpus": "e6ce696e8db1f580c540cf27ebc0a9ebfaf821c2dc2a047e54b300072a06958a",
+  "rows": [
+    {
+      "question": "Python 3.12 mô tả itertools.batched thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "note_cf541e00c566a6ee689d",
+          "ch_1b0961e9ec1a593b103e",
+          "ch_fed54403fce58b3fdc85",
+          "ch_4155cfb09244b3254b06",
+          "ch_387123b41f38d3b70585"
+        ]
+      },
+      "ids": {
+        "A": [
+          "note_cf541e00c566a6ee689d",
+          "ch_1b0961e9ec1a593b103e",
+          "ch_fed54403fce58b3fdc85",
+          "ch_4155cfb09244b3254b06",
+          "ch_387123b41f38d3b70585"
+        ],
+        "B": [
+          "note_cf541e00c566a6ee689d",
+          "ch_1b0961e9ec1a593b103e",
+          "ch_fed54403fce58b3fdc85",
+          "ch_4155cfb09244b3254b06",
+          "ch_387123b41f38d3b70585"
+        ],
+        "C": [
+          "note_cf541e00c566a6ee689d",
+          "ch_1b0961e9ec1a593b103e",
+          "ch_fed54403fce58b3fdc85",
+          "ch_4155cfb09244b3254b06",
+          "ch_387123b41f38d3b70585"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả math.sumprod thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "note_c6dfccfa09f96f0b8529",
+          "ch_5aeeee80dab6a0cfbc98",
+          "ch_5019a510bf227795819e"
+        ]
+      },
+      "ids": {
+        "A": [
+          "note_c6dfccfa09f96f0b8529",
+          "ch_5aeeee80dab6a0cfbc98",
+          "ch_5019a510bf227795819e",
+          "ch_22396efb84630eb38a1c",
+          "ch_94cfc367176edbe34122"
+        ],
+        "B": [
+          "note_c6dfccfa09f96f0b8529",
+          "ch_5aeeee80dab6a0cfbc98",
+          "ch_5019a510bf227795819e",
+          "ch_34f9d717acdfe9a3265f",
+          "ch_a8cafd355ccf61d60ec3"
+        ],
+        "C": [
+          "note_c6dfccfa09f96f0b8529",
+          "ch_5aeeee80dab6a0cfbc98",
+          "ch_5019a510bf227795819e",
+          "ch_34f9d717acdfe9a3265f",
+          "ch_a8cafd355ccf61d60ec3"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả pathlib.Path.walk thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "ch_c5bd1ce4cc88efc0ba4b",
+          "ch_4b230003796568af6c7e",
+          "ch_f34098ad462d012e4777",
+          "ch_be1f7170e319023ebe3a",
+          "ch_84348188e406e608e0a7"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_c5bd1ce4cc88efc0ba4b",
+          "ch_4b230003796568af6c7e",
+          "ch_f34098ad462d012e4777",
+          "ch_be1f7170e319023ebe3a",
+          "ch_84348188e406e608e0a7"
+        ],
+        "B": [
+          "ch_c5bd1ce4cc88efc0ba4b",
+          "ch_4b230003796568af6c7e",
+          "ch_f34098ad462d012e4777",
+          "ch_be1f7170e319023ebe3a",
+          "ch_84348188e406e608e0a7"
+        ],
+        "C": [
+          "ch_c5bd1ce4cc88efc0ba4b",
+          "ch_4b230003796568af6c7e",
+          "ch_f34098ad462d012e4777",
+          "ch_be1f7170e319023ebe3a",
+          "ch_84348188e406e608e0a7"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả statistics.mean thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "ch_2e1bd68bc6d9a72ec45d",
+          "ch_6a4299d9c2c4ceef686b",
+          "ch_13950a36f6e193e8bc52",
+          "ch_c242de39ee89efd81c3b",
+          "ch_128af5969f49b5373f88"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_ae1d6c485a64ef48b151",
+          "ch_529a6eabe123b24fef4f",
+          "ch_2e1bd68bc6d9a72ec45d",
+          "ch_efd39105d0a800e1031d",
+          "ch_7b0c98a91084cf7ff019"
+        ],
+        "B": [
+          "ch_2e1bd68bc6d9a72ec45d",
+          "ch_6a4299d9c2c4ceef686b",
+          "ch_13950a36f6e193e8bc52",
+          "ch_c242de39ee89efd81c3b",
+          "ch_128af5969f49b5373f88"
+        ],
+        "C": [
+          "ch_2e1bd68bc6d9a72ec45d",
+          "ch_6a4299d9c2c4ceef686b",
+          "ch_13950a36f6e193e8bc52",
+          "ch_c242de39ee89efd81c3b",
+          "ch_128af5969f49b5373f88"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả json.loads thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "ch_08c58e9cd1fa43c26e68",
+          "ch_5db5258548b5df48a356",
+          "note_7a7114a7de8254733e19",
+          "ch_13a130cce8764c79f06b",
+          "ch_ffdb4cdc2b2472e4d412"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_d0ce319736a0552bdfe1",
+          "ch_ff1773a5c5169da56e80",
+          "ch_08c58e9cd1fa43c26e68",
+          "ch_e8bbd700c738d41efd52",
+          "ch_3ea91afc954cd73b0594"
+        ],
+        "B": [
+          "ch_08c58e9cd1fa43c26e68",
+          "ch_5db5258548b5df48a356",
+          "note_7a7114a7de8254733e19",
+          "ch_13a130cce8764c79f06b",
+          "ch_ffdb4cdc2b2472e4d412"
+        ],
+        "C": [
+          "ch_08c58e9cd1fa43c26e68",
+          "ch_5db5258548b5df48a356",
+          "note_7a7114a7de8254733e19",
+          "ch_13a130cce8764c79f06b",
+          "ch_ffdb4cdc2b2472e4d412"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả tomllib.loads thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "ch_03759a9736cddfb88471",
+          "ch_209eefbda2aa108c9ebf"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_5c54158be990df9c6dc1",
+          "ch_03759a9736cddfb88471",
+          "ch_89239cbd21948b092a6a",
+          "ch_209eefbda2aa108c9ebf",
+          "ch_999915bd8a4d1128c7be"
+        ],
+        "B": [
+          "ch_03759a9736cddfb88471",
+          "ch_209eefbda2aa108c9ebf",
+          "ch_0aa93f976a2b98687283",
+          "ch_e801df3b6fa425bd5cff",
+          "ch_80169c6719f4ad7192df"
+        ],
+        "C": [
+          "ch_03759a9736cddfb88471",
+          "ch_209eefbda2aa108c9ebf",
+          "ch_0aa93f976a2b98687283",
+          "ch_e801df3b6fa425bd5cff",
+          "ch_80169c6719f4ad7192df"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký pathlib.Path.glob trong Python 3.10 và 3.11.",
+      "versions": [
+        "3.10",
+        "3.11"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_d386ff4937ce450ad9a4",
+          "ch_287de1d2748c6c420126",
+          "ch_1ad294c776b54f6b01c5",
+          "ch_25e98f55485541d3f5f8",
+          "ch_0ff8028a2b03f0134c54"
+        ],
+        "3.11": [
+          "ch_32b41c4659011a9647dc",
+          "ch_6c99d86c79b57bc724b5",
+          "ch_8d445564bdc5c85395da",
+          "ch_414fcfb305a51ef81d84",
+          "ch_f849b5ef07a057dd9ce5"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_32b41c4659011a9647dc",
+          "ch_d386ff4937ce450ad9a4",
+          "ch_6c99d86c79b57bc724b5",
+          "ch_8d445564bdc5c85395da",
+          "ch_6f93d42bf792066b336e",
+          "ch_287de1d2748c6c420126",
+          "ch_414fcfb305a51ef81d84",
+          "ch_0410c054fa265196ddd5",
+          "ch_f849b5ef07a057dd9ce5",
+          "ch_8bdfb7e733310b908374"
+        ],
+        "B": [
+          "ch_d386ff4937ce450ad9a4",
+          "ch_32b41c4659011a9647dc",
+          "ch_287de1d2748c6c420126",
+          "ch_6c99d86c79b57bc724b5",
+          "ch_1ad294c776b54f6b01c5",
+          "ch_8d445564bdc5c85395da",
+          "ch_25e98f55485541d3f5f8",
+          "ch_414fcfb305a51ef81d84",
+          "ch_0ff8028a2b03f0134c54",
+          "ch_f849b5ef07a057dd9ce5"
+        ],
+        "C": [
+          "ch_d386ff4937ce450ad9a4",
+          "ch_32b41c4659011a9647dc",
+          "ch_287de1d2748c6c420126",
+          "ch_6c99d86c79b57bc724b5",
+          "ch_1ad294c776b54f6b01c5",
+          "ch_8d445564bdc5c85395da",
+          "ch_25e98f55485541d3f5f8",
+          "ch_414fcfb305a51ef81d84",
+          "ch_0ff8028a2b03f0134c54",
+          "ch_f849b5ef07a057dd9ce5"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký statistics.median trong Python 3.10 và 3.11.",
+      "versions": [
+        "3.10",
+        "3.11"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_c26662cae45b742c9f88",
+          "ch_117ee736bbd1cfdb62cf",
+          "ch_6dd88aac0586902882db",
+          "ch_5a3c5b8107c0bcac07dd"
+        ],
+        "3.11": [
+          "ch_dd77d005b2573aa537eb",
+          "ch_f4df934d56c98ac1c930",
+          "ch_28c320ad7937101eff36",
+          "ch_1ddf2d385d14d739b292"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_c26662cae45b742c9f88",
+          "ch_dd77d005b2573aa537eb",
+          "ch_8ea03046b06c3efd02a5",
+          "ch_117ee736bbd1cfdb62cf",
+          "ch_f4df934d56c98ac1c930",
+          "ch_51fa7aade69c60576398",
+          "ch_6dd88aac0586902882db",
+          "ch_28c320ad7937101eff36",
+          "ch_fa7792c53edb6d479251",
+          "ch_5a3c5b8107c0bcac07dd"
+        ],
+        "B": [
+          "ch_c26662cae45b742c9f88",
+          "ch_dd77d005b2573aa537eb",
+          "ch_117ee736bbd1cfdb62cf",
+          "ch_f4df934d56c98ac1c930",
+          "ch_6dd88aac0586902882db",
+          "ch_28c320ad7937101eff36",
+          "ch_5a3c5b8107c0bcac07dd",
+          "ch_1ddf2d385d14d739b292",
+          "ch_e74c047e4cfbfd80ddac",
+          "ch_529a6eabe123b24fef4f"
+        ],
+        "C": [
+          "ch_c26662cae45b742c9f88",
+          "ch_dd77d005b2573aa537eb",
+          "ch_117ee736bbd1cfdb62cf",
+          "ch_f4df934d56c98ac1c930",
+          "ch_6dd88aac0586902882db",
+          "ch_28c320ad7937101eff36",
+          "ch_5a3c5b8107c0bcac07dd",
+          "ch_1ddf2d385d14d739b292",
+          "ch_e74c047e4cfbfd80ddac",
+          "ch_529a6eabe123b24fef4f"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký math.sqrt trong Python 3.10 và 3.11.",
+      "versions": [
+        "3.10",
+        "3.11"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_b9536cb505aa9477c127"
+        ],
+        "3.11": [
+          "ch_125e655136bc140c6bd8"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_b9536cb505aa9477c127",
+          "ch_125e655136bc140c6bd8",
+          "ch_144802164fb4d0062586",
+          "ch_152f92f2ba82394ac80b",
+          "ch_6f2c2890bf1b21771ab9",
+          "ch_7e02f3bf34da55866d44",
+          "ch_9faeb9c262d82ad674dc",
+          "ch_30b6eabfa4198cda130e",
+          "ch_ab69d4be0ceceee6a01a",
+          "ch_e79d81d7303e01d0feab"
+        ],
+        "B": [
+          "ch_b9536cb505aa9477c127",
+          "ch_125e655136bc140c6bd8",
+          "ch_152f92f2ba82394ac80b",
+          "ch_6f2c2890bf1b21771ab9",
+          "ch_9faeb9c262d82ad674dc",
+          "ch_30b6eabfa4198cda130e",
+          "ch_e79d81d7303e01d0feab",
+          "ch_81d559be473dd8d46fcd",
+          "ch_48d970d7c7b0ddffebba",
+          "ch_5ba7837d14c1e252c58e"
+        ],
+        "C": [
+          "ch_b9536cb505aa9477c127",
+          "ch_125e655136bc140c6bd8",
+          "ch_152f92f2ba82394ac80b",
+          "ch_6f2c2890bf1b21771ab9",
+          "ch_9faeb9c262d82ad674dc",
+          "ch_30b6eabfa4198cda130e",
+          "ch_e79d81d7303e01d0feab",
+          "ch_81d559be473dd8d46fcd",
+          "ch_48d970d7c7b0ddffebba",
+          "ch_5ba7837d14c1e252c58e"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký json.dumps trong Python 3.10 và 3.11.",
+      "versions": [
+        "3.10",
+        "3.11"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_f7ae94ff48531367c245",
+          "ch_2d64f7fb0732196aac17",
+          "ch_15f36b0b8a19823df7e0",
+          "ch_c0090b42cfbe7c32089a",
+          "ch_040b38f2d13d97d7dfe9"
+        ],
+        "3.11": [
+          "ch_e983d074e0f60367f996",
+          "ch_18d0f84ae045b0c45512",
+          "ch_5260442f099b8ebeb348",
+          "ch_c8120bde92a7299a6ad2",
+          "ch_42617dfe5aee4e72b144"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_f7ae94ff48531367c245",
+          "ch_e983d074e0f60367f996",
+          "ch_15f36b0b8a19823df7e0",
+          "ch_5045a83e7e043d1ab44d",
+          "ch_2d64f7fb0732196aac17",
+          "ch_18d0f84ae045b0c45512",
+          "ch_11a65acc141e95bac15d",
+          "ch_5260442f099b8ebeb348",
+          "ch_f7a66237765c187e0578",
+          "ch_c0090b42cfbe7c32089a"
+        ],
+        "B": [
+          "ch_f7ae94ff48531367c245",
+          "ch_e983d074e0f60367f996",
+          "ch_2d64f7fb0732196aac17",
+          "ch_18d0f84ae045b0c45512",
+          "ch_15f36b0b8a19823df7e0",
+          "ch_5260442f099b8ebeb348",
+          "ch_c0090b42cfbe7c32089a",
+          "ch_c8120bde92a7299a6ad2",
+          "ch_040b38f2d13d97d7dfe9",
+          "ch_42617dfe5aee4e72b144"
+        ],
+        "C": [
+          "ch_f7ae94ff48531367c245",
+          "ch_e983d074e0f60367f996",
+          "ch_2d64f7fb0732196aac17",
+          "ch_18d0f84ae045b0c45512",
+          "ch_15f36b0b8a19823df7e0",
+          "ch_5260442f099b8ebeb348",
+          "ch_c0090b42cfbe7c32089a",
+          "ch_c8120bde92a7299a6ad2",
+          "ch_040b38f2d13d97d7dfe9",
+          "ch_42617dfe5aee4e72b144"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký pathlib.Path.glob trong Python 3.10 và 3.12.",
+      "versions": [
+        "3.10",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_d386ff4937ce450ad9a4",
+          "ch_287de1d2748c6c420126",
+          "ch_1ad294c776b54f6b01c5",
+          "ch_25e98f55485541d3f5f8",
+          "ch_0ff8028a2b03f0134c54"
+        ],
+        "3.12": [
+          "ch_6f93d42bf792066b336e",
+          "ch_0410c054fa265196ddd5",
+          "ch_8bdfb7e733310b908374",
+          "note_629697590ae0c5d60a9f",
+          "ch_a24192a42757899b07e4"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_32b41c4659011a9647dc",
+          "ch_d386ff4937ce450ad9a4",
+          "ch_6c99d86c79b57bc724b5",
+          "ch_8d445564bdc5c85395da",
+          "ch_6f93d42bf792066b336e",
+          "ch_414fcfb305a51ef81d84",
+          "ch_287de1d2748c6c420126",
+          "ch_0410c054fa265196ddd5",
+          "ch_f849b5ef07a057dd9ce5",
+          "ch_8bdfb7e733310b908374"
+        ],
+        "B": [
+          "ch_d386ff4937ce450ad9a4",
+          "ch_6f93d42bf792066b336e",
+          "ch_287de1d2748c6c420126",
+          "ch_0410c054fa265196ddd5",
+          "ch_1ad294c776b54f6b01c5",
+          "ch_8bdfb7e733310b908374",
+          "ch_25e98f55485541d3f5f8",
+          "note_629697590ae0c5d60a9f",
+          "ch_0ff8028a2b03f0134c54",
+          "ch_a24192a42757899b07e4"
+        ],
+        "C": [
+          "ch_d386ff4937ce450ad9a4",
+          "ch_6f93d42bf792066b336e",
+          "ch_287de1d2748c6c420126",
+          "ch_0410c054fa265196ddd5",
+          "ch_1ad294c776b54f6b01c5",
+          "ch_8bdfb7e733310b908374",
+          "ch_25e98f55485541d3f5f8",
+          "note_629697590ae0c5d60a9f",
+          "ch_0ff8028a2b03f0134c54",
+          "ch_a24192a42757899b07e4"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký statistics.median trong Python 3.10 và 3.12.",
+      "versions": [
+        "3.10",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_c26662cae45b742c9f88",
+          "ch_117ee736bbd1cfdb62cf",
+          "ch_6dd88aac0586902882db",
+          "ch_5a3c5b8107c0bcac07dd"
+        ],
+        "3.12": [
+          "ch_8ea03046b06c3efd02a5",
+          "ch_51fa7aade69c60576398",
+          "ch_fa7792c53edb6d479251",
+          "ch_8db6d1f296f5862d10d5"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_c26662cae45b742c9f88",
+          "ch_dd77d005b2573aa537eb",
+          "ch_8ea03046b06c3efd02a5",
+          "ch_117ee736bbd1cfdb62cf",
+          "ch_f4df934d56c98ac1c930",
+          "ch_51fa7aade69c60576398",
+          "ch_6dd88aac0586902882db",
+          "ch_28c320ad7937101eff36",
+          "ch_fa7792c53edb6d479251",
+          "ch_5a3c5b8107c0bcac07dd"
+        ],
+        "B": [
+          "ch_c26662cae45b742c9f88",
+          "ch_8ea03046b06c3efd02a5",
+          "ch_117ee736bbd1cfdb62cf",
+          "ch_51fa7aade69c60576398",
+          "ch_6dd88aac0586902882db",
+          "ch_fa7792c53edb6d479251",
+          "ch_5a3c5b8107c0bcac07dd",
+          "ch_8db6d1f296f5862d10d5",
+          "ch_e74c047e4cfbfd80ddac",
+          "ch_2e1bd68bc6d9a72ec45d"
+        ],
+        "C": [
+          "ch_c26662cae45b742c9f88",
+          "ch_8ea03046b06c3efd02a5",
+          "ch_117ee736bbd1cfdb62cf",
+          "ch_51fa7aade69c60576398",
+          "ch_6dd88aac0586902882db",
+          "ch_fa7792c53edb6d479251",
+          "ch_5a3c5b8107c0bcac07dd",
+          "ch_8db6d1f296f5862d10d5",
+          "ch_e74c047e4cfbfd80ddac",
+          "ch_2e1bd68bc6d9a72ec45d"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký math.sqrt trong Python 3.10 và 3.12.",
+      "versions": [
+        "3.10",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_b9536cb505aa9477c127"
+        ],
+        "3.12": [
+          "ch_144802164fb4d0062586"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_b9536cb505aa9477c127",
+          "ch_125e655136bc140c6bd8",
+          "ch_144802164fb4d0062586",
+          "ch_152f92f2ba82394ac80b",
+          "ch_6f2c2890bf1b21771ab9",
+          "ch_7e02f3bf34da55866d44",
+          "ch_9faeb9c262d82ad674dc",
+          "ch_30b6eabfa4198cda130e",
+          "ch_ab69d4be0ceceee6a01a",
+          "ch_e79d81d7303e01d0feab"
+        ],
+        "B": [
+          "ch_b9536cb505aa9477c127",
+          "ch_144802164fb4d0062586",
+          "ch_152f92f2ba82394ac80b",
+          "ch_7e02f3bf34da55866d44",
+          "ch_9faeb9c262d82ad674dc",
+          "ch_ab69d4be0ceceee6a01a",
+          "ch_e79d81d7303e01d0feab",
+          "ch_c48cb0f0d48cc738e6bf",
+          "ch_48d970d7c7b0ddffebba",
+          "ch_ea1c84954a9c83fadaf1"
+        ],
+        "C": [
+          "ch_b9536cb505aa9477c127",
+          "ch_144802164fb4d0062586",
+          "ch_152f92f2ba82394ac80b",
+          "ch_7e02f3bf34da55866d44",
+          "ch_9faeb9c262d82ad674dc",
+          "ch_ab69d4be0ceceee6a01a",
+          "ch_e79d81d7303e01d0feab",
+          "ch_c48cb0f0d48cc738e6bf",
+          "ch_48d970d7c7b0ddffebba",
+          "ch_ea1c84954a9c83fadaf1"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký json.dumps trong Python 3.10 và 3.12.",
+      "versions": [
+        "3.10",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_f7ae94ff48531367c245",
+          "ch_2d64f7fb0732196aac17",
+          "ch_15f36b0b8a19823df7e0",
+          "ch_c0090b42cfbe7c32089a",
+          "ch_040b38f2d13d97d7dfe9"
+        ],
+        "3.12": [
+          "ch_5045a83e7e043d1ab44d",
+          "ch_11a65acc141e95bac15d",
+          "ch_f7a66237765c187e0578",
+          "ch_a681bf44aaeee2dc28d9",
+          "ch_c624ce7bd73c58232615"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_f7ae94ff48531367c245",
+          "ch_e983d074e0f60367f996",
+          "ch_15f36b0b8a19823df7e0",
+          "ch_5045a83e7e043d1ab44d",
+          "ch_2d64f7fb0732196aac17",
+          "ch_18d0f84ae045b0c45512",
+          "ch_11a65acc141e95bac15d",
+          "ch_5260442f099b8ebeb348",
+          "ch_f7a66237765c187e0578",
+          "ch_c0090b42cfbe7c32089a"
+        ],
+        "B": [
+          "ch_f7ae94ff48531367c245",
+          "ch_5045a83e7e043d1ab44d",
+          "ch_2d64f7fb0732196aac17",
+          "ch_11a65acc141e95bac15d",
+          "ch_15f36b0b8a19823df7e0",
+          "ch_f7a66237765c187e0578",
+          "ch_c0090b42cfbe7c32089a",
+          "ch_a681bf44aaeee2dc28d9",
+          "ch_040b38f2d13d97d7dfe9",
+          "ch_c624ce7bd73c58232615"
+        ],
+        "C": [
+          "ch_f7ae94ff48531367c245",
+          "ch_5045a83e7e043d1ab44d",
+          "ch_2d64f7fb0732196aac17",
+          "ch_11a65acc141e95bac15d",
+          "ch_15f36b0b8a19823df7e0",
+          "ch_f7a66237765c187e0578",
+          "ch_c0090b42cfbe7c32089a",
+          "ch_a681bf44aaeee2dc28d9",
+          "ch_040b38f2d13d97d7dfe9",
+          "ch_c624ce7bd73c58232615"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký pathlib.Path.glob trong Python 3.11 và 3.12.",
+      "versions": [
+        "3.11",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.11": [
+          "ch_32b41c4659011a9647dc",
+          "ch_6c99d86c79b57bc724b5",
+          "ch_8d445564bdc5c85395da",
+          "ch_414fcfb305a51ef81d84",
+          "ch_f849b5ef07a057dd9ce5"
+        ],
+        "3.12": [
+          "ch_6f93d42bf792066b336e",
+          "ch_0410c054fa265196ddd5",
+          "ch_8bdfb7e733310b908374",
+          "note_629697590ae0c5d60a9f",
+          "ch_a24192a42757899b07e4"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_32b41c4659011a9647dc",
+          "ch_d386ff4937ce450ad9a4",
+          "ch_6c99d86c79b57bc724b5",
+          "ch_8d445564bdc5c85395da",
+          "ch_6f93d42bf792066b336e",
+          "ch_414fcfb305a51ef81d84",
+          "ch_287de1d2748c6c420126",
+          "ch_0410c054fa265196ddd5",
+          "ch_f849b5ef07a057dd9ce5",
+          "ch_8bdfb7e733310b908374"
+        ],
+        "B": [
+          "ch_32b41c4659011a9647dc",
+          "ch_6f93d42bf792066b336e",
+          "ch_6c99d86c79b57bc724b5",
+          "ch_0410c054fa265196ddd5",
+          "ch_8d445564bdc5c85395da",
+          "ch_8bdfb7e733310b908374",
+          "ch_414fcfb305a51ef81d84",
+          "note_629697590ae0c5d60a9f",
+          "ch_f849b5ef07a057dd9ce5",
+          "ch_a24192a42757899b07e4"
+        ],
+        "C": [
+          "ch_32b41c4659011a9647dc",
+          "ch_6f93d42bf792066b336e",
+          "ch_6c99d86c79b57bc724b5",
+          "ch_0410c054fa265196ddd5",
+          "ch_8d445564bdc5c85395da",
+          "ch_8bdfb7e733310b908374",
+          "ch_414fcfb305a51ef81d84",
+          "note_629697590ae0c5d60a9f",
+          "ch_f849b5ef07a057dd9ce5",
+          "ch_a24192a42757899b07e4"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký statistics.median trong Python 3.11 và 3.12.",
+      "versions": [
+        "3.11",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.11": [
+          "ch_dd77d005b2573aa537eb",
+          "ch_f4df934d56c98ac1c930",
+          "ch_28c320ad7937101eff36",
+          "ch_1ddf2d385d14d739b292"
+        ],
+        "3.12": [
+          "ch_8ea03046b06c3efd02a5",
+          "ch_51fa7aade69c60576398",
+          "ch_fa7792c53edb6d479251",
+          "ch_8db6d1f296f5862d10d5"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_c26662cae45b742c9f88",
+          "ch_dd77d005b2573aa537eb",
+          "ch_8ea03046b06c3efd02a5",
+          "ch_117ee736bbd1cfdb62cf",
+          "ch_f4df934d56c98ac1c930",
+          "ch_51fa7aade69c60576398",
+          "ch_6dd88aac0586902882db",
+          "ch_28c320ad7937101eff36",
+          "ch_fa7792c53edb6d479251",
+          "ch_5a3c5b8107c0bcac07dd"
+        ],
+        "B": [
+          "ch_dd77d005b2573aa537eb",
+          "ch_8ea03046b06c3efd02a5",
+          "ch_f4df934d56c98ac1c930",
+          "ch_51fa7aade69c60576398",
+          "ch_28c320ad7937101eff36",
+          "ch_fa7792c53edb6d479251",
+          "ch_1ddf2d385d14d739b292",
+          "ch_8db6d1f296f5862d10d5",
+          "ch_529a6eabe123b24fef4f",
+          "ch_2e1bd68bc6d9a72ec45d"
+        ],
+        "C": [
+          "ch_dd77d005b2573aa537eb",
+          "ch_8ea03046b06c3efd02a5",
+          "ch_f4df934d56c98ac1c930",
+          "ch_51fa7aade69c60576398",
+          "ch_28c320ad7937101eff36",
+          "ch_fa7792c53edb6d479251",
+          "ch_1ddf2d385d14d739b292",
+          "ch_8db6d1f296f5862d10d5",
+          "ch_529a6eabe123b24fef4f",
+          "ch_2e1bd68bc6d9a72ec45d"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký math.sqrt trong Python 3.11 và 3.12.",
+      "versions": [
+        "3.11",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.11": [
+          "ch_125e655136bc140c6bd8"
+        ],
+        "3.12": [
+          "ch_144802164fb4d0062586"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_b9536cb505aa9477c127",
+          "ch_125e655136bc140c6bd8",
+          "ch_144802164fb4d0062586",
+          "ch_152f92f2ba82394ac80b",
+          "ch_6f2c2890bf1b21771ab9",
+          "ch_7e02f3bf34da55866d44",
+          "ch_9faeb9c262d82ad674dc",
+          "ch_30b6eabfa4198cda130e",
+          "ch_ab69d4be0ceceee6a01a",
+          "ch_e79d81d7303e01d0feab"
+        ],
+        "B": [
+          "ch_125e655136bc140c6bd8",
+          "ch_144802164fb4d0062586",
+          "ch_6f2c2890bf1b21771ab9",
+          "ch_7e02f3bf34da55866d44",
+          "ch_30b6eabfa4198cda130e",
+          "ch_ab69d4be0ceceee6a01a",
+          "ch_81d559be473dd8d46fcd",
+          "ch_c48cb0f0d48cc738e6bf",
+          "ch_85cdea1a5e508ae8ff15",
+          "ch_ea1c84954a9c83fadaf1"
+        ],
+        "C": [
+          "ch_125e655136bc140c6bd8",
+          "ch_144802164fb4d0062586",
+          "ch_6f2c2890bf1b21771ab9",
+          "ch_7e02f3bf34da55866d44",
+          "ch_30b6eabfa4198cda130e",
+          "ch_ab69d4be0ceceee6a01a",
+          "ch_81d559be473dd8d46fcd",
+          "ch_c48cb0f0d48cc738e6bf",
+          "ch_85cdea1a5e508ae8ff15",
+          "ch_ea1c84954a9c83fadaf1"
+        ]
+      }
+    },
+    {
+      "question": "So sánh chữ ký json.dumps trong Python 3.11 và 3.12.",
+      "versions": [
+        "3.11",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.11": [
+          "ch_18d0f84ae045b0c45512",
+          "ch_e983d074e0f60367f996",
+          "ch_c8120bde92a7299a6ad2",
+          "ch_5dd7fba748afd8e699f9",
+          "ch_5260442f099b8ebeb348"
+        ],
+        "3.12": [
+          "ch_11a65acc141e95bac15d",
+          "ch_5045a83e7e043d1ab44d",
+          "ch_a681bf44aaeee2dc28d9",
+          "ch_6b3a0e68cf315983676c",
+          "ch_f7a66237765c187e0578"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_2d64f7fb0732196aac17",
+          "ch_18d0f84ae045b0c45512",
+          "ch_c0090b42cfbe7c32089a",
+          "ch_3a61fe4fc73076bc5668",
+          "ch_11a65acc141e95bac15d",
+          "ch_f7ae94ff48531367c245",
+          "ch_e983d074e0f60367f996",
+          "ch_5045a83e7e043d1ab44d",
+          "ch_15f36b0b8a19823df7e0",
+          "ch_5260442f099b8ebeb348"
+        ],
+        "B": [
+          "ch_18d0f84ae045b0c45512",
+          "ch_11a65acc141e95bac15d",
+          "ch_e983d074e0f60367f996",
+          "ch_5045a83e7e043d1ab44d",
+          "ch_c8120bde92a7299a6ad2",
+          "ch_a681bf44aaeee2dc28d9",
+          "ch_5dd7fba748afd8e699f9",
+          "ch_6b3a0e68cf315983676c",
+          "ch_5260442f099b8ebeb348",
+          "ch_f7a66237765c187e0578"
+        ],
+        "C": [
+          "ch_18d0f84ae045b0c45512",
+          "ch_11a65acc141e95bac15d",
+          "ch_e983d074e0f60367f996",
+          "ch_5045a83e7e043d1ab44d",
+          "ch_c8120bde92a7299a6ad2",
+          "ch_a681bf44aaeee2dc28d9",
+          "ch_5dd7fba748afd8e699f9",
+          "ch_6b3a0e68cf315983676c",
+          "ch_5260442f099b8ebeb348",
+          "ch_f7a66237765c187e0578"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.11 có math.sqrt không?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "clarify",
+      "passed": true,
+      "statuses": {
+        "A": "clarify",
+        "B": "clarify",
+        "C": "clarify"
+      },
+      "target": {},
+      "ids": {
+        "A": [],
+        "B": [],
+        "C": []
+      }
+    },
+    {
+      "question": "So sánh Python 3.10, 3.11 và 3.12.",
+      "versions": [],
+      "expected": "clarify",
+      "passed": true,
+      "statuses": {
+        "A": "clarify",
+        "B": "clarify",
+        "C": "clarify"
+      },
+      "target": {},
+      "ids": {
+        "A": [],
+        "B": [],
+        "C": []
+      }
+    },
+    {
+      "question": "Python 3.13 có math.sqrt không?",
+      "versions": [],
+      "expected": "out_of_scope",
+      "passed": true,
+      "statuses": {
+        "A": "out_of_scope",
+        "B": "out_of_scope",
+        "C": "out_of_scope"
+      },
+      "target": {},
+      "ids": {
+        "A": [],
+        "B": [],
+        "C": []
+      }
+    },
+    {
+      "question": "Cách gọi math.sqrt?",
+      "versions": [],
+      "expected": "clarify",
+      "passed": true,
+      "statuses": {
+        "A": "clarify",
+        "B": "clarify",
+        "C": "clarify"
+      },
+      "target": {},
+      "ids": {
+        "A": [],
+        "B": [],
+        "C": []
+      }
+    },
+    {
+      "question": "So sánh tomllib.loads",
+      "versions": [
+        "3.10",
+        "3.12"
+      ],
+      "expected": "insufficient_evidence",
+      "passed": true,
+      "statuses": {
+        "A": "insufficient_evidence",
+        "B": "insufficient_evidence",
+        "C": "insufficient_evidence"
+      },
+      "target": {},
+      "ids": {
+        "A": [],
+        "B": [],
+        "C": []
+      }
+    },
+    {
+      "question": "So sánh itertools.batched",
+      "versions": [
+        "3.11",
+        "3.12"
+      ],
+      "expected": "insufficient_evidence",
+      "passed": true,
+      "statuses": {
+        "A": "insufficient_evidence",
+        "B": "insufficient_evidence",
+        "C": "insufficient_evidence"
+      },
+      "target": {},
+      "ids": {
+        "A": [],
+        "B": [],
+        "C": []
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả random.binomialvariate thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "note_3db552ed8189810b0100",
+          "ch_b9f809c9d9026f9ff36f",
+          "ch_b88b75b6a349b8859694"
+        ]
+      },
+      "ids": {
+        "A": [
+          "note_3db552ed8189810b0100",
+          "ch_b9f809c9d9026f9ff36f",
+          "ch_b88b75b6a349b8859694",
+          "ch_b1dac53174e228e654b8",
+          "ch_c0dfed1cef30f2946686"
+        ],
+        "B": [
+          "note_3db552ed8189810b0100",
+          "ch_b9f809c9d9026f9ff36f",
+          "ch_b88b75b6a349b8859694",
+          "ch_6fc342cfe5f511f0d365",
+          "ch_b1e36eae92ecf828f650"
+        ],
+        "C": [
+          "note_3db552ed8189810b0100",
+          "ch_b9f809c9d9026f9ff36f",
+          "ch_b88b75b6a349b8859694",
+          "ch_6fc342cfe5f511f0d365",
+          "ch_b1e36eae92ecf828f650"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả os.path.splitroot thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "note_18179b9852120bbc1a26",
+          "ch_a9e98499f4e1aff06186",
+          "ch_69b66673e1898f59c934",
+          "ch_7cc8b9874df495c8c1a9",
+          "ch_b25264714437578e04a3"
+        ]
+      },
+      "ids": {
+        "A": [
+          "note_18179b9852120bbc1a26",
+          "ch_a9e98499f4e1aff06186",
+          "ch_69b66673e1898f59c934",
+          "ch_7cc8b9874df495c8c1a9",
+          "ch_b25264714437578e04a3"
+        ],
+        "B": [
+          "note_18179b9852120bbc1a26",
+          "ch_a9e98499f4e1aff06186",
+          "ch_69b66673e1898f59c934",
+          "ch_7cc8b9874df495c8c1a9",
+          "ch_b25264714437578e04a3"
+        ],
+        "C": [
+          "note_18179b9852120bbc1a26",
+          "ch_a9e98499f4e1aff06186",
+          "ch_69b66673e1898f59c934",
+          "ch_7cc8b9874df495c8c1a9",
+          "ch_b25264714437578e04a3"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả logging.getHandlerNames thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "note_9a2c6f892941c36d25d9",
+          "ch_2ffccaa167068f88cea5"
+        ]
+      },
+      "ids": {
+        "A": [
+          "note_9a2c6f892941c36d25d9",
+          "ch_2ffccaa167068f88cea5",
+          "ch_e89512552fac185b06a6",
+          "ch_2d2889267f3f0e85535c",
+          "ch_daabb405bf24cdf5f6ef"
+        ],
+        "B": [
+          "note_9a2c6f892941c36d25d9",
+          "ch_2ffccaa167068f88cea5",
+          "ch_e89512552fac185b06a6",
+          "ch_2d2889267f3f0e85535c",
+          "ch_62ce98b7c3543362ac40"
+        ],
+        "C": [
+          "note_9a2c6f892941c36d25d9",
+          "ch_2ffccaa167068f88cea5",
+          "ch_e89512552fac185b06a6",
+          "ch_2d2889267f3f0e85535c",
+          "ch_62ce98b7c3543362ac40"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả sys.monitoring.get_tool thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "ch_c03490519895f8c4e03d"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_c03490519895f8c4e03d",
+          "ch_2d9280ec73be1db9b378",
+          "ch_2349de09d2709eb45b01",
+          "ch_39817077588470a9c41f",
+          "ch_9e920622d79e5796042f"
+        ],
+        "B": [
+          "ch_c03490519895f8c4e03d",
+          "ch_2d9280ec73be1db9b378",
+          "ch_2349de09d2709eb45b01",
+          "ch_5b64fb8d7ff0462ef2b9",
+          "ch_5e1563b8dfe07bc10857"
+        ],
+        "C": [
+          "ch_c03490519895f8c4e03d",
+          "ch_2d9280ec73be1db9b378",
+          "ch_2349de09d2709eb45b01",
+          "ch_5b64fb8d7ff0462ef2b9",
+          "ch_5e1563b8dfe07bc10857"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả asyncio.TaskGroup thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "note_6bab8ac6374af003ee39",
+          "ch_459ce72b31e2862bd0b4"
+        ]
+      },
+      "ids": {
+        "A": [
+          "note_6bab8ac6374af003ee39",
+          "note_101ed17437c6eb769cf1",
+          "ch_459ce72b31e2862bd0b4",
+          "ch_9d4f147952e9a0b02ca6",
+          "ch_18ba85be5afc813dfc39"
+        ],
+        "B": [
+          "note_6bab8ac6374af003ee39",
+          "ch_459ce72b31e2862bd0b4",
+          "ch_18ba85be5afc813dfc39",
+          "ch_3372d0ec9682831ba79f",
+          "ch_8b9b25ad1797f058f559"
+        ],
+        "C": [
+          "note_6bab8ac6374af003ee39",
+          "ch_459ce72b31e2862bd0b4",
+          "ch_18ba85be5afc813dfc39",
+          "ch_3372d0ec9682831ba79f",
+          "ch_8b9b25ad1797f058f559"
+        ]
+      }
+    },
+    {
+      "question": "Python 3.12 mô tả csv.reader thế nào?",
+      "versions": [
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.12": [
+          "ch_cb2b094fc781c75e97ed",
+          "ch_1813eed6676462306f29",
+          "ch_aa3ca5d11c0f250cf36f",
+          "ch_0f3e367078ddcca42eaa",
+          "ch_f7b68362e484d4ce296c"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_4f557c02afca51d156ed",
+          "ch_cb2b094fc781c75e97ed",
+          "ch_4e39990bf7115ed5d850",
+          "ch_1813eed6676462306f29",
+          "ch_3d7b474488c7068c1cf0"
+        ],
+        "B": [
+          "ch_cb2b094fc781c75e97ed",
+          "ch_1813eed6676462306f29",
+          "ch_aa3ca5d11c0f250cf36f",
+          "ch_0f3e367078ddcca42eaa",
+          "ch_f7b68362e484d4ce296c"
+        ],
+        "C": [
+          "ch_cb2b094fc781c75e97ed",
+          "ch_1813eed6676462306f29",
+          "ch_aa3ca5d11c0f250cf36f",
+          "ch_0f3e367078ddcca42eaa",
+          "ch_f7b68362e484d4ce296c"
+        ]
+      }
+    },
+    {
+      "question": "So sánh sqlite3.connect trong Python 3.10 và 3.12.",
+      "versions": [
+        "3.10",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_155dda43c091b1b2308c",
+          "ch_5066949c2f9c236c0c0c",
+          "ch_dd7b5c3d4b2db25f2660",
+          "ch_dc54279600f2276b22ef",
+          "note_17b1badcde5cb8b447da"
+        ],
+        "3.12": [
+          "note_162a34d8cfc2d5c8f199",
+          "ch_8cbf78610098a5fe3f3c",
+          "note_ebe704a2f7fd351e896e",
+          "note_8996a0a62458d41b9b1a",
+          "note_e7c6879c4125877c008d"
+        ]
+      },
+      "ids": {
+        "A": [
+          "note_162a34d8cfc2d5c8f199",
+          "ch_903fbca2bfaf74c67f74",
+          "ch_155dda43c091b1b2308c",
+          "ch_8cbf78610098a5fe3f3c",
+          "ch_64b39d58f0f86f28b20b",
+          "ch_5066949c2f9c236c0c0c",
+          "note_d945308b65de19255a8d",
+          "ch_2701ed919f58912b8573",
+          "ch_dc54279600f2276b22ef",
+          "note_17b1badcde5cb8b447da"
+        ],
+        "B": [
+          "ch_155dda43c091b1b2308c",
+          "note_162a34d8cfc2d5c8f199",
+          "ch_5066949c2f9c236c0c0c",
+          "ch_8cbf78610098a5fe3f3c",
+          "ch_dd7b5c3d4b2db25f2660",
+          "note_ebe704a2f7fd351e896e",
+          "ch_dc54279600f2276b22ef",
+          "note_8996a0a62458d41b9b1a",
+          "note_17b1badcde5cb8b447da",
+          "note_e7c6879c4125877c008d"
+        ],
+        "C": [
+          "ch_155dda43c091b1b2308c",
+          "note_162a34d8cfc2d5c8f199",
+          "ch_5066949c2f9c236c0c0c",
+          "ch_8cbf78610098a5fe3f3c",
+          "ch_dd7b5c3d4b2db25f2660",
+          "note_ebe704a2f7fd351e896e",
+          "ch_dc54279600f2276b22ef",
+          "note_8996a0a62458d41b9b1a",
+          "note_17b1badcde5cb8b447da",
+          "note_e7c6879c4125877c008d"
+        ]
+      }
+    },
+    {
+      "question": "So sánh tempfile.NamedTemporaryFile trong Python 3.11 và 3.12.",
+      "versions": [
+        "3.11",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.11": [
+          "ch_86bd1ff98bb19f988121",
+          "note_b20df2589aff688de0dd",
+          "ch_d70a1681ab8650add287",
+          "ch_fa0fe5f22e40b9a6daa8",
+          "ch_9efb682d435948eabe48"
+        ],
+        "3.12": [
+          "ch_7f831a5ca198c6014c37",
+          "ch_91ceee879dbbdc9298d6",
+          "ch_d3f343e450dbbe50cfd0",
+          "ch_1e793d836ade959fa496",
+          "ch_5e5136833d98d304e3b3"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_7f831a5ca198c6014c37",
+          "ch_91ceee879dbbdc9298d6",
+          "ch_d3f343e450dbbe50cfd0",
+          "ch_86bd1ff98bb19f988121",
+          "ch_5e9b1b7175d69766f38b",
+          "ch_1e793d836ade959fa496",
+          "note_b20df2589aff688de0dd",
+          "ch_5e5136833d98d304e3b3",
+          "note_205026c0e34ccfa1a622",
+          "ch_66ae36902543417936e0"
+        ],
+        "B": [
+          "ch_86bd1ff98bb19f988121",
+          "ch_7f831a5ca198c6014c37",
+          "note_b20df2589aff688de0dd",
+          "ch_91ceee879dbbdc9298d6",
+          "ch_d70a1681ab8650add287",
+          "ch_d3f343e450dbbe50cfd0",
+          "ch_fa0fe5f22e40b9a6daa8",
+          "ch_1e793d836ade959fa496",
+          "ch_9efb682d435948eabe48",
+          "ch_5e5136833d98d304e3b3"
+        ],
+        "C": [
+          "ch_86bd1ff98bb19f988121",
+          "ch_7f831a5ca198c6014c37",
+          "note_b20df2589aff688de0dd",
+          "ch_91ceee879dbbdc9298d6",
+          "ch_d70a1681ab8650add287",
+          "ch_d3f343e450dbbe50cfd0",
+          "ch_fa0fe5f22e40b9a6daa8",
+          "ch_1e793d836ade959fa496",
+          "ch_9efb682d435948eabe48",
+          "ch_5e5136833d98d304e3b3"
+        ]
+      }
+    },
+    {
+      "question": "So sánh subprocess.run trong Python 3.10 và 3.12.",
+      "versions": [
+        "3.10",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.10": [
+          "ch_9e6bb10289414006512d",
+          "ch_19b091b973e983541f00",
+          "note_2930fbced47cb4eebf44",
+          "note_f62ee22d1a9f618dc0f9"
+        ],
+        "3.12": [
+          "ch_e326e6d1ff9c6dba99dd",
+          "ch_6e1c0e36c82b04210d9f",
+          "note_7acf283225cd9204b4b1",
+          "note_22f8c2c536ae6766d030"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_9e6bb10289414006512d",
+          "ch_6cf02f9b0388e62f1307",
+          "ch_e326e6d1ff9c6dba99dd",
+          "ch_19b091b973e983541f00",
+          "ch_467ef91be572ee5bfee5",
+          "ch_6e1c0e36c82b04210d9f",
+          "note_2930fbced47cb4eebf44",
+          "note_efc5e651396f253f65ce"
+        ],
+        "B": [
+          "ch_9e6bb10289414006512d",
+          "ch_e326e6d1ff9c6dba99dd",
+          "ch_19b091b973e983541f00",
+          "ch_6e1c0e36c82b04210d9f",
+          "note_2930fbced47cb4eebf44",
+          "note_7acf283225cd9204b4b1",
+          "note_f62ee22d1a9f618dc0f9",
+          "note_22f8c2c536ae6766d030"
+        ],
+        "C": [
+          "ch_9e6bb10289414006512d",
+          "ch_e326e6d1ff9c6dba99dd",
+          "ch_19b091b973e983541f00",
+          "ch_6e1c0e36c82b04210d9f",
+          "note_2930fbced47cb4eebf44",
+          "note_7acf283225cd9204b4b1",
+          "note_f62ee22d1a9f618dc0f9",
+          "note_22f8c2c536ae6766d030"
+        ]
+      }
+    },
+    {
+      "question": "So sánh re.search trong Python 3.11 và 3.12.",
+      "versions": [
+        "3.11",
+        "3.12"
+      ],
+      "expected": "answer",
+      "passed": true,
+      "statuses": {
+        "A": "answer",
+        "B": "answer",
+        "C": "answer"
+      },
+      "target": {
+        "3.11": [
+          "ch_5c37abdb633c7064c788"
+        ],
+        "3.12": [
+          "ch_373f639a8af52395626f",
+          "ch_610f11b9fd43eb911fb7"
+        ]
+      },
+      "ids": {
+        "A": [
+          "ch_f49698dc58a0b1773a49",
+          "ch_5c37abdb633c7064c788",
+          "ch_373f639a8af52395626f",
+          "ch_610f11b9fd43eb911fb7",
+          "ch_fcf65d672fedaad5183b",
+          "ch_42e5b431c6462b49e303",
+          "ch_82477413692958b00211",
+          "ch_55437026fa6c4d36177b",
+          "ch_ad98fa7fb955e493468a",
+          "ch_d2bbc9363860778aacd2"
+        ],
+        "B": [
+          "ch_5c37abdb633c7064c788",
+          "ch_373f639a8af52395626f",
+          "ch_42e5b431c6462b49e303",
+          "ch_610f11b9fd43eb911fb7",
+          "ch_55437026fa6c4d36177b",
+          "ch_ad98fa7fb955e493468a",
+          "ch_6f2c2890bf1b21771ab9",
+          "ch_7e02f3bf34da55866d44",
+          "ch_947825b5ae2d34be899e",
+          "ch_3724cd1b7b78e389006c"
+        ],
+        "C": [
+          "ch_5c37abdb633c7064c788",
+          "ch_373f639a8af52395626f",
+          "ch_42e5b431c6462b49e303",
+          "ch_610f11b9fd43eb911fb7",
+          "ch_55437026fa6c4d36177b",
+          "ch_ad98fa7fb955e493468a",
+          "ch_6f2c2890bf1b21771ab9",
+          "ch_7e02f3bf34da55866d44",
+          "ch_947825b5ae2d34be899e",
+          "ch_3724cd1b7b78e389006c"
+        ]
+      }
+    },
+    {
+      "question": "So sánh random.binomialvariate",
+      "versions": [
+        "3.10",
+        "3.12"
+      ],
+      "expected": "insufficient_evidence",
+      "passed": true,
+      "statuses": {
+        "A": "insufficient_evidence",
+        "B": "insufficient_evidence",
+        "C": "insufficient_evidence"
+      },
+      "target": {},
+      "ids": {
+        "A": [],
+        "B": [],
+        "C": []
+      }
+    },
+    {
+      "question": "So sánh os.path.splitroot",
+      "versions": [
+        "3.11",
+        "3.12"
+      ],
+      "expected": "insufficient_evidence",
+      "passed": true,
+      "statuses": {
+        "A": "insufficient_evidence",
+        "B": "insufficient_evidence",
+        "C": "insufficient_evidence"
+      },
+      "target": {},
+      "ids": {
+        "A": [],
+        "B": [],
+        "C": []
+      }
+    }
+  ],
+  "default_config_sha256": "4bdebe39c35363647f400374296db08ec53079d71e8c20f4ad3b93dfc65322e4"
+}

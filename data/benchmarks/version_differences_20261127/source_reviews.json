@@ -1,0 +1,734 @@
+[
+  {
+    "api": "asyncio.wait",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait",
+    "local_path": "data/raw/py310_asyncio_task_0abb47975dda.html",
+    "source_sha256": "0abb47975dda74a37e14ca8854b9bbd584cf593a30ab1557d3c4008929308727",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_1ca6ba9399d7b51e86c5",
+        "start": 1163,
+        "end": 1273,
+        "text": "Deprecated since version 3.8: If any awaitable in aws is a coroutine, it is automatically\nscheduled as a Task.",
+        "evidence_ids": [
+          "ch_799bcce935c88c70fbe8",
+          "ch_d7185d186df88bedd8eb"
+        ]
+      },
+      {
+        "parent_id": "p_1ca6ba9399d7b51e86c5",
+        "start": 1275,
+        "end": 1334,
+        "text": "Passing coroutines objects to wait() directly is deprecated",
+        "evidence_ids": [
+          "ch_d7185d186df88bedd8eb"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_799bcce935c88c70fbe8",
+      "ch_d7185d186df88bedd8eb"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "asyncio.wait",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait",
+    "local_path": "data/raw/py311_asyncio_task_88df51d94406.html",
+    "source_sha256": "88df51d94406e96fc5dec58b1bdbb6a4c4598db7468630a3c2352463ec0af14f",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_acbabc495eb30fe57eca",
+        "start": 73,
+        "end": 102,
+        "text": "Run Future and Task instances",
+        "evidence_ids": [
+          "ch_fe3faaaadee48956a755"
+        ]
+      },
+      {
+        "parent_id": "p_acbabc495eb30fe57eca",
+        "start": 1290,
+        "end": 1373,
+        "text": "Changed in version 3.11: Passing coroutine objects to wait() directly is forbidden.",
+        "evidence_ids": [
+          "ch_9d1d98f82de76e323f85"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_9d1d98f82de76e323f85",
+      "ch_fe3faaaadee48956a755"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "asyncio.wait_for",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for",
+    "local_path": "data/raw/py310_asyncio_task_0abb47975dda.html",
+    "source_sha256": "0abb47975dda74a37e14ca8854b9bbd584cf593a30ab1557d3c4008929308727",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_a45bd5e02fe99dd336e6",
+        "start": 292,
+        "end": 366,
+        "text": "If a timeout occurs, it cancels the task and raises asyncio.TimeoutError .",
+        "evidence_ids": [
+          "ch_09dbebaf523a1b36f909"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_09dbebaf523a1b36f909"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "asyncio.wait_for",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for",
+    "local_path": "data/raw/py311_asyncio_task_88df51d94406.html",
+    "source_sha256": "88df51d94406e96fc5dec58b1bdbb6a4c4598db7468630a3c2352463ec0af14f",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_929cc14cb3eaef9dd50f",
+        "start": 292,
+        "end": 358,
+        "text": "If a timeout occurs, it cancels the task and raises TimeoutError .",
+        "evidence_ids": [
+          "ch_e685324cfdcfae1249b4"
+        ]
+      },
+      {
+        "parent_id": "p_929cc14cb3eaef9dd50f",
+        "start": 1202,
+        "end": 1280,
+        "text": "Changed in version 3.11: Raises TimeoutError instead of asyncio.TimeoutError .",
+        "evidence_ids": [
+          "ch_3a5f0bc7f76ed3a4ef67"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_3a5f0bc7f76ed3a4ef67",
+      "ch_e685324cfdcfae1249b4"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "asyncio.wait_for",
+    "context_api": "asyncio.TimeoutError",
+    "version": "3.11",
+    "role": "review_context_for_equivalent_alias_wording",
+    "url": "https://docs.python.org/3.11/library/asyncio-exceptions.html#asyncio.TimeoutError",
+    "local_path": "data/raw/py311_bbf45c7232cb9c2f_47b08233bf49.html",
+    "source_sha256": "47b08233bf49c613fed0abdc456a10c7ca8210c49ee2867cda837d940e3ec4bc",
+    "spans": [
+      {
+        "parent_id": "p_918394d0982777ebc45e",
+        "start": 129,
+        "end": 200,
+        "text": "Changed in version 3.11: This class was made an alias of TimeoutError .",
+        "evidence_ids": [
+          "ch_e6ea9c77f20260d6f45f"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_e6ea9c77f20260d6f45f"
+    ],
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "random.sample",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/random.html#random.sample",
+    "local_path": "data/raw/py310_f8d02d869c718381_7a020d7e36e0.html",
+    "source_sha256": "7a020d7e36e0fb8057baeb2c3ac305df20f67a4994833e63a6c1135330dec96a",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_fed1924f850e539bfe48",
+        "start": 104,
+        "end": 131,
+        "text": "population sequence\nor set.",
+        "evidence_ids": [
+          "ch_f0dbe830b10d00d52dd5"
+        ]
+      },
+      {
+        "parent_id": "p_fed1924f850e539bfe48",
+        "start": 1230,
+        "end": 1309,
+        "text": "Deprecated since version 3.9: In the future, the population must be a sequence.",
+        "evidence_ids": [
+          "ch_1719a25acac20e07fbfb"
+        ]
+      },
+      {
+        "parent_id": "p_fed1924f850e539bfe48",
+        "start": 1354,
+        "end": 1404,
+        "text": "The set must first be converted\nto a list or tuple",
+        "evidence_ids": [
+          "ch_1719a25acac20e07fbfb"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_1719a25acac20e07fbfb",
+      "ch_f0dbe830b10d00d52dd5"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "random.sample",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/random.html#random.sample",
+    "local_path": "data/raw/py311_f8d02d869c718381_4d563732eed4.html",
+    "source_sha256": "4d563732eed4725b0196dbcfbd20451babcb111a74a55d583f4b00c62e4de82f",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_74d31cab006d5f74f843",
+        "start": 1224,
+        "end": 1346,
+        "text": "Changed in version 3.11: The population must be a sequence.  Automatic conversion of sets\nto lists is no longer supported.",
+        "evidence_ids": [
+          "ch_f9c50503d7aabb57f910"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_f9c50503d7aabb57f910"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "random.shuffle",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/random.html#random.shuffle",
+    "local_path": "data/raw/py310_f8d02d869c718381_7a020d7e36e0.html",
+    "source_sha256": "7a020d7e36e0fb8057baeb2c3ac305df20f67a4994833e63a6c1135330dec96a",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_9dda4d5a8c26af9d5c44",
+        "start": 63,
+        "end": 155,
+        "text": "The optional argument random is a 0-argument function returning a random\nfloat in [0.0, 1.0)",
+        "evidence_ids": [
+          "ch_9935de9535045ff87aaf"
+        ]
+      },
+      {
+        "parent_id": "p_9dda4d5a8c26af9d5c44",
+        "start": 662,
+        "end": 756,
+        "text": "Deprecated since version 3.9, will be removed in version 3.11: The optional parameter random .",
+        "evidence_ids": [
+          "ch_a6c54adc45cf0449cc25"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_9935de9535045ff87aaf",
+      "ch_a6c54adc45cf0449cc25"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "random.shuffle",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/random.html#random.shuffle",
+    "local_path": "data/raw/py311_f8d02d869c718381_4d563732eed4.html",
+    "source_sha256": "4d563732eed4725b0196dbcfbd20451babcb111a74a55d583f4b00c62e4de82f",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_5a05b9203d0f69da754f",
+        "start": 513,
+        "end": 577,
+        "text": "Changed in version 3.11: Removed the optional parameter random .",
+        "evidence_ids": [
+          "ch_05cf4426a448c268008c"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_05cf4426a448c268008c"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "datetime.date.fromisoformat",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat",
+    "local_path": "data/raw/py310_68a866709b112bc4_665c1c4c9c79.html",
+    "source_sha256": "665c1c4c9c79e4ee0e299d413540036309c8a932acc56b9b192ac7e3967407be",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_fa9d66f8ef23d8c7d775",
+        "start": 275,
+        "end": 315,
+        "text": "It only supports the format YYYY-MM-DD .",
+        "evidence_ids": [
+          "ch_d4bb92b8ec86426284d3"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_d4bb92b8ec86426284d3"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "datetime.date.fromisoformat",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat",
+    "local_path": "data/raw/py311_68a866709b112bc4_fcb351852b53.html",
+    "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_f56397049cb1cc77a46d",
+        "start": 485,
+        "end": 542,
+        "text": "date.fromisoformat('20191204')\ndatetime.date(2019, 12, 4)",
+        "evidence_ids": [
+          "ch_103151a73d828543cfe3"
+        ]
+      },
+      {
+        "parent_id": "p_f56397049cb1cc77a46d",
+        "start": 632,
+        "end": 719,
+        "text": "Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .",
+        "evidence_ids": [
+          "ch_1f8e00ea0dbb74f6a94c"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_103151a73d828543cfe3",
+      "ch_1f8e00ea0dbb74f6a94c"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "datetime.datetime.fromisoformat",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/datetime.html#datetime.datetime.fromisoformat",
+    "local_path": "data/raw/py310_68a866709b112bc4_665c1c4c9c79.html",
+    "source_sha256": "665c1c4c9c79e4ee0e299d413540036309c8a932acc56b9b192ac7e3967407be",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_dcecb633f325893a3dbf",
+        "start": 112,
+        "end": 174,
+        "text": "formats emitted by date.isoformat() and datetime.isoformat() .",
+        "evidence_ids": [
+          "ch_06aa079d0d0d1905cd51"
+        ]
+      },
+      {
+        "parent_id": "p_dcecb633f325893a3dbf",
+        "start": 361,
+        "end": 417,
+        "text": "This does not support parsing arbitrary ISO 8601 strings",
+        "evidence_ids": [
+          "ch_59ae1bb6ad43a17f5fe6"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_06aa079d0d0d1905cd51",
+      "ch_59ae1bb6ad43a17f5fe6"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "datetime.datetime.fromisoformat",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat",
+    "local_path": "data/raw/py311_68a866709b112bc4_fcb351852b53.html",
+    "source_sha256": "fcb351852b539d177512cde59a7a0b2168ff6d4f3e08b14f4d0012546bbb6345",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_5b774164f5a6800e04ff",
+        "start": 49,
+        "end": 158,
+        "text": "Return a datetime corresponding to a date_string in any valid\nISO 8601 format, with the following exceptions:",
+        "evidence_ids": [
+          "ch_9af7022a400504a4f531"
+        ]
+      },
+      {
+        "parent_id": "p_5b774164f5a6800e04ff",
+        "start": 1575,
+        "end": 1714,
+        "text": "Changed in version 3.11: Previously, this method only supported formats that could be emitted by date.isoformat() or datetime.isoformat() .",
+        "evidence_ids": [
+          "ch_5c4aab59e81c4fbcce3c",
+          "ch_deb5e4afc3fc35f75c66"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_5c4aab59e81c4fbcce3c",
+      "ch_9af7022a400504a4f531",
+      "ch_deb5e4afc3fc35f75c66"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "sqlite3.threadsafety",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety",
+    "local_path": "data/raw/py310_eb633b19cfac81f8_25cd68f0ea8e.html",
+    "source_sha256": "25cd68f0ea8e4c1107ab0dc5abab2608d77ca48df6b5cf020c59979a8e64be35",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_184f2ea298bb56819b09",
+        "start": 127,
+        "end": 152,
+        "text": "Currently hard-coded to 1",
+        "evidence_ids": [
+          "ch_3beb1f48d1b4b31af778"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_3beb1f48d1b4b31af778"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "sqlite3.threadsafety",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+    "local_path": "data/raw/py311_eb633b19cfac81f8_f35c9ed71e1c.html",
+    "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_b8ae932c4b0f63eca334",
+        "start": 131,
+        "end": 236,
+        "text": "This attribute is set based on\nthe default threading mode the\nunderlying SQLite library is compiled with.",
+        "evidence_ids": [
+          "ch_66b3aa0af40e5f44957b",
+          "ch_d264b6e53a1d2050583c"
+        ]
+      },
+      {
+        "parent_id": "p_b8ae932c4b0f63eca334",
+        "start": 1039,
+        "end": 1125,
+        "text": "Changed in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .",
+        "evidence_ids": [
+          "ch_95804d19ddc38fc98c4d"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_66b3aa0af40e5f44957b",
+      "ch_95804d19ddc38fc98c4d",
+      "ch_d264b6e53a1d2050583c"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "math.pow",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/math.html#math.pow",
+    "local_path": "data/raw/py310_28ec32821f7abf81_99d805fb2582.html",
+    "source_sha256": "99d805fb25826966f35013e8b6acef3db307dcf39205b6861837c77fabac7243",
+    "anchor_present": true,
+    "spans": [],
+    "ordinary_evidence_ids": [],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "math.pow",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/math.html#math.pow",
+    "local_path": "data/raw/py311_28ec32821f7abf81_b562590b6b50.html",
+    "source_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_c4d7990e05cbe99c16dc",
+        "start": 499,
+        "end": 666,
+        "text": "Changed in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were\nchanged to return inf instead of raising ValueError ,\nfor consistency with IEEE 754.",
+        "evidence_ids": [
+          "ch_d9f1265d55264688c2b2"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_d9f1265d55264688c2b2"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "enum.StrEnum",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/enum.html",
+    "local_path": "data/raw/py310_5531a1ebff4c1668_3f5a1e66fbaf.html",
+    "source_sha256": "3f5a1e66fbafb0328426511b5dfb8a5d1ad21a5dc013a68ee277ff8e9a938bf1",
+    "anchor_present": false,
+    "spans": [],
+    "ordinary_evidence_ids": [],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "enum.StrEnum",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/enum.html#enum.StrEnum",
+    "local_path": "data/raw/py311_5531a1ebff4c1668_25b9be6a784e.html",
+    "source_sha256": "25b9be6a784efe7cc4a65f42841e964dfbca796b7702f02e37cc10545739dafc",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_0b78b7fdef216281f07f",
+        "start": 20,
+        "end": 152,
+        "text": "StrEnum is the same as Enum , but its members are also strings and can be used\nin most of the same places that a string can be used.",
+        "evidence_ids": [
+          "ch_1b09d94574bb029fbe10"
+        ]
+      },
+      {
+        "parent_id": "p_0b78b7fdef216281f07f",
+        "start": 732,
+        "end": 752,
+        "text": "New in version 3.11.",
+        "evidence_ids": [
+          "ch_283baf94a99a3a974871"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_1b09d94574bb029fbe10",
+      "ch_283baf94a99a3a974871"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "contextlib.chdir",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/contextlib.html",
+    "local_path": "data/raw/py310_d3b1e4e57971e67f_d5f87b11b387.html",
+    "source_sha256": "d5f87b11b387843e8d9d2d17cb08bc934d100b03594e21761d109a30b76f1c1a",
+    "anchor_present": false,
+    "spans": [],
+    "ordinary_evidence_ids": [],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "contextlib.chdir",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir",
+    "local_path": "data/raw/py311_d3b1e4e57971e67f_fb2fdbe6a207.html",
+    "source_sha256": "fb2fdbe6a207f0bfca8faa19fb595743629992a57d12ab8af7b5e27ab079e134",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_95b6707e73465f3d2703",
+        "start": 480,
+        "end": 568,
+        "text": "it changes the current\nworking directory upon entering and restores the old one on exit.",
+        "evidence_ids": [
+          "ch_c49269378eb957d3da8b"
+        ]
+      },
+      {
+        "parent_id": "p_95b6707e73465f3d2703",
+        "start": 607,
+        "end": 627,
+        "text": "New in version 3.11.",
+        "evidence_ids": [
+          "ch_c49269378eb957d3da8b"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_c49269378eb957d3da8b"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "typing.Self",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/typing.html",
+    "local_path": "data/raw/py310_949a6997071b3c20_0453a79ba218.html",
+    "source_sha256": "0453a79ba2182f9696a8e44ca65c772951fdbd6fe63645d6f87e6b11f8bbe832",
+    "anchor_present": false,
+    "spans": [],
+    "ordinary_evidence_ids": [],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "typing.Self",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/typing.html#typing.Self",
+    "local_path": "data/raw/py311_949a6997071b3c20_f3e7a2cb930b.html",
+    "source_sha256": "f3e7a2cb930b12eb7f9cdaaca90dcc47ab844430250e4074377e6388c3be828f",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_458413a0114039310157",
+        "start": 13,
+        "end": 66,
+        "text": "Special type to represent the current enclosed class.",
+        "evidence_ids": [
+          "ch_ca55482c019c63c083bd"
+        ]
+      },
+      {
+        "parent_id": "p_458413a0114039310157",
+        "start": 1541,
+        "end": 1561,
+        "text": "New in version 3.11.",
+        "evidence_ids": [
+          "ch_8af1716d36c79dd421d4"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_8af1716d36c79dd421d4",
+      "ch_ca55482c019c63c083bd"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "math.cbrt",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/math.html",
+    "local_path": "data/raw/py310_28ec32821f7abf81_99d805fb2582.html",
+    "source_sha256": "99d805fb25826966f35013e8b6acef3db307dcf39205b6861837c77fabac7243",
+    "anchor_present": false,
+    "spans": [],
+    "ordinary_evidence_ids": [],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  },
+  {
+    "api": "math.cbrt",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/math.html#math.cbrt",
+    "local_path": "data/raw/py311_28ec32821f7abf81_b562590b6b50.html",
+    "source_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13",
+    "anchor_present": true,
+    "spans": [
+      {
+        "parent_id": "p_a985e9b5bf864d560eb1",
+        "start": 14,
+        "end": 41,
+        "text": "Return the cube root of x .",
+        "evidence_ids": [
+          "ch_553ec7ccf0df81e6f28d"
+        ]
+      },
+      {
+        "parent_id": "p_a985e9b5bf864d560eb1",
+        "start": 43,
+        "end": 63,
+        "text": "New in version 3.11.",
+        "evidence_ids": [
+          "ch_553ec7ccf0df81e6f28d"
+        ]
+      }
+    ],
+    "ordinary_evidence_ids": [
+      "ch_553ec7ccf0df81e6f28d"
+    ],
+    "absence_inferred_from_missing_anchor": false,
+    "checked_by": "Codex",
+    "checked_at": "2026-11-27T07:45:42.203145+00:00",
+    "human_reviewed": false
+  }
+]

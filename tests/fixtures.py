@@ -3,8 +3,8 @@ import copy
 
 import numpy as np
 
-from src.llm_client import LLMReply
-from src.retrieve import Retriever
+from src.generation.llm_client import LLMReply
+from src.retrieval.retrieve import Retriever
 
 CONFIG = {"embedding_model": "SYNTHETIC_TEST_ONLY", "embedding_revision": None, "embedding_device": "cpu",
           "chunk_tokens": 100, "context_tokens_single": 10000, "context_tokens_compare": 20000,

@@ -75,7 +75,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           merge_base="$(git merge-base "$BASE_SHA" HEAD)"
-          "$PYTHON_312" -m scripts.describe_compatibility_changes "$merge_base" \
+          "$PYTHON_312" -m scripts.audit.describe_compatibility_changes "$merge_base" \
             --paths "$RUNNER_TEMP/compatibility-paths" --report "$RUNNER_TEMP/compatibility-changes.json"
           printf 'merge_base=%s\n' "$merge_base" >> "$GITHUB_OUTPUT"
       - name: Snapshot the common ancestor with the current scanner
@@ -86,7 +86,7 @@ jobs:
           base="$RUNNER_TEMP/base"
           git worktree add --detach "$base" "$MERGE_BASE"
           status=0
-          "$PYTHON_312" -m scripts.check_compatibility --target all --root "$base" \
+          "$PYTHON_312" -m scripts.audit.check_compatibility --target all --root "$base" \
             --python-exe "3.10=$PYTHON_310" --python-exe "3.11=$PYTHON_311" --python-exe "3.12=$PYTHON_312" \
             --paths-from "$RUNNER_TEMP/compatibility-paths" \
             --save-snapshot "$RUNNER_TEMP/base.json" || status=$?
@@ -102,7 +102,7 @@ jobs:
             scope=(. --save-snapshot "$RUNNER_TEMP/compatibility-snapshot.json")
           fi
           status=0
-          "$PYTHON_312" -m scripts.check_compatibility --target all --root . \
+          "$PYTHON_312" -m scripts.audit.check_compatibility --target all --root . \
             --python-exe "3.10=$PYTHON_310" --python-exe "3.11=$PYTHON_311" --python-exe "3.12=$PYTHON_312" \
             "${scope[@]}" --format sarif > "$RUNNER_TEMP/compatibility.sarif" || status=$?
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]] || (( status > 1 )); then exit "$status"; fi
@@ -110,14 +110,14 @@ jobs:
         if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.compare.outcome != 'skipped' }}
         continue-on-error: true
         run: |
-          "$PYTHON_312" -m scripts.annotate_compatibility "$RUNNER_TEMP/compatibility.sarif"
+          "$PYTHON_312" -m scripts.audit.annotate_compatibility "$RUNNER_TEMP/compatibility.sarif"
       - name: Verify compatibility patch
         if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.compare.outcome != 'skipped' }}
         run: |
           candidate="$RUNNER_TEMP/candidate/compatibility.diff"
           if [[ ! -f "$candidate" ]]; then exit 0; fi
           status=0
-          "$PYTHON_312" -m scripts.check_compatibility --root . --check-patch "$candidate" --format json \
+          "$PYTHON_312" -m scripts.audit.check_compatibility --root . --check-patch "$candidate" --format json \
             --python-exe "3.10=$PYTHON_310" --python-exe "3.11=$PYTHON_311" --python-exe "3.12=$PYTHON_312" \
             --paths-from "$RUNNER_TEMP/compatibility-paths" \
             > "$RUNNER_TEMP/candidate/check.json" || status=$?
@@ -159,7 +159,7 @@ jobs:
           else
             baseline=(--baseline-unavailable)
           fi
-          "$PYTHON_312" -m scripts.compare_compatibility_snapshots "$RUNNER_TEMP/compatibility-snapshot.json" \
+          "$PYTHON_312" -m scripts.audit.compare_compatibility_snapshots "$RUNNER_TEMP/compatibility-snapshot.json" \
             "${baseline[@]}" "${prior[@]}" --current-run "$GITHUB_RUN_NUMBER" "$GITHUB_RUN_ID" \
             --out "$RUNNER_TEMP/compatibility-history.json" --trend-out "$RUNNER_TEMP/compatibility-trend.json"
       - uses: actions/upload-artifact@v7.0.2
@@ -181,7 +181,7 @@ jobs:
           else
             scope='Toàn bộ repo'
           fi
-          python -m scripts.summarize_compatibility "$RUNNER_TEMP/compatibility.sarif" \
+          python -m scripts.audit.summarize_compatibility "$RUNNER_TEMP/compatibility.sarif" \
             --patch-check "$RUNNER_TEMP/compatibility-patch-check.json" \
             --changed-files "$RUNNER_TEMP/compatibility-changes.json" --history "$RUNNER_TEMP/compatibility-history.json" \
             --trend "$RUNNER_TEMP/compatibility-trend.json" \
@@ -208,4 +208,4 @@ jobs:
           test -x "$PYTHON_311"
           test -x "$PYTHON_312"
           "$PYTHON_312" -m pip install --disable-pip-version-check PyYAML==6.0.3
-          "$PYTHON_312" -m unittest -v tests.test_compatibility_workflow
+          "$PYTHON_312" -m unittest -v tests.compatibility.test_compatibility_workflow

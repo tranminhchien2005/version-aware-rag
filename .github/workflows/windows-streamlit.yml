@@ -34,4 +34,4 @@ jobs:
       - name: Check dependencies
         run: python -m pip check
       - name: Run application and compatibility patch tests
-        run: python -m unittest -v tests.test_app_workflows tests.test_compatibility_patch_check
+        run: python -m unittest -v tests.ui.test_app_workflows tests.compatibility.test_compatibility_patch_check

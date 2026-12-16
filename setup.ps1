@@ -21,5 +21,5 @@ if ($LASTEXITCODE -ne 0) { throw 'Cài thư viện chưa hoàn tất.' }
 if ($LASTEXITCODE -ne 0) { throw 'Các thư viện chưa tương thích.' }
 if (-not (Test-Path -LiteralPath '.env')) { Copy-Item -LiteralPath '.env.example' -Destination '.env' }
 Write-Host 'Đã cài môi trường. Điền .env trên máy; không chia sẻ API key.'
-& .\.venv\Scripts\python.exe -m scripts.check_environment
+& .\.venv\Scripts\python.exe -m scripts.release.check_environment
 exit $LASTEXITCODE

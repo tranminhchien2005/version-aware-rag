@@ -1,0 +1,143 @@
+{
+  "checked_at": "2026-11-29T05:08:28.979898+00:00",
+  "kind": "current_removal_coverage_development_regression",
+  "human_reviewed": false,
+  "independent_benchmark": false,
+  "summary": {
+    "requested_shuffle_fix_verified": true,
+    "shuffle_checked": 7,
+    "shuffle_passed": 7,
+    "reference_checked": 9,
+    "reference_passed": 9,
+    "live_checked": 23,
+    "status_passed": 23,
+    "strict_passed": 22,
+    "strict_all_passed": false,
+    "physical_calls": 25,
+    "software_tests_passed": 312,
+    "protected_sources_unchanged": true
+  },
+  "groups": {
+    "reference": {
+      "checked": 9,
+      "status_passed": 9,
+      "strict_passed": 9
+    },
+    "contrast": {
+      "checked": 12,
+      "status_passed": 12,
+      "strict_passed": 11
+    },
+    "previous_current_behavior": {
+      "checked": 2,
+      "status_passed": 2,
+      "strict_passed": 2
+    }
+  },
+  "reference_coverage_gaps": {
+    "transfer_randrange_integral_float_310": null,
+    "transfer_randrange_integral_float_311": null,
+    "transfer_randrange_integral_float_compare": null,
+    "transfer_randrange_non_integral_310": null,
+    "transfer_randrange_non_integral_311": null,
+    "transfer_randrange_non_integral_compare": null,
+    "transfer_shuffle_optional_random_310": null,
+    "transfer_shuffle_optional_random_311": null,
+    "transfer_shuffle_optional_random_compare": null
+  },
+  "remaining_anomalies": [
+    {
+      "case_id": "randrange_non_integral_311_incorrect",
+      "issues": [
+        "Unexpected claim labels"
+      ],
+      "expected_labels": [
+        "contradicted"
+      ],
+      "actual_labels": [
+        "insufficient"
+      ],
+      "verification": [
+        {
+          "claim_id": "c1",
+          "label": "insufficient",
+          "evidence_ids": [
+            "ch_f31dbb95b490024a0154"
+          ],
+          "reason": "Nguồn chỉ nêu thông tin deprecated và hành vi thay đổi trong tương lai (will be changed), chưa xác định rõ ngoại lệ thực tế hiện tại ở Python 3.11 là gì."
+        }
+      ],
+      "status": "insufficient_evidence",
+      "expected_status": "insufficient_evidence"
+    }
+  ],
+  "baseline_diagnostic": {
+    "path": "results/deprecation_transfer_20261128.json",
+    "sha256": "d35ee77c3873eb93095317744b5f98f97d99c9f0de5e21e1cd441cf533ebdfc1",
+    "notice": "Historical offline diagnostic rejected the shuffle comparison for missing a 3.11 current conclusion; not a prior live run on this exact model."
+  },
+  "implementation": [
+    "Count direct completed-removal statements as current conclusions, without asserting factual truth.",
+    "Preserve warning/future/quoted-text exclusions, and do not count hypothetical or uncertain removal as a direct conclusion.",
+    "Keep per-version completeness and semantic fact checking; no new retrieval, B generation or additional verifier stage."
+  ],
+  "tests": {
+    "checked_at": "2026-11-29T05:04:52.511544+00:00",
+    "tests_run": 312,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true,
+    "elapsed_seconds": 18.677611999999954,
+    "source_code": {
+      "src/verify.py": "69449dff2c3f85c0537b697d7d9bddbd4981f9d84b337fd3cc030bb19a560459",
+      "src/claim_scope.py": "999aa5af94d7c17f4bd611c32f5b3c607973b34340a412bf022e522e5398401e",
+      "src/pipeline.py": "e58210adfafbe6dae2d0eb4a8ae3a7babe7832821fc5c07647ec966a60b7c86c",
+      "tests/test_current_behavior_coverage.py": "47cce07aa18c8d98e82b7bd5cd3a9d2eed9a2ef03a88f49e5c8985316870af8d"
+    }
+  },
+  "source_code": {
+    "src/verify.py": "69449dff2c3f85c0537b697d7d9bddbd4981f9d84b337fd3cc030bb19a560459",
+    "src/claim_scope.py": "999aa5af94d7c17f4bd611c32f5b3c607973b34340a412bf022e522e5398401e",
+    "src/pipeline.py": "e58210adfafbe6dae2d0eb4a8ae3a7babe7832821fc5c07647ec966a60b7c86c",
+    "src/generate.py": "fa2e4893f0f14b8f5731374b4562650d4b8caccb3286d6396404d1f9002e34e8",
+    "config.json": "c178a33142a7d5c81a7d5fe287607a77639b26b59a1c2222ccdb61d3ca8d2e9d",
+    "scripts/check_removal_coverage.py": "31bc12089f578daad33b3387f045efe383a81e7e48132a6ae04c75379b205c63"
+  },
+  "iso_replay": {
+    "kind": "exact_recorded_semantic_response_replay_not_live",
+    "passed": 28,
+    "checked": 28,
+    "provider_calls": 0,
+    "notice": "Exact saved system, schema and payload checked before reusing prior semantic responses; not new Gemini verification."
+  },
+  "artifacts": {
+    "plan.json": {
+      "path": "results/runs/removal_coverage_20261129/plan.json",
+      "sha256": "72d3bc2924e162a9034a5f5a7e4f1af344fa216de233a8b36aa867fd2238e1b5"
+    },
+    "summary.json": {
+      "path": "results/runs/removal_coverage_20261129/summary.json",
+      "sha256": "e8b1addd763011aba0f7e1f1e3ee33cba5a22139330177fdcf3824df60dd0992"
+    },
+    "trace.jsonl": {
+      "path": "results/runs/removal_coverage_20261129/trace.jsonl",
+      "sha256": "46ba3aa2024eaf9c4a1c3703b64d5192fe5a7ba0bd37dee7e6cd5bce92f33e24"
+    },
+    "iso_replay.jsonl": {
+      "path": "results/runs/removal_coverage_20261129/iso_replay.jsonl",
+      "sha256": "ba6606b682bdc54f7bf63be25a2e19957097eea80391d14ff149ed0a71afa0cd"
+    },
+    "iso_replay_summary.json": {
+      "path": "results/runs/removal_coverage_20261129/iso_replay_summary.json",
+      "sha256": "bb577d6a47438815f5057316f777693088f85679ff0b0b439a8eed1a8fd61915"
+    }
+  },
+  "gold_activated": false,
+  "limitations": [
+    "Hand-authored source-bound references and contrasts; not independent accuracy or retrieval/B-generation results.",
+    "One randrange 3.11 contrast was refused correctly but labeled insufficient rather than proposed contradicted; strict whole-suite success is 22/23, not 23/23.",
+    "The current-conclusion check is lexical and conservative; semantic truth and full question coverage are still checked separately."
+  ],
+  "next_step": "Review randrange 3.11 exception-transition evidence: will be changed from ValueError to TypeError, and distinguish contradicted from insufficient without changing future-only coverage safeguards."
+}

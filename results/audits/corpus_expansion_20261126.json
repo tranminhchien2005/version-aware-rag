@@ -1,0 +1,2598 @@
+{
+  "checked_at": "2026-11-26T15:53:52.461879+00:00",
+  "kind": "expanded_corpus_and_sampled_retrieval_not_answer_quality",
+  "root": "D:\\LLM\\rag_phien_ban\\data\\corpora\\full_20261126",
+  "pages": 933,
+  "pages_by_version": {
+    "3.10": 461,
+    "3.11": 472
+  },
+  "pages_by_category": {
+    "library": 630,
+    "c-api": 128,
+    "distutils": 26,
+    "tutorial": 34,
+    "howto": 39,
+    "using": 14,
+    "reference": 22,
+    "extending": 14,
+    "installing": 2,
+    "glossary.html": 2,
+    "faq": 18,
+    "distributing": 2,
+    "whatsnew": 2
+  },
+  "chunks": 80803,
+  "chunks_by_version": {
+    "3.10": 39590,
+    "3.11": 41213
+  },
+  "parents": 23082,
+  "embedding": {
+    "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "max_seq_length": 128,
+    "tokenizer_sha256": "842886b0fb88cbb60120ae81aa113f8d7f01945104d76045d5d4e21197d6c33f"
+  },
+  "index_shape": [
+    80803,
+    384
+  ],
+  "corpus_version": "30e0f5618baf12b72e5231705f32c17fca529cecdec02c53af4762513fa357a8",
+  "largest_chunk_tokens": 128,
+  "unreviewed_history_candidates": 7488,
+  "split_long_notes": 144,
+  "published_history_notes": 0,
+  "preserved_baseline_chunks": 368,
+  "old_gold_unchanged_and_valid": true,
+  "frozen_files_unchanged": 39,
+  "sampled_api_queries": 102,
+  "sampled_api_anchor_hits": 99,
+  "retrieval": [
+    {
+      "api": "re.search",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "re.search",
+        "finding-the-python-executable",
+        "finding-the-python-executable",
+        "deprecated",
+        "performing-matches"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_f49698dc58a0b1773a49",
+        "note_ce812612f2c67144fdfe",
+        "ch_184b4f96e10ef6ef8320",
+        "ch_9f757c03475c6407b095",
+        "ch_a89481103515b800013e"
+      ],
+      "elapsed_seconds": 0.18700340000214055
+    },
+    {
+      "api": "re.search",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "re.search",
+        "whatsnew311-c-api-porting",
+        "finding-the-python-executable",
+        "performing-matches",
+        "finding-the-python-executable"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_5c37abdb633c7064c788",
+        "ch_b9aaaa7c9fe9aabf10e3",
+        "note_3408dada03cc56ff40a7",
+        "ch_629adc32e97804055184",
+        "ch_dc45d5563b680db8b0ab"
+      ],
+      "elapsed_seconds": 0.0834885000003851
+    },
+    {
+      "api": "math.isclose",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "math.isclose",
+        "math.isclose",
+        "math.isclose",
+        "math.isclose",
+        "math.isclose"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_5d61a80fb6340ef4de0d",
+        "ch_de5c7cbe0bd2af1fc2d7",
+        "ch_9285829b0e4fd1b82f70",
+        "ch_2e31fe3eaea60090b376",
+        "ch_6ec1dad4eed302825433"
+      ],
+      "elapsed_seconds": 0.07388650000211783
+    },
+    {
+      "api": "math.isclose",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "math.isclose",
+        "math.isclose",
+        "math.isclose",
+        "math.isclose",
+        "math.isclose"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_cf1be5181669a6059915",
+        "ch_4c6c3b1579a457a96b62",
+        "ch_6821adcdf20fcd09d0dc",
+        "ch_df9e81dbaa5d4bef1b74",
+        "ch_d53aa9338be70d95bb13"
+      ],
+      "elapsed_seconds": 0.07944590000261087
+    },
+    {
+      "api": "json.loads",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "json.loads",
+        "json.loads",
+        "json.loads",
+        "json.loads",
+        "json.loads"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_d0ce319736a0552bdfe1",
+        "ch_e8bbd700c738d41efd52",
+        "ch_0fdaf882cfc88fecd0ce",
+        "note_832f0fa0f401d88ff2a6",
+        "ch_ade3dcfe376680ccda5a"
+      ],
+      "elapsed_seconds": 0.07282240000495221
+    },
+    {
+      "api": "json.loads",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "json.loads",
+        "json.loads",
+        "json.loads",
+        "json.loads",
+        "json.loads"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_ff1773a5c5169da56e80",
+        "ch_3ea91afc954cd73b0594",
+        "ch_49b5e96c231372e68b33",
+        "note_b19c65e510af5498934a",
+        "ch_8238c8989f27abcc990c"
+      ],
+      "elapsed_seconds": 0.08009149999998044
+    },
+    {
+      "api": "pathlib.Path.rglob",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "pathlib.Path.rglob",
+        "pathlib.Path.rglob",
+        "pathlib.PurePath",
+        "pathlib.Path.expanduser",
+        "importlib.util.cache_from_source"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_2460142716eac1f14d0f",
+        "ch_b09b60aa004589214a5f",
+        "ch_74d9aaef103e67cda1cb",
+        "ch_d349d449a86d2543a231",
+        "ch_b5bab11269aa70872434"
+      ],
+      "elapsed_seconds": 0.08936089999770047
+    },
+    {
+      "api": "pathlib.Path.rglob",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "pathlib.Path.rglob",
+        "pathlib.Path.rglob",
+        "pathlib.Path.rglob",
+        "pathlib.Path.rglob",
+        "pathlib.Path.rglob"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_6457439b7f0a25cda184",
+        "ch_b09f4d0d6c72db0a641b",
+        "ch_77c3403a16c761dc6cd1",
+        "note_087e4b4d05e27b19cf16",
+        "ch_9b5ccdd873d715f90183"
+      ],
+      "elapsed_seconds": 0.09263120000105118
+    },
+    {
+      "api": "datetime.datetime.fromisoformat",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "datetime.datetime.fromisoformat",
+        "datetime.datetime.fromisoformat",
+        "datetime.datetime.fromisoformat",
+        "datetime.datetime.fromisoformat",
+        "datetime.datetime.fromisoformat"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_c7e7a3cdb8d8a81a8724",
+        "ch_730349675079fa3ffa7c",
+        "ch_32ca47b39ff16d017cbd",
+        "note_12f486ac0d30f3ab0772",
+        "ch_16d8bd6eb99d0cb50ad7"
+      ],
+      "elapsed_seconds": 0.08306050000101095
+    },
+    {
+      "api": "datetime.datetime.fromisoformat",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "datetime.datetime.fromisoformat",
+        "datetime.datetime.fromisoformat",
+        "datetime.datetime.fromisoformat",
+        "datetime.datetime.fromisoformat",
+        "datetime.datetime.fromisoformat"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_459571339fec36b6b14b",
+        "ch_5c4aab59e81c4fbcce3c",
+        "ch_e02794ecaabb13ceab15",
+        "ch_ac969c65cae1cc76b0fa",
+        "note_9036a8eb7cca44c6bdd3"
+      ],
+      "elapsed_seconds": 0.07677739999780897
+    },
+    {
+      "api": "collections.Counter",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "collections.Counter",
+        "collections.Counter",
+        "collections.Counter",
+        "collections.Counter",
+        "collections.Counter"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_f7ac7aba73810ebc69b3",
+        "note_262b2a580cdb3cd1a4c7",
+        "ch_f9647470de2abd7800f1",
+        "ch_f360e7c523b2ecfed5f3",
+        "ch_bfea84f3e9f402bcdce4"
+      ],
+      "elapsed_seconds": 0.07756879999942612
+    },
+    {
+      "api": "collections.Counter",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "collections.Counter",
+        "collections.Counter",
+        "collections.Counter",
+        "collections.Counter",
+        "collections.Counter"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_b030742454ad3ed57054",
+        "note_cb950e1684c966edb7f0",
+        "ch_88f7a774f57baa68d881",
+        "ch_f5bbe3059758f2b717d0",
+        "ch_03cbffefc6f51a3420a4"
+      ],
+      "elapsed_seconds": 0.07296610000048531
+    },
+    {
+      "api": "itertools.groupby",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "itertools.groupby",
+        "itertools.groupby",
+        "itertools.groupby",
+        "itertools.groupby",
+        "itertools.groupby"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_e7a33bf67f281e83c3b6",
+        "ch_3bd88dbf1e412ce9bfa6",
+        "ch_d55e4bc5156ec379007e",
+        "ch_7630a02ba11fa5b308dd",
+        "ch_37c7c990926084c0b718"
+      ],
+      "elapsed_seconds": 0.08338139999978011
+    },
+    {
+      "api": "itertools.groupby",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "itertools.groupby",
+        "itertools.groupby",
+        "itertools.groupby",
+        "itertools.groupby",
+        "itertools.groupby"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_9ae9e71174f430325764",
+        "ch_e2de38bf3776f83962fa",
+        "ch_1ef2696f2a3601155f47",
+        "ch_9c3297b54213017b07a7",
+        "ch_1b3ca24061a595cd53a0"
+      ],
+      "elapsed_seconds": 0.07379860000219196
+    },
+    {
+      "api": "functools.lru_cache",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "functools.lru_cache",
+        "functools.lru_cache",
+        "functools.lru_cache",
+        "functools.lru_cache",
+        "functools.lru_cache"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_45889dcb638bb03da4f4",
+        "note_28cbb6123693134ac374",
+        "ch_5b7fdc8bd7610c66cd79",
+        "note_5a02596c4de8dc011211",
+        "note_438d48befa6a43801646"
+      ],
+      "elapsed_seconds": 0.07469739999942249
+    },
+    {
+      "api": "functools.lru_cache",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "functools.lru_cache",
+        "functools.lru_cache",
+        "functools.lru_cache",
+        "functools.lru_cache",
+        "functools.lru_cache"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_0d7a6a2ca3708dc31b94",
+        "ch_ce43dee6fce0bac19b82",
+        "ch_00163ce617b636bf1e7f",
+        "note_0495c2880602818ecfde",
+        "note_0811f0ccae4513343c84"
+      ],
+      "elapsed_seconds": 0.07880250000016531
+    },
+    {
+      "api": "typing.TypedDict",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "typing.TypedDict",
+        "typing.TypedDict",
+        "typing.TypedDict",
+        "typing.TypedDict",
+        "typing.TypedDict"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_c4e8669a74f1468ebf81",
+        "ch_07993a896825efb29edb",
+        "ch_bb0d1f018437b9f2e330",
+        "ch_06c7fa3a25f672ed32e7",
+        "ch_709446449cf1f6b50141"
+      ],
+      "elapsed_seconds": 0.08141759999853093
+    },
+    {
+      "api": "typing.TypedDict",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "typing.TypedDict",
+        "typing.TypedDict",
+        "typing.TypedDict",
+        "typing.TypedDict",
+        "typing.TypedDict"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_c9a35d4afd4d01ea23f2",
+        "ch_e82da442e09a7bf8a079",
+        "ch_3bc659b4e0e861b142c6",
+        "ch_b2f16313288eb931714d",
+        "note_0ff521634b7c496b71f6"
+      ],
+      "elapsed_seconds": 0.07833930000197142
+    },
+    {
+      "api": "sqlite3.connect",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "sqlite3.connect",
+        "sqlite3.connect",
+        "sqlite3.connect",
+        "sqlite3.connect",
+        "sqlite3.connect"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_7c210fdad6a949ef0326",
+        "ch_5066949c2f9c236c0c0c",
+        "ch_09114621e020f53faa54",
+        "ch_155dda43c091b1b2308c",
+        "ch_a6e26031b08639017ca6"
+      ],
+      "elapsed_seconds": 0.08047969999461202
+    },
+    {
+      "api": "sqlite3.connect",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "sqlite3.connect",
+        "sqlite3.connect",
+        "sqlite3.connect",
+        "sqlite3.connect",
+        "sqlite3.connect"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_981ee556dc5947883fc6",
+        "ch_64b39d58f0f86f28b20b",
+        "ch_ba1bacb80d1a37417a83",
+        "ch_903fbca2bfaf74c67f74",
+        "ch_3b5f377be30112cf36ee"
+      ],
+      "elapsed_seconds": 0.0782104000027175
+    },
+    {
+      "api": "csv.DictReader",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "csv.DictReader",
+        "csv.DictReader",
+        "csv.DictReader",
+        "csv.DictReader",
+        "csv.DictReader"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_c2ab3d006664b6921e82",
+        "ch_5c8d03d08f936e78ae90",
+        "ch_2defc3f0872ce1332203",
+        "ch_8e9e53fdaa0f5ab95734",
+        "ch_784dcbbac9e1c1371f2e"
+      ],
+      "elapsed_seconds": 0.08462680000229739
+    },
+    {
+      "api": "csv.DictReader",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "csv.DictReader",
+        "csv.DictReader",
+        "csv.DictReader",
+        "csv.DictReader",
+        "csv.DictReader"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_c66780f5aba3b5b9bcd4",
+        "ch_252d8e6b51700513fce2",
+        "ch_c6f8eac99381f3bdd6df",
+        "ch_232f180156e5609855ad",
+        "ch_4361c154de15d5cbb15d"
+      ],
+      "elapsed_seconds": 0.0764601999981096
+    },
+    {
+      "api": "os.path.join",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "os.path.join",
+        "os.path.join",
+        "os.path.join",
+        "os.path.join",
+        "os.path.join"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_545fe7cf382517bf5777",
+        "ch_71737b56a71b72cc40a9",
+        "ch_6be9d886b0003288ca46",
+        "ch_12d196e9cde64561af91",
+        "ch_68a51bb882ad1afbf6ba"
+      ],
+      "elapsed_seconds": 0.07743550000304822
+    },
+    {
+      "api": "os.path.join",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "os.path.join",
+        "os.path.join",
+        "os.path.join",
+        "os.path.join",
+        "os.path.join"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_90130d1fae57327c77ab",
+        "ch_d62374c482dfb328bcfe",
+        "ch_69ebc7fe1aea208e4be3",
+        "ch_07c1c27bdae6b362dca6",
+        "ch_8a38bf164fc6e5ff0f78"
+      ],
+      "elapsed_seconds": 0.07997630000318168
+    },
+    {
+      "api": "os.getenv",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "os.getenv",
+        "os.getenv",
+        "object.__getnewargs__",
+        "id2",
+        "how-do-i-run-a-python-program-under-windows"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_b82f328a3ae2f1724c21",
+        "ch_eaff1543ea3b38b6f31f",
+        "note_8b67247da1c791c6a8da",
+        "ch_8ed66c3cb5e941ed4558",
+        "ch_09512fb5af2b2e019650"
+      ],
+      "elapsed_seconds": 0.07725829999981215
+    },
+    {
+      "api": "os.getenv",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "os.getenv",
+        "os.getenv",
+        "object.__getnewargs__",
+        "dns",
+        "dns"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_b0658096c294afd4cfbe",
+        "ch_8a2e076f1cb8277a69e5",
+        "note_fcd45e255aaaae45fdf5",
+        "ch_f48ead1cbb501a7ebacf",
+        "note_2e7c39c81e4ff3a8ed62"
+      ],
+      "elapsed_seconds": 0.07769499999994878
+    },
+    {
+      "api": "subprocess.run",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "subprocess.run",
+        "subprocess.run",
+        "subprocess.run",
+        "subprocess.run"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_9e6bb10289414006512d",
+        "ch_19b091b973e983541f00",
+        "ch_ecee488ec8d943e88ad5",
+        "note_2930fbced47cb4eebf44"
+      ],
+      "elapsed_seconds": 0.07601319999957923
+    },
+    {
+      "api": "subprocess.run",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "subprocess.run",
+        "subprocess.run",
+        "subprocess.run",
+        "subprocess.run"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_6cf02f9b0388e62f1307",
+        "ch_467ef91be572ee5bfee5",
+        "note_efc5e651396f253f65ce",
+        "note_75650f732e9eb2ece563"
+      ],
+      "elapsed_seconds": 0.07815829999890411
+    },
+    {
+      "api": "threading.Thread",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "threading.Thread",
+        "threading.Thread",
+        "threading.Thread",
+        "threading.Thread",
+        "threading.Thread"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_44c7e37f21e12fb30980",
+        "ch_81756f1e3d022962c06b",
+        "note_61098f9842d9e0289b35",
+        "ch_a5a3725b672ec1b7b56a",
+        "ch_0dcf871053791149031a"
+      ],
+      "elapsed_seconds": 0.07471080000686925
+    },
+    {
+      "api": "threading.Thread",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "threading.Thread",
+        "threading.Thread",
+        "threading.Thread",
+        "threading.Thread",
+        "threading.Thread"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_22d0db4da1dc5426de07",
+        "ch_d43ddd23dd334d17f430",
+        "ch_15da3f4275c651f96802",
+        "note_763a401d6eb99bbdd630",
+        "ch_71dcc6ff5d6f27228b39"
+      ],
+      "elapsed_seconds": 0.0751282999990508
+    },
+    {
+      "api": "concurrent.futures.ThreadPoolExecutor",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "concurrent.futures.ThreadPoolExecutor",
+        "concurrent.futures.ThreadPoolExecutor",
+        "concurrent.futures.ThreadPoolExecutor",
+        "concurrent.futures.ThreadPoolExecutor",
+        "concurrent.futures.ThreadPoolExecutor"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_82f95581308817aec152",
+        "note_11562a4d0db478941281",
+        "ch_d0c246cbdb29df77ebef",
+        "ch_ebbdc9524479fa9ba953",
+        "note_902af4bc796c1bc23d9a"
+      ],
+      "elapsed_seconds": 0.07787939999980154
+    },
+    {
+      "api": "concurrent.futures.ThreadPoolExecutor",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "concurrent.futures.ThreadPoolExecutor",
+        "concurrent.futures.ThreadPoolExecutor",
+        "concurrent.futures.ThreadPoolExecutor",
+        "concurrent.futures.ThreadPoolExecutor",
+        "concurrent.futures.ThreadPoolExecutor"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_b653338463d355be65b8",
+        "note_8302f6058719fc2d411e",
+        "ch_728756276ca78c9fb66f",
+        "ch_378d8d5bac689a311bd7",
+        "note_55688a72f19d14a04af6"
+      ],
+      "elapsed_seconds": 0.07840249999571824
+    },
+    {
+      "api": "statistics.mean",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "statistics.mean",
+        "statistics.mean",
+        "statistics.mean",
+        "statistics.mean",
+        "statistics.mean"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_ae1d6c485a64ef48b151",
+        "ch_24f7846c1906c4ba91e8",
+        "ch_efd39105d0a800e1031d",
+        "ch_49e052d0017e91bcaa15",
+        "ch_b44138dfcee1b79b672c"
+      ],
+      "elapsed_seconds": 0.0779645000002347
+    },
+    {
+      "api": "statistics.mean",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "statistics.mean",
+        "statistics.mean",
+        "statistics.mean",
+        "statistics.mean",
+        "statistics.mean"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_529a6eabe123b24fef4f",
+        "ch_f8bfe8876f90fe3fb4b7",
+        "ch_7b0c98a91084cf7ff019",
+        "ch_e49e48590b20f848ae70",
+        "ch_409f5419df34f9092843"
+      ],
+      "elapsed_seconds": 0.07799379999778466
+    },
+    {
+      "api": "decimal.Decimal",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "decimal.Decimal",
+        "decimal.Decimal",
+        "decimal.Decimal",
+        "decimal.Decimal",
+        "decimal.Decimal"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_8d2252116884514e45dc",
+        "ch_c9c880827c7d649a681a",
+        "ch_62ab5e3b20d24152579d",
+        "ch_fb77cbed979845befbc1",
+        "ch_9dac0253803d9f12d0ec"
+      ],
+      "elapsed_seconds": 0.07635660000232747
+    },
+    {
+      "api": "decimal.Decimal",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "decimal.Decimal",
+        "decimal.Decimal",
+        "decimal.Decimal",
+        "decimal.Decimal",
+        "decimal.Decimal"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_73f9ec671509b0a46f31",
+        "ch_6728f092527d95386335",
+        "ch_919168bc7982a44d4fb9",
+        "ch_e2b5395b92d8271aa86c",
+        "ch_d960bbad8f0147b4001a"
+      ],
+      "elapsed_seconds": 0.07841009999538073
+    },
+    {
+      "api": "fractions.Fraction",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "fractions.Fraction",
+        "fractions.Fraction",
+        "fractions.Fraction",
+        "fractions.Fraction",
+        "fractions.Fraction"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_4cd17cc559399773100d",
+        "ch_2ccc75010510f2a5797d",
+        "ch_ffc4aff78d9b95ab1c34",
+        "ch_b78f70e52aa9fd42c0a1",
+        "ch_5d1553ec89e1c095a25e"
+      ],
+      "elapsed_seconds": 0.07470029999967664
+    },
+    {
+      "api": "fractions.Fraction",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "fractions.Fraction",
+        "fractions.Fraction",
+        "fractions.Fraction",
+        "fractions.Fraction",
+        "fractions.Fraction"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_9ae78e94e74e0fd475a7",
+        "ch_3e25ecec9ac95d6efce4",
+        "ch_e5591b6a3ae4429ceb35",
+        "ch_8dfdf2e2d0f09b92ba2a",
+        "note_1bcbba7e33b3b8fd58d2"
+      ],
+      "elapsed_seconds": 0.07837370000197552
+    },
+    {
+      "api": "bisect.bisect_left",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "bisect.bisect_left",
+        "bisect.bisect_left",
+        "bisect.bisect_left",
+        "bisect.bisect_left",
+        "bisect.bisect_left"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_87fb5a6f4378aad46be6",
+        "ch_058258c3992e3a6002fe",
+        "ch_1ec0c89b9141d284d2d7",
+        "note_ed71fe9b8836463ebb4c",
+        "ch_55025d423f3c7f366b9f"
+      ],
+      "elapsed_seconds": 0.09199050000461284
+    },
+    {
+      "api": "bisect.bisect_left",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "bisect.bisect_left",
+        "bisect.bisect_left",
+        "bisect.bisect_left",
+        "bisect.bisect_left",
+        "bisect.bisect_left"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_7e8907fc4720a0cc781d",
+        "ch_dbdb82d7d70771897eb2",
+        "ch_1a67ea926a5b9b6effc8",
+        "note_8ac45d97e5eceafdbc31",
+        "ch_9c28d3d8f523f15b633d"
+      ],
+      "elapsed_seconds": 0.083170700003393
+    },
+    {
+      "api": "heapq.heappush",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "heapq.heappush",
+        "id2",
+        "id2",
+        "how-do-i-run-a-python-program-under-windows",
+        "tools-for-working-with-lists"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_5f85ac2f297bec17c234",
+        "ch_50c756428173fba2a865",
+        "ch_53762bf8fb58c4da913e",
+        "ch_09512fb5af2b2e019650",
+        "ch_4c87fabb4fe008d392ee"
+      ],
+      "elapsed_seconds": 0.07226559999980964
+    },
+    {
+      "api": "heapq.heappush",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "heapq.heappush",
+        "whatsnew311-c-api-porting",
+        "whatsnew311-c-api-porting",
+        "whatsnew311-c-api-porting",
+        "how-do-i-run-a-python-program-under-windows"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_73bf5e438ba0cb7fd2c2",
+        "ch_e53bd2f984a5b91f088a",
+        "ch_31886f74779b7b176f2b",
+        "ch_722c5ddfcbcf70945b8e",
+        "ch_1e986c249c0fa2990504"
+      ],
+      "elapsed_seconds": 0.07763079999858746
+    },
+    {
+      "api": "contextlib.contextmanager",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "contextlib.contextmanager",
+        "contextlib.contextmanager",
+        "contextlib.contextmanager",
+        "contextlib.contextmanager",
+        "contextlib.contextmanager"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_9a9b4694349b8068af37",
+        "ch_3d6e9dbaaa69c096b7a1",
+        "note_f39ada4bfb095a516c0d",
+        "ch_1d05fe8cdbdc69505689",
+        "ch_ccbdca7eb03e7a9c2ce8"
+      ],
+      "elapsed_seconds": 0.07550520000222605
+    },
+    {
+      "api": "contextlib.contextmanager",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "contextlib.contextmanager",
+        "contextlib.contextmanager",
+        "contextlib.contextmanager",
+        "contextlib.contextmanager",
+        "contextlib.contextmanager"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_d60d00f88ca118b3c091",
+        "ch_d02844cafbb0904f83b3",
+        "note_1b3e1b57c4a39089fbcb",
+        "ch_16183bd9260fbf0ddc21",
+        "ch_98d0b84174f4317bccf2"
+      ],
+      "elapsed_seconds": 0.07429200000478886
+    },
+    {
+      "api": "dataclasses.dataclass",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "dataclasses.dataclass",
+        "dataclasses.dataclass",
+        "dataclasses.dataclass",
+        "dataclasses.dataclass",
+        "dataclasses.dataclass"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_316d538be594ee19532e",
+        "ch_e83c05a87dfdc5472a4d",
+        "ch_3cfa51fb9a05862ebf74",
+        "ch_c3255248832fc6db83ce",
+        "ch_21bf8895788e9a2eedda"
+      ],
+      "elapsed_seconds": 0.07744079999974929
+    },
+    {
+      "api": "dataclasses.dataclass",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "dataclasses.dataclass",
+        "dataclasses.dataclass",
+        "dataclasses.dataclass",
+        "dataclasses.dataclass"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_89681dbe65b464414732",
+        "ch_2266806813f613f8702b",
+        "ch_1ac136288a85b9db09df",
+        "ch_bbd12d5bfb59e67aa36b"
+      ],
+      "elapsed_seconds": 0.07652409999718657
+    },
+    {
+      "api": "enum.Enum",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "enum.Enum",
+        "module-enum",
+        "module-enum",
+        "module-enum",
+        "functional-api"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_dc92f27f2f5225f498bb",
+        "note_1b6c4aa75d33f54d679f",
+        "ch_8f11974d2b32115cb9a4",
+        "ch_261dc5c730a6f6ed4a29",
+        "ch_ac8e8ebb63280d820a7a"
+      ],
+      "elapsed_seconds": 0.07850750000216067
+    },
+    {
+      "api": "enum.Enum",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "enum.Enum",
+        "enum.EnumType",
+        "module-enum",
+        "enum.EnumCheck",
+        "others"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_efd0b412ddaed446b1eb",
+        "note_4954843d048ccfbd833f",
+        "note_51d128884b629d535358",
+        "note_7b1d5c5f8c7ad4db4eb9",
+        "ch_d710feca1ceba2fe4f31"
+      ],
+      "elapsed_seconds": 0.0755219999991823
+    },
+    {
+      "api": "argparse.ArgumentParser",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "argparse.ArgumentParser",
+        "argparse.ArgumentParser",
+        "argparse.ArgumentParser",
+        "argparse.ArgumentParser"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_193c884059fd785b1565",
+        "ch_782a634a1c5a90ae34aa",
+        "ch_4f533b8978f54875344a",
+        "ch_94c3a24d558591cad57c"
+      ],
+      "elapsed_seconds": 0.07811029999720631
+    },
+    {
+      "api": "argparse.ArgumentParser",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "argparse.ArgumentParser",
+        "argparse.ArgumentParser",
+        "argparse.ArgumentParser",
+        "argparse.ArgumentParser"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_2a6c08f7641493c358e7",
+        "note_422d4989b2d9a5b2e1b4",
+        "ch_7e9fee4ea358247701e4",
+        "ch_073a11eb0f2f0b9e5cb6"
+      ],
+      "elapsed_seconds": 0.08064650000596885
+    },
+    {
+      "api": "logging.getLogger",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "logging.getLogger",
+        "logging.getLogger",
+        "configuring-logging",
+        "logging.getLoggerClass",
+        "using-a-context-manager-for-selective-logging"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_9d6b2fe1352459ee7ec1",
+        "ch_c9a049be7abd95710619",
+        "ch_f807e58feaab1722e958",
+        "ch_bf4666eed59e601a43a8",
+        "ch_c91b75e565b4c890a849"
+      ],
+      "elapsed_seconds": 0.0824882999950205
+    },
+    {
+      "api": "logging.getLogger",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "logging.getLogger",
+        "logging.getLogger",
+        "module-logging",
+        "module-logging",
+        "logging-to-a-file"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_a3033f2ab38f9c94895f",
+        "ch_e348860f35015c97bf5e",
+        "ch_3b7695d7698112d16cc3",
+        "ch_daabb405bf24cdf5f6ef",
+        "ch_e00d2238aebb08bf8a5c"
+      ],
+      "elapsed_seconds": 0.08249960000102874
+    },
+    {
+      "api": "unittest.TestCase",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "unittest.TestCase",
+        "unittest.TestCase",
+        "unittest.TestCase",
+        "unittest.TestCase",
+        "unittest.TestCase"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_8e5101b11d01089c724a",
+        "ch_19660dcd94e8d245dfd5",
+        "note_cad6c62eade11a130efe",
+        "ch_c52f75cf12aa8db399e3",
+        "ch_3835628816d248ccee1c"
+      ],
+      "elapsed_seconds": 0.07403609999892069
+    },
+    {
+      "api": "unittest.TestCase",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "unittest.TestCase",
+        "unittest.TestCase",
+        "unittest.TestCase",
+        "unittest.TestCase",
+        "unittest.TestCase"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_ea5bfbc4f5d80b253b85",
+        "ch_07f4c5e49141417a485d",
+        "note_d5712d5abdd6426d8e8b",
+        "ch_b382273ebdedb3bd5b90",
+        "ch_91fe2e14900aea59669a"
+      ],
+      "elapsed_seconds": 0.08276050000131363
+    },
+    {
+      "api": "unittest.mock.patch",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "unittest.mock.patch",
+        "unittest.mock.patch",
+        "unittest.mock.patch",
+        "unittest.mock.patch",
+        "unittest.mock.patch"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_fa4c44da06b14391bb80",
+        "ch_30db392d0e2734e9a66b",
+        "ch_e176423a46ede433422d",
+        "ch_8e896ce1f5d4a8b2ace8",
+        "ch_7ae495d30a93d044498f"
+      ],
+      "elapsed_seconds": 0.09029150000424124
+    },
+    {
+      "api": "unittest.mock.patch",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "unittest.mock.patch",
+        "unittest.mock.patch",
+        "unittest.mock.patch",
+        "unittest.mock.patch",
+        "unittest.mock.patch"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_d2ae0f1c0f8fb1f07453",
+        "ch_e981a62b2a3bc7e0af9a",
+        "ch_45661c3f73d801c1b9ed",
+        "ch_f0ac9c3afb03a672a6f4",
+        "ch_8decf65f591a537012d4"
+      ],
+      "elapsed_seconds": 0.07931430000462569
+    },
+    {
+      "api": "urllib.parse.urlsplit",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "urllib.parse.urlsplit",
+        "urllib.parse.urlsplit",
+        "urllib.parse.urlsplit",
+        "urllib.parse.urlsplit",
+        "urllib.parse.urlsplit"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_7f6a8a03dfb19da48b7a",
+        "ch_893f2f9ba468b54456b0",
+        "ch_c5ae22ef7289b64ce6ad",
+        "ch_08443d4b596c2dadca43",
+        "ch_35ccd7158c83d518dea2"
+      ],
+      "elapsed_seconds": 0.0855844999969122
+    },
+    {
+      "api": "urllib.parse.urlsplit",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "urllib.parse.urlsplit",
+        "urllib.parse.urlsplit",
+        "urllib.parse.urlsplit",
+        "urllib.parse.urlsplit",
+        "urllib.parse.urlsplit"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_22976d7a47305b6e6aa1",
+        "ch_8593ae7c3cbead0ae8ca",
+        "ch_1b04635da620aba4d4dd",
+        "ch_6073637713d613fc8c2a",
+        "ch_f41d34fbed92945a4125"
+      ],
+      "elapsed_seconds": 0.08888210000441177
+    },
+    {
+      "api": "urllib.request.urlopen",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "urllib.request.urlopen",
+        "urllib.request.urlopen",
+        "urllib.request.urlopen",
+        "urllib.request.urlopen",
+        "urllib.request.urlopen"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_b594427ae0a147611683",
+        "ch_e1c43af9628758f5c1ca",
+        "ch_49082fc7a397812ae8dd",
+        "ch_285c96d3182cebebe6c3",
+        "ch_aa30be795feb1b8f45b1"
+      ],
+      "elapsed_seconds": 0.08091419999982463
+    },
+    {
+      "api": "urllib.request.urlopen",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "urllib.request.urlopen",
+        "urllib.request.urlopen",
+        "urllib.request.urlopen",
+        "urllib.request.urlopen",
+        "urllib.request.urlopen"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_1ca2961b48896cc4a1b5",
+        "ch_ff27a11d42b3267d8ace",
+        "ch_28f56c9664229de124de",
+        "ch_c5482f136b960c4b1f81",
+        "ch_e242553644891416a032"
+      ],
+      "elapsed_seconds": 0.08121219999884488
+    },
+    {
+      "api": "http.client.HTTPSConnection",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "http.client.HTTPSConnection",
+        "http.client.HTTPSConnection",
+        "http.client.HTTPSConnection",
+        "http.client.HTTPSConnection",
+        "http.client.HTTPSConnection"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_8c08a1c98b8bc1199d25",
+        "note_8afc9b7bcb4ce24db21f",
+        "ch_a6dde70e5c71317f7f21",
+        "note_cb1503e28c2c2c395251",
+        "ch_81518f55af4a92efaf44"
+      ],
+      "elapsed_seconds": 0.07567330000165384
+    },
+    {
+      "api": "http.client.HTTPSConnection",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "http.client.HTTPSConnection",
+        "http.client.HTTPSConnection",
+        "http.client.HTTPSConnection",
+        "http.client.HTTPSConnection",
+        "http.client.HTTPSConnection"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_015369e8053a56ef7228",
+        "note_845dd7c6cb339745d828",
+        "ch_65afe115c7203aa851b6",
+        "ch_d41522c5ce2fba95159c",
+        "ch_65589dc7e651d6255b68"
+      ],
+      "elapsed_seconds": 0.07139040000038221
+    },
+    {
+      "api": "socket.create_connection",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "socket.create_connection",
+        "socket.create_connection",
+        "socket.create_connection",
+        "socket.create_connection",
+        "socket.create_connection"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_ab5027d86155c478d95c",
+        "note_1231defc47594ca8bf9a",
+        "ch_b35ddb4eb2a492b816f8",
+        "ch_1be9947c15b091911c56",
+        "ch_b2870faad49fdf8435ed"
+      ],
+      "elapsed_seconds": 0.0852660000018659
+    },
+    {
+      "api": "socket.create_connection",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "socket.create_connection",
+        "socket.create_connection",
+        "socket.create_connection",
+        "socket.create_connection",
+        "socket.create_connection"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_9d32f243787d585d0088",
+        "ch_931ff946eefccbadf889",
+        "ch_1a4d6f1cda278a3c880d",
+        "ch_a93ca99ff1e50a04ac72",
+        "ch_60810d81d47d18c78d6b"
+      ],
+      "elapsed_seconds": 0.08525279999594204
+    },
+    {
+      "api": "ssl.SSLContext",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "ssl.SSLContext",
+        "ssl.SSLContext",
+        "ssl.SSLContext",
+        "ssl.SSLContext",
+        "ssl.SSLContext"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_0391f101b541553909cd",
+        "note_d7e36fcf999c900b8265",
+        "ch_41e173cc7c3cd82c5d18",
+        "note_767ecd59dd424c80c475",
+        "ch_595fc5671b39c463f130"
+      ],
+      "elapsed_seconds": 0.08181150000018533
+    },
+    {
+      "api": "ssl.SSLContext",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "ssl.SSLContext",
+        "ssl.SSLContext",
+        "ssl.SSLContext",
+        "ssl.SSLContext",
+        "ssl.SSLContext"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_c656d26842096096f155",
+        "ch_3f79d080c9403e62cc8f",
+        "ch_2fb1446d7d153f4ac35d",
+        "note_aacf3c55193bf50feaf7",
+        "ch_4d84cf922738915ae103"
+      ],
+      "elapsed_seconds": 0.07901729999866802
+    },
+    {
+      "api": "hashlib.sha256",
+      "version": "3.10",
+      "anchor_found": false,
+      "anchors": [
+        "hash-algorithms",
+        "hash-algorithms",
+        "hash-algorithms",
+        "hash-algorithms",
+        "hashlib.pbkdf2_hmac"
+      ],
+      "exact_anchor_available": false,
+      "evidence_ids": [
+        "ch_b9968d6641e34d8e5dcf",
+        "ch_b737de747bb1b85009ff",
+        "ch_593e2e9eaca1398009fb",
+        "note_9ab315fec3d2952c3d9e",
+        "ch_95be6016aadabfc2a3a2"
+      ],
+      "elapsed_seconds": 0.07468749999679858
+    },
+    {
+      "api": "hashlib.sha256",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "hashlib.sha256",
+        "hashlib",
+        "hash-algorithms",
+        "security-options",
+        "hash-algorithms"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_887d9c2c87812d09c7f8",
+        "ch_510417532d49595e0551",
+        "ch_66fb944fdcb26c391aba",
+        "ch_458256fdb9debb655478",
+        "ch_f1da54b076440fb5b6e6"
+      ],
+      "elapsed_seconds": 0.07469839999976102
+    },
+    {
+      "api": "hmac.compare_digest",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "hmac.compare_digest",
+        "hmac.compare_digest",
+        "hmac.compare_digest",
+        "hmac.compare_digest",
+        "hmac.compare_digest"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_53da49007fa41732ea26",
+        "ch_6cdf3d3de8aa023bc31a",
+        "note_ef34654d3c21c5a0d0e1",
+        "ch_678d8994c1c08d068a38",
+        "ch_3cd7765b1d96405412a0"
+      ],
+      "elapsed_seconds": 0.07969289999891771
+    },
+    {
+      "api": "hmac.compare_digest",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "hmac.compare_digest",
+        "hmac.compare_digest",
+        "hmac.compare_digest",
+        "hmac.compare_digest",
+        "hmac.compare_digest"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_cfd214037b3f7edb7c0d",
+        "ch_434544f196dfb3d55c39",
+        "note_14a73d2354c0abe6c767",
+        "ch_915391774c1eb405630f",
+        "ch_88ba20d131edf611de11"
+      ],
+      "elapsed_seconds": 0.0771521999995457
+    },
+    {
+      "api": "secrets.token_urlsafe",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "secrets.token_urlsafe",
+        "secrets.token_urlsafe",
+        "recipes-and-best-practices",
+        "secrets.token_bytes",
+        "introduction"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_7e95923a1baaa116202c",
+        "ch_98049f7032d2b8796a56",
+        "ch_f2a584250aec1df9e1dc",
+        "ch_38c072588ce34393780a",
+        "ch_42c6ad1c99159fef8b15"
+      ],
+      "elapsed_seconds": 0.0749422999942908
+    },
+    {
+      "api": "secrets.token_urlsafe",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "secrets.token_urlsafe",
+        "secrets.token_urlsafe",
+        "recipes-and-best-practices",
+        "secrets.token_bytes",
+        "introduction"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_19ccdc5671a7cbb4dc6a",
+        "ch_eacd9355dd1e7b934da1",
+        "ch_710e53617847309cab8c",
+        "ch_ae3b82820dd7edc67457",
+        "ch_bd8e3e5edeb5f931e717"
+      ],
+      "elapsed_seconds": 0.08266759999969508
+    },
+    {
+      "api": "random.sample",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "random.sample",
+        "random.sample",
+        "random.sample",
+        "random.sample",
+        "random.sample"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_f0dbe830b10d00d52dd5",
+        "note_3358d5b21ac937580d01",
+        "ch_e299223aab61266a5476",
+        "note_90e047bbfb8d01f99793",
+        "ch_6803e7b40edf4586c07c"
+      ],
+      "elapsed_seconds": 0.09246669999993173
+    },
+    {
+      "api": "random.sample",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "random.sample",
+        "random.sample",
+        "random.sample",
+        "random.sample",
+        "random.sample"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_4ef8cc8756a22e7ac46d",
+        "note_9f5b5185b35e32d20dc6",
+        "ch_a8e19f621e7c9a5b1b9f",
+        "ch_c9ec7ca5ee7630e4c066",
+        "ch_d310ab790864d3e66b3e"
+      ],
+      "elapsed_seconds": 0.08071489999565529
+    },
+    {
+      "api": "tempfile.TemporaryDirectory",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "tempfile.TemporaryDirectory",
+        "tempfile.TemporaryDirectory",
+        "tempfile.TemporaryDirectory",
+        "tempfile.TemporaryDirectory",
+        "tempfile.TemporaryDirectory"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_0c9bd92f8300c31a0279",
+        "note_839fe2d30a5a8ca573b6",
+        "ch_93abd0ce798f31387def",
+        "ch_68c4ac14482bacd7bbe2",
+        "note_709cd9dd305605af5bd1"
+      ],
+      "elapsed_seconds": 0.08599300000059884
+    },
+    {
+      "api": "tempfile.TemporaryDirectory",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "tempfile.TemporaryDirectory",
+        "tempfile.TemporaryDirectory",
+        "tempfile.TemporaryDirectory",
+        "tempfile.TemporaryDirectory",
+        "tempfile.TemporaryDirectory"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_03dcad9c5fd694fad6d0",
+        "note_caeb5a6fe69602df9921",
+        "ch_f1f35df25bb4beb05a0d",
+        "ch_006c1af51c51eaa20838",
+        "note_89dc4ca7f7f056d63a32"
+      ],
+      "elapsed_seconds": 0.08881639999890467
+    },
+    {
+      "api": "shutil.copy2",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "shutil.copy2",
+        "shutil.copy2",
+        "shutil.copy2",
+        "shutil.copy2",
+        "shutil.copy2"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_f6add1c3f9d91b579218",
+        "note_47924327d6b2e11f7887",
+        "ch_1fe58c093001c0cc59c2",
+        "ch_c65df654dee0d87755ae",
+        "ch_73a42fd2f76734d0d645"
+      ],
+      "elapsed_seconds": 0.07735950000642333
+    },
+    {
+      "api": "shutil.copy2",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "shutil.copy2",
+        "shutil.copy2",
+        "shutil.copy2",
+        "shutil.copy2",
+        "shutil.copy2"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_67688f41ec8ab5831528",
+        "ch_5a7d92c8e464f3eff4c5",
+        "ch_c68db6fe706ddcb8fc46",
+        "ch_b7fe89c702d57301cb20",
+        "note_e74f9fdf6a09a72bb400"
+      ],
+      "elapsed_seconds": 0.07788119999895571
+    },
+    {
+      "api": "weakref.WeakValueDictionary",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "weakref.WeakValueDictionary",
+        "weakref.WeakValueDictionary",
+        "weakref.WeakValueDictionary",
+        "weakref.WeakValueDictionary.valuerefs",
+        "module-weakref"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_06abbd90639f093c24f6",
+        "note_e1feb0cc62f8b562cdb1",
+        "ch_e906ec4e4f3da72a52eb",
+        "ch_7a4857339c48ba6a84cf",
+        "ch_5835d9d410083ce3bdf0"
+      ],
+      "elapsed_seconds": 0.08016639999550534
+    },
+    {
+      "api": "weakref.WeakValueDictionary",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "weakref.WeakValueDictionary",
+        "weakref.WeakValueDictionary",
+        "weakref.WeakValueDictionary",
+        "weakref.WeakValueDictionary.valuerefs",
+        "module-weakref"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_f34c453f68ab9e035644",
+        "note_8289a40b690fc09db7b7",
+        "ch_444c6c79158802f26858",
+        "ch_1ff9e971ec95f6d58f8e",
+        "ch_0d41cd3a395177ab95ea"
+      ],
+      "elapsed_seconds": 0.07560519999969983
+    },
+    {
+      "api": "copy.deepcopy",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "copy.deepcopy",
+        "how-do-i-copy-an-object-in-python",
+        "module-copy",
+        "module-copy",
+        "module-copy"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_601355c84070fe1bf52d",
+        "ch_0b359a1dcf3e8bec9ba1",
+        "ch_eda5ddd019a45c7e89bb",
+        "ch_abbc23a3fb441763f0c9",
+        "ch_f1285ed03cdc05a69638"
+      ],
+      "elapsed_seconds": 0.07575669999641832
+    },
+    {
+      "api": "copy.deepcopy",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "copy.deepcopy",
+        "how-do-i-copy-an-object-in-python",
+        "module-copy",
+        "module-copy",
+        "module-copy"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_3b33215da00fba2c3a1b",
+        "ch_1d6cff55225490b654be",
+        "ch_d46afe09b2e1fb028950",
+        "ch_ab13908c22c34b1afe10",
+        "ch_0fb6f634e351d8f8937b"
+      ],
+      "elapsed_seconds": 0.07362240000657039
+    },
+    {
+      "api": "pickle.dumps",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "pickle.dumps",
+        "pickle.dumps",
+        "pickle.dumps",
+        "pickle.Pickler",
+        "pickle.Unpickler"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_5d29db22fef5b2e53780",
+        "ch_1bc83f060e4627be347c",
+        "ch_c77c604a711d4e1caf83",
+        "ch_52f8bbe3aeebe94ee006",
+        "ch_271a3c5d258f7010dcc7"
+      ],
+      "elapsed_seconds": 0.07491740000114078
+    },
+    {
+      "api": "pickle.dumps",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "pickle.dumps",
+        "pickle.dumps",
+        "pickle.dumps",
+        "pickle.Pickler",
+        "pickle.Unpickler"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_21f6c5a180b60a1c24e1",
+        "ch_7ed7616bb654afc44157",
+        "ch_70b5f312c02b95c7843b",
+        "ch_db9e8049cfdd9b3c6f13",
+        "ch_aeddf35a9e5d18836eec"
+      ],
+      "elapsed_seconds": 0.08598560000245925
+    },
+    {
+      "api": "struct.pack",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "struct.pack",
+        "xdrlib.Packer.pack_list",
+        "examples",
+        "module-struct",
+        "changes-in-the-python-api"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_54773b94ce1aee40e6ff",
+        "ch_844a4b10c4812b09426c",
+        "ch_aaa65cb8657dfbac9d7b",
+        "ch_270acc258431eac3c5a9",
+        "ch_96a12a9e06e54c333f66"
+      ],
+      "elapsed_seconds": 0.07527300000219839
+    },
+    {
+      "api": "struct.pack",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "struct.pack",
+        "xdrlib.Packer.pack_list",
+        "examples",
+        "byte-order-size-and-alignment",
+        "module-struct"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_fcf16e28a216ecf2c98e",
+        "ch_2bf267a99e6b9e6a33e1",
+        "ch_d37f0b22b9c94c3bad9b",
+        "ch_690669b111edf29c4f9c",
+        "ch_8df13576b82e8a035ac8"
+      ],
+      "elapsed_seconds": 0.07735580000007758
+    },
+    {
+      "api": "time.perf_counter",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "time.perf_counter",
+        "time.perf_counter",
+        "time.perf_counter",
+        "time.perf_counter",
+        "time.perf_counter"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_00b99322c986d7e60825",
+        "ch_75a3e1979df041887067",
+        "note_aef6ba3712836ccbeef1",
+        "ch_4e9bb88514ec1e9999ad",
+        "ch_31f421a29b7b9a7b9cc8"
+      ],
+      "elapsed_seconds": 0.07913360000384273
+    },
+    {
+      "api": "time.perf_counter",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "time.perf_counter",
+        "time.perf_counter",
+        "time.perf_counter",
+        "time.perf_counter",
+        "time.perf_counter"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_c89e59104d1b7739d318",
+        "ch_54a373a0520b4a8ad1a0",
+        "ch_2ec90b58753dd50e7754",
+        "note_2489285314bc2d249043",
+        "ch_da1444af60b77e461ea5"
+      ],
+      "elapsed_seconds": 0.07658120000269264
+    },
+    {
+      "api": "zoneinfo.ZoneInfo",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "zoneinfo.ZoneInfo",
+        "zoneinfo.ZoneInfo",
+        "zoneinfo.ZoneInfo",
+        "using-zoneinfo",
+        "data-sources"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_8d01e7cdcc998a8d503d",
+        "ch_0bae22ca23c0c7b0ab49",
+        "ch_2427337804c79de82113",
+        "ch_6cb129cb0bd02a573b59",
+        "ch_153eaaf34382301b6c3f"
+      ],
+      "elapsed_seconds": 0.07693680000375025
+    },
+    {
+      "api": "zoneinfo.ZoneInfo",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "zoneinfo.ZoneInfo",
+        "zoneinfo.ZoneInfo",
+        "zoneinfo.ZoneInfo",
+        "using-zoneinfo",
+        "data-sources"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_2e502103be8dde9add6d",
+        "ch_091ca71b76d74edb1aad",
+        "ch_367ac323254719c63217",
+        "ch_d1722e07fce3e6c5530f",
+        "ch_68af5092df83f8c0ab16"
+      ],
+      "elapsed_seconds": 0.08162930000253255
+    },
+    {
+      "api": "asyncio.create_task",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "asyncio.create_task",
+        "asyncio.create_task",
+        "asyncio.create_task",
+        "asyncio.create_task",
+        "asyncio.create_task"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_eb23e6bba963142cfaf1",
+        "ch_456a0faa7d14ad9cb0b7",
+        "note_d99a5f25783e5284e5aa",
+        "ch_14cd6d05f500e67091a2",
+        "ch_6d7acd4c0735e0ee06d4"
+      ],
+      "elapsed_seconds": 0.09108389999892097
+    },
+    {
+      "api": "asyncio.create_task",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "asyncio.create_task",
+        "asyncio.create_task",
+        "asyncio.create_task",
+        "asyncio.create_task",
+        "asyncio.create_task"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_d374df80ab87fe958280",
+        "ch_2ec7fcc0bee826431092",
+        "note_58ca945b3386f0f9fff4",
+        "ch_c4e80fd6bc2924ac5368",
+        "ch_22463e67a11f7a68c48c"
+      ],
+      "elapsed_seconds": 0.07679430000280263
+    },
+    {
+      "api": "builtins.open",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_8e7d9f00cce073eb6483",
+        "ch_27f54aa5e868d92bce26",
+        "ch_8fc91fe72bf14a20ce60",
+        "ch_748e51d400cb487dceea",
+        "ch_54bc195d3be1c29bbe17"
+      ],
+      "elapsed_seconds": 0.07552620000205934
+    },
+    {
+      "api": "builtins.open",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "open",
+        "open",
+        "open",
+        "open",
+        "open"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_43a1cd48c71a63a8fe25",
+        "ch_bfaf3634914e084c4382",
+        "ch_8c6c8ae7a340fd8236e1",
+        "ch_b2de8dad2ce7091ceb28",
+        "ch_93b4713e3d9f26e46a59"
+      ],
+      "elapsed_seconds": 0.08288940000056755
+    },
+    {
+      "api": "list.append",
+      "version": "3.10",
+      "anchor_found": false,
+      "anchors": [
+        "tools-for-working-with-lists",
+        "how-do-you-make-an-array-in-python",
+        "tools-for-working-with-lists",
+        "python-bytecode-instructions",
+        "lists"
+      ],
+      "exact_anchor_available": false,
+      "evidence_ids": [
+        "ch_4bfab4c6b8d1105d5ec3",
+        "ch_d2c330dd6677e73880bd",
+        "ch_4c87fabb4fe008d392ee",
+        "ch_fcffa5215032968b6d91",
+        "ch_25d62aba9ebc5a12fc4c"
+      ],
+      "elapsed_seconds": 0.07389689999399707
+    },
+    {
+      "api": "list.append",
+      "version": "3.11",
+      "anchor_found": false,
+      "anchors": [
+        "tools-for-working-with-lists",
+        "lists",
+        "how-do-you-make-an-array-in-python",
+        "tools-for-working-with-lists",
+        "why-does-python-use-methods-for-some-functionality-e-g-list-index-but-functions-for-other-e-g-len-list"
+      ],
+      "exact_anchor_available": false,
+      "evidence_ids": [
+        "ch_c77c8edfbce7d3854c3e",
+        "ch_5956f7e0b07a7a095403",
+        "ch_0e1ddee4d33862a4a306",
+        "ch_b4462980e905ee90860d",
+        "ch_a0b8f513607d14848032"
+      ],
+      "elapsed_seconds": 0.07520959999965271
+    },
+    {
+      "api": "str.removeprefix",
+      "version": "3.10",
+      "anchor_found": true,
+      "anchors": [
+        "str.removeprefix",
+        "str.removeprefix",
+        "str.removeprefix",
+        "str.rstrip",
+        "removed"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_d55ec27115e98aa900a1",
+        "note_2b74aae11d39061e7fc6",
+        "ch_0ae44a38a7f049bbef5e",
+        "ch_4c663fca9135c3fce2f2",
+        "ch_55ad18acf4a44cffefc7"
+      ],
+      "elapsed_seconds": 0.07406419999460923
+    },
+    {
+      "api": "str.removeprefix",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "str.removeprefix",
+        "str.removeprefix",
+        "str.removeprefix",
+        "whatsnew311-c-api-pending-removal",
+        "pending-removal-in-python-3-12"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_0be47047e7a00a99efe3",
+        "ch_2d5395846b6335a41c69",
+        "note_50f7c52a9e007ed3ca84",
+        "ch_473b6a432f70ac1e5a8f",
+        "ch_3e43fe8a52a893b56ab3"
+      ],
+      "elapsed_seconds": 0.07125580000138143
+    },
+    {
+      "api": "asyncio.TaskGroup",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "asyncio.TaskGroup",
+        "asyncio.TaskGroup",
+        "coroutines",
+        "coroutines",
+        "asyncio.Task"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "note_101ed17437c6eb769cf1",
+        "ch_9d4f147952e9a0b02ca6",
+        "ch_d1e39f8da85e3a4dff9c",
+        "ch_12094662e04c803df62c",
+        "ch_3c57900e458033e22d3e"
+      ],
+      "elapsed_seconds": 0.08174259999941569
+    },
+    {
+      "api": "tomllib.load",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "tomllib.load",
+        "tomllib.load",
+        "tomllib.load",
+        "examples",
+        "tomllib.loads"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_a02c492f2d08b580f27f",
+        "ch_285987e3f1260d94c0bb",
+        "ch_a8c857055c3afdcb2f0c",
+        "ch_78bf5c6825871fcb3f29",
+        "ch_5c54158be990df9c6dc1"
+      ],
+      "elapsed_seconds": 0.07866090000607073
+    },
+    {
+      "api": "builtins.ExceptionGroup",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "ExceptionGroup",
+        "raising-and-handling-multiple-unrelated-exceptions",
+        "except-star",
+        "pep-654-exception-groups-and-except",
+        "raising-and-handling-multiple-unrelated-exceptions"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_31d14538ef503ed7302e",
+        "ch_d1d4a6ecef8290ecdbef",
+        "ch_f6f12ffbfe2395ff588e",
+        "ch_a16b14d2f77ca1bfd86a",
+        "ch_c6276ba083392b38136a"
+      ],
+      "elapsed_seconds": 0.07402619999629678
+    },
+    {
+      "api": "typing.Self",
+      "version": "3.11",
+      "anchor_found": true,
+      "anchors": [
+        "typing.Self",
+        "typing.Self",
+        "typing.Self",
+        "typing.Self",
+        "typing.Self"
+      ],
+      "exact_anchor_available": true,
+      "evidence_ids": [
+        "ch_676b464a38943a71bf16",
+        "ch_ca55482c019c63c083bd",
+        "note_10e46313ce2d547c861e",
+        "ch_8af1716d36c79dd421d4",
+        "ch_43f6e8c614c2b66e24bd"
+      ],
+      "elapsed_seconds": 0.07655159999558236
+    }
+  ],
+  "sampled_queries_with_exact_anchor": 99,
+  "live_gemini_called": false,
+  "notice": "Checks source identity, token bounds, lossless splitting, index integrity and sampled API retrieval. No new answer-quality score or human-approved history claims are inferred.",
+  "activation": {
+    "verified_at": "2026-11-26T15:56:55.965382+00:00",
+    "active_root": "D:\\LLM\\rag_phien_ban",
+    "files": {
+      "data/manifest.json": "1e4e91efa085250e31603fe43356d24d4eef0090919e71779d1806fc1600ad28",
+      "data/chunks.jsonl": "f59ba5fe255b9c60aa035800fcfaac6928647436a54b56d01e222615c948419c",
+      "data/parents.jsonl": "b107139fd807794de4eea262988275d658b7a5dceac6b3dd57c9fb5ee528c9ec",
+      "data/history_candidates.jsonl": "f7af3e3b147ba11e09abc7e973957c485348de3039bb9fcea03151575f94ac54",
+      "data/chunk_meta.json": "6e4306828a3304007d02c983d90d0f3bf425876dd682ed294bfd356fa435dc00",
+      "data/history_reviews.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "data/index/meta.json": "f54711189dbaee15291a37741af09e7bbcb9dd8ed95898c1be286dc42b6d8c67",
+      "data/index/vectors.npy": "a7ff794a23c6092acfb6a72d360c2898e4427b9165e8b21c1fa33bf66bd9588e"
+    },
+    "baseline_snapshot": "data/corpora/baseline_20261126",
+    "baseline_hashes_unchanged": true
+  },
+  "source_import": {
+    "created_at": "2026-11-26T15:24:39.817292+00:00",
+    "archives": [
+      {
+        "version": "3.10",
+        "url": "https://docs.python.org/3.10/archives/python-3.10.22-docs-html.zip",
+        "sha256": "7766565e93483568740784387f904409bd29694ac028ef11d6c50175dc41d81a",
+        "pages_imported": 459
+      },
+      {
+        "version": "3.11",
+        "url": "https://docs.python.org/3.11/archives/python-3.11.18-docs-html.zip",
+        "sha256": "0a113caaa03d6d1cc72bc86135875cc574e73733c622bd045f0f0b2c294d3fae",
+        "pages_imported": 469
+      }
+    ],
+    "pages": 933,
+    "preserved_baseline_pages": 3,
+    "excluded": []
+  },
+  "software_tests": {
+    "passed": 215,
+    "seconds": 16.71,
+    "failed": 0,
+    "skipped": 0,
+    "log": "results/corpus_expansion_tests_20261126.txt",
+    "log_sha256": "4aa3c9b57dd013a95e96a2ece85799af6b8b890a2126141d6bf8cb0c09f5a6f6"
+  },
+  "ui_offline_acceptance": {
+    "checked_at": "2026-11-26T15:55:20.017111+00:00",
+    "method": "Streamlit AppTest with real active corpus and pinned local embedding; no retriever test double",
+    "cases": [
+      {
+        "question": "Python 3.10: cách dùng re.search",
+        "selection": "3.10",
+        "passages": 5,
+        "versions": [
+          "3.10"
+        ],
+        "elapsed_seconds": 32.818746500001,
+        "source_text_and_links_matched": true,
+        "evidence": [
+          {
+            "chunk_id": "ch_f49698dc58a0b1773a49",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/re.html#re.search",
+            "text": "re.search(pattern, string, flags=0)\nre.search(pattern, string, flags=0)\n\nScan through string looking for the first location where the regular expression pattern produces a match, and return a corresponding match object .  Return None if no position in the string matches the\npattern; note that this is different from finding a zero-length match at some\npoint in the string."
+          },
+          {
+            "chunk_id": "note_ce812612f2c67144fdfe",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/using/windows.html#finding-the-python-executable",
+            "text": "4.6.2. Finding the Python executable\nChanged in version 3.5."
+          },
+          {
+            "chunk_id": "ch_184b4f96e10ef6ef8320",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/using/windows.html#finding-the-python-executable",
+            "text": "4.6.2. Finding the Python executable\nChanged in version 3.5.\n```python\nC:\\WINDOWS\\system32;C:\\WINDOWS;C:\\Program Files\\Python 3.9\n```"
+          },
+          {
+            "chunk_id": "ch_9f757c03475c6407b095",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/whatsnew/3.10.html#deprecated",
+            "text": "Deprecated\nStarting in this release, there will be a concerted effort to begin\ncleaning up old import semantics that were kept for Python 2.7\ncompatibility. Specifically, find_loader() / find_module() (superseded by find_spec() ), load_module() (superseded by exec_module() ), module_repr() (which the import system\n"
+          },
+          {
+            "chunk_id": "ch_a89481103515b800013e",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/howto/regex.html#performing-matches",
+            "text": "Performing Matches\nThis HOWTO uses the standard Python interpreter for its examples. First, run the\nPython interpreter, import the re module, and compile a RE:\n\n```python\n>>> import re\n>>> p = re.compile('[a-z]+')\n>>> p\nre.compile('[a-z]+')\n```\n\n"
+          }
+        ]
+      },
+      {
+        "question": "Python 3.11: cách dùng json.loads",
+        "selection": "3.11",
+        "passages": 5,
+        "versions": [
+          "3.11"
+        ],
+        "elapsed_seconds": 0.4127929000023869,
+        "source_text_and_links_matched": true,
+        "evidence": [
+          {
+            "chunk_id": "ch_ff1773a5c5169da56e80",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/json.html#json.loads",
+            "text": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\nDeserialize s (a str , bytes or bytearray instance containing a JSON document) to a Python object using this conversion table .\n\n"
+          },
+          {
+            "chunk_id": "ch_3ea91afc954cd73b0594",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/json.html#json.loads",
+            "text": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\nThe other arguments have the same meaning as in load() .\n\nIf the data being deserialized is not a valid JSON document, a "
+          },
+          {
+            "chunk_id": "ch_49b5e96c231372e68b33",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/json.html#json.loads",
+            "text": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\nJSONDecodeError will be raised.\n\nChanged in version 3.6: s can now be of type bytes or bytearray . The\n"
+          },
+          {
+            "chunk_id": "note_b19c65e510af5498934a",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/json.html#json.loads",
+            "text": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\nChanged in version 3.9: The keyword argument encoding has been removed."
+          },
+          {
+            "chunk_id": "ch_8238c8989f27abcc990c",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/json.html#json.loads",
+            "text": "json.loads(s, *, cls=None, object_hook=None, parse_float=None, parse_int=None, parse_constant=None, object_pairs_hook=None, **kw)\nremoved."
+          }
+        ]
+      },
+      {
+        "question": "So sánh math.isclose trong Python 3.10 và 3.11",
+        "selection": "So sánh 3.10 và 3.11",
+        "passages": 10,
+        "versions": [
+          "3.10",
+          "3.11"
+        ],
+        "elapsed_seconds": 0.4019914000018616,
+        "source_text_and_links_matched": true,
+        "evidence": [
+          {
+            "chunk_id": "ch_9285829b0e4fd1b82f70",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5.\nPEP 485 – A function for testing approximate equality"
+          },
+          {
+            "chunk_id": "ch_6821adcdf20fcd09d0dc",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5.\nPEP 485 – A function for testing approximate equality"
+          },
+          {
+            "chunk_id": "ch_de5c7cbe0bd2af1fc2d7",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5.\nmath.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\n\nReturn True if the values a and b are close to each other and False otherwise.\n\nWhether or not two values are considered close is determined according to\ngiven absolute and relative tolerances.\n\n"
+          },
+          {
+            "chunk_id": "ch_4c6c3b1579a457a96b62",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5.\nmath.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\n\nReturn True if the values a and b are close to each other and False otherwise.\n\nWhether or not two values are considered close is determined according to\ngiven absolute and relative tolerances.\n\n"
+          },
+          {
+            "chunk_id": "note_5d61a80fb6340ef4de0d",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5."
+          },
+          {
+            "chunk_id": "note_cf1be5181669a6059915",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5."
+          },
+          {
+            "chunk_id": "ch_2e31fe3eaea60090b376",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5.\nIf no errors occur, the result will be: abs(a-b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol) .\n\n"
+          },
+          {
+            "chunk_id": "ch_df9e81dbaa5d4bef1b74",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5.\nIf no errors occur, the result will be: abs(a-b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol) .\n\n"
+          },
+          {
+            "chunk_id": "ch_6ec1dad4eed302825433",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5.\nrel_tol is the relative tolerance – it is the maximum allowed difference\nbetween a and b , relative to the larger absolute value of a or b .\nFor example, to set a tolerance of 5%, pass rel_tol=0.05 .  The default\n"
+          },
+          {
+            "chunk_id": "ch_d53aa9338be70d95bb13",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/library/math.html#math.isclose",
+            "text": "math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)\nNew in version 3.5.\nrel_tol is the relative tolerance – it is the maximum allowed difference\nbetween a and b , relative to the larger absolute value of a or b .\nFor example, to set a tolerance of 5%, pass rel_tol=0.05 .  The default\n"
+          }
+        ]
+      },
+      {
+        "question": "Python 3.10: cách dùng hashlib.sha256",
+        "selection": "3.10",
+        "passages": 5,
+        "versions": [
+          "3.10"
+        ],
+        "elapsed_seconds": 0.3185765000016545,
+        "source_text_and_links_matched": true,
+        "evidence": [
+          {
+            "chunk_id": "ch_b9968d6641e34d8e5dcf",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/hashlib.html#hash-algorithms",
+            "text": "Hash algorithms\nlibrary that Python uses on your platform. On most platforms the sha3_224() , sha3_256() , sha3_384() , sha3_512() , shake_128() , shake_256() are also available.\n\n"
+          },
+          {
+            "chunk_id": "ch_b737de747bb1b85009ff",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/hashlib.html#hash-algorithms",
+            "text": "Hash algorithms\nConstructors for hash algorithms that are always present in this module are sha1() , sha224() , sha256() , sha384() , sha512() , blake2b() , and blake2s() . md5() is normally available as well, though it\n"
+          },
+          {
+            "chunk_id": "ch_593e2e9eaca1398009fb",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/hashlib.html#hash-algorithms",
+            "text": "Hash algorithms\nNew in version 3.6: SHA3 (Keccak) and SHAKE constructors sha3_224() , sha3_256() , sha3_384() , sha3_512() , shake_128() , shake_256() .\n\nNew in version 3.6: blake2b() and blake2s() were added.\n\n"
+          },
+          {
+            "chunk_id": "note_9ab315fec3d2952c3d9e",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/hashlib.html#hash-algorithms",
+            "text": "Hash algorithms\nNew in version 3.6: SHA3 (Keccak) and SHAKE constructors sha3_224() , sha3_256() , sha3_384() , sha3_512() , shake_128() , shake_256() ."
+          },
+          {
+            "chunk_id": "ch_95be6016aadabfc2a3a2",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/hashlib.html#hashlib.pbkdf2_hmac",
+            "text": "hashlib.pbkdf2_hmac(hash_name, password, salt, iterations, dklen=None)\nDeprecated since version 3.10: Slow Python implementation of pbkdf2_hmac is deprecated. In the\nfuture the function will only be available when Python is compiled\nwith OpenSSL."
+          }
+        ]
+      },
+      {
+        "question": "Python 3.10: cách dùng list.append",
+        "selection": "3.10",
+        "passages": 5,
+        "versions": [
+          "3.10"
+        ],
+        "elapsed_seconds": 0.3376341999974102,
+        "source_text_and_links_matched": true,
+        "evidence": [
+          {
+            "chunk_id": "ch_4bfab4c6b8d1105d5ec3",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/tutorial/stdlib2.html#tools-for-working-with-lists",
+            "text": "11.7. Tools for Working with Lists\n```python\n>>> from collections import deque\n>>> d = deque([\"task1\", \"task2\", \"task3\"])\n>>> d.append(\"task4\")\n>>> print(\"Handling\", d.popleft())\nHandling task1\n```\n\n"
+          },
+          {
+            "chunk_id": "ch_d2c330dd6677e73880bd",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/faq/programming.html#how-do-you-make-an-array-in-python",
+            "text": "How do you make an array in Python?\n```python\nlisp_list = (\"like\",  (\"this\",  (\"example\", None) ) )\n```\n\nIf mutability is desired, you could use lists instead of tuples.  Here the\n"
+          },
+          {
+            "chunk_id": "ch_4c87fabb4fe008d392ee",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/tutorial/stdlib2.html#tools-for-working-with-lists",
+            "text": "11.7. Tools for Working with Lists\nis useful for applications which repeatedly access the smallest element but do\nnot want to run a full list sort:\n\n```python\n>>> from heapq import heapify, heappop, heappush\n>>> data = [1, 3, 5, 7, 9, 2, 4, 6, 8, 0]\n>>> heapify(data)                      # rearrange the list into heap order\n"
+          },
+          {
+            "chunk_id": "ch_fcffa5215032968b6d91",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/library/dis.html#python-bytecode-instructions",
+            "text": "Python Bytecode Instructions\nCalls list.extend(TOS1[-i], TOS) .  Used to build lists.\n\nNew in version 3.9.\n\nSET_UPDATE(i)\n\nCalls set.update(TOS1[-i], TOS) .  Used to build sets.\n\nNew in version 3.9.\n\nDICT_UPDATE(i)\n\n"
+          },
+          {
+            "chunk_id": "ch_25d62aba9ebc5a12fc4c",
+            "source_version": "3.10",
+            "url": "https://docs.python.org/3.10/tutorial/introduction.html#lists",
+            "text": "3.1.3. Lists\nPython knows a number of compound data types, used to group together other\nvalues.  The most versatile is the list , which can be written as a list of\ncomma-separated values (items) between square brackets.  Lists might contain\nitems of different types, but usually the items all have the same type.\n\n"
+          }
+        ]
+      },
+      {
+        "question": "Python 3.11: cách dùng list.append",
+        "selection": "3.11",
+        "passages": 5,
+        "versions": [
+          "3.11"
+        ],
+        "elapsed_seconds": 0.3636218000028748,
+        "source_text_and_links_matched": true,
+        "evidence": [
+          {
+            "chunk_id": "ch_c77c8edfbce7d3854c3e",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/tutorial/stdlib2.html#tools-for-working-with-lists",
+            "text": "11.7. Tools for Working with Lists\n```python\n>>> from collections import deque\n>>> d = deque([\"task1\", \"task2\", \"task3\"])\n>>> d.append(\"task4\")\n>>> print(\"Handling\", d.popleft())\nHandling task1\n```\n\n"
+          },
+          {
+            "chunk_id": "ch_5956f7e0b07a7a095403",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/tutorial/introduction.html#lists",
+            "text": "3.1.3. Lists\nSimple assignment in Python never copies data. When you assign a list\nto a variable, the variable refers to the existing list .\nAny changes you make to the list through one variable will be seen\nthrough all other variables that refer to it.:\n\n"
+          },
+          {
+            "chunk_id": "ch_0e1ddee4d33862a4a306",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/faq/programming.html#how-do-you-make-an-array-in-python",
+            "text": "How do you make an array in Python?\n```python\nlisp_list = (\"like\",  (\"this\",  (\"example\", None) ) )\n```\n\nIf mutability is desired, you could use lists instead of tuples.  Here the\n"
+          },
+          {
+            "chunk_id": "ch_b4462980e905ee90860d",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/tutorial/stdlib2.html#tools-for-working-with-lists",
+            "text": "11.7. Tools for Working with Lists\nis useful for applications which repeatedly access the smallest element but do\nnot want to run a full list sort:\n\n```python\n>>> from heapq import heapify, heappop, heappush\n>>> data = [1, 3, 5, 7, 9, 2, 4, 6, 8, 0]\n>>> heapify(data)                      # rearrange the list into heap order\n"
+          },
+          {
+            "chunk_id": "ch_a0b8f513607d14848032",
+            "source_version": "3.11",
+            "url": "https://docs.python.org/3.11/faq/design.html#why-does-python-use-methods-for-some-functionality-e-g-list-index-but-functions-for-other-e-g-len-list",
+            "text": "Why does Python use methods for some functionality (e.g. list.index()) but functions for other (e.g. len(list))?\n— https://mail.python.org/pipermail/python-3000/2006-November/004643.html"
+          }
+        ]
+      }
+    ],
+    "external_connections": [],
+    "gemini_called": false,
+    "journal_unchanged": true,
+    "active_artifact_hashes_matched": {
+      "data/manifest.json": "1e4e91efa085250e31603fe43356d24d4eef0090919e71779d1806fc1600ad28",
+      "data/chunks.jsonl": "f59ba5fe255b9c60aa035800fcfaac6928647436a54b56d01e222615c948419c",
+      "data/parents.jsonl": "b107139fd807794de4eea262988275d658b7a5dceac6b3dd57c9fb5ee528c9ec",
+      "data/history_candidates.jsonl": "f7af3e3b147ba11e09abc7e973957c485348de3039bb9fcea03151575f94ac54",
+      "data/chunk_meta.json": "6e4306828a3304007d02c983d90d0f3bf425876dd682ed294bfd356fa435dc00",
+      "data/history_reviews.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "data/index/meta.json": "f54711189dbaee15291a37741af09e7bbcb9dd8ed95898c1be286dc42b6d8c67",
+      "data/index/vectors.npy": "a7ff794a23c6092acfb6a72d360c2898e4427b9165e8b21c1fa33bf66bd9588e"
+    },
+    "visual_browser_checked": false
+  },
+  "source_files_sha256": {
+    "scripts/__init__.py": "c07c68e8945d45e26689fa440e83528f8e3eecdc39cdcfb32b9fb71c48b96c22",
+    "scripts/ask.py": "758d16e6f1d5cc8fc517dafa2338bbe2803b67269e6af901fdd7014671361858",
+    "scripts/check_data.py": "99141cc32583089610469989c3a7f9982c9144c4ffdaeb571cd893e884d96105",
+    "scripts/check_environment.py": "376fdae080134ff4a585c9d0d31719ec0a5f461eb49f1f37820204d7af8f672c",
+    "scripts/check_expanded_corpus.py": "8e4c46ad328fdfd9c9a77ce107b67cdf4636c7ba7a710cf0e185a884cb237359",
+    "scripts/check_llm.py": "1a785a54effdfb8149a696c2e2a067dd8b517ef4ef2742a4e1d1c94d410b8ef8",
+    "scripts/demo_offline.py": "f8d6e8218f0ebcdf4f31e32b6972c4610b3b18cc6a9106b3806ff119bf5258a3",
+    "scripts/evaluate.py": "a07794b3c9c44ff583d3ce830b125fef13f3bcee5df6fc1586d56a39f20fd0a1",
+    "scripts/expand_corpus.py": "4ec305f7af41dcd1b9b97ea8a439f6bc1f60c5acbe949710696c9c32fc718d42",
+    "scripts/inspect_corpus.py": "74df339224176d1cfd4615f858d37d2ce3bd5a98f0913788e6d7adf66ca1e415",
+    "scripts/list_models.py": "f448fac2d7dacc686f7d9c4f865fb4c1ad40bf589001004542af9012d135ff3b",
+    "scripts/package_project.py": "5fa0455848628f80befadd0abff90835e8b10d32f9734180899f721ccaf3d2af",
+    "scripts/prepare_dev_review.py": "b7faa1a7b1306787b932d26191bc0c43c5f1a2931ddf6dd05d755ff46b4045c2",
+    "scripts/recheck_verifier.py": "84cf5aa69de9dc7124155bb989f358177c4c6eb9cea312e57c36fd0976b05b3f",
+    "scripts/review_history.py": "32f9ea1471b196a50285b25033c91f48b78c667bb2df0ddd073d79657a9382d8",
+    "scripts/test_project.py": "99286824fa1f3f5a4a2449fdb0392c50865faabeb35dd44dbda0f0e03a7d6df7",
+    "src/__init__.py": "b6271d05a8d06af579b5384531a8ea00e0dc0917d926d5e9fa97fb67c4cb1c56",
+    "src/chunk.py": "d20b187bc301c4289548a88fc14d29c446e4f646365c3c2a1cead981900eb1f5",
+    "src/collect.py": "c1592f025b14452d145d1ee8ef2d8c63fac0ebdabf661acd290c8e4f25771116",
+    "src/common.py": "f01a6dc3f377dc3291549bb5043eeb22ade1676ca6ca260909dbc67b94bb99bb",
+    "src/compatibility.py": "6c8e9071f96ce5bb28582ddda57465d4228e9e235490765f909ec26c1efa7557",
+    "src/compatibility_ui.py": "1f9fe91dbdbfcfa23d754fea9e3876f17bb926a38052f48e2e6ea87eb3388f19",
+    "src/embedding.py": "8a3380036be778d13d265a9fdb0f1db96823797decfb760a63ffb84b016ecc8c",
+    "src/evaluation.py": "7f6aacc03ca3037a548b8ae72aec56883b0b9b1b3fac9fa97e085ab5f97e63f0",
+    "src/generate.py": "e8e34d3af3bf47cc7f5bfbd4a325e4d2654ea6ee011884d36e13b6641cf2f3c4",
+    "src/history.py": "7899594ab56266c7040d48c6ea5924072cded995ea3f3297efbcc3f249ae6a66",
+    "src/history_actions.py": "463bb21fdc1a3694733b90670cf05b2a26c3797115319ed779684fc7b853224a",
+    "src/history_ui.py": "86f4a07a82bbab3215a655b167cb7a029323497c61843c74d79100cf73114455",
+    "src/llm_client.py": "da5be40b80c11d50c0f665388125871ce763db33f4508e886479d5061fa0bd0a",
+    "src/pipeline.py": "e9bd24ed34b65583001363e8538a4c5644766a9dec91788c648587fa39ce4359",
+    "src/retrieve.py": "8974dd374d83ff4cf787aa25da442740c30c97c58de9e58934e67a52fe2fb69e",
+    "src/runtime.py": "9b40df82838447e07d75a66c177acf2bd553268a06d37eac089e66fa757250eb",
+    "src/verify.py": "0a7eb9a93ac1ed4dcac51559b2930c42408b316a338bc780fca3abfc3022b340",
+    "src/version_policy.py": "36c7c3cd493f220b175cc38ecd29d0cef668273163bddfd025ebf45bd7737c79",
+    "tests/__init__.py": "d10c9d8f0585aba8e052372ba008feb607183e233f233eaf7a03ea43ac1969e7",
+    "tests/fixtures.py": "a80da894c68963548f0d7fb8b3e8e0fc0fa0c6e414dacba56fa130320f0ad08d",
+    "tests/test_api_retrieval.py": "01453a0c98f03e1eaa4f18fbfe9ef222d8ea4d134918bcadddf1d052c6ff76b6",
+    "tests/test_app_workflows.py": "388b5f7cc62fdc89c88602817c5bd78f9650c57a5a684e784f2deb100cf5ab9d",
+    "tests/test_comparison_coverage.py": "1798fc14f25b287e918b9ef7b3e249b10ad5d432954399bae212c8d5f913e33e",
+    "tests/test_compatibility.py": "3fef4f2d87a939e60e9dd173abe475da8c368ba0709feacf6be477a8be2a1500",
+    "tests/test_core.py": "14b15bca967c4219c32d9f30ae49458255eadf890277908aa00eb823bd6fa87f",
+    "tests/test_corpus_expansion.py": "69716eb7623d34a404352588a2f93131aadd21439a9143db80ab0355981bfed4",
+    "tests/test_data_evaluation.py": "4b31ca1969b0780a49f448106b15aa7538ef450840703b116ba3d14b31924bfd",
+    "tests/test_evaluate_cli.py": "a84bc30a5ff832af607c59af65992a3338364fb605580405bf6944e41011bdc9",
+    "tests/test_generation_retry.py": "d7aee520b21c385f67e4dfd160043575697242f6f1c9645d375fbafc7f9eefe9",
+    "tests/test_history.py": "3d3d80ea19bc991e3b4cdfcd7b51ffbd290d05f1ed4c6eee22982f14636158a1",
+    "tests/test_history_filters.py": "8fbbc673c4d63f37e3ebcca66c627ee2994ae66528d3c03d24a2ca0d76ffb6ae",
+    "tests/test_history_pagination.py": "ea157f496b1b4811b66fe957ba4a6073bef264910eaa1d0a303830cee5734126",
+    "tests/test_history_retry.py": "bcc489b9874b6c6ce91b258a39d0180be24695bd1604fc9480ece05aeb70eb54",
+    "tests/test_integration_local.py": "836021ac850597f0aadc1c19d14ce528945bdbf55f8dbb1967e636fa74312ab9",
+    "tests/test_llm_transport.py": "d28b9d124e7633dbb593fe1d51bae52b110fa8918cf69bbdcb9d856e161fd0d5",
+    "tests/test_package_project.py": "851e4f32127ae7f7869331b220e2b256e036a2ec483ea1de109578ba111de92e",
+    "tests/test_scored_replay.py": "2d09b219bcae9e40a3378f91759a8cf2f318f9651143e05240b97da6b010b932"
+  },
+  "limitations": [
+    "102 sampled API queries test retrieval only, not answer correctness or coverage of every API.",
+    "hashlib.sha256 (3.10) and list.append (3.10/3.11) have no dedicated extracted anchor; their returned contexts are saved in offline UI evidence.",
+    "C API content currently uses documentation-section units; finer symbol extraction is future work.",
+    "7488 history candidates remain unreviewed; no cross-version history evidence was auto-approved.",
+    "Old approved scores refer to the original three-page corpus; a new frozen evaluation is required for this expanded corpus.",
+    "Streamlit interaction checks used AppTest; no visual browser inspection was performed."
+  ]
+}

@@ -1,0 +1,472 @@
+[
+  {
+    "api": "re.fullmatch",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/re.html#re.fullmatch",
+    "source_sha256": "84334809f011b9dcb6b29a8cae21218dcbcb278fb1f70dc54a3debf00bfd9fd4",
+    "parent_id": "p_cf4f103751f3000090cb",
+    "gold_claim": "Phải khớp toàn bộ chuỗi; không khớp trả None.",
+    "checked_fragments": [
+      "If the whole string matches",
+      "Return None"
+    ],
+    "evidence_ids": [
+      "ch_8679d221b0b8cdda1d58"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:22.878392+00:00"
+  },
+  {
+    "api": "re.fullmatch",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/re.html#re.fullmatch",
+    "source_sha256": "8746152c46b0977de915f2817760643a2d98d56357fd709c1281ff7784206261",
+    "parent_id": "p_7a80522344229335ed0f",
+    "gold_claim": "Phải khớp toàn bộ chuỗi; không khớp trả None.",
+    "checked_fragments": [
+      "If the whole string matches",
+      "Return None"
+    ],
+    "evidence_ids": [
+      "ch_9051b3a495957ee87059"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:22.950772+00:00"
+  },
+  {
+    "api": "json.loads",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/json.html#json.loads",
+    "source_sha256": "f8aef908bc7f1c47839861b47965c92bdc6191c97b39ede0aeae81f2037e055a",
+    "parent_id": "p_a653f75e7bdb57d64ee0",
+    "gold_claim": "Nhận str, bytes hoặc bytearray; JSON không hợp lệ gây JSONDecodeError.",
+    "checked_fragments": [
+      "Deserialize s (a str , bytes or bytearray",
+      "a JSONDecodeError will be raised"
+    ],
+    "evidence_ids": [
+      "ch_0fdaf882cfc88fecd0ce",
+      "ch_d0ce319736a0552bdfe1",
+      "ch_e8bbd700c738d41efd52"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.020537+00:00"
+  },
+  {
+    "api": "json.loads",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/json.html#json.loads",
+    "source_sha256": "efeb115ac76fdd17c12c78f13e1062b22753c776941d4f87d78074149e4350b4",
+    "parent_id": "p_f116dda63deddbe98494",
+    "gold_claim": "Nhận str, bytes hoặc bytearray; JSON không hợp lệ gây JSONDecodeError.",
+    "checked_fragments": [
+      "Deserialize s (a str , bytes or bytearray",
+      "a JSONDecodeError will be raised"
+    ],
+    "evidence_ids": [
+      "ch_3ea91afc954cd73b0594",
+      "ch_49b5e96c231372e68b33",
+      "ch_ff1773a5c5169da56e80"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.090423+00:00"
+  },
+  {
+    "api": "heapq.heapify",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/heapq.html#heapq.heapify",
+    "source_sha256": "819005cc405bc21cef78b16fb33f1f4f5a357204441a52decb5947050b3db9ae",
+    "parent_id": "p_b2907ad392500947911d",
+    "gold_claim": "Biến đổi list thành heap tại chỗ, trong thời gian tuyến tính.",
+    "checked_fragments": [
+      "Transform list x into a heap, in-place, in linear time."
+    ],
+    "evidence_ids": [
+      "ch_888870a7eb9edb2e7531"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.141601+00:00"
+  },
+  {
+    "api": "heapq.heapify",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/heapq.html#heapq.heapify",
+    "source_sha256": "108d5b7f1550559c5b60aa81a6df789896eea6b61fb9fba654c7491f6d5a199b",
+    "parent_id": "p_f6473ada3c2b62f00429",
+    "gold_claim": "Biến đổi list thành heap tại chỗ, trong thời gian tuyến tính.",
+    "checked_fragments": [
+      "Transform list x into a heap, in-place, in linear time."
+    ],
+    "evidence_ids": [
+      "ch_189cf5b854b74d4e251a"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.192414+00:00"
+  },
+  {
+    "api": "pathlib.Path.read_text",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/pathlib.html#pathlib.Path.read_text",
+    "source_sha256": "285eb2bb9533552a3f7826ffd6c80206386965fe59860f25b3897b879f4885bd",
+    "parent_id": "p_e1a558871d5462524404",
+    "gold_claim": "Trả về nội dung đã giải mã dưới dạng str; file được mở rồi đóng.",
+    "checked_fragments": [
+      "Return the decoded contents",
+      "The file is opened and then closed."
+    ],
+    "evidence_ids": [
+      "ch_228ebc8fa63c492e7647",
+      "ch_c9741b77e64837dc8034"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.257642+00:00"
+  },
+  {
+    "api": "pathlib.Path.read_text",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/pathlib.html#pathlib.Path.read_text",
+    "source_sha256": "38e52a084c53ee5f947bd367096ed2bca98b31890c030e2d6b7a2b9eff51b2ca",
+    "parent_id": "p_e512c11f506e37f0c20c",
+    "gold_claim": "Trả về nội dung đã giải mã dưới dạng str; file được mở rồi đóng.",
+    "checked_fragments": [
+      "Return the decoded contents",
+      "The file is opened and then closed."
+    ],
+    "evidence_ids": [
+      "ch_2bfafaf58a02c023afa0",
+      "ch_ac92b86d6479d772b96f"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.325096+00:00"
+  },
+  {
+    "api": "dataclasses.asdict",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/dataclasses.html#dataclasses.asdict",
+    "source_sha256": "e10ac6f5e7c672418e3962c51b0b099da56658098ae71d314868f3d91a6c7ce0",
+    "parent_id": "p_9738ff1ede9dbee01c16",
+    "gold_claim": "Đệ quy vào dataclass, dict, list và tuple; đối tượng khác được sao chép bằng copy.deepcopy().",
+    "checked_fragments": [
+      "lists, and tuples are recursed into.",
+      "Other objects are copied with copy.deepcopy()"
+    ],
+    "evidence_ids": [
+      "ch_af75e19e9deaa48740e1"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.390718+00:00"
+  },
+  {
+    "api": "dataclasses.asdict",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/dataclasses.html#dataclasses.asdict",
+    "source_sha256": "bed6b570c4b7143bdf32fef2626852f989b31221c972c3a75a97bbda91de0531",
+    "parent_id": "p_a975eed9013b7805775e",
+    "gold_claim": "Đệ quy vào dataclass, dict, list và tuple; đối tượng khác được sao chép bằng copy.deepcopy().",
+    "checked_fragments": [
+      "lists, and tuples are recursed into.",
+      "Other objects are copied with copy.deepcopy()"
+    ],
+    "evidence_ids": [
+      "ch_7b73b8a12b4078a6209c"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.458695+00:00"
+  },
+  {
+    "api": "contextlib.suppress",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/contextlib.html#contextlib.suppress",
+    "source_sha256": "d5f87b11b387843e8d9d2d17cb08bc934d100b03594e21761d109a30b76f1c1a",
+    "parent_id": "p_c5283edf4d30e9c1db4f",
+    "gold_claim": "Bỏ qua các ngoại lệ được chỉ định trong thân with, rồi tiếp tục ở câu lệnh đầu sau with.",
+    "checked_fragments": [
+      "suppresses any of the specified exceptions",
+      "resumes execution with the first statement following"
+    ],
+    "evidence_ids": [
+      "ch_de06dbdafb70952201c3"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.526206+00:00"
+  },
+  {
+    "api": "contextlib.suppress",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/contextlib.html#contextlib.suppress",
+    "source_sha256": "fb2fdbe6a207f0bfca8faa19fb595743629992a57d12ab8af7b5e27ab079e134",
+    "parent_id": "p_9fc7c4ecf8b15c1b505c",
+    "gold_claim": "Bỏ qua các ngoại lệ được chỉ định trong thân with, rồi tiếp tục ở câu lệnh đầu sau with.",
+    "checked_fragments": [
+      "suppresses any of the specified exceptions",
+      "resumes execution with the first statement following"
+    ],
+    "evidence_ids": [
+      "ch_e65f258d506e97981935"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.605473+00:00"
+  },
+  {
+    "api": "shutil.copy2",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/shutil.html#shutil.copy2",
+    "source_sha256": "51dc2ec97efac7a6b77cfd571b64937b0491f1bc640e341cb01f5bb3c448b87f",
+    "parent_id": "p_ffa110abcc150c70231e",
+    "gold_claim": "Chỉ cố gắng giữ metadata tùy nền tảng; không gây ngoại lệ chỉ vì không thể bảo toàn metadata.",
+    "checked_fragments": [
+      "this functionality is not available on all platforms.",
+      "cannot preserve file metadata."
+    ],
+    "evidence_ids": [
+      "ch_1fe58c093001c0cc59c2",
+      "ch_e94e66d67ef9bde53a2f"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.697069+00:00"
+  },
+  {
+    "api": "shutil.copy2",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/shutil.html#shutil.copy2",
+    "source_sha256": "ca7f02732de0564f7f3e0f3c7ae05987f12908dc879ba79208ca17f8086de20d",
+    "parent_id": "p_92a44319be754510121d",
+    "gold_claim": "Chỉ cố gắng giữ metadata tùy nền tảng; không gây ngoại lệ chỉ vì không thể bảo toàn metadata.",
+    "checked_fragments": [
+      "this functionality is not available on all platforms.",
+      "cannot preserve file metadata."
+    ],
+    "evidence_ids": [
+      "ch_01db2dc7a70faa672732",
+      "ch_67688f41ec8ab5831528"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.773117+00:00"
+  },
+  {
+    "api": "functools.lru_cache",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/functools.html#functools.lru_cache",
+    "source_sha256": "667f0f9f93b856edf29ef6394d751a2a1b53ea6122918b3b7696ea9c4850cfc2",
+    "parent_id": "p_f4115a161485dbba303c",
+    "gold_claim": "Đối số phải hashable; maxsize=None tắt LRU và cache có thể tăng không giới hạn.",
+    "checked_fragments": [
+      "arguments to the function must be hashable",
+      "If maxsize is set to None"
+    ],
+    "evidence_ids": [
+      "ch_0c98f9ff100c3e8bbd77",
+      "ch_9b24bd49deb4a7bd34dd"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.842137+00:00"
+  },
+  {
+    "api": "functools.lru_cache",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/functools.html#functools.lru_cache",
+    "source_sha256": "3608737dc3d113a474226ccaaaf1858916e31aad8c7705baa3fd33325ce2ceac",
+    "parent_id": "p_77007a8602e695db121c",
+    "gold_claim": "Đối số phải hashable; maxsize=None tắt LRU và cache có thể tăng không giới hạn.",
+    "checked_fragments": [
+      "arguments to the function must be hashable",
+      "If maxsize is set to None"
+    ],
+    "evidence_ids": [
+      "ch_636bea81ff0ced408cfb",
+      "ch_ba68b26f1a330ca7d750"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.907725+00:00"
+  },
+  {
+    "api": "statistics.mean",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/statistics.html#statistics.mean",
+    "source_sha256": "21cc3e9c8f6cf327e3592ee5b45d5a4cb33a7dbe96eb0c412de48983c40f3e2a",
+    "parent_id": "p_260c1912a45ff944ee5c",
+    "gold_claim": "Tính trung bình cộng; dữ liệu rỗng gây StatisticsError.",
+    "checked_fragments": [
+      "Return the sample arithmetic mean",
+      "If data is empty, StatisticsError will be raised."
+    ],
+    "evidence_ids": [
+      "ch_ae1d6c485a64ef48b151",
+      "ch_efd39105d0a800e1031d"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:23.989189+00:00"
+  },
+  {
+    "api": "statistics.mean",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/statistics.html#statistics.mean",
+    "source_sha256": "5022c2288dbb9045a15d984fbb061555cb662cd1f41d3d4d9ac70b4d99f06334",
+    "parent_id": "p_d8935b8783355ead439d",
+    "gold_claim": "Tính trung bình cộng; dữ liệu rỗng gây StatisticsError.",
+    "checked_fragments": [
+      "Return the sample arithmetic mean",
+      "If data is empty, StatisticsError will be raised."
+    ],
+    "evidence_ids": [
+      "ch_529a6eabe123b24fef4f",
+      "ch_7b0c98a91084cf7ff019"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:24.073384+00:00"
+  },
+  {
+    "api": "bisect.bisect_left",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/bisect.html#bisect.bisect_left",
+    "source_sha256": "1e1b420802661dfbfad0bdabf115ce7e2a24092c8df5103d37f27185a8d665bb",
+    "parent_id": "p_f5242ad00840dfd6f851",
+    "gold_claim": "Chèn trước các phần tử bằng x; key không được áp dụng cho x.",
+    "checked_fragments": [
+      "before (to the left of)",
+      "key function is not applied to the x value."
+    ],
+    "evidence_ids": [
+      "ch_920b10c3f67e2c07ee48",
+      "ch_c2fc007f8924440f099a"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:24.145682+00:00"
+  },
+  {
+    "api": "bisect.bisect_left",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/bisect.html#bisect.bisect_left",
+    "source_sha256": "6b63af1b357050d21b67c4082f17733e1d6743f6528a161f1bc78945a981ea04",
+    "parent_id": "p_a44290a4e0e50f3c5721",
+    "gold_claim": "Chèn trước các phần tử bằng x; key không được áp dụng cho x.",
+    "checked_fragments": [
+      "before (to the left of)",
+      "key function is not applied to the x value."
+    ],
+    "evidence_ids": [
+      "ch_6a1a89db2781ac06f0e8",
+      "ch_d4288e3450fefc33a7a6"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:24.212884+00:00"
+  },
+  {
+    "api": "urllib.parse.urlsplit",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/urllib.parse.html#urllib.parse.urlsplit",
+    "source_sha256": "8ca82ac64bc1e4cc61bce1eae7244e4636c8aa8d304cc2fed781dab7b684fc93",
+    "parent_id": "p_d0b4aeba2d45fc0f08d5",
+    "gold_claim": "Trả named tuple gồm scheme, netloc, path, query, fragment; không thực hiện xác thực URL.",
+    "checked_fragments": [
+      "(addressing scheme, network location, path, query, fragment identifier).",
+      "urlsplit() does not perform validation."
+    ],
+    "evidence_ids": [
+      "ch_7f6a8a03dfb19da48b7a",
+      "ch_893f2f9ba468b54456b0"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:24.279305+00:00"
+  },
+  {
+    "api": "urllib.parse.urlsplit",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/urllib.parse.html#urllib.parse.urlsplit",
+    "source_sha256": "ec3ec2270c6fb55c0a6cb7ce4f1aee3211a863d189da954544ee77e8bfcfe3ea",
+    "parent_id": "p_8534a3a78f3af2618256",
+    "gold_claim": "Trả named tuple gồm scheme, netloc, path, query, fragment; không thực hiện xác thực URL.",
+    "checked_fragments": [
+      "(addressing scheme, network location, path, query, fragment identifier).",
+      "urlsplit() does not perform validation."
+    ],
+    "evidence_ids": [
+      "ch_22976d7a47305b6e6aa1",
+      "ch_8593ae7c3cbead0ae8ca"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:24.345429+00:00"
+  },
+  {
+    "api": "math.isclose",
+    "version": "3.10",
+    "url": "https://docs.python.org/3.10/library/math.html#math.isclose",
+    "source_sha256": "99d805fb25826966f35013e8b6acef3db307dcf39205b6861837c77fabac7243",
+    "parent_id": "p_b8426e61e1decde15952",
+    "gold_claim": "NaN không gần bất kỳ giá trị nào kể cả NaN; inf và -inf chỉ gần chính chúng.",
+    "checked_fragments": [
+      "NaN is not considered",
+      "considered close to themselves."
+    ],
+    "evidence_ids": [
+      "ch_84f96f35c10ebd321b45"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:24.410871+00:00"
+  },
+  {
+    "api": "math.isclose",
+    "version": "3.11",
+    "url": "https://docs.python.org/3.11/library/math.html#math.isclose",
+    "source_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13",
+    "parent_id": "p_7edc7aca48d06ac32220",
+    "gold_claim": "NaN không gần bất kỳ giá trị nào kể cả NaN; inf và -inf chỉ gần chính chúng.",
+    "checked_fragments": [
+      "NaN is not considered",
+      "considered close to themselves."
+    ],
+    "evidence_ids": [
+      "ch_9535280c49a0045cd01d"
+    ],
+    "reviewer": "Codex",
+    "review_status": "codex_source_reviewed",
+    "human_reviewed": false,
+    "reviewed_at": "2026-11-26T16:16:24.492892+00:00"
+  }
+]

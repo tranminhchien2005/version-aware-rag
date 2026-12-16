@@ -1,0 +1,145 @@
+{
+  "A": {
+    "n": 82,
+    "before": 68,
+    "after": 68,
+    "changed": 2,
+    "gains": [],
+    "losses": [],
+    "tokens_before": 114561,
+    "tokens_after": 114529,
+    "changes": [
+      {
+        "dataset": "p1_vi_multi_dev",
+        "id": "p1_multi_01",
+        "before": 2,
+        "after": 2,
+        "status": "complete",
+        "changed": true,
+        "details": [
+          "ch_3fc40be79553f6e2a6d5"
+        ],
+        "removed": [
+          "ch_407df031fe09f38d2942"
+        ],
+        "added": [
+          "ch_3fc40be79553f6e2a6d5"
+        ],
+        "tokens_before": 1468,
+        "tokens_after": 1457
+      },
+      {
+        "dataset": "p1_vi_dev",
+        "id": "p1_vi_14",
+        "before": null,
+        "after": null,
+        "status": "lost_in_context",
+        "changed": true,
+        "details": [
+          "ch_d0ce319736a0552bdfe1",
+          "ch_ff1773a5c5169da56e80"
+        ],
+        "removed": [
+          "ch_4284b117dc9ae64ff1ed"
+        ],
+        "added": [
+          "ch_d0ce319736a0552bdfe1"
+        ],
+        "tokens_before": 1428,
+        "tokens_after": 1407
+      }
+    ]
+  },
+  "B": {
+    "n": 82,
+    "before": 80,
+    "after": 82,
+    "changed": 4,
+    "gains": [
+      "p1_vi_14",
+      "vi_hybrid_dev_islice"
+    ],
+    "losses": [],
+    "tokens_before": 114170,
+    "tokens_after": 114156,
+    "changes": [
+      {
+        "dataset": "p1_vi_dev",
+        "id": "p1_vi_13",
+        "before": 1,
+        "after": 1,
+        "status": "complete",
+        "changed": true,
+        "details": [
+          "ch_cdb1a2cf42f2109be0c7"
+        ],
+        "removed": [
+          "ch_6be9d886b0003288ca46"
+        ],
+        "added": [
+          "ch_cdb1a2cf42f2109be0c7"
+        ],
+        "tokens_before": 1387,
+        "tokens_after": 1386
+      },
+      {
+        "dataset": "p1_vi_dev",
+        "id": "p1_vi_14",
+        "before": null,
+        "after": 5,
+        "status": "complete",
+        "changed": true,
+        "details": [
+          "ch_ff1773a5c5169da56e80",
+          "ch_dc607b958ddce7ab17ea"
+        ],
+        "removed": [
+          "ch_2b3118c584553177139e"
+        ],
+        "added": [
+          "ch_ff1773a5c5169da56e80"
+        ],
+        "tokens_before": 1363,
+        "tokens_after": 1344
+      },
+      {
+        "dataset": "p1_vi_dev",
+        "id": "p1_vi_16",
+        "before": 3,
+        "after": 3,
+        "status": "complete",
+        "changed": true,
+        "details": [
+          "ch_5d249a0a0b8e9c722afe"
+        ],
+        "removed": [
+          "ch_76be9674e0dba67c470e"
+        ],
+        "added": [
+          "ch_5d249a0a0b8e9c722afe"
+        ],
+        "tokens_before": 1416,
+        "tokens_after": 1431
+      },
+      {
+        "dataset": "vietnamese_hybrid_dev_20261202",
+        "id": "vi_hybrid_dev_islice",
+        "before": null,
+        "after": 6,
+        "status": "complete",
+        "changed": true,
+        "details": [
+          "ch_aff2424893ef091fe3d5"
+        ],
+        "removed": [
+          "ch_848029947b011501de0f"
+        ],
+        "added": [
+          "ch_aff2424893ef091fe3d5"
+        ],
+        "tokens_before": 1360,
+        "tokens_after": 1351
+      }
+    ]
+  }
+}

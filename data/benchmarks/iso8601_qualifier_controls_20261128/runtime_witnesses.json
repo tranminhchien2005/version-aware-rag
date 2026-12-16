@@ -1,0 +1,71 @@
+{
+  "kind": "local_runtime_witness_not_model_evidence",
+  "python": "3.11.17",
+  "rows": [
+    {
+      "api": "date",
+      "input": "20191204",
+      "expected_accepted": true,
+      "actual_accepted": true,
+      "observation": "2019-12-04",
+      "passed": true
+    },
+    {
+      "api": "date",
+      "input": "2019-12",
+      "expected_accepted": false,
+      "actual_accepted": false,
+      "observation": "ValueError",
+      "passed": true
+    },
+    {
+      "api": "date",
+      "input": "2019-001",
+      "expected_accepted": false,
+      "actual_accepted": false,
+      "observation": "ValueError",
+      "passed": true
+    },
+    {
+      "api": "date",
+      "input": "+002019-12-04",
+      "expected_accepted": false,
+      "actual_accepted": false,
+      "observation": "ValueError",
+      "passed": true
+    },
+    {
+      "api": "datetime",
+      "input": "20111104",
+      "expected_accepted": true,
+      "actual_accepted": true,
+      "observation": "2011-11-04T00:00:00",
+      "passed": true
+    },
+    {
+      "api": "datetime",
+      "input": "2011-11-04X00:05:23",
+      "expected_accepted": true,
+      "actual_accepted": true,
+      "observation": "2011-11-04T00:05:23",
+      "passed": true
+    },
+    {
+      "api": "datetime",
+      "input": "2011-11-04T00:05:23+04:00:00.5",
+      "expected_accepted": true,
+      "actual_accepted": true,
+      "observation": "2011-11-04T00:05:23+04:00:00.500000",
+      "passed": true
+    },
+    {
+      "api": "datetime",
+      "input": "2011-11",
+      "expected_accepted": false,
+      "actual_accepted": false,
+      "observation": "ValueError",
+      "passed": true
+    }
+  ],
+  "included_in_model_evidence": false
+}

@@ -1,13 +1,13 @@
 """Offline playback of a saved provider response and the real dev retrieval."""
 import streamlit as st
 
-from src.common import ROOT, file_hash, read_json, read_jsonl
+from src.core.common import ROOT, file_hash, read_json, read_jsonl
 
 
 st.set_page_config(page_title="Nhật ký demo", layout="wide")
 st.title("Nhật ký demo")
 st.caption("Phát lại dữ liệu đã lưu trên máy. Màn hình này dùng được khi mất mạng.")
-smoke = read_json(ROOT / "results/live_smoke.json")
+smoke = read_json(ROOT / "results/experiments/live_smoke.json")
 st.subheader("Một lượt hỏi Gemini đã ghi lại")
 st.write(smoke["records"][0]["question"])
 mode = st.radio("Cấu hình đã chạy", [row["mode"] for row in smoke["records"]], horizontal=True)
@@ -23,8 +23,8 @@ for source in record["citations"]:
         st.link_button("Mở nguồn trong trình duyệt", source["url"])
 
 st.subheader("So sánh hai danh sách truy xuất")
-trace = ROOT / "results/dev_retrieval_scope_fix_20261124.jsonl"
-summary = read_json(ROOT / "results/dev_version_diagnostics_20261124.json")
+trace = ROOT / "results/experiments/dev_retrieval_scope_fix_20261124.jsonl"
+summary = read_json(ROOT / "results/experiments/dev_version_diagnostics_20261124.json")
 if file_hash(trace) != summary["trace_sha256"]:
     st.error("Bảng đếm và nhật ký truy xuất thuộc hai lần chạy khác nhau.")
     st.stop()

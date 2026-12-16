@@ -1,0 +1,53 @@
+{
+  "split": "dev",
+  "reviewed_at": "2026-11-24T10:50:00.019128+00:00",
+  "corpus_version": "b80e7b1bc1e0645ff21f20ee190d1d3c3c8685abd137f403863605089f301e8f",
+  "dev_sha256": "89237ebc4fa9934a9c5fb285ae1afd19c0d383277d27a18f7fe615e9ad73f6bb",
+  "trace_sha256": "fbf3bc19920c9b9a86719d08a11ba9433b3e457c8189cb099ba6d076e7d1fd3e",
+  "approved_in_batch": [
+    "dev01",
+    "dev02",
+    "dev08",
+    "dev09",
+    "dev10",
+    "dev11",
+    "dev12"
+  ],
+  "actions": {
+    "answer": 6,
+    "insufficient_evidence": 3,
+    "clarify": 2,
+    "out_of_scope": 1
+  },
+  "first_rank_with_complete_gold_set_in_top5": {
+    "dev01": {
+      "A": 2,
+      "B": 2
+    },
+    "dev03": {
+      "A": 4,
+      "B": 4
+    },
+    "dev04": {
+      "A": 2,
+      "B": 2
+    },
+    "dev05": {
+      "A": 2,
+      "B": 2
+    },
+    "dev06": {
+      "A": 4,
+      "B": 3
+    },
+    "dev12": {
+      "A": 1,
+      "B": 1
+    }
+  },
+  "questions_with_complete_gold_set_in_top5": {
+    "A": 6,
+    "B": 6
+  },
+  "answerable_questions": 6
+}

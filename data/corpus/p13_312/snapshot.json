@@ -1,0 +1,11 @@
+{
+  "corpus_version": "8109d51e184573e2490f3c7af0847d91ab82d25716d2031c382c57ffc59064d9",
+  "manifest_sha256": "2ce2ffc7ab4e97a0ac91a7d7d09087945f92b2d9b39b842da2e14ee853e0c881",
+  "pages": 17,
+  "chunks": 2910,
+  "versions": {
+    "3.10": 910,
+    "3.11": 957,
+    "3.12": 1043
+  }
+}

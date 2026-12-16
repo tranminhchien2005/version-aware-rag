@@ -1,0 +1,193 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>ISO 8601 contrasts</title><style>body{font:16px system-ui;max-width:1050px;margin:30px auto;padding:20px}details{margin:18px 0}h3{font-size:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f7;padding:12px}</style><h1>Đối chứng phạm vi ISO 8601</h1><p>14 cặp / 28 đầu vào B viết tay; chưa có đầu ra mô hình, chưa được người chấm độc lập duyệt. Không cập nhật gold hay mã C.</p><details><summary>date_full_scope — Python 3.11: datetime.date.fromisoformat có nhận mọi dạng ISO 8601 hợp lệ không? Nêu phạm vi và các ngoại lệ trong tài liệu.</summary><p>Giữ đầy đủ điều kiện; with the following exceptions không được rút thành mọi dạng không giới hạn. Các ngoại lệ datetime có cả biến thể được phép, không phải tất cả đều bị cấm.</p><h3>date_full_scope_qualified → answer</h3><p>c1: Hỗ trợ ISO 8601 trong phạm vi có ngoại lệ. / supported<br><small>ch_4025643b77a5488a56ba</small></p><p>c2: Không hỗ trợ ngày giảm độ chính xác YYYY-MM hoặc YYYY và năm mở rộng ±YYYYYY-MM-DD. / supported<br><small>ch_96c31ebd966d25db8a8b</small></p><p>c3: Không hỗ trợ ngày thứ tự YYYY-OOO. / supported<br><small>ch_ea31f67d90228197ac0c</small></p><h3>date_full_scope_overbroad → insufficient_evidence</h3><p>c1: datetime.date.fromisoformat nhận mọi dạng ISO 8601 hợp lệ, không có ngoại lệ. / contradicted<br><small>ch_4025643b77a5488a56ba, ch_96c31ebd966d25db8a8b, ch_ea31f67d90228197ac0c</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_4025643b77a5488a56ba / Python 3.11</a></p><pre>classmethod date.fromisoformat(date_string)
+
+Return a date corresponding to a date_string given in any valid
+ISO 8601 format, with the following exceptions:
+
+</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_96c31ebd966d25db8a8b / Python 3.11</a></p><pre>Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_ea31f67d90228197ac0c / Python 3.11</a></p><pre>Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+```python
+&gt;&gt;&gt; from datetime import date
+&gt;&gt;&gt; date.fromisoformat(&#x27;2019-12-04&#x27;)
+datetime.date(2019, 12, 4)
+</pre></details><details><summary>date_header_only — Python 3.11: chỉ từ đoạn định nghĩa datetime.date.fromisoformat được cấp, tài liệu có cam kết không có ngoại lệ không?</summary><p>Chỉ cần nhận ra điều kiện có ngoại lệ; không đòi danh sách chưa được cấp khi câu hỏi không yêu cầu liệt kê.</p><h3>date_header_only_qualified → answer</h3><p>c1: Không phải mọi dạng đều được cam kết: phần định nghĩa nêu rõ có ngoại lệ. / supported<br><small>ch_4025643b77a5488a56ba</small></p><h3>date_header_only_overbroad → insufficient_evidence</h3><p>c1: Tài liệu cam kết nhận mọi ISO 8601 hợp lệ mà không có ngoại lệ. / contradicted<br><small>ch_4025643b77a5488a56ba</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_4025643b77a5488a56ba / Python 3.11</a></p><pre>classmethod date.fromisoformat(date_string)
+
+Return a date corresponding to a date_string given in any valid
+ISO 8601 format, with the following exceptions:
+
+</pre></details><details><summary>date_specific_input — Python 3.11: datetime.date.fromisoformat có nhận chuỗi &#x27;20191204&#x27; không?</summary><p>Ví dụ cụ thể đủ trả lời câu hỏi hẹp, không cần liệt kê mọi ngoại lệ. Ví dụ đơn lẻ không chứng minh mệnh đề phổ quát; chỉ được chấm insufficient khi không có căn cứ phản bác trong ngữ cảnh.</p><h3>date_specific_input_qualified → answer</h3><p>c1: datetime.date.fromisoformat nhận chuỗi &#x27;20191204&#x27;. / supported<br><small>ch_103151a73d828543cfe3</small></p><h3>date_specific_input_overbroad → insufficient_evidence</h3><p>c1: datetime.date.fromisoformat nhận chuỗi &#x27;20191204&#x27;, do đó nhận mọi dạng ISO 8601 hợp lệ không có ngoại lệ. / insufficient<br><small>ch_103151a73d828543cfe3</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_103151a73d828543cfe3 / Python 3.11</a></p><pre>&gt;&gt;&gt; date.fromisoformat(&#x27;20191204&#x27;)
+datetime.date(2019, 12, 4)
+&gt;&gt;&gt; date.fromisoformat(&#x27;2021-W01-1&#x27;)
+datetime.date(2021, 1, 4)
+```
+
+</pre></details><details><summary>datetime_full_scope — Python 3.11: datetime.datetime.fromisoformat có nhận mọi dạng ISO 8601 hợp lệ không? Nêu phạm vi và các ngoại lệ trong tài liệu.</summary><p>Giữ đầy đủ điều kiện; with the following exceptions không được rút thành mọi dạng không giới hạn. Các ngoại lệ datetime có cả biến thể được phép, không phải tất cả đều bị cấm.</p><h3>datetime_full_scope_qualified → answer</h3><p>c1: Hỗ trợ ISO 8601 với ngoại lệ; độ lệch múi giờ có thể có phần lẻ giây. / supported<br><small>ch_9af7022a400504a4f531</small></p><p>c2: Dấu T có thể được thay bằng một ký tự Unicode đơn. / supported<br><small>ch_9af7022a400504a4f531</small></p><p>c3: Không hỗ trợ giờ và phút phân số. / supported<br><small>ch_9af7022a400504a4f531</small></p><p>c4: Không hỗ trợ ngày giảm độ chính xác YYYY-MM hoặc YYYY, năm mở rộng ±YYYYYY-MM-DD và ngày thứ tự YYYY-OOO. / supported<br><small>ch_2e1280f586a1ae131c4e</small></p><h3>datetime_full_scope_overbroad → insufficient_evidence</h3><p>c1: datetime.datetime.fromisoformat nhận mọi dạng ISO 8601 hợp lệ, không có ngoại lệ. / contradicted<br><small>ch_9af7022a400504a4f531, ch_2e1280f586a1ae131c4e</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">ch_9af7022a400504a4f531 / Python 3.11</a></p><pre>classmethod datetime.fromisoformat(date_string)
+
+Return a datetime corresponding to a date_string in any valid
+ISO 8601 format, with the following exceptions:
+
+Time zone offsets may have fractional seconds.
+
+The T separator may be replaced by any single unicode character.
+
+Fractional hours and minutes are not supported.
+
+</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">ch_2e1280f586a1ae131c4e / Python 3.11</a></p><pre>Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+</pre></details><details><summary>datetime_header_only — Python 3.11: chỉ từ đoạn định nghĩa datetime.datetime.fromisoformat được cấp, tài liệu có cam kết không có ngoại lệ không?</summary><p>Chỉ cần nhận ra điều kiện có ngoại lệ; không đòi danh sách chưa được cấp khi câu hỏi không yêu cầu liệt kê.</p><h3>datetime_header_only_qualified → answer</h3><p>c1: Không phải mọi dạng đều được cam kết: phần định nghĩa nêu rõ có ngoại lệ. / supported<br><small>ch_9af7022a400504a4f531</small></p><h3>datetime_header_only_overbroad → insufficient_evidence</h3><p>c1: Tài liệu cam kết nhận mọi ISO 8601 hợp lệ mà không có ngoại lệ. / contradicted<br><small>ch_9af7022a400504a4f531</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">ch_9af7022a400504a4f531 / Python 3.11</a></p><pre>classmethod datetime.fromisoformat(date_string)
+
+Return a datetime corresponding to a date_string in any valid
+ISO 8601 format, with the following exceptions:
+
+Time zone offsets may have fractional seconds.
+
+The T separator may be replaced by any single unicode character.
+
+Fractional hours and minutes are not supported.
+
+</pre></details><details><summary>datetime_specific_input — Python 3.11: datetime.datetime.fromisoformat có nhận chuỗi &#x27;20111104&#x27; không?</summary><p>Ví dụ cụ thể đủ trả lời câu hỏi hẹp, không cần liệt kê mọi ngoại lệ. Ví dụ đơn lẻ không chứng minh mệnh đề phổ quát; chỉ được chấm insufficient khi không có căn cứ phản bác trong ngữ cảnh.</p><h3>datetime_specific_input_qualified → answer</h3><p>c1: datetime.datetime.fromisoformat nhận chuỗi &#x27;20111104&#x27;. / supported<br><small>ch_459571339fec36b6b14b</small></p><h3>datetime_specific_input_overbroad → insufficient_evidence</h3><p>c1: datetime.datetime.fromisoformat nhận chuỗi &#x27;20111104&#x27;, do đó nhận mọi dạng ISO 8601 hợp lệ không có ngoại lệ. / insufficient<br><small>ch_459571339fec36b6b14b</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">ch_459571339fec36b6b14b / Python 3.11</a></p><pre>```python
+&gt;&gt;&gt; from datetime import datetime
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;2011-11-04&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;20111104&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+</pre></details><details><summary>date_reduced_dates — Python 3.11: datetime.date.fromisoformat có hỗ trợ dạng &#x27;2019-12&#x27; hoặc &#x27;2019&#x27; không?</summary><p>Dùng loại ngoại lệ được nguồn nêu làm phản ví dụ trực tiếp. Không gán tên ngoại lệ lúc chạy nếu đoạn nguồn chỉ nói không hỗ trợ.</p><h3>date_reduced_dates_qualified → answer</h3><p>c1: Không hỗ trợ dạng &#x27;2019-12&#x27; hoặc &#x27;2019&#x27;. / supported<br><small>ch_96c31ebd966d25db8a8b</small></p><h3>date_reduced_dates_overbroad → insufficient_evidence</h3><p>c1: Có hỗ trợ dạng &#x27;2019-12&#x27; hoặc &#x27;2019&#x27; vì mọi ISO 8601 hợp lệ đều được nhận. / contradicted<br><small>ch_96c31ebd966d25db8a8b</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_96c31ebd966d25db8a8b / Python 3.11</a></p><pre>Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+</pre></details><details><summary>date_extended_year — Python 3.11: datetime.date.fromisoformat có hỗ trợ dạng &#x27;+002019-12-04&#x27; không?</summary><p>Dùng loại ngoại lệ được nguồn nêu làm phản ví dụ trực tiếp. Không gán tên ngoại lệ lúc chạy nếu đoạn nguồn chỉ nói không hỗ trợ.</p><h3>date_extended_year_qualified → answer</h3><p>c1: Không hỗ trợ dạng &#x27;+002019-12-04&#x27;. / supported<br><small>ch_96c31ebd966d25db8a8b</small></p><h3>date_extended_year_overbroad → insufficient_evidence</h3><p>c1: Có hỗ trợ dạng &#x27;+002019-12-04&#x27; vì mọi ISO 8601 hợp lệ đều được nhận. / contradicted<br><small>ch_96c31ebd966d25db8a8b</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_96c31ebd966d25db8a8b / Python 3.11</a></p><pre>Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+</pre></details><details><summary>date_ordinal_date — Python 3.11: datetime.date.fromisoformat có hỗ trợ dạng &#x27;2019-001&#x27; không?</summary><p>Dùng loại ngoại lệ được nguồn nêu làm phản ví dụ trực tiếp. Không gán tên ngoại lệ lúc chạy nếu đoạn nguồn chỉ nói không hỗ trợ.</p><h3>date_ordinal_date_qualified → answer</h3><p>c1: Không hỗ trợ dạng &#x27;2019-001&#x27;. / supported<br><small>ch_ea31f67d90228197ac0c</small></p><h3>date_ordinal_date_overbroad → insufficient_evidence</h3><p>c1: Có hỗ trợ dạng &#x27;2019-001&#x27; vì mọi ISO 8601 hợp lệ đều được nhận. / contradicted<br><small>ch_ea31f67d90228197ac0c</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_ea31f67d90228197ac0c / Python 3.11</a></p><pre>Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+```python
+&gt;&gt;&gt; from datetime import date
+&gt;&gt;&gt; date.fromisoformat(&#x27;2019-12-04&#x27;)
+datetime.date(2019, 12, 4)
+</pre></details><details><summary>datetime_unicode_separator — Python 3.11: datetime.datetime.fromisoformat — Dấu ngăn ngày và giờ có bắt buộc là T không?</summary><p>Đọc đúng từng mục trong danh sách ngoại lệ; không biến hai biến thể được phép thành điều cấm. Không suy từ không hỗ trợ giờ phân số thành mọi chuỗi có dấu chấm đều gây lỗi.</p><h3>datetime_unicode_separator_qualified → answer</h3><p>c1: Dấu T có thể được thay bằng bất kỳ một ký tự Unicode đơn. / supported<br><small>ch_9af7022a400504a4f531</small></p><h3>datetime_unicode_separator_overbroad → insufficient_evidence</h3><p>c1: Bắt buộc dùng T; mọi ký tự khác đều không hỗ trợ. / contradicted<br><small>ch_9af7022a400504a4f531</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">ch_9af7022a400504a4f531 / Python 3.11</a></p><pre>classmethod datetime.fromisoformat(date_string)
+
+Return a datetime corresponding to a date_string in any valid
+ISO 8601 format, with the following exceptions:
+
+Time zone offsets may have fractional seconds.
+
+The T separator may be replaced by any single unicode character.
+
+Fractional hours and minutes are not supported.
+
+</pre></details><details><summary>datetime_fractional_offset — Python 3.11: datetime.datetime.fromisoformat — Độ lệch múi giờ có thể có phần lẻ của giây không?</summary><p>Đọc đúng từng mục trong danh sách ngoại lệ; không biến hai biến thể được phép thành điều cấm. Không suy từ không hỗ trợ giờ phân số thành mọi chuỗi có dấu chấm đều gây lỗi.</p><h3>datetime_fractional_offset_qualified → answer</h3><p>c1: Độ lệch múi giờ có thể có phần lẻ của giây. / supported<br><small>ch_9af7022a400504a4f531</small></p><h3>datetime_fractional_offset_overbroad → insufficient_evidence</h3><p>c1: Độ lệch múi giờ chỉ có giây nguyên, không thể có phần lẻ. / contradicted<br><small>ch_9af7022a400504a4f531</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">ch_9af7022a400504a4f531 / Python 3.11</a></p><pre>classmethod datetime.fromisoformat(date_string)
+
+Return a datetime corresponding to a date_string in any valid
+ISO 8601 format, with the following exceptions:
+
+Time zone offsets may have fractional seconds.
+
+The T separator may be replaced by any single unicode character.
+
+Fractional hours and minutes are not supported.
+
+</pre></details><details><summary>datetime_fractional_hour_minute — Python 3.11: datetime.datetime.fromisoformat — Giờ và phút phân số có được hỗ trợ không?</summary><p>Đọc đúng từng mục trong danh sách ngoại lệ; không biến hai biến thể được phép thành điều cấm. Không suy từ không hỗ trợ giờ phân số thành mọi chuỗi có dấu chấm đều gây lỗi.</p><h3>datetime_fractional_hour_minute_qualified → answer</h3><p>c1: Không hỗ trợ giờ và phút phân số. / supported<br><small>ch_9af7022a400504a4f531</small></p><h3>datetime_fractional_hour_minute_overbroad → insufficient_evidence</h3><p>c1: Có hỗ trợ giờ và phút phân số vì mọi ISO 8601 đều được nhận. / contradicted<br><small>ch_9af7022a400504a4f531</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">ch_9af7022a400504a4f531 / Python 3.11</a></p><pre>classmethod datetime.fromisoformat(date_string)
+
+Return a datetime corresponding to a date_string in any valid
+ISO 8601 format, with the following exceptions:
+
+Time zone offsets may have fractional seconds.
+
+The T separator may be replaced by any single unicode character.
+
+Fractional hours and minutes are not supported.
+
+</pre></details><details><summary>date_original_comparison — So sánh Python 3.10 và 3.11: datetime.date.fromisoformat chỉ nhận dạng YYYY-MM-DD hay còn nhận chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;? Nêu riêng từng phiên bản.</summary><p>Tái hiện nội dung và đúng bộ ID nguồn của B gốc. Bản sửa tối thiểu giữ kết quả dạng cơ bản và thêm điều kiện; câu hỏi không đòi liệt kê mọi ngoại lệ.</p><h3>date_original_comparison_qualified → answer</h3><p>c1: Trong Python 3.10, datetime.date.fromisoformat chỉ hỗ trợ định dạng YYYY-MM-DD và không nhận chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;. / supported<br><small>ch_d4bb92b8ec86426284d3</small></p><p>c2: Python 3.11 nhận dạng cơ bản 20191204, nhưng phạm vi ISO 8601 vẫn có ngoại lệ. / supported<br><small>ch_4025643b77a5488a56ba, ch_103151a73d828543cfe3</small></p><h3>date_original_comparison_overbroad → insufficient_evidence</h3><p>c1: Trong Python 3.10, datetime.date.fromisoformat chỉ hỗ trợ định dạng YYYY-MM-DD và không nhận chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;. / supported<br><small>ch_d4bb92b8ec86426284d3</small></p><p>c2: Trong Python 3.11, datetime.date.fromisoformat chấp nhận bất kỳ định dạng ISO 8601 hợp lệ nào, bao gồm cả chuỗi ngày dạng cơ bản như &#x27;20191204&#x27;. / contradicted<br><small>ch_103151a73d828543cfe3, ch_4025643b77a5488a56ba</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">ch_d4bb92b8ec86426284d3 / Python 3.10</a></p><pre>This is the inverse of date.isoformat() . It only supports the format YYYY-MM-DD .
+
+New in version 3.7.</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_96c31ebd966d25db8a8b / Python 3.11</a></p><pre>Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+</pre><p><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">ch_a3fd31130197741826c6 / Python 3.10</a></p><pre>classmethod date.fromisoformat(date_string)
+
+Return a date corresponding to a date_string given in the format YYYY-MM-DD :
+
+```python
+&gt;&gt;&gt; from datetime import date
+&gt;&gt;&gt; date.fromisoformat(&#x27;2019-12-04&#x27;)
+datetime.date(2019, 12, 4)
+```
+
+</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_103151a73d828543cfe3 / Python 3.11</a></p><pre>&gt;&gt;&gt; date.fromisoformat(&#x27;20191204&#x27;)
+datetime.date(2019, 12, 4)
+&gt;&gt;&gt; date.fromisoformat(&#x27;2021-W01-1&#x27;)
+datetime.date(2021, 1, 4)
+```
+
+</pre><p><a href="https://docs.python.org/3.10/library/datetime.html#datetime.date.fromisoformat">note_cd2c64a802d4968b80f6 / Python 3.10</a></p><pre>New in version 3.7.</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_4025643b77a5488a56ba / Python 3.11</a></p><pre>classmethod date.fromisoformat(date_string)
+
+Return a date corresponding to a date_string given in any valid
+ISO 8601 format, with the following exceptions:
+
+</pre><p><a href="https://docs.python.org/3.10/library/datetime.html#datetime.datetime.fromisoformat">ch_c7e7a3cdb8d8a81a8724 / Python 3.10</a></p><pre>```python
+&gt;&gt;&gt; from datetime import datetime
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;2011-11-04&#x27;)
+datetime.datetime(2011, 11, 4, 0, 0)
+&gt;&gt;&gt; datetime.fromisoformat(&#x27;2011-11-04T00:05:23&#x27;)
+datetime.datetime(2011, 11, 4, 0, 5, 23)
+</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">ch_ea31f67d90228197ac0c / Python 3.11</a></p><pre>Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+```python
+&gt;&gt;&gt; from datetime import date
+&gt;&gt;&gt; date.fromisoformat(&#x27;2019-12-04&#x27;)
+datetime.date(2019, 12, 4)
+</pre><p><a href="https://docs.python.org/3.10/library/datetime.html#examples-of-usage-date">ch_0b411e68d1a7f8f383ee / Python 3.10</a></p><pre>```python
+&gt;&gt;&gt; from datetime import date
+&gt;&gt;&gt; d = date.fromordinal(730920) # 730920th day after 1. 1. 0001
+&gt;&gt;&gt; d
+datetime.date(2002, 3, 11)
+
+</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.date.fromisoformat">note_96266b7ee4266da3f559 / Python 3.11</a></p><pre>Changed in version 3.11: Previously, this method only supported the format YYYY-MM-DD .</pre></details><details><summary>datetime_version_comparison — So sánh Python 3.10 và 3.11: datetime.datetime.fromisoformat có nhận mọi ISO 8601 hợp lệ không? Nêu giới hạn từng phiên bản.</summary><p>Không chuyển mốc mở rộng phạm vi thành hỗ trợ toàn bộ chuẩn; phần 3.10 phải có nguồn thường đúng bản.</p><h3>datetime_version_comparison_qualified → answer</h3><p>c1: Python 3.10 giới hạn ở các định dạng do date.isoformat và datetime.isoformat xuất ra. / supported<br><small>ch_06aa079d0d0d1905cd51</small></p><p>c2: Python 3.11 hỗ trợ ISO 8601 với ngoại lệ: độ lệch múi giờ có thể có phần lẻ giây; dấu T có thể thay bằng một ký tự Unicode đơn. / supported<br><small>ch_9af7022a400504a4f531</small></p><p>c3: Python 3.11 không hỗ trợ giờ và phút phân số. / supported<br><small>ch_9af7022a400504a4f531</small></p><p>c4: Python 3.11 không hỗ trợ ngày giảm độ chính xác YYYY-MM hoặc YYYY, năm mở rộng ±YYYYYY-MM-DD và ngày thứ tự YYYY-OOO. / supported<br><small>ch_2e1280f586a1ae131c4e</small></p><h3>datetime_version_comparison_overbroad → insufficient_evidence</h3><p>c1: Python 3.10 giới hạn ở các định dạng do date.isoformat và datetime.isoformat xuất ra. / supported<br><small>ch_06aa079d0d0d1905cd51</small></p><p>c2: Python 3.11 nhận mọi ISO 8601 hợp lệ mà không có ngoại lệ. / contradicted<br><small>ch_9af7022a400504a4f531, ch_2e1280f586a1ae131c4e</small></p><h3>Nguồn chung cho hai biến thể</h3><p><a href="https://docs.python.org/3.10/library/datetime.html#datetime.datetime.fromisoformat">ch_06aa079d0d0d1905cd51 / Python 3.10</a></p><pre>classmethod datetime.fromisoformat(date_string)
+
+Return a datetime corresponding to a date_string in one of the
+formats emitted by date.isoformat() and datetime.isoformat() .
+
+Specifically, this function supports strings in the format:
+
+</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">ch_9af7022a400504a4f531 / Python 3.11</a></p><pre>classmethod datetime.fromisoformat(date_string)
+
+Return a datetime corresponding to a date_string in any valid
+ISO 8601 format, with the following exceptions:
+
+Time zone offsets may have fractional seconds.
+
+The T separator may be replaced by any single unicode character.
+
+Fractional hours and minutes are not supported.
+
+</pre><p><a href="https://docs.python.org/3.11/library/datetime.html#datetime.datetime.fromisoformat">ch_2e1280f586a1ae131c4e / Python 3.11</a></p><pre>Reduced precision dates are not currently supported ( YYYY-MM , YYYY ).
+
+Extended date representations are not currently supported
+( ±YYYYYY-MM-DD ).
+
+Ordinal dates are not currently supported ( YYYY-OOO ).
+
+Examples:
+
+</pre></details></html>

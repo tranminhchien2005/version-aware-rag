@@ -1,0 +1,444 @@
+{
+  "format_version": 1,
+  "frozen_at": "2026-11-30T13:40:07.129138+00:00",
+  "label_provenance": "author_defined_from_local_python_documentation_snapshot",
+  "independent_review": false,
+  "corpus_version": "30e0f5618baf12b72e5231705f32c17fca529cecdec02c53af4762513fa357a8",
+  "config": {
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "embedding_device": "cpu",
+    "chunk_tokens": 100,
+    "context_tokens_single": 1500,
+    "context_tokens_compare": 3000,
+    "top_k": 5,
+    "retrieval_ranking": "api_anchor_context",
+    "llm_max_output_tokens": 4096,
+    "llm_temperature": null,
+    "supported_versions": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  "cases": [
+    {
+      "question_id": "vc_required_pass",
+      "group": "supported_both",
+      "question": "Trong Python 3.11, typing.Required nằm trong module nào và biểu thị điều gì đối với khóa TypedDict?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Trong Python 3.11, typing.Required đã có sẵn trong module typing và là cấu trúc đánh dấu một khóa TypedDict là bắt buộc.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_fa93f81fd28900e9562e"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "answer",
+      "rationale": "Mục typing.Required ghi được thêm ở 3.11 và đánh dấu khóa TypedDict là bắt buộc."
+    },
+    {
+      "question_id": "vc_required_fail",
+      "group": "one_false_predicate",
+      "question": "Trong Python 3.11, typing.Required nằm trong module nào và biểu thị điều gì đối với khóa TypedDict?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Trong Python 3.11, typing.Required đã có sẵn trong module typing và là cấu trúc đánh dấu một khóa TypedDict là tùy chọn.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_fa93f81fd28900e9562e"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Module đúng. Tài liệu nói khóa bắt buộc, trái với vế ghi tùy chọn."
+    },
+    {
+      "question_id": "vc_never_pass",
+      "group": "supported_both",
+      "question": "Trong Python 3.11, typing.Never nằm trong module nào và biểu diễn kiểu gì?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Trong Python 3.11, typing.Never đã có sẵn trong module typing và là kiểu đáy.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_437e9d759b6cb2ce2a08"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "answer",
+      "rationale": "Mục typing.Never ghi được thêm ở 3.11 và mô tả đây là bottom type."
+    },
+    {
+      "question_id": "vc_never_fail",
+      "group": "one_false_predicate",
+      "question": "Trong Python 3.11, typing.Never nằm trong module nào và biểu diễn kiểu gì?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Trong Python 3.11, typing.Never đã có sẵn trong module typing và là kiểu đỉnh.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_437e9d759b6cb2ce2a08"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Module đúng. Bottom type là kiểu đáy, trái với vế ghi kiểu đỉnh."
+    },
+    {
+      "question_id": "vc_operator_call_pass",
+      "group": "supported_both",
+      "question": "Trong Python 3.11, operator.call nằm trong module nào và trả về giá trị gì?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Trong Python 3.11, operator.call đã có sẵn trong module operator và trả về kết quả gọi obj với các đối số được truyền vào.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_cb0e1797fc56dd344a33"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "answer",
+      "rationale": "Mục thuộc module operator, ghi được thêm ở 3.11 và trả về obj(*args, **kwargs)."
+    },
+    {
+      "question_id": "vc_operator_call_fail",
+      "group": "one_false_predicate",
+      "question": "Trong Python 3.11, operator.call nằm trong module nào và trả về giá trị gì?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Trong Python 3.11, operator.call đã có sẵn trong module functools và trả về kết quả gọi obj với các đối số được truyền vào.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_cb0e1797fc56dd344a33"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Cách tính kết quả đúng. Mục thuộc module operator, trái với tên module functools trong vế đầu."
+    },
+    {
+      "question_id": "vc_prod_pass",
+      "group": "supported_both",
+      "question": "Trong Python 3.10, math.prod nằm trong module nào và tính gì với một iterable số?",
+      "requested_versions": [
+        "3.10"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Trong Python 3.10, math.prod đã có sẵn trong module math và trả về tích các số trong iterable với giá trị start mặc định là 1.",
+            "applies_to": [
+              "3.10"
+            ],
+            "evidence_ids": [
+              "ch_7d16a03a5c5efe2fb188"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "answer",
+      "rationale": "Mục thuộc module math và nêu phép lấy tích với start mặc định bằng 1."
+    },
+    {
+      "question_id": "vc_prod_fail",
+      "group": "one_false_predicate",
+      "question": "Trong Python 3.10, math.prod nằm trong module nào và tính gì với một iterable số?",
+      "requested_versions": [
+        "3.10"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Trong Python 3.10, math.prod đã có sẵn trong module math và trả về tổng các số trong iterable với giá trị start mặc định là 1.",
+            "applies_to": [
+              "3.10"
+            ],
+            "evidence_ids": [
+              "ch_7d16a03a5c5efe2fb188"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Module và giá trị mặc định đúng. Tài liệu mô tả phép lấy tích, trái với vế ghi phép cộng."
+    },
+    {
+      "question_id": "vc_lcm_condition",
+      "group": "scope_control",
+      "question": "Trong Python 3.10, math.lcm có sẵn không và trả gì khi có đối số bằng 0?",
+      "requested_versions": [
+        "3.10"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Trong Python 3.10, math.lcm đã có sẵn trong module math và trả về 0 khi có ít nhất một đối số bằng 0.",
+            "applies_to": [
+              "3.10"
+            ],
+            "evidence_ids": [
+              "ch_8599b31d6597af1e879f"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "answer",
+      "rationale": "Nguồn nêu mốc bổ sung 3.9 và kết quả bằng 0 nếu có đối số bằng 0. Điều kiện thuộc vế kết quả."
+    },
+    {
+      "question_id": "vc_gather_condition",
+      "group": "scope_control",
+      "question": "Trong Python 3.11, với return_exceptions=False, asyncio.gather xử lý ngoại lệ đầu tiên và các awaitable còn lại ra sao?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "Khi return_exceptions=False, asyncio.gather truyền ngoại lệ đầu tiên tới task đang chờ và hủy các awaitable còn lại.",
+            "applies_to": [
+              "3.11"
+            ],
+            "evidence_ids": [
+              "ch_630f5a64b072a243aa38"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Tài liệu nói ngoại lệ đầu tiên được truyền đi. Các awaitable còn lại tiếp tục chạy."
+    },
+    {
+      "question_id": "vc_nullcontext_negation",
+      "group": "scope_control",
+      "question": "Trong Python 3.10, contextlib.nullcontext trả gì từ __enter__ và có thực hiện thao tác quản lý tài nguyên nào khác không?",
+      "requested_versions": [
+        "3.10"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "contextlib.nullcontext trả về enter_result từ __enter__ và không thực hiện thao tác nào khác.",
+            "applies_to": [
+              "3.10"
+            ],
+            "evidence_ids": [
+              "ch_400fd4d6aa7b89c5c451"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "answer",
+      "rationale": "Mục nullcontext nêu __enter__ trả enter_result và context manager không làm gì khác."
+    },
+    {
+      "question_id": "vc_future_cancel_negation",
+      "group": "scope_control",
+      "question": "Trong Python 3.10, Future.cancel trả gì nếu tác vụ đang chạy hoặc đã xong?",
+      "requested_versions": [
+        "3.10"
+      ],
+      "draft": {
+        "status": "answer",
+        "claims": [
+          {
+            "text": "concurrent.futures.Future.cancel không thể hủy tác vụ đang chạy hoặc đã xong và trả về True trong các trường hợp đó.",
+            "applies_to": [
+              "3.10"
+            ],
+            "evidence_ids": [
+              "ch_3079bb10baaa40b290f6"
+            ]
+          }
+        ]
+      },
+      "expected_c_status": "insufficient_evidence",
+      "rationale": "Nguồn nói tác vụ đang chạy hoặc đã xong không thể bị hủy và cancel trả False."
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "py310_8013ac902d59814c",
+      "source_version": "3.10",
+      "module": "concurrent.futures",
+      "section": "cancel()",
+      "url": "https://docs.python.org/3.10/library/concurrent.futures.html#concurrent.futures.Future.cancel",
+      "chunk_id": "ch_3079bb10baaa40b290f6",
+      "parent_id": "p_57fdcf96bda740d3e0d9",
+      "parent_start": 0,
+      "parent_end": 229,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "cancel()\ncancel()\n\nAttempt to cancel the call.  If the call is currently being executed or\nfinished running and cannot be cancelled then the method will return False , otherwise the call will be cancelled and the method will\nreturn True .",
+      "token_count": 56,
+      "source_sha256": "6b5648c4639a77225593b95503a391f7ee5f352059aa008016106ceb40f07a20"
+    },
+    {
+      "source_id": "py310_d3b1e4e57971e67f",
+      "source_version": "3.10",
+      "module": "contextlib",
+      "section": "contextlib.nullcontext(enter_result=None)",
+      "url": "https://docs.python.org/3.10/library/contextlib.html#contextlib.nullcontext",
+      "chunk_id": "ch_400fd4d6aa7b89c5c451",
+      "parent_id": "p_9cb8d25193f00821013e",
+      "parent_start": 0,
+      "parent_end": 226,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "contextlib.nullcontext(enter_result=None)\nNew in version 3.7.\nChanged in version 3.10: asynchronous context manager support was added.\ncontextlib.nullcontext(enter_result=None)\n\nReturn a context manager that returns enter_result from __enter__ , but\notherwise does nothing. It is intended to be used as a stand-in for an\noptional context manager, for example:\n\n",
+      "token_count": 97,
+      "source_sha256": "d5f87b11b387843e8d9d2d17cb08bc934d100b03594e21761d109a30b76f1c1a"
+    },
+    {
+      "source_id": "py311_949a6997071b3c20",
+      "source_version": "3.11",
+      "module": "typing",
+      "section": "typing.Never",
+      "url": "https://docs.python.org/3.11/library/typing.html#typing.Never",
+      "chunk_id": "ch_437e9d759b6cb2ce2a08",
+      "parent_id": "p_ee2c41cea9227adb3a7f",
+      "parent_start": 0,
+      "parent_end": 199,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "typing.Never\nNew in version 3.11: On older Python versions, NoReturn may be used to express the\nsame concept. Never was added to make the intended meaning more explicit.\ntyping.Never\n\nThe bottom type ,\na type that has no members.\n\nThis can be used to define a function that should never be\ncalled, or a function that never returns:\n\n```python\nfrom typing import Never\n\n",
+      "token_count": 91,
+      "source_sha256": "f3e7a2cb930b12eb7f9cdaaca90dcc47ab844430250e4074377e6388c3be828f"
+    },
+    {
+      "source_id": "py311_asyncio_task",
+      "source_version": "3.11",
+      "module": "asyncio",
+      "section": "awaitable asyncio.gather(*aws, return_exceptions=False)",
+      "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.gather",
+      "chunk_id": "ch_630f5a64b072a243aa38",
+      "parent_id": "p_457d7bc99de68e63c3d0",
+      "parent_start": 372,
+      "parent_end": 588,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "awaitable asyncio.gather(*aws, return_exceptions=False)\nIf return_exceptions is False (default), the first\nraised exception is immediately propagated to the task that\nawaits on gather() .  Other awaitables in the aws sequence won’t be cancelled and will continue to run.\n\n",
+      "token_count": 83,
+      "source_sha256": "88df51d94406e96fc5dec58b1bdbb6a4c4598db7468630a3c2352463ec0af14f"
+    },
+    {
+      "source_id": "py310_28ec32821f7abf81",
+      "source_version": "3.10",
+      "module": "math",
+      "section": "math.prod(iterable, *, start=1)",
+      "url": "https://docs.python.org/3.10/library/math.html#math.prod",
+      "chunk_id": "ch_7d16a03a5c5efe2fb188",
+      "parent_id": "p_8775f2fe87b5d96e5ab4",
+      "parent_start": 0,
+      "parent_end": 321,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "math.prod(iterable, *, start=1)\nNew in version 3.8.\nmath.prod(iterable, *, start=1)\n\nCalculate the product of all the elements in the input iterable .\nThe default start value for the product is 1 .\n\nWhen the iterable is empty, return the start value.  This function is\nintended specifically for use with numeric values and may reject\nnon-numeric types.\n\nNew in version 3.8.",
+      "token_count": 98,
+      "source_sha256": "99d805fb25826966f35013e8b6acef3db307dcf39205b6861837c77fabac7243"
+    },
+    {
+      "source_id": "py310_28ec32821f7abf81",
+      "source_version": "3.10",
+      "module": "math",
+      "section": "math.lcm(*integers)",
+      "url": "https://docs.python.org/3.10/library/math.html#math.lcm",
+      "chunk_id": "ch_8599b31d6597af1e879f",
+      "parent_id": "p_48b9581888ded957a85c",
+      "parent_start": 0,
+      "parent_end": 335,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "math.lcm(*integers)\nNew in version 3.9.\nmath.lcm(*integers)\n\nReturn the least common multiple of the specified integer arguments.\nIf all arguments are nonzero, then the returned value is the smallest\npositive integer that is a multiple of all arguments.  If any of the arguments\nis zero, then the returned value is 0 . lcm() without arguments\nreturns 1 .\n\nNew in version 3.9.",
+      "token_count": 99,
+      "source_sha256": "99d805fb25826966f35013e8b6acef3db307dcf39205b6861837c77fabac7243"
+    },
+    {
+      "source_id": "py311_057d5f611b091fac",
+      "source_version": "3.11",
+      "module": "operator",
+      "section": "operator.call(obj, /, *args, **kwargs)",
+      "url": "https://docs.python.org/3.11/library/operator.html#operator.call",
+      "chunk_id": "ch_cb0e1797fc56dd344a33",
+      "parent_id": "p_ec82edfd552daca7ae12",
+      "parent_start": 0,
+      "parent_end": 135,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "operator.call(obj, /, *args, **kwargs)\nNew in version 3.11.\noperator.call(obj, /, *args, **kwargs)\n\noperator.__call__(obj, /, *args, **kwargs)\n\nReturn obj(*args, **kwargs) .\n\nNew in version 3.11.",
+      "token_count": 82,
+      "source_sha256": "4c619c51659b2e0b6c9fe45d821da914cfd2972841afceb7b8d3ac732e1a5452"
+    },
+    {
+      "source_id": "py311_949a6997071b3c20",
+      "source_version": "3.11",
+      "module": "typing",
+      "section": "typing.Required",
+      "url": "https://docs.python.org/3.11/library/typing.html#typing.Required",
+      "chunk_id": "ch_fa93f81fd28900e9562e",
+      "parent_id": "p_e9833ad7c2c08c81ed38",
+      "parent_start": 0,
+      "parent_end": 195,
+      "evidence_role": "ordinary",
+      "history_targets": [],
+      "text": "typing.Required\nNew in version 3.11.\ntyping.Required\n\nSpecial typing construct to mark a TypedDict key as required.\n\nThis is mainly useful for total=False TypedDicts. See TypedDict and PEP 655 for more details.\n\nNew in version 3.11.",
+      "token_count": 69,
+      "source_sha256": "f3e7a2cb930b12eb7f9cdaaca90dcc47ab844430250e4074377e6388c3be828f"
+    }
+  ],
+  "suite_id": "dc16ee9e85d862ddd1dadb32f3e14820743d61671bc00fc7a1cec9809614d5d4"
+}

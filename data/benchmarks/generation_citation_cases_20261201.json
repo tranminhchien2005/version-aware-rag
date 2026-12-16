@@ -1,0 +1,322 @@
+{
+  "format_version": 1,
+  "kind": "frozen_generation_evidence",
+  "source_archive": {
+    "path": "results/version_differences_runs_20261127.jsonl",
+    "sha256": "673087de2a4d9223478889501a04e52ec4e94502afec8563a800bb501efc3e33",
+    "b_run_ids": [
+      "80874595479147618759537193541d65",
+      "71841c4161d746c0a2ce9005e281b197"
+    ]
+  },
+  "corpus_version": "70bbd6d8efe5d22fa5571f440921b39fc46ca6984933eb5ad42a250af95d8f77",
+  "config": {
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "embedding_device": "cpu",
+    "chunk_tokens": 100,
+    "context_tokens_single": 1500,
+    "context_tokens_compare": 3000,
+    "top_k": 5,
+    "retrieval_ranking": "api_anchor_context",
+    "llm_max_output_tokens": 4096,
+    "llm_temperature": null,
+    "supported_versions": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  "cases": [
+    {
+      "question_id": "diff_sqlite3_threadsafety_311",
+      "question": "Python 3.11: sqlite3.threadsafety được đặt cứng bằng 1 hay được xác định theo cấu hình của thư viện SQLite?",
+      "requested_versions": [
+        "3.11"
+      ],
+      "evidence": [
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_d264b6e53a1d2050583c",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "parent_start": 193,
+          "parent_end": 392,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .\nunderlying SQLite library is compiled with. The SQLite threading modes are:\n\nSingle-thread : In this mode, all mutexes are disabled and SQLite is\nunsafe to use in more than a single thread at once.\n\n",
+          "token_count": 89,
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "score": 0.768596351146698
+        },
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "note_83a515c06a96fcff2af1",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .",
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "token_count": 35,
+          "atomic_version_note": true,
+          "score": 0.7414827942848206
+        },
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_66b3aa0af40e5f44957b",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "parent_start": 0,
+          "parent_end": 193,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .\nsqlite3.threadsafety\n\nInteger constant required by the DB-API 2.0, stating the level of thread\nsafety the sqlite3 module supports. This attribute is set based on\nthe default threading mode the\n",
+          "token_count": 83,
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "score": 0.7080195546150208
+        },
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_7354dcfbb5dbaabb0aa8",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "parent_start": 392,
+          "parent_end": 660,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .\nMulti-thread : In this mode, SQLite can be safely used by multiple\nthreads provided that no single database connection is used\nsimultaneously in two or more threads.\n\nSerialized : In serialized mode, SQLite can be safely used by\nmultiple threads with no restriction.\n\n",
+          "token_count": 96,
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "score": 0.729462742805481
+        },
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_0574bc84442ed03e3d15",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "parent_start": 660,
+          "parent_end": 831,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .\nThe mappings from SQLite threading modes to DB-API 2.0 threadsafety levels\nare as follows:\n\nSQLite threading\nmode | threadsafety | SQLITE_THREADSAFE | DB-API 2.0 meaning\n\n",
+          "token_count": 87,
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "score": 0.7232915759086609
+        }
+      ],
+      "continuation_citations": [
+        {
+          "version": "3.11",
+          "evidence_ids": [
+            "ch_66b3aa0af40e5f44957b",
+            "ch_d264b6e53a1d2050583c"
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_compare",
+      "question": "So sánh Python 3.10 và 3.11: sqlite3.threadsafety được đặt cứng bằng 1 hay được xác định theo cấu hình của thư viện SQLite? Nêu riêng từng phiên bản.",
+      "requested_versions": [
+        "3.10",
+        "3.11"
+      ],
+      "evidence": [
+        {
+          "source_id": "py310_eb633b19cfac81f8",
+          "source_version": "3.10",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_3beb1f48d1b4b31af778",
+          "parent_id": "p_184f2ea298bb56819b09",
+          "parent_start": 0,
+          "parent_end": 313,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nsqlite3.threadsafety\n\nInteger constant required by the DB-API, stating the level of thread safety\nthe sqlite3 module supports. Currently hard-coded to 1 , meaning “Threads may share the module, but not connections.” However, this may not\nalways be true. You can check the underlying SQLite library’s compile-time\n",
+          "token_count": 96,
+          "source_sha256": "25cd68f0ea8e4c1107ab0dc5abab2608d77ca48df6b5cf020c59979a8e64be35",
+          "score": 0.7207489013671875
+        },
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_d264b6e53a1d2050583c",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "parent_start": 193,
+          "parent_end": 392,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .\nunderlying SQLite library is compiled with. The SQLite threading modes are:\n\nSingle-thread : In this mode, all mutexes are disabled and SQLite is\nunsafe to use in more than a single thread at once.\n\n",
+          "token_count": 89,
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "score": 0.7517034411430359
+        },
+        {
+          "source_id": "py310_eb633b19cfac81f8",
+          "source_version": "3.10",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_b39073b2a979a6a2e6b2",
+          "parent_id": "p_184f2ea298bb56819b09",
+          "parent_start": 538,
+          "parent_end": 625,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nNote that the SQLITE_THREADSAFE levels do not match the DB-API 2.0 threadsafety levels.",
+          "token_count": 36,
+          "source_sha256": "25cd68f0ea8e4c1107ab0dc5abab2608d77ca48df6b5cf020c59979a8e64be35",
+          "score": 0.7177727818489075
+        },
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_7354dcfbb5dbaabb0aa8",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "parent_start": 392,
+          "parent_end": 660,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .\nMulti-thread : In this mode, SQLite can be safely used by multiple\nthreads provided that no single database connection is used\nsimultaneously in two or more threads.\n\nSerialized : In serialized mode, SQLite can be safely used by\nmultiple threads with no restriction.\n\n",
+          "token_count": 96,
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "score": 0.7279292345046997
+        },
+        {
+          "source_id": "py310_eb633b19cfac81f8",
+          "source_version": "3.10",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.10/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_9cb62fd745dfce4542ed",
+          "parent_id": "p_184f2ea298bb56819b09",
+          "parent_start": 313,
+          "parent_end": 538,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nthreaded mode using the following query:\n\n```python\nimport sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"\"\"\n    select * from pragma_compile_options\n    where compile_options like 'THREADSAFE=%'\n\"\"\").fetchall()\n```\n\n",
+          "token_count": 89,
+          "source_sha256": "25cd68f0ea8e4c1107ab0dc5abab2608d77ca48df6b5cf020c59979a8e64be35",
+          "score": 0.7123904824256897
+        },
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_66b3aa0af40e5f44957b",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "parent_start": 0,
+          "parent_end": 193,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .\nsqlite3.threadsafety\n\nInteger constant required by the DB-API 2.0, stating the level of thread\nsafety the sqlite3 module supports. This attribute is set based on\nthe default threading mode the\n",
+          "token_count": 83,
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "score": 0.6988427639007568
+        },
+        {
+          "source_id": "py310_eb633b19cfac81f8",
+          "source_version": "3.10",
+          "module": "sqlite3",
+          "section": "SQLite and Python types",
+          "url": "https://docs.python.org/3.10/library/sqlite3.html#sqlite-and-python-types",
+          "chunk_id": "ch_d6854dbcb9c05ec7d268",
+          "parent_id": "p_92107c6e5d79e2be099c",
+          "parent_start": 456,
+          "parent_end": 691,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "SQLite and Python types\nThe type system of the sqlite3 module is extensible in two ways: you can\nstore additional Python types in an SQLite database via object adapters ,\nand you can let the sqlite3 module convert SQLite types to\nPython types via converters .",
+          "token_count": 64,
+          "source_sha256": "25cd68f0ea8e4c1107ab0dc5abab2608d77ca48df6b5cf020c59979a8e64be35",
+          "score": 0.776207685470581
+        },
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "note_83a515c06a96fcff2af1",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .",
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "token_count": 35,
+          "atomic_version_note": true,
+          "score": 0.7255933284759521
+        },
+        {
+          "source_id": "py310_eb633b19cfac81f8",
+          "source_version": "3.10",
+          "module": "sqlite3",
+          "section": "sqlite3.connect(database, timeout=5.0, detect_types=0, isolation_level='DEFERRED', check_same_thread=True, factory=sqlite3.Connection, cached_statements=100, uri=False)",
+          "url": "https://docs.python.org/3.10/library/sqlite3.html#sqlite3.connect",
+          "chunk_id": "ch_155dda43c091b1b2308c",
+          "parent_id": "p_2bed2034c84421e7ccf3",
+          "parent_start": 777,
+          "parent_end": 854,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.connect(database, timeout=5.0, detect_types=0, isolation_level='DEFERRED', check_same_thread=True, factory=sqlite3.Connection, cached_statements=100, uri=False)\nto Python types,\nusing the converters registered with register_converter() .\n",
+          "token_count": 88,
+          "source_sha256": "25cd68f0ea8e4c1107ab0dc5abab2608d77ca48df6b5cf020c59979a8e64be35",
+          "score": 0.7727643251419067
+        },
+        {
+          "source_id": "py311_eb633b19cfac81f8",
+          "source_version": "3.11",
+          "module": "sqlite3",
+          "section": "sqlite3.threadsafety",
+          "url": "https://docs.python.org/3.11/library/sqlite3.html#sqlite3.threadsafety",
+          "chunk_id": "ch_0574bc84442ed03e3d15",
+          "parent_id": "p_b8ae932c4b0f63eca334",
+          "parent_start": 660,
+          "parent_end": 831,
+          "evidence_role": "ordinary",
+          "history_targets": [],
+          "text": "sqlite3.threadsafety\nChanged in version 3.11: Set threadsafety dynamically instead of hard-coding it to 1 .\nThe mappings from SQLite threading modes to DB-API 2.0 threadsafety levels\nare as follows:\n\nSQLite threading\nmode | threadsafety | SQLITE_THREADSAFE | DB-API 2.0 meaning\n\n",
+          "token_count": 87,
+          "source_sha256": "f35c9ed71e1caa1fa6b66c51354ecef4451e44636227e817a715be76485eb9e5",
+          "score": 0.7004896998405457
+        }
+      ],
+      "continuation_citations": [
+        {
+          "version": "3.11",
+          "evidence_ids": [
+            "ch_66b3aa0af40e5f44957b",
+            "ch_d264b6e53a1d2050583c"
+          ]
+        }
+      ]
+    }
+  ],
+  "suite_id": "9f30d7f41b8cbcb240bc0542e2055ecffb436391dca0241a7dc9b65542084cb5"
+}

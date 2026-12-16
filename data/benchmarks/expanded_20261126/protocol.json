@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-11-26T16:16:25.090466+00:00",
+  "dev": 12,
+  "test": 28,
+  "api_groups": 12,
+  "frozen": "results/frozen/expanded28_20261126",
+  "human_reviewed": false,
+  "limitations": [
+    "Source-authored exploratory questions, not an independent benchmark.",
+    "Several APIs appeared in prior retrieval smoke tests. No ranking/prompt tuning after this freeze.",
+    "The 24 answerable test questions share 8 API groups; they are not 24 independent events.",
+    "Version comparisons test documented common behavior, not changed-version feature detection."
+  ]
+}

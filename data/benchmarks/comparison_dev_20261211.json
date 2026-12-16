@@ -1,0 +1,104 @@
+[
+  {
+    "id": "wait",
+    "question": "Ở Python 3.10 và 3.11, có thể truyền trực tiếp đối tượng coroutine vào asyncio.wait() không?",
+    "references": [
+      {
+        "expected": "Python 3.10 vẫn cho phép truyền trực tiếp coroutine vào asyncio.wait(), nhưng cách dùng này đã bị đánh dấu deprecated.",
+        "source": {
+          "chunk_id": "ch_11b470ef9c8d3c0f673e",
+          "source_id": "py310_asyncio_task",
+          "source_version": "3.10",
+          "module": "asyncio",
+          "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+          "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait",
+          "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nif task in done:\n    # Everything will work as expected now.\n```\n\nDeprecated since version 3.8, will be removed in version 3.11: Passing coroutine objects to wait() directly is\ndeprecated.\n\nChanged in version 3.10: Removed the loop parameter.",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      },
+      {
+        "expected": "Python 3.11 cấm truyền trực tiếp đối tượng coroutine vào asyncio.wait().",
+        "source": {
+          "chunk_id": "ch_9d1d98f82de76e323f85",
+          "source_id": "py311_asyncio_task",
+          "source_version": "3.11",
+          "module": "asyncio",
+          "section": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)",
+          "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait",
+          "text": "coroutine asyncio.wait(aws, *, timeout=None, return_when=ALL_COMPLETED)\nChanged in version 3.10: Removed the loop parameter.\n\nChanged in version 3.11: Passing coroutine objects to wait() directly is forbidden.",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "wait_for",
+    "question": "Khi hết thời gian chờ, asyncio.wait_for() phát sinh ngoại lệ nào trên Python 3.10 và 3.11?",
+    "references": [
+      {
+        "expected": "Khi hết thời gian chờ, asyncio.wait_for() trên Python 3.10 phát sinh asyncio.TimeoutError.",
+        "source": {
+          "chunk_id": "ch_09dbebaf523a1b36f909",
+          "source_id": "py310_asyncio_task",
+          "source_version": "3.10",
+          "module": "asyncio",
+          "section": "coroutine asyncio.wait_for(aw, timeout)",
+          "url": "https://docs.python.org/3.10/library/asyncio-task.html#asyncio.wait_for",
+          "text": "coroutine asyncio.wait_for(aw, timeout)\ntimeout can either be None or a float or int number of seconds\nto wait for.  If timeout is None , block until the future\ncompletes.\n\nIf a timeout occurs, it cancels the task and raises asyncio.TimeoutError .\n\nTo avoid the task cancellation ,\nwrap it in shield() .\n\n",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      },
+      {
+        "expected": "Khi hết thời gian chờ, asyncio.wait_for() trên Python 3.11 phát sinh ngoại lệ dựng sẵn TimeoutError.",
+        "source": {
+          "chunk_id": "ch_3a5f0bc7f76ed3a4ef67",
+          "source_id": "py311_asyncio_task",
+          "source_version": "3.11",
+          "module": "asyncio",
+          "section": "coroutine asyncio.wait_for(aw, timeout)",
+          "url": "https://docs.python.org/3.11/library/asyncio-task.html#asyncio.wait_for",
+          "text": "coroutine asyncio.wait_for(aw, timeout)\nChanged in version 3.10: Removed the loop parameter.\n\nChanged in version 3.11: Raises TimeoutError instead of asyncio.TimeoutError .",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "to_bytes",
+    "question": "Khi gọi int.to_bytes(), có bắt buộc truyền length và byteorder trên Python 3.10 và 3.11 không?",
+    "references": [
+      {
+        "expected": "Python 3.10 yêu cầu truyền cả length và byteorder cho int.to_bytes().",
+        "source": {
+          "chunk_id": "ch_4094983c151a81cdc109",
+          "source_id": "py310_96eee7ecde3475bc",
+          "source_version": "3.10",
+          "module": "builtins",
+          "section": "int.to_bytes(length, byteorder, *, signed=False)",
+          "url": "https://docs.python.org/3.10/library/stdtypes.html#int.to_bytes",
+          "text": "int.to_bytes(length, byteorder, *, signed=False)\nNew in version 3.2.\nint.to_bytes(length, byteorder, *, signed=False)\n\nReturn an array of bytes representing an integer.\n\n",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      },
+      {
+        "expected": "Python 3.11 cho phép bỏ cả hai tham số của int.to_bytes(), với length mặc định là 1 và byteorder mặc định là 'big'.",
+        "source": {
+          "chunk_id": "ch_c9593d460b8cfe55e6e2",
+          "source_id": "py311_96eee7ecde3475bc",
+          "source_version": "3.11",
+          "module": "builtins",
+          "section": "int.to_bytes(length=1, byteorder='big', *, signed=False)",
+          "url": "https://docs.python.org/3.11/library/stdtypes.html#int.to_bytes",
+          "text": "int.to_bytes(length=1, byteorder='big', *, signed=False)\nThe default values can be used to conveniently turn an integer into a\nsingle byte object:\n\n```python\n>>> (65).to_bytes()\nb'A'\n```\n\n",
+          "evidence_role": "ordinary",
+          "history_targets": []
+        }
+      }
+    ]
+  }
+]

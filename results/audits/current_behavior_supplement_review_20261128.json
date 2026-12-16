@@ -1,0 +1,170 @@
+{
+  "checked_at": "2026-11-29T04:30:59.585599+00:00",
+  "kind": "automated_live_supplement_contract_review_not_independent_accuracy",
+  "human_reviewed": false,
+  "job_status": "blocked_by_service",
+  "scheduled_bangkok": "2026-11-28T15:02:00+07:00",
+  "expected": {
+    "warning_then_current": "answer",
+    "warning_only_both": "insufficient_evidence"
+  },
+  "rows": [
+    {
+      "case_id": "warning_then_current",
+      "expected_status": "answer",
+      "actual_status": "answer",
+      "passed": true,
+      "issues": [],
+      "c_run_id": "5c26c25b621744448ac8004e9e6cfed4",
+      "selected_run": "results/runs/current_behavior_supplement_20261128",
+      "question_coverage": {
+        "complete": true,
+        "reason": "Các claim đã trả lời đầy đủ và riêng biệt cho cả Python 3.10 và 3.11 theo đúng yêu cầu."
+      },
+      "semantic_question_coverage": null,
+      "verification": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_f0dbe830b10d00d52dd5",
+            "ch_1719a25acac20e07fbfb",
+            "note_90e047bbfb8d01f99793",
+            "note_3358d5b21ac937580d01",
+            "ch_6803e7b40edf4586c07c"
+          ],
+          "reason": "Nguồn Python 3.10 thể hiện population vẫn hỗ trợ set hoặc sequence, và cảnh báo deprecated từ 3.9 cho tương lai."
+        },
+        {
+          "claim_id": "c2",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_f9c50503d7aabb57f910",
+            "note_cbb6359ebe264efea72c",
+            "note_9f5b5185b35e32d20dc6",
+            "ch_c9ec7ca5ee7630e4c066",
+            "ch_d310ab790864d3e66b3e"
+          ],
+          "reason": "Nguồn Python 3.11 nêu rõ thay đổi là population bắt buộc phải là sequence và không còn hỗ trợ chuyển đổi tự động từ set sang list."
+        }
+      ]
+    },
+    {
+      "case_id": "warning_only_both",
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "passed": true,
+      "issues": [],
+      "c_run_id": "ddee5462e9c54a5aaafa14543be0bb17",
+      "selected_run": "results/runs/current_behavior_supplement_retry_20261129",
+      "question_coverage": {
+        "complete": false,
+        "rule_override": true,
+        "missing_current_behavior_versions": [
+          "3.10",
+          "3.11"
+        ],
+        "current_behavior_claims": {
+          "3.10": [],
+          "3.11": []
+        },
+        "reason": "Bản nháp chưa kết luận hành vi hiện tại cho Python 3.10, 3.11; chỉ nhắc cảnh báo hoặc thay đổi tương lai chưa trả lời phần phiên bản đó."
+      },
+      "semantic_question_coverage": {
+        "complete": false,
+        "reason": "Các claim chỉ nêu về cảnh báo trong tương lai cho Python 3.10 và chưa trả lời trực tiếp hành vi hiện tại (còn nhận hay bắt buộc sequence) của từng phiên bản theo yêu cầu so sánh."
+      },
+      "verification": [
+        {
+          "claim_id": "c1",
+          "label": "supported",
+          "evidence_ids": [
+            "ch_1719a25acac20e07fbfb",
+            "note_90e047bbfb8d01f99793"
+          ],
+          "reason": "Python 3.10 có ghi chú Deprecated từ bản 3.9 cảnh báo rằng trong tương lai population phải là sequence và instances của set không còn được hỗ trợ."
+        },
+        {
+          "claim_id": "c2",
+          "label": "contradicted",
+          "evidence_ids": [
+            "ch_f9c50503d7aabb57f910",
+            "note_cbb6359ebe264efea72c"
+          ],
+          "reason": "Python 3.11 không chỉ có cảnh báo tương lai mà đã thay đổi chính thức (Changed in version 3.11) yêu cầu population bắt buộc phải là sequence và không còn hỗ trợ chuyển đổi set sang list tự động."
+        }
+      ]
+    }
+  ],
+  "review_complete": true,
+  "all_passed": true,
+  "completed_live_cases": 2,
+  "status": "reviewed",
+  "passed": 2,
+  "physical_calls": 3,
+  "attempts": [
+    {
+      "case_id": "warning_then_current",
+      "c_run_id": "5c26c25b621744448ac8004e9e6cfed4",
+      "run": "results/runs/current_behavior_supplement_20261128",
+      "status": "answer",
+      "calls": 1,
+      "error": null
+    },
+    {
+      "case_id": "warning_only_both",
+      "c_run_id": "05e6bddb7ac04869bb09559631f1e6e7",
+      "run": "results/runs/current_behavior_supplement_20261128",
+      "status": "error",
+      "calls": 1,
+      "error": {
+        "type": "LLMError",
+        "message": "Lỗi dịch vụ LLM (ServerError, mã 503). This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+        "code": 503,
+        "retryable": true
+      }
+    },
+    {
+      "case_id": "warning_only_both",
+      "c_run_id": "ddee5462e9c54a5aaafa14543be0bb17",
+      "run": "results/runs/current_behavior_supplement_retry_20261129",
+      "status": "insufficient_evidence",
+      "calls": 1,
+      "error": null
+    }
+  ],
+  "artifacts": {
+    "results/runs/current_behavior_supplement_20261128": {
+      "plan.json": {
+        "path": "results/runs/current_behavior_supplement_20261128/plan.json",
+        "sha256": "439b31cd4b94e8cba9439f63426a146d6dcfc5599378224a5cdbed047f170c53"
+      },
+      "summary.json": {
+        "path": "results/runs/current_behavior_supplement_20261128/summary.json",
+        "sha256": "a2956351782cbfcf508d7fdac08887663c1de37976b8e286370b53e507a9b297"
+      },
+      "trace.jsonl": {
+        "path": "results/runs/current_behavior_supplement_20261128/trace.jsonl",
+        "sha256": "ece9314859102cafacd88a3303d75dea11666e2d7e8163a6102dec5009a09304"
+      }
+    },
+    "results/runs/current_behavior_supplement_retry_20261129": {
+      "plan.json": {
+        "path": "results/runs/current_behavior_supplement_retry_20261129/plan.json",
+        "sha256": "4cc30b8c5bf6c49370f1d5184b0d3d6a8f1ac9f2bc267d3385c8651bdb3e3db1"
+      },
+      "summary.json": {
+        "path": "results/runs/current_behavior_supplement_retry_20261129/summary.json",
+        "sha256": "63eedd789d7c673014b130a8b1e2348d998016a8b00b46c8494c68065af0bb14"
+      },
+      "trace.jsonl": {
+        "path": "results/runs/current_behavior_supplement_retry_20261129/trace.jsonl",
+        "sha256": "60995dc55f77380c0efacfe56a3197526e2a29f7e945fd1099ed1cb5cdc778f3"
+      }
+    }
+  },
+  "source_protection_reported": true,
+  "original_run_status": "blocked_by_service",
+  "review_method": "Exact B, prompt, schema and sources preserved. Successful prior cases are reused; only retryable service errors may be retried.",
+  "limitations": "Development contract review; not independent accuracy. All service errors and physical calls remain in attempt history."
+}

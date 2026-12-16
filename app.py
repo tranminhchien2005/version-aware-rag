@@ -5,34 +5,34 @@ from contextlib import nullcontext
 
 import streamlit as st
 
-from src.api_compare_ui import show_api_compare
-from src.api_lifecycle import DOCUMENTATION_MODE, lifecycle_question
-from src.cloud_corpus import cloud_corpus_enabled, provision_cloud_corpus
-from src.common import (ROOT, PILOT_MODULES, PILOT_ROOT, PILOT_VERSIONS, STDLIB_ROOT,
+from src.ui.api_compare_ui import show_api_compare
+from src.compatibility.api_lifecycle import DOCUMENTATION_MODE, lifecycle_question
+from src.retrieval.cloud_corpus import cloud_corpus_enabled, provision_cloud_corpus
+from src.core.common import (ROOT, PILOT_MODULES, PILOT_ROOT, PILOT_VERSIONS, STDLIB_ROOT,
                         DataError, corpus_root, load_config, read_json, redact)
-from src.document_index import document_index_files, load_document_index
-from src.file_cache import cached_file_hash
-from src.compatibility_ui import show_scanner
-from src.history_actions import claim_retry
-from src.pipeline import can_retry_generation
-from src.retrieve import lookup_sources
-from src.runtime import index_files, make_pipeline, make_retriever
-from src.search_mode import MODES, STANDARD, advanced_available, saved_mode, search_config
-from src.source_ui import (RESULT_LABELS, show_answer_citations, show_documentation_answer,
+from src.retrieval.document_index import document_index_files, load_document_index
+from src.core.file_cache import cached_file_hash
+from src.ui.compatibility_ui import show_scanner
+from src.ui.history_actions import claim_retry
+from src.core.pipeline import can_retry_generation
+from src.retrieval.retrieve import lookup_sources
+from src.core.runtime import index_files, make_pipeline, make_retriever
+from src.ui.search_mode import MODES, STANDARD, advanced_available, saved_mode, search_config
+from src.ui.source_ui import (RESULT_LABELS, show_answer_citations, show_documentation_answer,
                            show_passages, show_result_download, show_retrieved_sources)
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 uses_cloud_corpus = cloud_corpus_enabled(ROOT)
 view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Hỏi đáp Python 3.12", "Kiểm tra tương thích", "Tra cứu nguồn", "So sánh API", "Lịch sử hỏi đáp"], key="app_view")
 if view == "Hỏi đáp Python 3.12":
-    from src.qa312_ui import show_qa312
+    from src.ui.qa312_ui import show_qa312
     show_qa312()
     st.stop()
 if view == "Lịch sử hỏi đáp":
     if uses_cloud_corpus:
         st.info("Bản demo công khai giữ kết quả trong phiên hiện tại. Các lượt thực nghiệm đã lưu nằm ở trang Kết quả thực nghiệm.")
     else:
-        from src.history_ui import show_history
+        from src.ui.history_ui import show_history
         show_history()
     st.stop()
 sources_only = view == "Tra cứu nguồn"
@@ -80,7 +80,7 @@ def get_retriever(config=None):
     if uses_cloud_corpus:
         return cached_cloud_retriever(config_json, (ROOT / "cloud_corpus.json").read_text(encoding="utf-8"))
     paths = index_files(corpus_root(config))
-    symbol_files = document_index_files(paths[0].parents[1])[2:]
+    symbol_files = document_index_files(paths[0].parents[2])[2:]
     hashes = file_revisions(paths)
     return cached_retriever(config_json, *hashes,
                             symbols_hash=file_revisions(symbol_files))
@@ -120,9 +120,9 @@ def pilot_ready(root):
         expected = 36 if root == STDLIB_ROOT else 24
         return (len(checks["rows"]) == expected and all(row["passed"] for row in checks["rows"])
                 and checks["corpus"] == snapshot["corpus_version"]
-                and snapshot.get("index_version", checks["corpus"]) == read_json(root / "data/index/meta.json")["corpus_version"]
+                and snapshot.get("index_version", checks["corpus"]) == read_json(root / "data/corpus/index/meta.json")["corpus_version"]
                 and all(p.is_file() for p in index_files(root))
-                and (root != STDLIB_ROOT or (root / "data/index/api_symbols.json").is_file()))
+                and (root != STDLIB_ROOT or (root / "data/corpus/index/api_symbols.json").is_file()))
     except (OSError, ValueError, KeyError, TypeError, DataError):
         return False
 
@@ -172,7 +172,7 @@ with st.form("question_form"):
     elif uses_cloud_corpus:
         st.caption("Bản demo này chỉ có tìm kiếm Tiêu chuẩn vì chưa cài ViT5.")
     else:
-        st.caption("Đang dùng Tiêu chuẩn. Để bật Nâng cao, tải ViT5 bằng `python -m src.vi_accents` rồi tải lại trang.")
+        st.caption("Đang dùng Tiêu chuẩn. Để bật Nâng cao, tải ViT5 bằng `python -m src.retrieval.vi_accents` rồi tải lại trang.")
     if not sources_only:
         compare = st.checkbox("Chạy cả A, B, C để so sánh trên cùng câu hỏi", key="compare_modes")
     submitted = st.form_submit_button("Tra cứu", type="primary")

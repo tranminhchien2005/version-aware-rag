@@ -1,0 +1,289 @@
+{
+  "created_at": "2026-11-27T08:46:06.119634+00:00",
+  "kind": "paired_version_difference_exploratory_run",
+  "human_scored_answers": false,
+  "owner_authorized": true,
+  "independent_benchmark": false,
+  "corpus": "D:\\LLM\\rag_phien_ban\\data\\corpora\\version_diff_history_final_20261127",
+  "splits": {
+    "dev": {
+      "snapshot_id": "e731395a49a4f2bcf8008fd22741111fbe3851ba532609a33f25b049078abad8",
+      "records": 36,
+      "modes": {
+        "A": {
+          "statuses": {
+            "insufficient_evidence": 1,
+            "answer": 11
+          },
+          "complete_gold_id_sets": 4,
+          "answer_accuracy": null,
+          "questions": 12
+        },
+        "B": {
+          "statuses": {
+            "answer": 12
+          },
+          "complete_gold_id_sets": 6,
+          "answer_accuracy": null,
+          "questions": 12
+        },
+        "C": {
+          "statuses": {
+            "answer": 12
+          },
+          "complete_gold_id_sets": 6,
+          "answer_accuracy": null,
+          "questions": 12
+        }
+      },
+      "physical_calls": 36,
+      "paired_b_c_verified": true
+    },
+    "test": {
+      "snapshot_id": "62dde3c9b1d3c07d102abc84a9cb01a8956a2325b04ec1231abfd8c38af5e8a5",
+      "records": 72,
+      "modes": {
+        "A": {
+          "statuses": {
+            "insufficient_evidence": 9,
+            "answer": 15
+          },
+          "complete_gold_id_sets": 16,
+          "answer_accuracy": null,
+          "questions": 24
+        },
+        "B": {
+          "statuses": {
+            "answer": 18,
+            "insufficient_evidence": 6
+          },
+          "complete_gold_id_sets": 14,
+          "answer_accuracy": null,
+          "questions": 24
+        },
+        "C": {
+          "statuses": {
+            "answer": 16,
+            "insufficient_evidence": 8
+          },
+          "complete_gold_id_sets": 14,
+          "answer_accuracy": null,
+          "questions": 24
+        }
+      },
+      "physical_calls": 67,
+      "paired_b_c_verified": true
+    }
+  },
+  "total_records": 108,
+  "physical_calls": 103,
+  "final_service_errors": 0,
+  "tests": {
+    "checked_at": "2026-11-27T08:34:37.952642+00:00",
+    "tests_run": 259,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true,
+    "elapsed_seconds": 22.837458099998912
+  },
+  "snapshot_validation": {
+    "checked_at": "2026-11-27T08:40:55.065086+00:00",
+    "baseline_chunks": 80803,
+    "snapshot_chunks": 80808,
+    "original_chunks_unchanged": true,
+    "ordinary_311_notes_remain_ineligible_for_310": true,
+    "approved_history_ids": [
+      "hist_a6ea77850135eed74974",
+      "hist_1ce818dd417e60615765",
+      "hist_8502938dfbf49aa5c939",
+      "hist_f3e523be8c1a88558243",
+      "hist_2b32ca10cdfb42f71f5a"
+    ],
+    "history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "root_data_unchanged": true,
+    "tests": {
+      "checked_at": "2026-11-27T08:34:37.952642+00:00",
+      "tests_run": 259,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "successful": true,
+      "elapsed_seconds": 22.837458099998912
+    }
+  },
+  "source_proposal_validation": {
+    "questions": 36,
+    "events": 12,
+    "families": 8,
+    "splits": {
+      "dev": 12,
+      "test": 24
+    },
+    "current_actions": {
+      "answer": 26,
+      "insufficient_evidence": 10
+    },
+    "pending_questions": 36,
+    "pending_history": 12,
+    "pending_required_history": 5,
+    "history_promoted": 0,
+    "protected_files_unchanged": 72
+  },
+  "history_dependent_cases": {
+    "A": {
+      "questions": 10,
+      "statuses": {
+        "answer": 4,
+        "insufficient_evidence": 6
+      },
+      "required_history_note_ids_delivered": 8
+    },
+    "B": {
+      "questions": 10,
+      "statuses": {
+        "answer": 5,
+        "insufficient_evidence": 5
+      },
+      "required_history_note_ids_delivered": 9
+    },
+    "C": {
+      "questions": 10,
+      "statuses": {
+        "answer": 5,
+        "insufficient_evidence": 5
+      },
+      "required_history_note_ids_delivered": 9
+    }
+  },
+  "codex_observations": [
+    {
+      "question_id": "diff_random_sample_310",
+      "split": "dev",
+      "modes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "finding": "Answer incorrectly treats set input as already unsupported in 3.10; C keeps it. Source first paragraph still permits sequence or set; the deprecation note speaks about a future change.",
+      "review_status": "codex_source_checked_observation_not_independent_human_score"
+    },
+    {
+      "question_id": "diff_sqlite3_threadsafety_310",
+      "split": "test",
+      "modes": [
+        "B",
+        "C"
+      ],
+      "finding": "B states the documented hard-coded value 1. C rejects it for not separately discussing the other side of an either/or question; Codex judges this an unnecessary rejection.",
+      "review_status": "codex_source_checked_observation_not_independent_human_score"
+    },
+    {
+      "question_id": "diff_datetime_datetime_fromisoformat_310",
+      "split": "test",
+      "modes": [
+        "B",
+        "C"
+      ],
+      "finding": "B gives the accepted input grammar; C rejects the missing explicit statement about restriction to isoformat outputs. Completeness should be adjudicated by a human.",
+      "review_status": "needs_human_adjudication"
+    },
+    {
+      "question_id": "diff_typing_Self_310",
+      "split": "test",
+      "modes": [
+        "B",
+        "C"
+      ],
+      "required_history_note_delivered": true,
+      "status": "insufficient_evidence",
+      "finding": "History note is delivered but generation still refuses the old-version conclusion.",
+      "review_status": "trace_observation_not_answer_accuracy_score"
+    },
+    {
+      "question_id": "diff_math_pow_310",
+      "split": "test",
+      "modes": [
+        "B",
+        "C"
+      ],
+      "required_history_note_delivered": false,
+      "status": "insufficient_evidence",
+      "finding": "Required history note is not selected into delivered context.",
+      "review_status": "trace_observation_not_answer_accuracy_score"
+    },
+    {
+      "question_id": "diff_enum_StrEnum_310",
+      "split": "test",
+      "modes": [
+        "B",
+        "C"
+      ],
+      "required_history_note_delivered": true,
+      "status": "insufficient_evidence",
+      "finding": "History note is delivered but generation still refuses the old-version conclusion.",
+      "review_status": "trace_observation_not_answer_accuracy_score"
+    },
+    {
+      "question_id": "diff_contextlib_chdir_310",
+      "split": "test",
+      "modes": [
+        "B",
+        "C"
+      ],
+      "required_history_note_delivered": true,
+      "status": "insufficient_evidence",
+      "finding": "History note is delivered but generation still refuses the old-version conclusion.",
+      "review_status": "trace_observation_not_answer_accuracy_score"
+    },
+    {
+      "question_id": "diff_math_cbrt_310",
+      "split": "test",
+      "modes": [
+        "B",
+        "C"
+      ],
+      "required_history_note_delivered": true,
+      "status": "insufficient_evidence",
+      "finding": "History note is delivered but generation still refuses the old-version conclusion.",
+      "review_status": "trace_observation_not_answer_accuracy_score"
+    }
+  ],
+  "citation_eligibility_diagnostics": {
+    "A": {
+      "answered_records": 26,
+      "records_with_ineligible_citations": 0,
+      "notice": "Deterministic source applicability only; not semantic answer correctness."
+    },
+    "B": {
+      "answered_records": 30,
+      "records_with_ineligible_citations": 0,
+      "notice": "Deterministic source applicability only; not semantic answer correctness."
+    },
+    "C": {
+      "answered_records": 28,
+      "records_with_ineligible_citations": 0,
+      "notice": "Deterministic source applicability only; not semantic answer correctness."
+    }
+  },
+  "retry_attempts_above_one": [
+    {
+      "question_id": "diff_datetime_date_fromisoformat_311",
+      "mode": "C",
+      "split": "test",
+      "calls": 2
+    }
+  ],
+  "artifact_paths": {
+    "approved_gold": "data/version_differences_approved_20261127",
+    "corpus_snapshot": "D:\\LLM\\rag_phien_ban\\data\\corpora\\version_diff_history_final_20261127",
+    "frozen": "D:\\LLM\\rag_phien_ban\\results\\frozen\\version_diff_history_final_20261127",
+    "dev_reviews": "results/version_differences_dev_reviews_20261127.jsonl",
+    "test_reviews": "results/version_differences_test_reviews_20261127.jsonl",
+    "runs": "results/version_differences_runs_20261127.jsonl"
+  },
+  "notice": "Status counts and gold-ID set coverage are not accuracy. No independent human model-answer scores have been assigned. Five notes are owner-authorized; reference answers were finalized by Codex. Old corpus, old gold and old frozen artifacts remain unchanged."
+}

@@ -1,0 +1,147 @@
+[
+  {
+    "source_id": "py311_28ec32821f7abf81",
+    "source_version": "3.11",
+    "module": "math",
+    "section": "math.pow(x, y)",
+    "url": "https://docs.python.org/3.11/library/math.html#math.pow",
+    "candidate_id": "hist_a6ea77850135eed74974",
+    "text": "math.pow(x, y)\nChanged in version 3.11: The special cases pow(0.0, -inf) and pow(-0.0, -inf) were\nchanged to return inf instead of raising ValueError ,\nfor consistency with IEEE 754.",
+    "source_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13",
+    "history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "review_status": "human_reviewed",
+    "reviewer": "Chủ dự án (chấp thuận công bố trong phiên; nguồn do Codex đối chiếu)",
+    "reviewed_at": "2026-11-27T08:33:53.628599+00:00",
+    "approval_kind": "owner_authorized_codex_source_review",
+    "source_checked_by": "Codex",
+    "independent_human_source_check": false,
+    "approved_scope": {
+      "3.10": [
+        "Cả hai trường hợp gây ValueError trong Python 3.10."
+      ],
+      "3.11": [
+        "Cả hai trường hợp trả inf thay vì gây ValueError từ Python 3.11."
+      ]
+    },
+    "scope_caution": "Mô tả 3.10 không nêu riêng hai trường hợp này. Không lấy điều kiện cả hai đối số hữu hạn để chứng minh trường hợp số mũ -inf; kết luận cũ dựa vào ghi chú lịch sử 3.11 đã được duyệt."
+  },
+  {
+    "source_id": "py311_5531a1ebff4c1668",
+    "source_version": "3.11",
+    "module": "enum",
+    "section": "class enum.StrEnum",
+    "url": "https://docs.python.org/3.11/library/enum.html#enum.StrEnum",
+    "candidate_id": "hist_1ce818dd417e60615765",
+    "text": "class enum.StrEnum\nNew in version 3.11.",
+    "source_sha256": "25b9be6a784efe7cc4a65f42841e964dfbca796b7702f02e37cc10545739dafc",
+    "history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "review_status": "human_reviewed",
+    "reviewer": "Chủ dự án (chấp thuận công bố trong phiên; nguồn do Codex đối chiếu)",
+    "reviewed_at": "2026-11-27T08:33:53.628599+00:00",
+    "approval_kind": "owner_authorized_codex_source_review",
+    "source_checked_by": "Codex",
+    "independent_human_source_check": false,
+    "approved_scope": {
+      "3.10": [
+        "enum.StrEnum chưa có trong thư viện chuẩn Python 3.10."
+      ],
+      "3.11": [
+        "enum.StrEnum được bổ sung trong Python 3.11."
+      ]
+    },
+    "scope_caution": "Không suy ra Python 3.10 không thể tự xây enum kết hợp str. StrEnum không tương đương exact str ở mọi vị trí kiểm tra type(x) == str."
+  },
+  {
+    "source_id": "py311_d3b1e4e57971e67f",
+    "source_version": "3.11",
+    "module": "contextlib",
+    "section": "contextlib.chdir(path)",
+    "url": "https://docs.python.org/3.11/library/contextlib.html#contextlib.chdir",
+    "candidate_id": "hist_8502938dfbf49aa5c939",
+    "text": "contextlib.chdir(path)\nNew in version 3.11.",
+    "source_sha256": "fb2fdbe6a207f0bfca8faa19fb595743629992a57d12ab8af7b5e27ab079e134",
+    "history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "review_status": "human_reviewed",
+    "reviewer": "Chủ dự án (chấp thuận công bố trong phiên; nguồn do Codex đối chiếu)",
+    "reviewed_at": "2026-11-27T08:33:53.628599+00:00",
+    "approval_kind": "owner_authorized_codex_source_review",
+    "source_checked_by": "Codex",
+    "independent_human_source_check": false,
+    "approved_scope": {
+      "3.10": [
+        "contextlib.chdir chưa có trong thư viện chuẩn Python 3.10."
+      ],
+      "3.11": [
+        "contextlib.chdir được bổ sung trong Python 3.11."
+      ]
+    },
+    "scope_caution": "Ghi chú New chỉ chứng minh mốc có mặt. Cách đổi/khôi phục thư mục cần mô tả thường 3.11; không nói context manager này an toàn cho mọi luồng/async."
+  },
+  {
+    "source_id": "py311_949a6997071b3c20",
+    "source_version": "3.11",
+    "module": "typing",
+    "section": "typing.Self",
+    "url": "https://docs.python.org/3.11/library/typing.html#typing.Self",
+    "candidate_id": "hist_f3e523be8c1a88558243",
+    "text": "typing.Self\nNew in version 3.11.",
+    "source_sha256": "f3e7a2cb930b12eb7f9cdaaca90dcc47ab844430250e4074377e6388c3be828f",
+    "history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "review_status": "human_reviewed",
+    "reviewer": "Chủ dự án (chấp thuận công bố trong phiên; nguồn do Codex đối chiếu)",
+    "reviewed_at": "2026-11-27T08:33:53.628599+00:00",
+    "approval_kind": "owner_authorized_codex_source_review",
+    "source_checked_by": "Codex",
+    "independent_human_source_check": false,
+    "approved_scope": {
+      "3.10": [
+        "typing.Self chưa có trong thư viện chuẩn Python 3.10."
+      ],
+      "3.11": [
+        "typing.Self được bổ sung trong Python 3.11."
+      ]
+    },
+    "scope_caution": "Chỉ hỏi module typing của thư viện chuẩn; không phủ nhận typing_extensions có thể cung cấp backport. Không khẳng định runtime tự kiểm tra kiểu."
+  },
+  {
+    "source_id": "py311_28ec32821f7abf81",
+    "source_version": "3.11",
+    "module": "math",
+    "section": "math.cbrt(x)",
+    "url": "https://docs.python.org/3.11/library/math.html#math.cbrt",
+    "candidate_id": "hist_2b32ca10cdfb42f71f5a",
+    "text": "math.cbrt(x)\nNew in version 3.11.",
+    "source_sha256": "b562590b6b50cb713481d5fa0fe0c30955973ef21164b5cdc60af1641020ef13",
+    "history_targets": [
+      "3.10",
+      "3.11"
+    ],
+    "review_status": "human_reviewed",
+    "reviewer": "Chủ dự án (chấp thuận công bố trong phiên; nguồn do Codex đối chiếu)",
+    "reviewed_at": "2026-11-27T08:33:53.628599+00:00",
+    "approval_kind": "owner_authorized_codex_source_review",
+    "source_checked_by": "Codex",
+    "independent_human_source_check": false,
+    "approved_scope": {
+      "3.10": [
+        "math.cbrt chưa có trong thư viện chuẩn Python 3.10."
+      ],
+      "3.11": [
+        "math.cbrt được bổ sung trong Python 3.11."
+      ]
+    },
+    "scope_caution": "Không suy ra Python 3.10 không thể tính căn bậc ba bằng cách khác. Ghi chú New không chứng minh các tính chất số học chưa được nêu trong nguồn."
+  }
+]
