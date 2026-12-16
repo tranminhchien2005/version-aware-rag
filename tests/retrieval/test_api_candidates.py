@@ -4,7 +4,8 @@ from unittest.mock import Mock
 
 import numpy as np
 
-from scripts.evaluate.evaluate_api_candidates import APICandidates, DATA, fuse, summarize
+from scripts.evaluate.evaluate_api_candidates import DATA, summarize
+from src.retrieval.api_candidates import APICandidates, fuse
 from src.core.common import read_jsonl
 from src.retrieval.query_terms import VI_CONTIGUOUS
 from tests.fixtures import CONFIG, retriever
