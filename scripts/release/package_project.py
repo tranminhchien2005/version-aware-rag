@@ -36,6 +36,15 @@ def embedding_snapshot(root, config):
     return snapshot
 
 
+def published_files(root):
+    """Use the checked-in handover list when packaging from an extracted ZIP."""
+    if (root / ".git").exists():
+        names = subprocess.check_output(["git", "ls-files", "-z", "--", "results", "docs"], cwd=root)
+        return set(names.decode("utf-8").split("\0"))
+    manifest = root / "scripts/release/published_files.txt"
+    return set(manifest.read_text(encoding="utf-8").splitlines()) if manifest.is_file() else set()
+
+
 def main():
     load_environment(ROOT)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -49,14 +58,9 @@ def main():
     allowed_roots = {"src", "scripts", "tests", "docs", "data", "results", "examples", "pages", ".streamlit"}
     allowed_files = {"README.md", "config.json", "cloud_corpus.json", "requirements.txt", "requirements.lock.txt", "setup.ps1", "run_app.cmd", "app.py", ".gitignore", ".gitattributes", ".env.example"}
     secrets = [os.environ.get(k, "").encode("utf-8") for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY") if os.environ.get(k)]
-    allowed_files.update({"NEXT_STEPS.md"})
+    allowed_files.add("requirements.translation.txt")
     # Include local indexes and raw sources, but only published reports and docs.
-    published = None
-    if (ROOT / ".git").exists():
-        names = subprocess.check_output(
-            ["git", "ls-files", "-z", "--", "results", "docs"], cwd=ROOT
-        )
-        published = set(names.decode("utf-8").split("\0"))
+    published = published_files(ROOT)
     selected = []
     for workflow in sorted((ROOT / ".github/workflows").glob("*.yml")):
         selected.append((workflow, ROOT.name + "/" + workflow.relative_to(ROOT).as_posix()))
@@ -80,7 +84,7 @@ def main():
             rel = path.relative_to(ROOT)
             if relative == Path(".") and name not in allowed_files:
                 continue
-            if published is not None and rel.parts[0] in {"results", "docs"} and rel.as_posix() not in published:
+            if rel.parts[0] in {"results", "docs"} and rel.as_posix() not in published:
                 continue
             if rel.as_posix() in {"data/benchmarks/dev_evidence_candidates.jsonl",
                                   "data/corpus/history_review_draft.json", "data/sources/sources_extended.json"}:

@@ -1,7 +1,6 @@
 """Exploratory evaluation with explicitly Codex-reviewed sources, separate from human gold."""
 import argparse
 from collections import Counter
-from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import urlsplit
 

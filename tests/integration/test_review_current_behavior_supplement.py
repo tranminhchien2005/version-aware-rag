@@ -12,8 +12,8 @@ class SupplementSummaryTests(unittest.TestCase):
     def test_completed_case_can_fail_review(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            folder = root/'run'
-            job = dict(out='run', status='complete', source_code={}, input_plan_sha256='input')
+            folder = root / 'results/experiments/runs/run'
+            job = dict(out='results/runs/run', status='complete', source_code={}, input_plan_sha256='input')
             cases = [dict(case_id=case_id) for case_id in reviewer.EXPECTED]
             plan = dict(cases=cases, plan_id='plan', verifier_prompt='prompt', config={},
                         source_code={}, input_plan_sha256='input')

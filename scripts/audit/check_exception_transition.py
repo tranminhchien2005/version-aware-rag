@@ -5,7 +5,7 @@ from pathlib import Path
 
 from scripts.audit.check_iso8601_qualifiers import assess as assess_iso
 from scripts.audit.check_removal_coverage import assess as assess_removal
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import archived_path, verify_archived_files
 from src.verification import verify
 from src.core.common import ROOT,digest,file_hash,load_config,load_environment,read_json,read_jsonl,utc_now,write_json
 from src.generation.llm_client import GeminiClient
@@ -55,7 +55,7 @@ def main():
     args=parser.parse_args(); out=args.out.resolve()
     load_environment(); config=load_config()
     cases,protected,inputs=cases_and_inputs()
-    assert all(file_hash(archived_path(p))==h for p,h in protected.items())
+    verify_archived_files(protected)
     state={p:file_hash(ROOT/p) for p in CODE}
     client=GeminiClient(config); client.attempts=3
     if args.resume:

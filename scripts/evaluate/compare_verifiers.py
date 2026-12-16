@@ -4,7 +4,6 @@ from collections import Counter
 from contextlib import contextmanager
 from importlib import import_module
 from io import BytesIO
-import os
 from pathlib import Path
 import subprocess
 import sys

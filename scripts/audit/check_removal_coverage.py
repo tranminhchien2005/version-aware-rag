@@ -5,7 +5,7 @@ from pathlib import Path
 
 from scripts.audit.check_current_behavior import RecordedReply, ReplayPipeline
 from scripts.evaluate.run_version_differences import CORPUS
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import archived_path, verify_archived_files, relocated
 from src.generation import generate
 from src.verification import verify
 from src.core.common import ROOT, digest, file_hash, load_config, load_environment, read_json, read_jsonl, utc_now, write_json
@@ -106,12 +106,15 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
-    out=args.out.resolve(); out.mkdir(parents=True,exist_ok=False)
     frozen=read_json(DATA/'validation.json')
     assert all(file_hash(DATA/p)==h for p,h in frozen['artifact_hashes'].items())
     protected={p:h for p,h in frozen['protected_sources'].items() if p not in ('src/verify.py', 'src/verification/verify.py')}
-    protected['src/verification/claim_scope.py']=read_json(ROOT/'results/audits/iso8601_qualifier_fix_20261129.json')['source_code']['src/verification/claim_scope.py']
-    assert all(file_hash(archived_path(p))==h for p,h in protected.items())
+    sources = read_json(ROOT / 'results/audits/iso8601_qualifier_fix_20261129.json')['source_code']
+    claim_scope = 'src/verification/claim_scope.py'
+    protected[claim_scope] = {relocated(p): h for p, h in sources.items()}[claim_scope]
+    verify_archived_files(protected)
+    out=args.out.resolve()
+    out.mkdir(parents=True,exist_ok=False)
     load_environment(); config=load_config(); cases=make_cases(config)
     client=GeminiClient(config); client.attempts=3
     state={p:file_hash(ROOT/p) for p in CODE}

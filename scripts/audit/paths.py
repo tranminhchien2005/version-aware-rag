@@ -1,8 +1,33 @@
 """Locate inputs named in immutable manifests from the original repository."""
-from src.core.common import ROOT
+from src.core.common import ROOT, DataError, file_hash
+
+
+# Only aliases referenced by historical audits. Never translate a checksum.
+LEGACY_MODULES = {
+    "scripts/check_choice_coverage.py": "scripts/audit/check_choice_coverage.py",
+    "scripts/check_current_behavior.py": "scripts/audit/check_current_behavior.py",
+    "scripts/check_deprecation.py": "scripts/audit/check_deprecation.py",
+    "scripts/check_exception_transition.py": "scripts/audit/check_exception_transition.py",
+    "scripts/check_history_answers.py": "scripts/audit/check_history_answers.py",
+    "scripts/check_iso8601_qualifiers.py": "scripts/audit/check_iso8601_qualifiers.py",
+    "scripts/check_removal_coverage.py": "scripts/audit/check_removal_coverage.py",
+    "scripts/prepare_deprecation_transfer.py": "scripts/build/prepare_deprecation_transfer.py",
+    "scripts/supplement_current_behavior.py": "scripts/evaluate/supplement_current_behavior.py",
+    "src/claim_scope.py": "src/verification/claim_scope.py",
+    "src/exception_transition.py": "src/verification/exception_transition.py",
+    "src/generate.py": "src/generation/generate.py",
+    "src/pipeline.py": "src/core/pipeline.py",
+    "src/retrieve.py": "src/retrieval/retrieve.py",
+    "src/verify.py": "src/verification/verify.py",
+    "tests/test_claim_scope.py": "tests/verification/test_claim_scope.py",
+    "tests/test_current_behavior_coverage.py": "tests/verification/test_current_behavior_coverage.py",
+    "tests/test_proposition_verification.py": "tests/verification/test_proposition_verification.py"
+}
 
 
 def relocated(name):
+    if name in LEGACY_MODULES:
+        return LEGACY_MODULES[name]
     if name.startswith("results/"):
         tail = name.removeprefix("results/")
         if tail.startswith(("experiments/", "audits/")):
@@ -27,3 +52,13 @@ def relocated(name):
 def archived_path(name):
     """Map paths only. The recorded SHA-256 still has to match the actual file."""
     return ROOT / relocated(name)
+
+
+def verify_archived_files(expected):
+    """Verify the bytes at the current location using the original manifest keys."""
+    for name, checksum in expected.items():
+        path = archived_path(name)
+        if not path.is_file():
+            raise DataError(f"Thiếu tệp đối chiếu {name} tại {path}")
+        if file_hash(path) != checksum:
+            raise DataError(f"Sai SHA-256 của {name}. Cần dùng đúng snapshot đã đóng băng.")

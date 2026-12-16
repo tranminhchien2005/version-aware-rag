@@ -27,6 +27,19 @@ class PackageTests(unittest.TestCase):
             with ZipFile(bundle) as archive:
                 self.assertEqual(set(archive.namelist()), {"app/" + report, "app/" + index})
 
+    def test_no_git_or_manifest_excludes_all_local_reports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "app"
+            for name in ("docs/notes.json", "results/experiments/private.json", "config.json"):
+                write_json(root / name, {})
+            bundle = Path(tmp) / "release.zip"
+            with patch("scripts.release.package_project.ROOT", root), patch(
+                "sys.argv", ["package_project", "--out", str(bundle)]
+            ):
+                main()
+            with ZipFile(bundle) as archive:
+                self.assertEqual(archive.namelist(), ["app/config.json"])
+
     def test_cloud_mode_and_bundled_workflow_tests_keep_their_input_files(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "app"
@@ -66,6 +79,10 @@ class PackageTests(unittest.TestCase):
             history.write_text('{"question":"PRIVATE_SYNTHETIC_QUESTION"}\n', encoding="utf-8")
             (root / "app.py").write_text("# synthetic app", encoding="utf-8")
             (root / "results").mkdir()
+            manifest = root / "scripts/release/published_files.txt"
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text("results/public-check.json\n", encoding="utf-8")
+            (root / "results/private.json").write_text("PRIVATE_SYNTHETIC_QUESTION", encoding="utf-8")
             (root / "results/public-check.json").write_text("{}", encoding="utf-8")
             target = Path(tmp) / "bundle.zip"
             with patch("scripts.release.package_project.ROOT", root), patch("sys.argv", ["package_project", "--out", str(target)]):

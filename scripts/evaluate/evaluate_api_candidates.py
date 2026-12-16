@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from src.retrieval.api_candidates import APICandidates, fuse
+from src.retrieval.api_candidates import APICandidates
 from src.core.common import ROOT, DataError, file_hash, load_config, read_jsonl, write_json
 from src.retrieval.query_terms import VI_CONTIGUOUS
 from src.core.runtime import make_retriever

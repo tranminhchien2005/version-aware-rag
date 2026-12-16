@@ -8,7 +8,7 @@ from html import escape
 from pathlib import Path
 
 from scripts.evaluate.run_version_differences import CORPUS
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import archived_path, verify_archived_files
 from src.core.common import ROOT, digest, file_hash, read_json, read_jsonl, utc_now, write_json, write_jsonl
 from src.core.version_policy import eligible
 
@@ -84,7 +84,7 @@ def review():
     assert set(annotation['questions'])==set(by_q)
     protected=dict(read_json(ROOT/'results/audits/deprecation_scope_20261127.json')['protected_sources'])
     protected.update(read_json(ROOT/'results/audits/current_behavior_supplement_job_20261128.json')['source_code'])
-    assert all(file_hash(archived_path(p))==h for p,h in protected.items())
+    verify_archived_files(protected)
     corpus={c['chunk_id']:c for c in read_jsonl(CORPUS/'data/corpus/chunks.jsonl')}
     sources={}; reviews=[]; stamp=utc_now()
     for r in records:

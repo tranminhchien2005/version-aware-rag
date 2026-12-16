@@ -42,6 +42,23 @@ python -m scripts.release.check_demo --json
 
 Lịch sử hỏi đáp cục bộ nằm trong `.local/application.jsonl`. Git và ZIP bàn giao loại trừ thư mục này. Nếu nâng cấp từ bản cũ, hãy chuyển nhật ký từ `results/runs/application.jsonl` khi ứng dụng đã đóng. Các lượt chạy thô và snapshot cục bộ trong `results/experiments/runs` và `results/experiments/frozen` cũng nằm ngoài gói.
 
+### Kiểm tra bộ P1.4 ngoại tuyến
+
+Chạy `python -m scripts.evaluate.run_p14 --check-only` từ gói bàn giao có kho thư viện chuẩn Python 3.10–3.12. Lệnh này đối chiếu SHA-256 đã đóng băng, dựng lại nội dung từ bản nháp và phiếu duyệt, kiểm tra các đoạn nguồn và 27 tệp lịch sử. Lệnh không gọi Gemini và không ghi kết quả. Bản clone từ Git cần dựng kho trước theo [hướng dẫn P1.3](data/corpus/p13_stdlib/README.md).
+
+Khi chạy thực nghiệm từ ZIP, `base_commit` là `null`. Snapshot vẫn lưu mã băm mã nguồn, dữ liệu và cấu hình. Một số lượt lịch sử yêu cầu đúng phiên bản mã đã đóng băng. Khi SHA-256 khác, hãy mở snapshot của lượt đó và giữ nguyên các mã băm gốc.
+
+Khi đóng gói từ Git, danh sách tài liệu và kết quả lấy từ Git. Khi đóng gói lại từ ZIP, chương trình dùng [danh sách bàn giao](scripts/release/published_files.txt). Tệp cục bộ ngoài danh sách trong `docs/` và `results/` sẽ bị loại. Cập nhật danh sách này khi bổ sung báo cáo công khai.
+
+### Dịch truy vấn tùy chọn
+
+Chế độ `vi_translate_v1` dành cho thí nghiệm truy xuất. Sau khi cài môi trường, kích hoạt môi trường ảo và chạy hai lệnh sau. Lệnh thứ hai tải mô hình dịch vào bộ nhớ đệm trên máy, cần kết nối mạng ở lần đầu.
+
+```powershell
+python -m pip install -r requirements.translation.txt
+python -m src.retrieval.vi_translation
+```
+
 ## Thử Python 3.12 trong luồng chính
 
 Trên máy cục bộ, vào **Tra cứu nguồn** hoặc **Hỏi đáp tài liệu** rồi bật **Thử kho Python 3.10 – 3.12**. Chọn một phiên bản hoặc một cặp để đối chiếu. [Kho thư viện chuẩn](data/corpus/p13_stdlib/README.md) có 950 trang và 91.280 đoạn. Thử tìm `random.binomialvariate` ở 3.12 hoặc so sánh `pathlib.Path.glob` giữa 3.11 và 3.12.

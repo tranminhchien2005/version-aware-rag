@@ -35,7 +35,7 @@ class LocalTranslator:
             self.tokenizer = MarianTokenizer.from_pretrained(path, local_files_only=True)
             self.model = MarianMTModel.from_pretrained(path, local_files_only=True, weights_only=True).eval()
         except ImportError as exc:
-            raise DataError("Cần cài sentencepiece và sacremoses cho chế độ dịch.") from exc
+            raise DataError("Chạy python -m pip install -r requirements.translation.txt để dùng chế độ dịch.") from exc
 
     def translate(self, text):
         inputs = self.tokenizer(unicodedata.normalize("NFC", text), return_tensors="pt")

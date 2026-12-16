@@ -3,7 +3,7 @@ import argparse
 import copy
 from pathlib import Path
 
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import archived_path, verify_archived_files
 from src.verification import verify
 from src.core.common import ROOT, digest, file_hash, load_config, load_environment, read_json, read_jsonl, utc_now, write_json
 from src.generation.llm_client import GeminiClient
@@ -19,16 +19,18 @@ def main():
     args = parser.parse_args()
     job = read_json(JOB)
     assert job['status'] == 'blocked_by_service'
-    source_folder = ROOT/(job.get('retry_runs') or [job['out']])[-1]
+    source_folder = archived_path((job.get('retry_runs') or [job['out']])[-1])
     summary = read_json(source_folder/'summary.json')
     failed = [r for r in summary['rows'] if r['status'] == 'error' and (r.get('error') or {}).get('retryable')]
     assert len(failed) == 1 and failed[0]['case_id'] == 'warning_only_both', 'Retry only the unresolved service error'
     row = failed[0]
-    base_plan = read_json(ROOT/job['out']/'plan.json')
+    base_plan = read_json(archived_path(job['out'])/'plan.json')
     case = next(c for c in base_plan['cases'] if c['case_id'] == row['case_id'])
     previous = next(c for c in read_jsonl(source_folder/'trace.jsonl') if c['run_id'] == row['c_run_id'])
-    state = {p:file_hash(ROOT/p) for p in job['source_code']}
-    assert state == job['source_code'] and file_hash(INPUT) == job['input_plan_sha256']
+    state = job['source_code']
+    verify_archived_files(state)
+    if file_hash(INPUT) != job['input_plan_sha256']:
+        raise ValueError('Input plan changed since the original run')
     assert verify.prompt_version() == base_plan['verifier_prompt']
     load_environment()
     config = load_config()
@@ -65,7 +67,7 @@ def main():
         physical_calls=c['incremental_usage']['calls'], passed=int(c['status']==case['expected_status']),
         complete=c['status']!='error', prior_attempt_artifacts_unchanged=True,
         protected_sources_unchanged=all(file_hash(archived_path(p))==h for p,h in read_json(INPUT)['protected_sources'].items()),
-        sealed_code_unchanged=all(file_hash(ROOT/p)==h for p,h in state.items()))
+        sealed_code_unchanged=all(file_hash(archived_path(p))==h for p,h in state.items()))
     write_json(out/'summary.json', result)
     job.setdefault('retry_runs', []).append(out.relative_to(ROOT).as_posix())
     job['retry_updated_at'] = utc_now()

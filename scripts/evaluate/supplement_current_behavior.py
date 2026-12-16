@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import time
 
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import archived_path, relocated
 from src.core.common import ROOT, digest, file_hash, load_config, load_environment, read_json, utc_now, write_json
 from src.verification import verify
 from src.core.pipeline import Pipeline
@@ -27,7 +27,9 @@ def run(out, sealed=None):
     assert config == source['config']
     state = {p:file_hash(ROOT/p) for p in CODE}
     if sealed is not None:
-        assert state == sealed['source_code'] and file_hash(INPUT) == sealed['input_plan_sha256'], 'Source or input plan changed while waiting'
+        expected = {relocated(p): h for p, h in sealed['source_code'].items()}
+        if state != expected or file_hash(INPUT) != sealed['input_plan_sha256']:
+            raise ValueError('Source or input plan changed while waiting')
     out.mkdir(parents=True, exist_ok=False)
     plan = dict(created_at=utc_now(), kind='two_pending_live_contrasts_not_independent_benchmark', cases=cases,
                 input_plan_sha256=file_hash(INPUT), source_code=state, verifier_prompt=verify.prompt_version(), config=config)
@@ -86,7 +88,7 @@ def main():
                 if remaining <= 0: break
                 time.sleep(min(60, remaining))
             job.update(status='running', running_at=utc_now()); write_json(args.job, job)
-            report = run(ROOT/job['out'], sealed=job)
+            report = run(archived_path(job['out']), sealed=job)
             job.update(status='complete' if report['complete'] else 'blocked_by_service', result=report, finished_at=utc_now())
         except Exception as exc:
             job.update(status='failed', error_type=type(exc).__name__, finished_at=utc_now())

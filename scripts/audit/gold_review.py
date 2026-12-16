@@ -111,9 +111,8 @@ def prepare(root, args):
     print(f"Đã tạo phiếu cho {len(questions)} câu tại {args.out}")
 
 
-def apply(root, args):
-    questions, opposite, chunks, _, identity = load_review(root, args.questions, args.split)
-    reviews = read_jsonl(args.reviews)
+def approved_questions(questions, reviews, identity):
+    """Reconstruct the exact records authorized by the reviewers."""
     by_id = {row.get("question_id"): row for row in reviews if isinstance(row.get("question_id"), str)}
     if len(by_id) != len(reviews) or set(by_id) != {q["question_id"] for q in questions}:
         raise DataError("Phiếu duyệt thiếu, trùng hoặc thừa question_id")
@@ -131,6 +130,12 @@ def apply(root, args):
             raise DataError("Phiếu duyệt thiếu tên hoặc ngày: " + qid)
         approved.append(dict(question, review_status="human_reviewed", human_reviewed=True, review_sha256=identity,
                              reviewer=reviewer.strip(), reviewed_at=reviewed_at.strip()))
+    return approved
+
+
+def apply(root, args):
+    questions, opposite, chunks, _, identity = load_review(root, args.questions, args.split)
+    approved = approved_questions(questions, read_jsonl(args.reviews), identity)
     validate_dataset(approved, opposite, require_review=True, chunks_by_id=chunks)
     args.out.mkdir(parents=True)
     write_jsonl(args.out / "questions.jsonl", approved)

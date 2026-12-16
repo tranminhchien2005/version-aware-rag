@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 
 from scripts.audit.check_iso8601_qualifiers import CONTROLS, assess
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import archived_path, verify_archived_files
 from src.generation import generate
 from src.verification import verify
 from src.core.common import ROOT, digest, file_hash, read_json, read_jsonl, utc_now, write_json
@@ -24,7 +24,7 @@ def main():
     assert len(traces)==len(by_case)==28
     assert summary['all_passed'] and summary['passed']==summary['completed']==28
     assert plan['plan_id']==summary['plan_id']
-    assert all(file_hash(ROOT/p)==h for p,h in plan['source_code'].items())
+    verify_archived_files(plan['source_code'])
     frozen=read_json(CONTROLS/'validation.json')
     assert all(file_hash(CONTROLS/p)==h for p,h in frozen['artifact_hashes'].items())
     assert all(file_hash(archived_path(p))==h for p,h in plan['protected_sources'].items())
@@ -51,7 +51,8 @@ def main():
         good,bad=[c['b'] for c in controls if c['pair_id']==pair['pair_id']]
         assert all(good[k]==bad[k] for k in ['question','requested_versions','evidence'])
     tests=read_json(ROOT/'results/audits/iso8601_qualifier_tests_20261129.json')
-    assert tests['successful'] and all(file_hash(ROOT/p)==h for p,h in tests['source_code'].items())
+    assert tests['successful']
+    verify_archived_files(tests['source_code'])
     prior=[]
     for path in args.prior_run:
         old=read_json(path/'summary.json')

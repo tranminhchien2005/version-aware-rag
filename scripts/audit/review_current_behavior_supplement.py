@@ -2,9 +2,9 @@
 import argparse
 from datetime import datetime, timedelta, timezone
 import os
-from pathlib import Path
 import time
 
+from scripts.audit.paths import relocated
 from src.core.common import ROOT, digest, file_hash, read_json, read_jsonl, utc_now, write_json
 
 JOB = ROOT/'results/audits/current_behavior_supplement_job_20261128.json'
@@ -55,11 +55,11 @@ def _check_retry(plan, trace, prior):
 
 def review_runs(job):
     """Audit every attempt, selecting a retry only after a retryable service error."""
-    base = read_json(ROOT/job['out']/'plan.json')
+    base = read_json(ROOT / relocated(job['out'])/'plan.json')
     assert {c['case_id'] for c in base['cases']} == set(EXPECTED) and len(base['cases']) == 2
     selected, attempts, artifacts, protected = {}, [], {}, True
     for index, run in enumerate([job['out']] + job.get('retry_runs', [])):
-        folder = ROOT/run
+        folder = ROOT / relocated(run)
         plan = read_json(folder/'plan.json')
         summary = read_json(folder/'summary.json')
         traces = read_jsonl(folder/'trace.jsonl')
@@ -73,7 +73,7 @@ def review_runs(job):
         if index:
             assert plan['parent_plan_id'] == base['plan_id']
             for name,h in plan['prior_artifact_hashes'].items():
-                assert file_hash(ROOT/plan['source_run']/name) == h
+                assert file_hash(ROOT / relocated(plan['source_run']) / name) == h
         for case in plan['cases']:
             assert case == next(c for c in base['cases'] if c['case_id'] == case['case_id'])
             row = next(r for r in summary['rows'] if r['case_id'] == case['case_id'])

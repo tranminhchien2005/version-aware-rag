@@ -3,7 +3,7 @@ import argparse
 import copy
 from pathlib import Path
 
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import archived_path, verify_archived_files
 from src.verification import verify
 from src.core.common import ROOT, digest, file_hash, load_config, load_environment, read_json, read_jsonl, utc_now, write_json
 from src.generation.llm_client import GeminiClient
@@ -50,7 +50,7 @@ def main():
     assert all(file_hash(CONTROLS/name)==h for name,h in frozen['artifact_hashes'].items())
     # The authorized verifier change is intentionally separate from frozen inputs.
     protected = {p:h for p,h in frozen['protected_sources'].items() if p not in ('src/verify.py', 'src/verification/verify.py')}
-    assert all(file_hash(archived_path(p))==h for p,h in protected.items())
+    verify_archived_files(protected)
     supplement = read_json(ROOT/'results/audits/current_behavior_supplement_review_20261128.json')
     assert supplement['review_complete'] and supplement['all_passed'], 'Finish the sealed supplement before changing C'
     cases = read_jsonl(CONTROLS/'controls.jsonl')
