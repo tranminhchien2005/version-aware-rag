@@ -1,7 +1,10 @@
 """Vietnamese local UI. Run: python -m streamlit run app.py"""
 import json
+import re
+import subprocess
 import uuid
 from contextlib import nullcontext
+from pathlib import Path
 
 import streamlit as st
 
@@ -21,9 +24,27 @@ from src.ui.search_mode import MODES, STANDARD, advanced_available, saved_mode, 
 from src.ui.source_ui import (RESULT_LABELS, show_answer_citations, show_documentation_answer,
                            show_passages, show_result_download, show_retrieved_sources, show_version_note)
 
+def cloud_revision():
+    """Identify the checkout, or just the entry file on deployments without Git."""
+    entry = Path(__file__).resolve()
+    if (entry.parent / ".git").exists():
+        try:
+            sha = subprocess.check_output(
+                ["git", "rev-parse", "--verify", "HEAD"], cwd=entry.parent, stderr=subprocess.DEVNULL,
+                timeout=2, text=True,
+            ).strip()
+            if re.fullmatch(r"[0-9a-f]{40}", sha):
+                return f"Git · {sha[:12]}"
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return f"app.py · SHA-256 · {cached_file_hash(entry)[:12]}"
+
+
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 uses_cloud_corpus = cloud_corpus_enabled(ROOT)
 view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Hỏi đáp Python 3.12", "Kiểm tra tương thích", "Tra cứu nguồn", "So sánh API", "Lịch sử hỏi đáp"], key="app_view")
+if uses_cloud_corpus:
+    st.sidebar.caption(cloud_revision())
 if view == "Hỏi đáp Python 3.12":
     from src.ui.qa312_ui import show_qa312
     show_qa312()
