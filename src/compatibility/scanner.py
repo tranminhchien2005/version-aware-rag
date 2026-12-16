@@ -8,7 +8,7 @@ import ast
 import operator
 from dataclasses import asdict, dataclass
 
-from .compatibility_rules import API_RULES, RGLOB_DOC, SYNTAX_RULES, TARGETS
+from .compatibility_rules import API_RULES, SYNTAX_RULES, TARGETS
 from .compatibility_syntax import syntax_sites
 
 

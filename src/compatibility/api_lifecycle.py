@@ -17,6 +17,21 @@ _QUESTIONS = tuple(re.compile(expression + r"[?.]?", re.IGNORECASE) for expressi
     rf"(?:In |Since |From )?(?:which|what) (?:Python )?version {_EN_ACTION} {_NAME}",
 ))
 _REMOVALS = {"gỡ", "gỡ bỏ", "loại bỏ", "removed"}
+_USAGE = re.compile(
+    rf"(?:(?i:trong Python) (?P<version>3\.1[01]),? )?{_NAME} "
+    r"(?i:(?:dùng|sử dụng) (?:như thế nào|thế nào|ra sao))\??"
+)
+
+
+def later_addition(question, versions, get_index):
+    """Look up a separate, explicit introduction note outside the requested version."""
+    older, newer = VERSIONS
+    match = _USAGE.fullmatch(" ".join(question.split()))
+    if not match or list(versions) != [older] or match["version"] not in (None, older):
+        return
+    comparison = compare_api(match["symbol"], get_index)
+    if comparison["status"] == "added" and comparison["lifecycle"]["version"] == newer:
+        return comparison
 
 
 def lifecycle_question(question):

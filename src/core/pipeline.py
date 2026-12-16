@@ -11,7 +11,7 @@ from ..verification.affix_comparison import affix_no_match_completions
 from ..compatibility.api_lifecycle import DOCUMENTATION_MODE, lifecycle_answer
 from ..generation.citation_continuation import complete_citations
 from .common import VERSIONS, DataError, add_usage, append_jsonl, digest, empty_usage, redact, utc_now
-from ..generation.literal_examples import fill_direct_isqrt
+from ..generation.literal_examples import fill_direct_isqrt, fill_sqrt_check
 from ..generation.llm_client import LLMError
 from ..retrieval.query_terms import QUERY_EXPANSION_CONFIG
 from .version_policy import prepare
@@ -114,7 +114,9 @@ class Pipeline:
                 record["draft_completions"] = [claim["claim_id"] for claim in comparison]
             draft = {"status": "answer" if comparison else "insufficient_evidence", "claims": comparison}
         elif self._generation_system is None and draft["status"] == "insufficient_evidence":
-            claim = fill_direct_exp2(question, versions, evidence) or fill_direct_isqrt(question, versions, evidence)
+            claim = (fill_direct_exp2(question, versions, evidence)
+                     or fill_direct_isqrt(question, versions, evidence)
+                     or fill_sqrt_check(question, versions, evidence))
             if claim:
                 draft = {"status": "answer", "claims": [claim]}
                 record["draft_completions"] = [claim["claim_id"]]

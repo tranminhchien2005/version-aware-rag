@@ -19,7 +19,7 @@ from src.retrieval.retrieve import lookup_sources
 from src.core.runtime import index_files, make_pipeline, make_retriever
 from src.ui.search_mode import MODES, STANDARD, advanced_available, saved_mode, search_config
 from src.ui.source_ui import (RESULT_LABELS, show_answer_citations, show_documentation_answer,
-                           show_passages, show_result_download, show_retrieved_sources)
+                           show_passages, show_result_download, show_retrieved_sources, show_version_note)
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 uses_cloud_corpus = cloud_corpus_enabled(ROOT)
@@ -251,6 +251,8 @@ for record in current_records:
     else:
         st.write("**" + RESULT_LABELS[record["status"]] + "**")
         st.text(record["answer"])
+    if len(current_records) == 1:
+        show_version_note(record, get_source_index)
     show_retrieved_sources(record)
     if record["status"] == "error":
         b_record = st.session_state.get("b_drafts", {}).get(record.get("paired_b_run_id"))

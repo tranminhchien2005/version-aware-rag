@@ -1,6 +1,6 @@
 import unittest
 
-from src.generation.literal_examples import fill_direct_isqrt, literal_examples, literal_verdict
+from src.generation.literal_examples import fill_direct_isqrt, fill_sqrt_check, literal_examples, literal_verdict
 from src.core.pipeline import Pipeline
 from tests.fixtures import CONFIG, QueueClient, chunk, retriever, verification, verdict
 
@@ -29,6 +29,27 @@ def source(cid, api, text, version="3.11", *, history=False):
 
 
 class LiteralExamplesTests(unittest.TestCase):
+    def test_sqrt_false_premise_after_decline(self):
+        question = "Trong Python 3.11, math.sqrt(9) có trả về 81 không?"
+        docs = [source("root", "math.sqrt", "Return the square root of x .")]
+        client = QueueClient([{"status": "insufficient_evidence", "claims": []}])
+        record = Pipeline(retriever(docs), client, CONFIG).run(question, ["3.11"])
+        self.assertEqual(record["status"], "answer")
+        self.assertEqual(client.calls[0]["payload"]["literal_examples"][0]["result"], "3.0")
+        claim = record["claims"][0]
+        self.assertEqual(claim["text"], "math.sqrt(9) trả về 3.0.")
+        self.assertEqual(literal_verdict(claim, {"root": docs[0]})["label"], "supported")
+
+    def test_sqrt_requires_exact_input_and_versioned_rule(self):
+        q = "math.sqrt(16) có trả về 4 không?"
+        docs = [source("root", "math.sqrt", "Return the square root of x.")]
+        self.assertEqual(fill_sqrt_check(q, ["3.11"], docs)["text"], "math.sqrt(16) trả về 4.0.")
+        for arg in ("-1", "2", "True", "4*4", "f()", "10" * 10):
+            self.assertIsNone(fill_sqrt_check(q.replace("16", arg), ["3.11"], docs))
+        self.assertIsNone(fill_sqrt_check(q, ["3.10"], docs))
+        self.assertIsNone(fill_sqrt_check(q, ["3.11"], [dict(docs[0], text="math.sqrt(x)")]))
+        self.assertIsNone(fill_sqrt_check(q + " Giải thích.", ["3.11"], docs))
+
     def test_recorded_question_forms(self):
         cases = (
             ("math.isqrt(63) trả về 7 hay 8?", [source("sqrt", "math.isqrt", ISQRT)], ["7"]),

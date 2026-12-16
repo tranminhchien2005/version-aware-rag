@@ -4,7 +4,7 @@ from urllib.parse import quote
 
 import streamlit as st
 
-from ..compatibility.api_lifecycle import DOCUMENTATION_MODE
+from ..compatibility.api_lifecycle import DOCUMENTATION_MODE, later_addition
 from ..core.common import DataError, redact
 from ..core.version_policy import eligible, validate_chunk
 
@@ -242,6 +242,23 @@ def show_result_download(records, *, pending_verification=False, saved_attempt=F
                            data=_result_report(records, markdown=True, pending_verification=pending_verification,
                                                saved_attempt=saved_attempt),
                            file_name=filename + ".md", mime="text/markdown", on_click="ignore")
+
+
+def show_version_note(record, get_index):
+    if (record["mode"] != "B" or record["status"] != "insufficient_evidence"
+            or record.get("config", {}).get("pilot_312")):
+        return
+    try:
+        comparison = later_addition(record["question"], record["requested_versions"], get_index)
+    except (DataError, OSError, ValueError):
+        st.caption("Không tải được ghi chú phiên bản bổ sung.")
+        return
+    if comparison:
+        note = comparison["lifecycle"]
+        st.info(f"Đối chiếu thêm ngoài phiên bản đã chọn — {comparison['symbol']} "
+                f"được thêm từ Python {note['version']}. Chọn {note['version']} để tra cách dùng.")
+        for paragraph in note["evidence"]:
+            show_excerpt(paragraph, note["urls"])
 
 
 def show_documentation_answer(record):

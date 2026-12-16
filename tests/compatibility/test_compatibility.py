@@ -2,7 +2,8 @@ import importlib.util
 import unittest
 
 from src.core.common import ROOT
-from src.compatibility.scanner import RGLOB_DOC, scan_rglob
+from src.compatibility.compatibility_rules import RGLOB_DOC
+from src.compatibility.scanner import scan_rglob
 
 
 class CompatibilityTests(unittest.TestCase):

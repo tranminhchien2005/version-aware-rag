@@ -11,6 +11,7 @@ from ..verification.evidence import adjacent_passages, chunk_body
 
 
 _PAGES = {
+    "math.sqrt": "math",
     "math.isqrt": "math",
     "str.partition": "stdtypes",
     "str.rpartition": "stdtypes",
@@ -66,6 +67,11 @@ _PARTITION_QUESTION = re.compile(
     rf"\bvới chuỗi (?P<text>{_STRING}) không có dấu gạch ngang,\s*"
     r"str\.partition và str\.rpartition trả về bộ ba nào\s*\?",
     re.IGNORECASE,
+)
+_SQRT_CHECK = re.compile(
+    r"(?:(?i:trong Python) (?P<version>3\.1[01]),\s*)?"
+    r"(?P<call>math\.sqrt\(\s*(?:0|[1-9][0-9]{0,14})\s*\))\s+"
+    r"(?i:(?:có )?trả về [+-]?[0-9]{1,15}(?:\.[0-9]{1,15})? (?:đúng )?không)\s*\?"
 )
 _ISQRT_QUESTION = re.compile(
     r"(?:Trong Python 3\.1[01],\s*)?"
@@ -172,6 +178,10 @@ def _evaluate(expression):
             if materialized or call.keywords:
                 return
             args = [ast.literal_eval(arg) for arg in call.args]
+            if api == "math.sqrt" and len(args) == 1 and type(args[0]) is int and 0 <= args[0] < 10**15:
+                # Only exact roots of exactly representable integers.
+                if math.isqrt(args[0]) ** 2 == args[0]:
+                    return _Evaluation(api, math.sqrt(args[0]), ("return the square root of x",))
             if api == "math.isqrt" and len(args) == 1 and type(args[0]) is int and 0 <= args[0] < 10**18:
                 return _Evaluation(api, math.isqrt(args[0]), (_ISQRT_RULE,))
             if api in ("str.partition", "str.rpartition"):
@@ -212,6 +222,8 @@ def _citations(evaluation, versions, evidence):
 
 
 def _question_calls(question):
+    if match := _SQRT_CHECK.fullmatch(question.strip()):
+        yield match["call"]
     for match in _QUESTION_CALL.finditer(question):
         yield match["call"]
     if match := _TAKE_DROP_QUESTION.search(question):
@@ -235,6 +247,16 @@ def literal_examples(question, versions, evidence):
         if evaluation and (citations := _citations(evaluation, versions, evidence)):
             examples.append({"call": call, "result": repr(evaluation.result), "citations": citations})
     return examples
+
+
+def fill_sqrt_check(question, versions, evidence):
+    match = _SQRT_CHECK.fullmatch(question.strip())
+    if not match or (match["version"] and list(versions) != [match["version"]]):
+        return
+    evaluation = _evaluate(match["call"])
+    if evaluation and (citations := _citations(evaluation, versions, evidence)):
+        return {"claim_id": "c1", "text": f"{match['call']} trả về {evaluation.result}.",
+                "applies_to": list(versions), "evidence_ids": [eid for ids in citations.values() for eid in ids]}
 
 
 def fill_direct_isqrt(question, versions, evidence):

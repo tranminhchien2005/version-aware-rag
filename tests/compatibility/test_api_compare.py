@@ -6,6 +6,7 @@ from unittest.mock import Mock, patch
 from streamlit.testing.v1 import AppTest
 
 from src.compatibility.api_compare import compare_api
+from src.ui.source_ui import show_version_note
 from src.compatibility.api_lifecycle import DOCUMENTATION_MODE, lifecycle_question
 from src.core.common import ROOT, append_jsonl, digest, file_hash, write_json, write_jsonl
 from src.retrieval.document_index import CHUNKS_PATH, META_PATH, load_document_index
@@ -217,6 +218,26 @@ class ApiCompareTests(unittest.TestCase):
 
 
 class LifecycleQuestionTests(unittest.TestCase):
+    def test_usage_hint_needs_explicit_newer_documentation(self):
+        record = dict(mode="B", status="insufficient_evidence", requested_versions=["3.10"],
+                      question="Trong Python 3.10, demo.added dùng như thế nào?")
+        with TemporaryDirectory() as temporary, patch("src.ui.source_ui.st") as ui:
+            root = Path(temporary)
+            for suffix in ("", "\n\nNew in version 3.11."):
+                write_document_index(root, [passage("new", "3.11", "demo.added()" + suffix, anchor="demo.added")])
+                load = Mock(return_value=load_document_index(root))
+                show_version_note(record, load)
+                if not suffix:
+                    ui.info.assert_not_called()
+            ui.info.assert_called_once()
+            self.assertIn("được thêm từ Python 3.11", ui.info.call_args.args[0])
+            self.assertIn("#demo.added", ui.markdown.call_args.args[0])
+            load.reset_mock()
+            for change in (dict(mode="C"), dict(status="answer"), dict(requested_versions=["3.11"]),
+                           dict(config={"pilot_312": True}), dict(question="demo.added dùng ra sao? Và demo.old?")):
+                show_version_note(dict(record, **change), load)
+            load.assert_not_called()
+
     def test_recognizes_only_explicit_api_introduction_and_removal_questions(self):
         for question, expected in (
             ("API `demo.added()` được thêm từ bản nào?", ("demo.added", "added")),

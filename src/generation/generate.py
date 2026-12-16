@@ -182,7 +182,7 @@ def validate_localization(original, localized, flagged):
 def prompt_version(system=None):
     contract = {"system": SYSTEM if system is None else system, "schema": SCHEMA}
     if system is None:
-        contract["draft_completion"] = "trunc_choice_v1_zip_citations_v3_counter_citations_v3_exp2_v3_isqrt_v1"
+        contract["draft_completion"] = "trunc_choice_v1_zip_citations_v3_counter_citations_v3_exp2_v3_isqrt_v1_sqrt_v1"
         contract["language_repair"] = LOCALIZE
         contract["affix_no_match_completion"] = 1
     return digest(contract)

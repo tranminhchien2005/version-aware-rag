@@ -1,5 +1,8 @@
+docs/HUONG_DAN.md
 docs/LO_TRINH_P1.md
 docs/PROJECT_STATUS.md
+docs/THUC_NGHIEM.md
+docs/TUONG_THICH.md
 results/audits/acceptance_ui_20261126.json
 results/audits/answer_audits/version_differences_20261128/answer_review.html
 results/audits/answer_audits/version_differences_20261128/cited_sources.jsonl
