@@ -67,8 +67,9 @@ def show_december_rerun():
     st.table([{"Kết quả": label, **{m: counts[m][key] for m in "ABC"}} for key, label in outcomes.items()])
     st.subheader("Vì sao C mất điểm ở 11 câu?")
     st.markdown(
-        "- **7 câu thiếu nguồn.** Người hỏi mô tả tác vụ nhưng chưa biết tên hàm. Ví dụ, khi hỏi cách "
-        "đọc dữ liệu bằng `marshal`, cả 5 đoạn tìm được đều nói về `bytes`, thiếu `marshal.loads`.\n"
+        "- **7 câu thiếu nguồn.** Cả 7 đều mô tả tác vụ mà không nêu tên hàm. Có 4 câu tìm sai mô đun "
+        "và 3 câu tìm đúng mô đun nhưng thiếu đoạn về hàm cần hỏi. Ví dụ, với câu hỏi về `marshal`, "
+        "cả 5 đoạn tìm được đều nói về `bytes`, thiếu `marshal.loads`.\n"
         "- **2 câu bị chặn.** B nhầm `ISEOF` với `ISTERMINAL` và thiếu mục đích lấy từng gợi ý của "
         "`state`. C từ chối cả hai nên người hỏi vẫn chưa nhận được đáp án.\n"
         "- **1 câu lỗi 503.** Gemini quá tải khi B tạo câu trả lời về `venv.EnvBuilder`. C dùng lại B "

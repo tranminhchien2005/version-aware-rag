@@ -226,6 +226,9 @@ if not submitted and not st.session_state.get("source_lookup" if sources_only el
 with st.popover("Cách tìm kiếm" if sources_only else "Khi nào nên dùng A, B hoặc C?", icon=":material/info:"):
     if not sources_only:
         st.markdown(MODES_HELP)
+        st.markdown("C dùng lại các đoạn nguồn B tìm được. Nếu thiếu nguồn, hãy thử thêm tên hàm "
+                    "và phiên bản vào câu hỏi. Mở **Kết quả thực nghiệm → P1.4** ở thanh bên "
+                    "để xem vì sao từng câu bị từ chối hoặc mất điểm.")
     if available:
         st.caption("Nâng cao hỗ trợ câu mô tả tiếng Việt không dấu. Chế độ này có thể chậm hơn và bỏ sót nguồn.")
     else:
