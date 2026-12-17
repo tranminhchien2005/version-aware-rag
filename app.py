@@ -130,6 +130,9 @@ def retry_generation(pipeline, previous):
 
 
 if view == "Kiểm tra tương thích":
+    with st.sidebar.expander("Thử math.sumprod"):
+        st.write("Dán đoạn này vào ô Mã Python. Chọn 3.11 rồi đổi sang 3.12 để xem cảnh báo thay đổi.")
+        st.code("import math\nprint(math.sumprod([1, 2], [3, 4]))", language="python")
     show_scanner(get_retriever)
     st.stop()
 if view == "So sánh API":
