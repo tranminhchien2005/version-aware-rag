@@ -72,6 +72,17 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(reply.usage["total_tokens"], 17)
         self.assertFalse(reply.usage["usage_complete"])
 
+    def test_503_spreads_retries_after_server_hint_and_respects_attempt_limit(self):
+        error = ServiceError(503)
+        error.response = SimpleNamespace(headers={"Retry-After": "24"})
+        c = client([error, error, response()], attempts=2)
+        with patch("src.generation.llm_client.random.uniform", side_effect=lambda low, high: high):
+            with self.assertRaises(LLMError) as caught:
+                c.complete("sys", {}, {}, "verify")
+        self.assertEqual(c.pacer.defer.call_args_list, [call(30), call(30)])
+        self.assertEqual(caught.exception.usage["calls"], 2)
+        self.assertEqual(caught.exception.code, 503)
+
     def test_rate_limit_without_hint_defers_the_next_request_even_after_final_failure(self):
         c = client([ServiceError(429)], attempts=1)
         with self.assertRaises(LLMError) as caught:

@@ -182,7 +182,7 @@ SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items"
 
 
 def prompt_version():
-    return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_proposition_units_v2_current_acceptance_v4_iso_scope_v1_exception_transition_v1_citation_continuation_v1_iso_answer_scope_v2_scenario_v3_bisect_position_v4",
+    return digest({"system": SYSTEM, "schema": SCHEMA, "coverage_rules": "source_recursion_lists_v1_proposition_units_v2_current_acceptance_v4_iso_scope_v1_exception_transition_v1_citation_continuation_v1_iso_answer_scope_v2_scenario_v3_bisect_position_v4_api_purpose_v1",
                    "citation_gap": 1, "worked_examples": "chainmap_read_and_trunc_choice_v4", "zip_citations": 3,
                    "counter_citations": 3, "exp2_literal": 1, "affix_direction": 1, "affix_no_match": 1})
 
@@ -195,6 +195,30 @@ _AFFIX_SIDE = (
      {"removesuffix", "rstrip"}, "phần cuối"),
 )
 _AFFIX_METHOD = re.compile(r"\b(?:removeprefix|removesuffix|lstrip|rstrip|strip)\b")
+
+
+def api_purpose_gap(question, _versions, claims, evidence):
+    """Veto narrow mismatches between the requested purpose and the cited API."""
+    q = " ".join(question.casefold().split())
+    answer = " ".join(c["text"].casefold() for c in claims)
+    cited = {cid for c in claims for cid in c["evidence_ids"]}
+    anchors = {e["chunk_id"]: urlsplit(e["url"]).fragment for e in evidence if e["chunk_id"] in cited}
+    if not cited or cited != anchors.keys():
+        return None
+    targets = set(anchors.values())
+    if (targets == {"token.ISEOF"} and re.search(r"\bterminal\b", q)
+            and re.search(r"\btoken\b", q) and not re.search(r"\b(?:iseof|eof)\b|hết đầu vào", q)
+            and re.search(r"\biseof\b", answer) and "isterminal" not in answer):
+        reason = "Nguồn ISEOF chỉ kiểm tra dấu hết đầu vào, chưa xác nhận cách kiểm tra token terminal."
+    elif (targets == {"rlcompleter.Completer.complete"} and "state" in q
+          and re.search(r"sử dụng|dùng (?:để|làm|như)|vai trò|mục đích", q)
+          and re.search(r"\bstate\s*={1,2}\s*0\s*,\s*1", answer) and "none" in answer
+          and not re.search(r"gợi ý|đề xuất|hoàn (?:thành|thiện|tất)|bổ (?:sung|khuyết)|completion|"
+                            r"ứng viên|khớp|phù hợp|kết quả|lựa chọn", answer)):
+        reason = "Bản nháp chỉ nêu dãy state và điều kiện dừng, thiếu mục đích lấy từng gợi ý cho text."
+    else:
+        return None
+    return {"complete": False, "rule_override": True, "reason": reason}
 
 
 def affix_direction_gap(question, _versions, claims, evidence):

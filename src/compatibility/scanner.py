@@ -30,6 +30,8 @@ _CONSTRUCTOR_TYPES = {
 }
 _BOUND_METHODS = {
     ("instance:pathlib.Path", "glob"): "pathlib.Path.glob",
+    ("instance:pathlib.Path", "walk"): "pathlib.Path.walk",
+    ("instance:pathlib.Path", "is_junction"): "pathlib.Path.is_junction",
     ("instance:pathlib.Path", "rglob"): "pathlib.Path.rglob",
     **{(f"instance:{name}", method): f"random.{method}"
        for name, methods in _RANDOM_METHODS.items() for method in methods},
@@ -407,7 +409,9 @@ class _CompatibilityVisitor(ast.NodeVisitor):
                 and len(test.args) == 2 and not test.keywords):
             obj, attr = test.args
             if isinstance(attr, ast.Constant) and isinstance(attr.value, str):
-                rule = _API_RULES.get(f"{self.kind(obj)}.{attr.value}")
+                owner = self.kind(obj)
+                symbol = _BOUND_METHODS.get((owner, attr.value), f"{owner}.{attr.value}")
+                rule = _API_RULES.get(symbol)
                 if rule:
                     outcome = not rule.applies_to(self.target)
         self.visit(test)

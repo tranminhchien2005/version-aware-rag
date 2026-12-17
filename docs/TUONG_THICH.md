@@ -6,6 +6,8 @@ Thử trên giao diện trước khi dùng CLI để xuất và kiểm tra bản
 
 ## Demo kiểm tra tương thích mã Python
 
+Thử `import math; math.sumprod([1], [2])` với đích 3.11 rồi đổi sang 3.12. Cảnh báo chỉ xuất hiện ở bản cũ. Bộ quét nhận diện thêm `itertools.batched`, `pathlib.Path.walk`, `pathlib.Path.is_junction`, `typing.override`, `types.get_original_bases`, `asyncio.eager_task_factory`, `asyncio.create_eager_task_factory`, `sys.exception`, `typing.Self`, `enum.StrEnum`, `datetime.UTC`. Xem [thay đổi 3.12](https://docs.python.org/3.12/whatsnew/3.12.html) và [thay đổi 3.11](https://docs.python.org/3.11/whatsnew/3.11.html). Phạm vi giới hạn ở các quy tắc đã khai báo.
+
 Với đích **3.12**, nhập `from configparser import SafeConfigParser` hoặc `from imp import reload` vào ô mã rồi bật **Xem trước bản vá**. Bộ quét giữ tên cục bộ đang được dùng và hỗ trợ ba API từ `imp` gồm `reload`, `cache_from_source` và `source_from_cache`. Với import mô-đun, bản xem trước cần xác định được bí danh và một mô-đun thay thế dùng chung cho các API quan sát được. [Bảng chuyển đổi Python 3.12](https://docs.python.org/3.12/whatsnew/3.12.html#imp)
 
 Câu lệnh hỗn hợp như `from imp import reload as again, cache_from_source as cache` được tách theo mô-đun đích. Bản xem trước giữ bí danh, thứ tự import và chú thích, kể cả với danh sách import nhiều dòng.

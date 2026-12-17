@@ -268,7 +268,7 @@ class Pipeline:
                     early_coverage_gap = pairwise_check(b_record["question"], b_record["requested_versions"],
                                                    b_record["draft_claims"], b_record["evidence"])
                 bisect_check = getattr(verifier, "bisect_position_check", None)
-                for check_name in ("chainmap_read_gap", "trunc_choice_gap", "affix_direction_gap", "affix_no_match_gap"):
+                for check_name in ("api_purpose_gap", "chainmap_read_gap", "trunc_choice_gap", "affix_direction_gap", "affix_no_match_gap"):
                     check = getattr(verifier, check_name, None)
                     if check and not early_coverage_gap:
                         early_coverage_gap = check(b_record["question"], b_record["requested_versions"],

@@ -130,12 +130,21 @@ class ExpandedCompatibilityTests(unittest.TestCase):
                   "def check(sys):\n    if sys.version_info < (3, 11):\n        import asyncore\n")
         self.assertEqual([f.line for f in scan_compatibility(source, "3.12")], [3, 5, 8])
 
+    def test_sumprod_and_path_walk_guards(self):
+        source = ("import math as m\nfrom pathlib import Path\np = Path('.')\n"
+                  "if hasattr(p, 'walk'): p.walk()\nif hasattr(m, 'sumprod'): m.sumprod(a, b)\n"
+                  "m.sumprod(a, b)\np.walk()")
+        self.assertEqual([(f.symbol, f.line) for f in scan_compatibility(source, "3.11")],
+                         [("math.sumprod", 6), ("pathlib.Path.walk", 7)])
+        self.assertFalse(scan_compatibility(source, "3.12"))
+
     def test_every_rule_on_both_sides_of_its_version_boundary(self):
         typed_arguments = {set: "{1, 2}", tuple: "(1, 2)", float: "10.0"}
         for rule in API_RULES:
             if rule.symbol.startswith("pathlib.Path."):
                 method = rule.symbol.rsplit(".", 1)[1]
-                source = f"from pathlib import Path\nPath('.').{method}('*', {rule.keyword}=False)"
+                args = f"'*', {rule.keyword}=False" if rule.keyword else ""
+                source = f"from pathlib import Path\nPath('.').{method}({args})"
             else:
                 module = rule.symbol.rpartition(".")[0] or rule.symbol
                 source = f"import {module}"

@@ -36,7 +36,7 @@ def fingerprint(root=ROOT):
     return {"files": {path.relative_to(root).as_posix(): file_hash(path) for path in paths},
             "packages": package_versions, "python": sys.version, "model_id": os.environ.get("LLM_MODEL", ""),
             "llm_timeout_seconds": os.environ.get("LLM_TIMEOUT_SECONDS", "60"),
-            "llm_max_attempts": os.environ.get("LLM_MAX_ATTEMPTS", "3"),
+            "llm_max_attempts": os.environ.get("LLM_MAX_ATTEMPTS", "4"),
             "llm_total_timeout_seconds": os.environ.get("LLM_TOTAL_TIMEOUT_SECONDS", "180"),
             "llm_min_interval_seconds": os.environ.get("LLM_MIN_INTERVAL_SECONDS", "5"),
             "prompts": {"generate": generation_version(), "verify": verification_version()}}

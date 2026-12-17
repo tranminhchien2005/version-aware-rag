@@ -73,7 +73,8 @@ def retry_delay(error, attempt):
     """Use exponential backoff with jitter and respect provider wait hints."""
     code = getattr(error, "code", None)
     delay = min(10 * 2 ** attempt, 60) if code in (500, 502, 503, 504) else min(2 ** attempt, 4)
-    delay += random.uniform(0, 1)
+    if code != 503:
+        delay += random.uniform(0, 1)
     response = getattr(error, "response", None)
     headers = getattr(response, "headers", None) or {}
     header = headers.get("retry-after") or headers.get("Retry-After")
@@ -107,6 +108,9 @@ def retry_delay(error, attempt):
             delay = max(delay, seconds)
     if code == 429 and not any(math.isfinite(seconds) and seconds > 0 for seconds in hints):
         delay = 60
+    if code == 503:
+        # Spread retries even when many clients receive the same Retry-After.
+        delay += random.uniform(0, min(delay / 4, 10))
     return delay
 
 
@@ -125,7 +129,7 @@ class GeminiClient:
             raise DataError("Chưa cài google-genai. Chạy pip install -r requirements.txt trong Python 3.11+.") from exc
         try:
             timeout = float(os.environ.get("LLM_TIMEOUT_SECONDS", "60"))
-            self.attempts = int(os.environ.get("LLM_MAX_ATTEMPTS", "3"))
+            self.attempts = int(os.environ.get("LLM_MAX_ATTEMPTS", "4"))
             self.min_interval = float(os.environ.get("LLM_MIN_INTERVAL_SECONDS", "5"))
             self.total_timeout = float(os.environ.get("LLM_TOTAL_TIMEOUT_SECONDS", "180"))
         except ValueError:
