@@ -68,7 +68,9 @@ Kết quả mong đợi: A/B/C đều `clarify`, không gọi LLM. Nếu thiếu
 
 Bản Streamlit Community Cloud tải chỉ mục 933 trang từ GitHub Releases khi có lượt tra cứu đầu tiên. Ứng dụng kiểm tra SHA-256 trong `cloud_corpus.json`, lưu chỉ mục vào cache và tải đúng phiên bản mô hình embedding ghi trong `config.json`. Chủ app điền `GEMINI_API_KEY` và `LLM_MODEL` ở cấp gốc trong **Settings → Secrets** để bật sinh câu trả lời. Chế độ **Tra cứu nguồn** chỉ cần chỉ mục và mô hình embedding. Đặt `RAG_CLOUD_CORPUS="1"` để bật cách tải này trên đường dẫn triển khai tùy chọn. Lịch sử hỏi đáp trên bản công khai chỉ tồn tại trong phiên của người dùng.
 
-Chạy `run_app.cmd` rồi mở Local URL trong trình duyệt. Ở thanh bên chọn **Ket qua thuc nghiem** để xem 24 câu A/B/C đã chấm. Trang mở sẵn test05. Chọn **Đáp án đã duyệt**, rồi mở **Mã lượt và bằng chứng** dưới B và C để giải thích câu so sánh thiếu Python 3.10. Có thể chọn test07 để minh họa lỗi dịch vụ. Trang này đọc trực tiếp gói trên máy sau khi cài môi trường.
+Chạy `run_app.cmd` rồi mở Local URL trong trình duyệt. Trong nhóm **Nghiên cứu và đánh giá** ở thanh bên, chọn **Kết quả thực nghiệm**. Hai thẻ đầu hiển thị điểm A/B/C trên P1.4 và P0. Hãy so sánh các cấu hình trong cùng một thẻ vì hai bộ câu hỏi khác nhau.
+
+Chọn **Phát lại từng câu · 24/11** để xem 24 câu đã chấm. Trang mở sẵn test05. Chọn **Đáp án đã duyệt**, rồi mở **Mã lượt và bằng chứng** dưới B và C để giải thích câu so sánh thiếu Python 3.10. Có thể chọn test07 để minh họa lỗi dịch vụ. Trang này đọc kết quả đã lưu trên máy.
 
 ### Hai câu hỏi để thử giới hạn bằng chứng
 

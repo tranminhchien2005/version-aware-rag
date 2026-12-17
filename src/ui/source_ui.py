@@ -17,10 +17,17 @@ _VERDICT_LABELS = {"supported": "Có căn cứ", "contradicted": "Mâu thuẫn v
                    "insufficient": "Chưa đủ bằng chứng"}
 
 
-def _show_source(passage, label, *, note=None):
+def _show_source(passage, number, *, note=None):
+    chunk_id = passage["chunk_id"]
+    label = f"{number}. {passage['section']} · Python {passage['source_version']}"
+    if note:
+        label += " · Ghi chú lịch sử"
+    if len(chunk_id) < 20:
+        label += " · " + chunk_id
     with st.expander(label):
         st.text(passage["text"])
         st.link_button("Mở tài liệu gốc", passage["url"])
+        st.caption("Mã đoạn · " + chunk_id)
         if note:
             st.caption(note)
 
@@ -50,13 +57,13 @@ def show_answer_citations(record):
             st.markdown(f"**Nguồn trích từ tài liệu Python {version}**")
             if not sources:
                 st.caption(MISSING_CITATION.format(version))
-        for source in sources:
+        for number, source in enumerate(sources, 1):
             note = None
             if source.get("evidence_role") == "history_note":
                 saved_targets = source.get("history_targets")
                 targets = ", ".join(v for v in saved_targets if isinstance(v, str)) if isinstance(saved_targets, list) else ""
                 note = f"Ghi chú lịch sử áp dụng cho Python {targets}." if targets else "Ghi chú lịch sử."
-            _show_source(source, f"{source['chunk_id']} · Python {version} · {source['section']}", note=note)
+            _show_source(source, number, note=note)
 
 
 def _items(value):
@@ -279,9 +286,11 @@ def show_passages(result):
         versions = " và ".join(missing_versions)
         st.info(f"Chưa tìm thấy đoạn tài liệu cho `{result['symbol']}` trong chỉ mục Python {versions}.")
     elif not result["evidence"]:
-        st.info("Không tìm được đoạn nguồn phù hợp trong ngân sách ngữ cảnh.")
-    for passage in result["evidence"]:
-        _show_source(passage, f"Python {passage['source_version']} · {passage['section']} · {passage['chunk_id']}")
+        st.info("Chưa tìm được đoạn phù hợp. Thử nhập tên đầy đủ của hàm, chẳng hạn json.loads, và kiểm tra phiên bản.")
+    if result["evidence"]:
+        st.caption(f"Tìm thấy {len(result['evidence'])} đoạn · Mở từng đoạn để đọc và xem liên kết tới tài liệu gốc.")
+    for number, passage in enumerate(result["evidence"], 1):
+        _show_source(passage, number)
 
 
 def _retrieval_progress(record, has_sources):
@@ -342,11 +351,9 @@ def show_retrieved_sources(record):
     for version, passages in sorted(by_version.items()):
         outside = " · ngoài phiên bản được hỏi" if requested and version not in requested else ""
         st.markdown(f"**Tài liệu Python {version}{outside}**")
-        for passage in passages:
-            label = f"{passage['section']} · {passage['chunk_id']}"
+        for number, passage in enumerate(passages, 1):
             note = None
             if passage["evidence_role"] == "history_note":
-                label += " · Ghi chú lịch sử"
                 targets = ", ".join(passage["history_targets"])
                 note = f"Ghi chú lịch sử đã rà soát cho Python {targets}."
-            _show_source(passage, label, note=note)
+            _show_source(passage, number, note=note)

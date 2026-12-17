@@ -26,8 +26,10 @@ Mở địa chỉ Local URL mà Streamlit hiển thị. Những lần sau chỉ 
 
 ## Thử trong vài phút
 
-1. Mở **Tra cứu nguồn**, chọn **So sánh 3.10 và 3.11** và nhập `math.cbrt`. Kiểm tra liên kết tài liệu 3.11 và thông báo thiếu đoạn ở 3.10.
-2. Mở **Hỏi đáp tài liệu**, chọn Python 3.11 và cấu hình B. Hỏi “Hàm tomllib.loads trả về kiểu dữ liệu gì?” rồi đối chiếu kết quả `dict` với nguồn.
+Mở **Hướng dẫn sử dụng** ở thanh bên để chọn chức năng. Nút **Cách dùng** ở đầu mỗi màn hình hướng dẫn ba bước kèm ví dụ. Chọn câu mẫu để điền sẵn câu hỏi và phiên bản. Bạn có thể chỉnh lại trước khi nhấn **Tra cứu**.
+
+1. Mở **Tra cứu nguồn**, chọn mẫu **3.10 và 3.11** rồi nhấn **Tra cứu**. Với `math.cbrt`, hãy xem liên kết tài liệu 3.11 và thông báo thiếu đoạn ở 3.10. Bước này không cần Gemini.
+2. Mở **Hỏi đáp tài liệu**, chọn mẫu **Python 3.11** và giữ cấu hình B. Nhấn **Tra cứu** rồi đối chiếu kết quả `dict` của `tomllib.loads` với nguồn.
 3. Chọn C để xem cách hệ thống kiểm chứng từng ý. Xem thêm [hai câu thử giới hạn bằng chứng](docs/HUONG_DAN.md#hai-câu-hỏi-để-thử-giới-hạn-bằng-chứng) và [demo tương thích mã](docs/TUONG_THICH.md).
 
 ## Ba cấu hình và kết quả
@@ -40,7 +42,7 @@ Mở địa chỉ Local URL mà Streamlit hiển thị. Những lần sau chỉ 
 
 [P0 ngày 13/12](results/experiments/p0_20261213/metrics.md) tính số câu đúng trên 20 câu cần trả lời trong [bộ 24 câu](data/benchmarks/final24_20261212/README.md). [P1.4 ngày 15/12](results/experiments/p14_20261215/BAO_CAO.md) tính trên [cả 48 câu](data/benchmarks/p14_48_20261215/approved/questions.jsonl), gồm cả lượt lỗi và từ chối. Hai bộ có cách chấm và mẫu số khác nhau. Điểm được duyệt theo lô và phản ánh phiên bản tại thời điểm đo.
 
-Trang **Kết quả thực nghiệm** trong ứng dụng phát lại lần chạy ngày 24/11/2026. Xem [nhật ký nghiên cứu](docs/THUC_NGHIEM.md) để đối chiếu các mốc.
+Trong **Nghiên cứu và đánh giá**, mở **Nhật ký demo** để xem một lượt hỏi đáp và nguồn trích dẫn. Mở **Kết quả thực nghiệm** để so sánh A/B/C trên P1.4 hoặc P0, hoặc chọn **Phát lại từng câu · 24/11** để xem 24 câu đã chấm. Xem [nhật ký nghiên cứu](docs/THUC_NGHIEM.md) để đối chiếu các mốc.
 
 ## Đọc mã và kiểm tra
 

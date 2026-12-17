@@ -16,6 +16,32 @@ class ScoredReplayTests(unittest.TestCase):
 
         self.page = AppTest.from_file(str(ROOT / "pages/2_Ket_qua_thuc_nghiem.py"), default_timeout=20)
 
+    def test_research_links_and_experiment_scores(self):
+        from streamlit.testing.v1 import AppTest
+
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.sidebar.radio(key="app_view").label, "Chức năng chính")
+        self.assertEqual([link.proto.label for link in app.get("page_link")],
+                         ["Nhật ký demo", "Kết quả thực nghiệm"])
+        page = app.switch_page("pages/2_Ket_qua_thuc_nghiem.py").run()
+        self.assertFalse(page.exception)
+        self.assertEqual([tab.label for tab in page.tabs],
+                         ["P1.4 · 48 câu", "P0 · 24 câu", "Phát lại từng câu · 24/11"])
+        self.assertEqual([metric.value for metric in page.metric],
+                         ["30/48", "33/48", "31/48", "14/20", "15/20", "14/20"])
+
+    def test_demo_explains_verification_and_keeps_raw_record(self):
+        from streamlit.testing.v1 import AppTest
+
+        demo = AppTest.from_file(str(ROOT / "pages/1_Nhat_ky_demo.py"), default_timeout=20).run()
+        self.assertFalse(demo.exception)
+        demo.radio[0].set_value("C").run()
+        self.assertFalse(demo.exception)
+        self.assertIn("Có căn cứ", demo.expander[0].label)
+        self.assertTrue(any(e.label == "Mã lượt và dữ liệu gốc" for e in demo.expander))
+        self.assertTrue(any(c.value.startswith("Mã lượt B") for c in demo.caption))
+
     def test_all_questions_replay_their_recorded_answers_offline(self):
         with ZipFile(ROOT / "results/experiments/test24_gemini_scored_20261124.zip") as archive:
             runs = [json.loads(line) for line in archive.read("runs.jsonl").splitlines()]

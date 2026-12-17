@@ -7,6 +7,7 @@ from ..generation.llm_client import GeminiClient
 from ..retrieval.qa312 import MODULES, answer, load_library, lookup
 from ..compatibility.qa_compare_312 import answer_comparison, lookup_comparison
 from .source_ui import show_passages
+from .guide import show_intro
 
 
 _OFFLINE = "Tra cứu nguồn offline"
@@ -14,12 +15,16 @@ _VERIFIED = "Trả lời và kiểm chứng bằng Gemini"
 
 
 def show_qa312():
-    st.title("Hỏi đáp tài liệu Python")
+    show_intro("Hỏi đáp Python 3.12", "Đọc tài liệu của 6 thư viện trong Python 3.12 hoặc đối chiếu một số thay đổi từ 3.11.",
+               steps=("Chọn **Python 3.12** rồi nhập “Làm sao chia iterable thành từng nhóm?”",
+                      "Giữ **Tra cứu nguồn offline**, nhấn **Tra cứu** và mở đoạn về `itertools.batched`.",
+                      "Nếu cần lời giải thích tiếng Việt, chọn **Trả lời và kiểm chứng bằng Gemini** rồi gửi lại."),
+               tip="Đang nâng cấp? Chọn **Python 3.11 và 3.12**, mở **API được hỗ trợ** rồi hỏi về một mục trong danh sách.")
     selection = st.selectbox("Phiên bản tài liệu", ("Python 3.12", "Python 3.11 và 3.12"))
     if selection == "Python 3.11 và 3.12":
         _show_comparison()
         return
-    st.caption("Kho tài liệu thư viện chuẩn gồm " + ", ".join(MODULES) + ".")
+    st.caption("Các thư viện có thể tra cứu · " + ", ".join(MODULES))
     with st.form("qa312"):
         question = st.text_area("Câu hỏi", placeholder="Làm sao giữ nguyên chữ có dấu khi xuất JSON?")
         mode = st.radio("Cách trả lời", (_OFFLINE, _VERIFIED))

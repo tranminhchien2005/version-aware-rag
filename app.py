@@ -17,6 +17,8 @@ from src.retrieval.document_index import document_index_files, load_document_ind
 from src.core.file_cache import cached_file_hash
 from src.ui.compatibility_ui import show_scanner
 from src.ui.history_actions import claim_retry
+from src.ui.guide import (MODE_NAMES, MODES_HELP, offer_sources, show_examples, show_intro, show_navigation,
+                          show_new_query)
 from src.core.pipeline import can_retry_generation
 from src.retrieval.retrieve import lookup_sources
 from src.core.runtime import index_files, make_pipeline, make_retriever
@@ -42,7 +44,7 @@ def cloud_revision():
 
 st.set_page_config(page_title="Hỏi đáp tài liệu Python", page_icon="📚", layout="wide")
 uses_cloud_corpus = cloud_corpus_enabled(ROOT)
-view = st.sidebar.radio("Chức năng", ["Hỏi đáp tài liệu", "Hỏi đáp Python 3.12", "Kiểm tra tương thích", "Tra cứu nguồn", "So sánh API", "Lịch sử hỏi đáp"], key="app_view")
+view = show_navigation(uses_cloud_corpus)
 if uses_cloud_corpus:
     st.sidebar.caption(cloud_revision())
 if view == "Hỏi đáp Python 3.12":
@@ -51,7 +53,12 @@ if view == "Hỏi đáp Python 3.12":
     st.stop()
 if view == "Lịch sử hỏi đáp":
     if uses_cloud_corpus:
-        st.info("Bản demo công khai giữ kết quả trong phiên hiện tại. Các lượt thực nghiệm đã lưu nằm ở trang Kết quả thực nghiệm.")
+        show_intro("Lịch sử hỏi đáp", "Bản công khai chỉ giữ kết quả trong phiên hiện tại.",
+                   steps=("Trở lại **Hỏi đáp tài liệu** để xem lượt vừa hỏi.",
+                          "Dùng nút tải bên dưới kết quả để giữ một bản trên máy.",
+                          "Mở **Nhật ký demo** nếu bạn muốn xem một ví dụ có sẵn."),
+                   tip="Khi chạy ứng dụng trên máy riêng, bạn có thể tìm và mở lại các lượt đã lưu.")
+        st.info("Bạn nên tải câu trả lời cần giữ trước khi đóng trang hoặc gửi câu hỏi mới.")
     else:
         from src.ui.history_ui import show_history
         show_history()
@@ -148,7 +155,21 @@ def pilot_ready(root):
         return False
 
 
-st.title("Tra cứu nguồn" if sources_only else "Hỏi đáp tài liệu Python")
+if sources_only:
+    show_intro("Tra cứu nguồn", "Tìm đoạn tài liệu Python theo tên hàm hoặc mô tả. **Không cần Gemini.**",
+               steps=("Nhập `tomllib.loads` hoặc mô tả việc bạn muốn làm bằng tiếng Việt.",
+                      "Chọn **3.11** rồi nhấn **Tra cứu**. Chọn một cặp phiên bản để tìm ở cả hai.",
+                      "Mở đoạn có tiêu đề phù hợp rồi chọn **Mở tài liệu gốc** để đọc đầy đủ."),
+               tip="Thiếu nguồn cho một phiên bản chưa đủ để kết luận hàm không tồn tại. "
+                   "Dùng **So sánh API** để tìm ghi chú thêm hoặc gỡ hàm.")
+else:
+    show_intro("Hỏi đáp tài liệu Python", "Đặt câu hỏi bằng tiếng Việt và xem nguồn theo phiên bản. "
+               "Mới bắt đầu? Chọn **B — Lọc phiên bản**.",
+               steps=("Thử hỏi “`tomllib.loads` trả về kiểu dữ liệu gì?” hoặc chọn mẫu **Python 3.11** khi biểu mẫu trống.",
+                      "Chọn phiên bản khớp với câu hỏi. Giữ **B — Lọc phiên bản** rồi nhấn **Tra cứu**.",
+                      "Ở phần **Đối chiếu từng ý**, mở một ý để đọc nguồn. Muốn kiểm tra từng ý bằng Gemini, chọn **C**."),
+               tip="**Chưa có Gemini?** Chọn **Tra cứu nguồn** để tự đọc tài liệu. "
+                   "Mở **Nhật ký demo** để xem một câu trả lời đã lưu.")
 full_ready = not uses_cloud_corpus and pilot_ready(STDLIB_ROOT)
 small_ready = not uses_cloud_corpus and pilot_ready(PILOT_ROOT)
 pilot = (full_ready or small_ready) and st.toggle(
@@ -170,33 +191,46 @@ if pilot:
 else:
     if st.session_state.get("requested_version") not in (None, *options):
         st.session_state.pop("requested_version", None)
-    st.caption("Tìm đoạn tài liệu theo phiên bản." if sources_only
-               else "Tra cứu Python 3.10 và 3.11 • Câu trả lời kèm bằng chứng gốc")
+available = advanced_available()
+if not available and st.session_state.get("search_mode") not in (None, STANDARD):
+    st.session_state["search_mode"] = STANDARD
 with st.form("question_form"):
-    placeholder = ("Nhập tên API như random.sample hoặc câu hỏi về tài liệu" if sources_only
-                   else "Ví dụ: tomllib trong Python 3.11 có ghi được file TOML không?")
-    question = st.text_area("Câu hỏi", placeholder=placeholder, key="question_text")
-    fields = st.columns(2 if sources_only else 3)
+    placeholder = ("Ví dụ · random.sample" if sources_only
+                   else "Ví dụ · tomllib trong Python 3.11 có ghi được tệp TOML không?")
+    question = st.text_area("Tên hàm hoặc mô tả" if sources_only else "Câu hỏi của bạn",
+                            placeholder=placeholder, key="question_text", height=96)
+    field_count = 1 if sources_only else 2
+    fields = st.columns(field_count + 1 if available else field_count)
     version_field = fields[0]
-    selection = version_field.selectbox("Phiên bản", options, key="requested_version")
+    selection = version_field.selectbox("Phiên bản Python", options, key="requested_version",
+                                        help="Chọn một bản hoặc một cặp để so sánh. Bạn có thể để Chưa chọn "
+                                             "nếu đã ghi rõ phiên bản trong câu hỏi.")
     if not sources_only:
-        mode_label = fields[1].selectbox("Cách trả lời", ["B — Lọc phiên bản", "C — Lọc và kiểm chứng", "A — Kho chung"], key="answer_mode")
-    available = advanced_available()
-    if not available and st.session_state.get("search_mode") not in (None, STANDARD):
-        st.session_state["search_mode"] = STANDARD
-    search_mode = fields[-1].selectbox(
-        "Tìm kiếm", MODES, key="search_mode",
-        disabled=not available,
-        help="Tiêu chuẩn dùng cấu hình mặc định. Nâng cao dùng ViT5 và thuật ngữ tiếng Việt để tìm API khi bạn chưa biết tên hàm.")
+        mode_label = fields[1].selectbox("Cách trả lời", [f"{m} — {MODE_NAMES[m]}" for m in "BCA"],
+                                         key="answer_mode", help=MODES_HELP)
+    search_mode = STANDARD
+    if available:
+        search_mode = fields[-1].selectbox(
+            "Tìm kiếm", MODES, key="search_mode",
+            help="Giữ Tiêu chuẩn cho tên hàm cụ thể. Thử Nâng cao khi chỉ biết mô tả bằng tiếng Việt.")
+    if not sources_only:
+        compare = st.checkbox("So sánh cả A, B và C · Có thể tốn thêm lượt gọi Gemini", key="compare_modes",
+                              help="Khi bật, ứng dụng chạy cả ba cách thay cho lựa chọn ở trên.")
+    submitted = st.form_submit_button("Tra cứu", type="primary", use_container_width=True)
+
+if not submitted and not st.session_state.get("source_lookup" if sources_only else "records"):
+    show_examples(sources_only)
+with st.popover("Cách tìm kiếm" if sources_only else "Khi nào nên dùng A, B hoặc C?", icon=":material/info:"):
+    if not sources_only:
+        st.markdown(MODES_HELP)
     if available:
         st.caption("Nâng cao hỗ trợ câu mô tả tiếng Việt không dấu. Chế độ này có thể chậm hơn và bỏ sót nguồn.")
-    elif uses_cloud_corpus:
-        st.caption("Bản demo này chỉ có tìm kiếm Tiêu chuẩn vì chưa cài ViT5.")
     else:
-        st.caption("Đang dùng Tiêu chuẩn. Để bật Nâng cao, tải ViT5 bằng `python -m src.retrieval.vi_accents` rồi tải lại trang.")
-    if not sources_only:
-        compare = st.checkbox("Chạy cả A, B, C để so sánh trên cùng câu hỏi", key="compare_modes")
-    submitted = st.form_submit_button("Tra cứu", type="primary")
+        st.selectbox("Tìm kiếm", MODES, key="search_mode", disabled=True)
+        if uses_cloud_corpus:
+            st.caption("Bản công khai chỉ hỗ trợ tìm kiếm Tiêu chuẩn.")
+        else:
+            st.caption("Để bật tìm kiếm Nâng cao, tải ViT5 bằng `python -m src.retrieval.vi_accents` rồi tải lại trang.")
 
 versions = [] if selection == "Chưa chọn" else selection.removeprefix("So sánh ").split(" và ")
 
@@ -219,12 +253,14 @@ if sources_only:
             st.error(redact(str(exc)))
     result = st.session_state.get("source_lookup")
     if result:
-        st.write(result["question"])
+        st.subheader("Kết quả tra cứu")
+        st.text(result["question"])
         if result.get("symbol"):
             st.caption("Tra cứu trực tiếp theo tên API")
         elif result["status"] == "ready":
             st.caption("Tìm kiếm · " + result.get("search_mode", STANDARD))
         show_passages(result)
+        show_new_query(sources_only=True)
     st.stop()
 
 if submitted:
@@ -257,21 +293,29 @@ current_records = st.session_state.get("records", [])
 if current_records and current_records[0]["mode"] != DOCUMENTATION_MODE:
     corpus_label = " · Kho thử nghiệm 3.10 – 3.12" if current_records[0].get("config", {}).get("pilot_312") else ""
     st.caption("Tìm kiếm · " + saved_mode(current_records[0]) + corpus_label)
-show_result_download(current_records)
 for record in current_records:
     if record["mode"] == DOCUMENTATION_MODE:
         st.subheader("Đối chiếu trực tiếp tài liệu")
         st.caption(record["question"])
         show_documentation_answer(record)
         continue
-    st.subheader("Cấu hình " + record["mode"])
-    st.caption("Câu hỏi: " + record["question"] + " | Phiên bản: " + ", ".join(record["requested_versions"]))
+    st.subheader(f"{record['mode']} · {MODE_NAMES[record['mode']]}")
+    st.caption(record["question"] + " · Python " + (", ".join(record["requested_versions"]) or "chưa chọn phiên bản"))
     if record["status"] == "error":
         st.error(RESULT_LABELS[record["status"]] + ": " + record["answer"])
         st.info(record["error"]["message"] if record.get("error") else "Kiểm tra cấu hình.")
     else:
-        st.write("**" + RESULT_LABELS[record["status"]] + "**")
-        st.text(record["answer"])
+        with st.container(key="response_" + record["mode"]):
+            st.write("**" + RESULT_LABELS[record["status"]] + "**")
+            st.text(record["answer"])
+            if record["status"] == "answer":
+                st.caption("Mở từng ý bên dưới để xem đoạn trích và đối chiếu với tài liệu gốc.")
+            elif record["status"] == "insufficient_evidence":
+                st.caption("Thử thêm tên hàm, kiểm tra phiên bản hoặc chọn Tra cứu nguồn để tự đọc tài liệu.")
+            elif record["status"] == "out_of_scope" and not pilot:
+                st.caption("Với Python 3.12, mở **Hỏi đáp Python 3.12** ở thanh bên để xem các thư viện được hỗ trợ.")
+            elif record["status"] == "clarify":
+                st.caption("Kiểm tra câu hỏi và chọn phiên bản tương ứng trong biểu mẫu phía trên rồi nhấn **Tra cứu**.")
     if len(current_records) == 1:
         show_version_note(record, get_source_index)
     show_retrieved_sources(record)
@@ -324,3 +368,11 @@ for record in current_records:
         st.json({"run_id": record["run_id"], "usage": record["usage"], "verification": record["verification"],
                  "retrieval": [{"id": item["chunk_id"], "score": item.get("score"), "version": item["source_version"],
                                 "text": item["text"], "url": item["url"]} for item in record["evidence"]]})
+
+if current_records and all(r["status"] in ("error", "insufficient_evidence") for r in current_records):
+    requested = current_records[0]["requested_versions"]
+    target = "So sánh " + " và ".join(requested) if len(requested) == 2 else next(iter(requested), "Chưa chọn")
+    offer_sources(current_records[0]["question"], target if target in options else "Chưa chọn")
+show_result_download(current_records)
+if current_records:
+    show_new_query(sources_only=False)

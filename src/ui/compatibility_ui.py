@@ -4,6 +4,7 @@ from pathlib import PurePosixPath
 import platform
 
 import streamlit as st
+from .guide import show_intro
 
 from ..compatibility.api_compare_312 import COMPARISON_APIS, compare_api_312
 from .api_compare_ui import show_comparison_312_result, show_comparison_claims
@@ -26,9 +27,13 @@ from .source_ui import show_passages
 
 
 def show_scanner(get_retriever):
-    st.title("Kiểm tra tương thích Python")
-    st.caption(f"{len(RULES)} quy tắc API và cú pháp cho Python 3.10–3.12. "
-               f"Bộ phân tích đang chạy trên Python {platform.python_version()}.")
+    show_intro("Kiểm tra tương thích Python", "Chọn phiên bản đích rồi dán mã hoặc tải tệp lên. "
+               "Ứng dụng tự phân tích mã mà không chạy chương trình của bạn.",
+               steps=("Chọn **3.11** ở mục **Python đích**, giữ ví dụ `rglob_case.py`.",
+                      "Xem cảnh báo về tham số `case_sensitive` bên dưới phần mã. Đổi sang **3.12** để đối chiếu.",
+                      "Với dự án của bạn, chọn **So sánh khi đổi phiên bản**, chọn hai bản rồi tải tệp Python hoặc ZIP lên."),
+               tip="Không thấy cảnh báo chỉ có nghĩa là các quy tắc hiện có chưa phát hiện vấn đề. "
+                   "Bạn vẫn nên chạy kiểm thử trên phiên bản đích.")
     all_versions = "So sánh 3 phiên bản"
     migration = "So sánh khi đổi phiên bản"
     selection = st.selectbox("Python đích", (*TARGETS, all_versions, migration), index=1)
@@ -49,6 +54,8 @@ def show_scanner(get_retriever):
     else:
         _show_example(target, get_retriever, baseline=baseline)
     _show_warning_trend()
+    st.caption(f"{len(RULES)} quy tắc API và cú pháp cho Python 3.10–3.12. "
+               f"Bộ phân tích đang chạy trên Python {platform.python_version()}.")
     _show_scope()
 
 

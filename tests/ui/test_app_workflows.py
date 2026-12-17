@@ -30,6 +30,76 @@ class AppWorkflowTests(unittest.TestCase):
         self.app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
         self.assertFalse(self.app.exception)
 
+    def test_examples_fill_the_form_without_sending_a_question(self):
+        for version, phrase in (("3.10", "JSON"), ("3.11", "tomllib.loads"),
+                                ("So sánh 3.10 và 3.11", "math.cbrt")):
+            self.app.button(key="example_" + version).click().run()
+            self.assertFalse(self.app.exception)
+            self.assertIn(phrase, self.app.text_area(key="question_text").value)
+            self.assertEqual(self.app.selectbox(key="requested_version").value, version)
+        self.factory.assert_not_called()
+        self.index.search.assert_not_called()
+        self.assertFalse(self.log.exists())
+        self.client.responses.append(draft())
+        self.app.text_area(key="question_text").input("Câu hỏi đã sửa")
+        self.app.selectbox(key="requested_version").select("3.11")
+        self.app.button[0].click().run()
+        self.assertEqual(self.app.session_state["records"][0]["question"], "Câu hỏi đã sửa")
+
+    def test_source_example_does_not_start_a_gemini_request(self):
+        self.app.radio(key="app_view").set_value("Tra cứu nguồn").run()
+        self.app.button(key="example_3.11").click().run()
+        self.assertEqual(self.app.text_area(key="question_text").value, "tomllib.loads")
+        self.assertEqual(self.app.selectbox(key="requested_version").value, "3.11")
+        self.assertFalse(self.app.exception)
+        self.factory.assert_not_called()
+        self.assertFalse(self.client.calls)
+
+    def test_each_tool_has_a_walkthrough_in_the_main_area(self):
+        for view in self.app.sidebar.radio(key="app_view").options:
+            with self.subTest(view=view):
+                self.app.sidebar.radio(key="app_view").set_value(view).run()
+                self.assertFalse(self.app.exception)
+                guide = self.app.main.get("popover")[0]
+                self.assertEqual(guide.proto.popover.label, "Cách dùng")
+                instructions = [item.value for item in guide.markdown]
+                for number in (1, 2, 3):
+                    self.assertTrue(any(text.startswith(f"**{number}.**") for text in instructions))
+        self.factory.assert_not_called()
+        self.assertFalse(self.client.calls)
+
+    def test_source_shortcut_waits_for_submit_and_reset_does_not_search_again(self):
+        result = {"status": "ready", "question": "tomllib.loads", "evidence": [chunk()]}
+        with patch("src.retrieval.retrieve.lookup_sources", return_value=result) as lookup:
+            self.app.button(key="open_source_form").click().run()
+            self.assertEqual(self.app.radio(key="app_view").value, "Tra cứu nguồn")
+            self.assertEqual(self.app.text_area(key="question_text").value, "tomllib.loads")
+            self.assertEqual(self.app.selectbox(key="requested_version").value, "3.11")
+            lookup.assert_not_called()
+            self.app.button[0].click().run()
+            self.assertIn(chunk()["text"], [item.value for item in self.app.text])
+            self.app.button(key="new_query").click().run()
+            self.assertFalse(self.app.exception)
+            self.assertFalse(self.app.expander)
+            self.assertEqual(self.app.text_area(key="question_text").value, "")
+            self.assertEqual(self.app.selectbox(key="requested_version").value, "Chưa chọn")
+            lookup.assert_called_once()
+        self.factory.assert_not_called()
+        self.assertFalse(self.client.calls)
+
+    def test_failed_answer_can_be_read_as_sources_without_repeating_the_call(self):
+        self.client.responses.append(LLMError("busy", code=503, retryable=True))
+        record, = self.submit("q", version="So sánh 3.10 và 3.11")
+        self.assertEqual(record["status"], "error")
+        self.app.selectbox(key="requested_version").select("3.10")
+        self.app.button(key="open_source_form").click().run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(self.app.radio(key="app_view").value, "Tra cứu nguồn")
+        self.assertEqual(self.app.selectbox(key="requested_version").value, "So sánh 3.10 và 3.11")
+        self.assertEqual(self.app.text_area(key="question_text").value, "q")
+        self.assertEqual(len(self.client.calls), 1)
+        self.assertEqual(len(read_jsonl(self.log)), 1)
+
     def submit(self, question, version="3.11", mode="B", compare=False):
         self.app.text_area[0].input(question)
         self.app.selectbox[0].select(version)

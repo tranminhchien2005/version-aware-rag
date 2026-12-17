@@ -6,6 +6,7 @@ from ..compatibility.api_compare_312 import COMPARISON_APIS, compare_api_312
 from ..core.common import VERSIONS, redact
 from ..verification.evidence import chunk_body
 from .source_ui import show_excerpt
+from .guide import show_intro
 
 
 _INITIAL_PAIR = "3.10 và 3.11"
@@ -13,14 +14,19 @@ _NEW_PAIR = "3.11 và 3.12"
 
 
 def show_api_compare(get_index):
-    st.title("So sánh API")
+    show_intro("So sánh API", "Xem một hàm hoặc thuộc tính thay đổi thế nào giữa hai phiên bản Python.",
+               steps=("Giữ **3.10 và 3.11** để thử ví dụ có sẵn.",
+                      "Nhấn **So sánh 3.10 và 3.11** với tên hàm `math.cbrt`.",
+                      "Đọc kết luận và mở đoạn tài liệu xác nhận hàm được thêm từ Python 3.11."),
+               tip="Với **3.11 và 3.12**, chọn một mục trong danh sách đã hỗ trợ. "
+                   "Văn bản thay đổi chưa chắc có nghĩa là cách gọi hàm đã thay đổi.")
     if st.selectbox("Phiên bản đối chiếu", (_INITIAL_PAIR, _NEW_PAIR), key="api_compare_versions") == _NEW_PAIR:
         _show_comparison_312()
         return
 
     with st.form("compare_api_form"):
-        name = st.text_input("Tên API Python", value="sqlite3.threadsafety",
-                             help="Thử math.cbrt hoặc inspect.getargspec để xem mốc thay đổi kèm nguồn.")
+        name = st.text_input("Tên hàm hoặc thuộc tính", value="math.cbrt",
+                             help="Thử inspect.getargspec để xem hàm bị gỡ hoặc sqlite3.threadsafety để xem nội dung thay đổi.")
         submitted = st.form_submit_button("So sánh 3.10 và 3.11", type="primary")
     if submitted:
         st.session_state.pop("api_comparison", None)
@@ -88,7 +94,7 @@ def show_api_compare(get_index):
 
 def _show_comparison_312():
     with st.form("compare_api_312_form"):
-        symbol = st.selectbox("API đã đối chiếu", COMPARISON_APIS)
+        symbol = st.selectbox("API được hỗ trợ", COMPARISON_APIS)
         submitted = st.form_submit_button("So sánh 3.11 và 3.12", type="primary")
     if submitted:
         st.session_state.pop("api_comparison_312", None)

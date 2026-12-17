@@ -1,6 +1,7 @@
 """Offline application history, separate from approved experiment playback."""
 
 import streamlit as st
+from .guide import MODE_NAMES, show_intro
 
 from ..compatibility.api_lifecycle import DOCUMENTATION_MODE
 from ..core.common import ROOT, DataError, load_environment, redact
@@ -35,9 +36,8 @@ def prepare_question(entry):
         selection = "3.12" if len(versions) == 1 else "So sánh " + " và ".join(sorted(versions))
     compare = entry["requested_mode"] == "ABC"
     mode = "B" if compare or entry["requested_mode"] == DOCUMENTATION_MODE else entry["requested_mode"]
-    labels = {"A": "A — Kho chung", "B": "B — Lọc phiên bản", "C": "C — Lọc và kiểm chứng"}
     st.session_state.update(app_view="Hỏi đáp tài liệu", question_text=entry["question"],
-                            requested_version=selection, answer_mode=labels[mode], compare_modes=compare,
+                            requested_version=selection, answer_mode=f"{mode} — {MODE_NAMES[mode]}", compare_modes=compare,
                             search_mode=saved_mode(entry["records"][0]), pilot_312=pilot,
                             small_312=pilot and not entry["records"][0]["config"].get("stdlib_312"))
     for key in ("records", "b_drafts", "source_lookup"):
@@ -96,8 +96,12 @@ def show_attempt_comparison(attempts, chosen, *, key, target_run_id=""):
 
 
 def show_history():
-    st.title("Lịch sử hỏi đáp")
-    st.caption("Câu hỏi, kết quả và nguồn đã lưu trên máy. Mở lại lịch sử không gọi Gemini.")
+    show_intro("Lịch sử hỏi đáp", "Tìm lại câu hỏi, kết quả và nguồn đã lưu trên máy. "
+               "Xem lịch sử không gọi Gemini.",
+               steps=("Nhập một phần câu hỏi hoặc mã lượt. Thu hẹp kết quả theo phiên bản hoặc ngày nếu cần.",
+                      "Chọn một lượt để đọc lại câu trả lời và tài liệu đi kèm.",
+                      "Chọn **Đưa câu hỏi vào biểu mẫu** để sửa trước khi gửi lại."),
+               tip="Không tìm thấy câu hỏi? Chọn **Xóa bộ lọc**. Thao tác này vẫn giữ nguyên lịch sử.")
     load_environment()
     try:
         history = load_history(APPLICATION_LOG)
