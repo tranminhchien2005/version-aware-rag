@@ -43,6 +43,8 @@ results/experiments/p0_20261213/metrics.json
 results/experiments/p0_20261213/metrics.md
 results/experiments/p14_20261215/BAO_CAO.md
 results/experiments/p14_20261215/metrics.json
+results/experiments/p14_20261217/BAO_CAO.md
+results/experiments/p14_20261217/metrics.json
 results/experiments/test24_frozen_retrieval_20261124.json
 results/experiments/test24_gemini_scored_20261124.zip
 results/experiments/test24_metrics_final.md

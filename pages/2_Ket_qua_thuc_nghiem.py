@@ -1,4 +1,5 @@
-"""Compare approved measurements and replay the November study offline."""
+"""Compare dated measurements, show review status and replay the November study."""
+from collections import Counter
 import json
 from io import BytesIO
 from zipfile import ZipFile
@@ -32,6 +33,56 @@ def read_experiment(content):
     return questions, runs, reviews, metrics
 
 
+def score_cards(values, rates):
+    for column, mode, label, rate in zip(st.columns(3), "ABC", ("Kho chung", "Lọc phiên bản", "Kiểm chứng B"), rates):
+        with column.container(border=True):
+            st.metric(f"{mode} · {label}", values[mode])
+            st.progress(float(rate), text=f"{rate:.2%} đúng và đủ".replace(".", ","))
+
+
+def show_december_rerun():
+    st.subheader("P1.4 · Kết quả ngày 17/12/2026")
+    st.caption("AI chấm sơ bộ trên 48 câu đã duyệt. Điểm lượt này chưa được người duyệt xác nhận. "
+               "Kể cả khi từ chối hoặc gặp lỗi, câu hỏi vẫn được tính vào tổng số 48.")
+    path = ROOT / "results/experiments/p14_20261217/metrics.json"
+    outcomes = {
+        "correct": "Đúng và đủ", "wrong": "Sai hoặc thiếu ý",
+        "insufficient_evidence": "Thiếu nguồn", "blocked": "C chặn nháp sai",
+        "503": "Lỗi Gemini 503", "invalid_evidence_ids": "Mã trích dẫn không hợp lệ",
+    }
+    try:
+        data = json.loads(path.read_bytes())
+        rows = data["questions"]
+        counts = {m: Counter(row[m] for row in rows) for m in "ABC"}
+        if (len(rows) != 48 or len({row["id"] for row in rows}) != 48
+                or any(set(c) - outcomes.keys() for c in counts.values())):
+            raise ValueError
+    except (OSError, ValueError, TypeError, KeyError):
+        st.error("Không đọc được đủ 48 kết quả ngày 17/12. Hãy kiểm tra tệp metrics.json của lượt này.")
+        return
+    score_cards({m: f"{counts[m]['correct']}/48" for m in "ABC"},
+                [counts[m]["correct"] / 48 for m in "ABC"])
+    st.markdown("**B và C cùng đúng 37 câu.** C giữ cả 37 câu đúng và chặn 2 trong 3 câu sai của B. "
+                "Trong các câu đã trả lời, B đúng **37/40** (92,50%) và C đúng **37/38** (97,37%).")
+    st.table([{"Kết quả": label, **{m: counts[m][key] for m in "ABC"}} for key, label in outcomes.items()])
+    st.subheader("Vì sao C mất điểm ở 11 câu?")
+    st.markdown(
+        "- **7 câu thiếu nguồn.** Người hỏi mô tả tác vụ nhưng chưa biết tên hàm. Ví dụ, khi hỏi cách "
+        "đọc dữ liệu bằng `marshal`, cả 5 đoạn tìm được đều nói về `bytes`, thiếu `marshal.loads`.\n"
+        "- **2 câu bị chặn.** B nhầm `ISEOF` với `ISTERMINAL` và thiếu mục đích lấy từng gợi ý của "
+        "`state`. C từ chối cả hai nên người hỏi vẫn chưa nhận được đáp án.\n"
+        "- **1 câu lỗi 503.** Gemini quá tải khi B tạo câu trả lời về `venv.EnvBuilder`. C dùng lại B "
+        "nên cùng ghi nhận lỗi ở câu này.\n"
+        "- **1 câu trả lời sai.** C bỏ lọt nhầm lẫn giữa đường dẫn cố định của OpenSSL và đường dẫn "
+        "đã kiểm tra sự tồn tại trong `ssl.get_default_verify_paths()`."
+    )
+    st.caption("Ngày 15/12, A đúng 30 câu, B đúng 33 câu, C đúng 31 câu. Lượt mới có ít lỗi dịch vụ hơn. "
+               "Hai câu bị chặn đã được dùng để sửa C, nên cần đề mới để đánh giá khả năng áp dụng rộng hơn.")
+    with st.expander("Đối chiếu từng câu · 17/12"):
+        st.dataframe([{"Mã": row["id"], "API": row["api"],
+                       **{m: outcomes[row[m]] for m in "ABC"}} for row in rows], hide_index=True)
+
+
 def show_scores(folder, title, explanation):
     st.subheader(title)
     st.caption(explanation)
@@ -61,10 +112,7 @@ def show_scores(folder, title, explanation):
     except (OSError, ValueError, TypeError, KeyError):
         st.error(f"Không đọc được bảng điểm {folder}. Kiểm tra tệp metrics.json của bộ này.")
         return
-    for column, mode, label, rate in zip(st.columns(3), "ABC", ("Kho chung", "Lọc phiên bản", "Kiểm chứng B"), rates):
-        with column.container(border=True):
-            st.metric(f"{mode} · {label}", table[0][mode])
-            st.progress(float(rate), text=f"{rate:.2%} đúng và đủ".replace(".", ","))
+    score_cards(table[0], rates)
     st.markdown(f"**Cách đọc điểm B** · B trả lời đúng và đủ **{table[0]['B']}** câu cần trả lời. "
                 f"Nếu chỉ xét các câu B đã trả lời, tỷ lệ là **{table[1]['B']}**.")
     st.table(table)
@@ -82,8 +130,12 @@ show_intro("Kết quả thực nghiệm", "So sánh ba cách trả lời trên c
            tip="Bản phát lại là lần chạy riêng ngày 24/11. Dù cùng có 24 câu, điểm của lần này không phải điểm P0.")
 latest, baseline, replay = st.tabs(["P1.4 · 48 câu", "P0 · 24 câu", "Phát lại từng câu · 24/11"])
 with latest:
-    show_scores("p14_20261215", "P1.4 · Kết quả ngày 15/12/2026",
-                "Cả 48 câu đều cần câu trả lời. Khi tính điểm trên toàn bộ đề, lượt lỗi hoặc từ chối vẫn nằm trong mẫu số.")
+    study = st.radio("Lượt chạy P1.4", ["17/12 · AI chấm sơ bộ", "15/12 · Đã duyệt"], horizontal=True)
+    if study.startswith("17/12"):
+        show_december_rerun()
+    else:
+        show_scores("p14_20261215", "P1.4 · Kết quả ngày 15/12/2026",
+                    "Cả 48 câu đều cần câu trả lời. Khi tính điểm trên toàn bộ đề, lượt lỗi hoặc từ chối vẫn nằm trong mẫu số.")
 with baseline:
     show_scores("p0_20261213", "P0 · Kết quả ngày 13/12/2026",
                 "Trong 24 câu, 20 câu cần trả lời và 4 câu kiểm tra cách xử lý yêu cầu. "

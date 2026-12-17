@@ -107,3 +107,7 @@ tmp/
 /results/experiments/p14_20261215/*
 !/results/experiments/p14_20261215/metrics.json
 !/results/experiments/p14_20261215/BAO_CAO.md
+!/results/experiments/p14_20261217/
+/results/experiments/p14_20261217/*
+!/results/experiments/p14_20261217/metrics.json
+!/results/experiments/p14_20261217/BAO_CAO.md

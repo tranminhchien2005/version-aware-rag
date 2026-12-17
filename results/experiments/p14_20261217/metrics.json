@@ -1,0 +1,434 @@
+{
+  "snapshot_id": "6c46fca8e3743bc2dcb4159d8f8aaee199e9a18e57fd21ca3dd6c633bee9081a",
+  "base_commit": "6fc11c30ef546eed67c920e462ebffb83b5b7957",
+  "questions_sha256": "ba2b6bc3275d6a0a0e39de6f1c1a25db7d27750a3d595bb583ee598e5e555453",
+  "corpus": "e6ce696e8db1f580c540cf27ebc0a9ebfaf821c2dc2a047e54b300072a06958a",
+  "review_status": "ai_provisional",
+  "runs_sha256": "61f0550133f08bb2809b1eb99736ab7bb21f38ab438764500db55a42883a1f87",
+  "model_id": "gemini-3.5-flash-lite",
+  "total": 48,
+  "modes": {
+    "A": {
+      "error": 3,
+      "answer": 34,
+      "insufficient_evidence": 11,
+      "correct": 31,
+      "wrong": 3,
+      "503": 2,
+      "median_s": 8.82,
+      "mean_s": 18.88,
+      "p95_s": 93.61
+    },
+    "B": {
+      "error": 1,
+      "answer": 40,
+      "insufficient_evidence": 7,
+      "correct": 37,
+      "wrong": 3,
+      "503": 1,
+      "median_s": 10.17,
+      "mean_s": 20.52,
+      "p95_s": 62.81
+    },
+    "C": {
+      "error": 1,
+      "answer": 38,
+      "insufficient_evidence": 9,
+      "correct": 37,
+      "wrong": 1,
+      "503": 1,
+      "median_s": 21.77,
+      "mean_s": 31.27,
+      "p95_s": 82.35
+    },
+    "calls": 196,
+    "recorded_tokens": 490739,
+    "incomplete_usage": 42
+  },
+  "questions": [
+    {
+      "id": "p1_01",
+      "api": "token.ISTERMINAL",
+      "type": "description",
+      "A": "wrong",
+      "B": "wrong",
+      "C": "blocked"
+    },
+    {
+      "id": "p1_02",
+      "api": "symtable.symtable",
+      "type": "description",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_03",
+      "api": "pwd.getpwnam",
+      "type": "description",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_04",
+      "api": "grp.getgrgid",
+      "type": "description",
+      "A": "insufficient_evidence",
+      "B": "insufficient_evidence",
+      "C": "insufficient_evidence"
+    },
+    {
+      "id": "p1_05",
+      "api": "readline.get_current_history_length",
+      "type": "description",
+      "A": "insufficient_evidence",
+      "B": "insufficient_evidence",
+      "C": "insufficient_evidence"
+    },
+    {
+      "id": "p1_06",
+      "api": "resource.getpagesize",
+      "type": "description",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_07",
+      "api": "quopri.decodestring",
+      "type": "description",
+      "A": "insufficient_evidence",
+      "B": "insufficient_evidence",
+      "C": "insufficient_evidence"
+    },
+    {
+      "id": "p1_08",
+      "api": "tty.setraw",
+      "type": "description",
+      "A": "insufficient_evidence",
+      "B": "insufficient_evidence",
+      "C": "insufficient_evidence"
+    },
+    {
+      "id": "p1_09",
+      "api": "codeop.compile_command",
+      "type": "description",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_10",
+      "api": "poplib.POP3.stat",
+      "type": "description",
+      "A": "insufficient_evidence",
+      "B": "insufficient_evidence",
+      "C": "insufficient_evidence"
+    },
+    {
+      "id": "p1_11",
+      "api": "selectors.BaseSelector.get_map",
+      "type": "description",
+      "A": "insufficient_evidence",
+      "B": "insufficient_evidence",
+      "C": "insufficient_evidence"
+    },
+    {
+      "id": "p1_12",
+      "api": "turtle.distance",
+      "type": "description",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_13",
+      "api": "winreg.DeleteValue",
+      "type": "description",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_14",
+      "api": "winsound.Beep",
+      "type": "description",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_15",
+      "api": "marshal.loads",
+      "type": "description",
+      "A": "insufficient_evidence",
+      "B": "insufficient_evidence",
+      "C": "insufficient_evidence"
+    },
+    {
+      "id": "p1_16",
+      "api": "pty.openpty",
+      "type": "description",
+      "A": "insufficient_evidence",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_17",
+      "api": "sched.scheduler.empty",
+      "type": "named_api",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_18",
+      "api": "py_compile.compile",
+      "type": "named_api",
+      "A": "insufficient_evidence",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_19",
+      "api": "argparse.ArgumentParser.parse_known_args",
+      "type": "named_api",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_20",
+      "api": "faulthandler.is_enabled",
+      "type": "named_api",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_21",
+      "api": "shelve.Shelf.sync",
+      "type": "named_api",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_22",
+      "api": "hmac.HMAC.hexdigest",
+      "type": "named_api",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_23",
+      "api": "pdb.set_trace",
+      "type": "named_api",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_24",
+      "api": "code.InteractiveConsole.push",
+      "type": "named_api",
+      "A": "503",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_25",
+      "api": "compileall.compile_dir",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_26",
+      "api": "venv.EnvBuilder",
+      "type": "comparison",
+      "A": "invalid_evidence_ids",
+      "B": "503",
+      "C": "503"
+    },
+    {
+      "id": "p1_27",
+      "api": "pyclbr.readmodule",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_28",
+      "api": "select.select",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_29",
+      "api": "smtplib.SMTP.starttls",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_30",
+      "api": "ftplib.FTP_TLS",
+      "type": "comparison",
+      "A": "503",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_31",
+      "api": "mailbox.mbox.get_file",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_32",
+      "api": "ctypes.pointer",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_33",
+      "api": "tkinter.messagebox.askquestion",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_34",
+      "api": "profile.run",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_35",
+      "api": "http.client.HTTPSConnection",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_36",
+      "api": "imaplib.IMAP4_SSL",
+      "type": "comparison",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_37",
+      "api": "termios.tcgetwinsize",
+      "type": "single_312",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_38",
+      "api": "ssl.get_default_verify_paths",
+      "type": "single_312",
+      "A": "correct",
+      "B": "wrong",
+      "C": "wrong"
+    },
+    {
+      "id": "p1_39",
+      "api": "trace.Trace",
+      "type": "single_312",
+      "A": "insufficient_evidence",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_40",
+      "api": "tabnanny.check",
+      "type": "single_312",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_41",
+      "api": "bdb.Bdb.get_stack",
+      "type": "single_312",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_42",
+      "api": "socketserver.BaseServer.fileno",
+      "type": "single_312",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_43",
+      "api": "rlcompleter.Completer.complete",
+      "type": "single_312",
+      "A": "wrong",
+      "B": "wrong",
+      "C": "blocked"
+    },
+    {
+      "id": "p1_44",
+      "api": "wsgiref.util.guess_scheme",
+      "type": "single_312",
+      "A": "wrong",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_45",
+      "api": "xmlrpc.client.dumps",
+      "type": "named_api",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_46",
+      "api": "cmd.Cmd.onecmd",
+      "type": "single_312",
+      "A": "insufficient_evidence",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_47",
+      "api": "msvcrt.kbhit",
+      "type": "single_312",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    },
+    {
+      "id": "p1_48",
+      "api": "curses.isendwin",
+      "type": "named_api",
+      "A": "correct",
+      "B": "correct",
+      "C": "correct"
+    }
+  ]
+}
