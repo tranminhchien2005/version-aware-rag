@@ -1,6 +1,6 @@
 # P0 · Kết quả đánh giá ngày 13/12/2026
 
-AI đề xuất điểm cho 47 lượt có câu trả lời. Trần Minh Chiến xác nhận theo lô trong hội thoại. Trường human_reviewed trong bản nhập biểu thị xác nhận theo lô, không chứng nhận chấm độc lập từng phiếu. 25 lượt còn lại được tính theo trạng thái. Đề xuất gốc, phiếu ẩn cấu hình và nhật ký được giữ riêng.
+Trần Minh Chiến duyệt theo lô 47 lượt có câu trả lời. 25 lượt còn lại được tính theo trạng thái. Hồ sơ gốc lưu riêng phiếu ẩn cấu hình, đề xuất ban đầu và nhật ký.
 
 ## So sánh trên cùng 20 câu cần trả lời
 

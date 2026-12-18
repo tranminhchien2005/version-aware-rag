@@ -1,4 +1,6 @@
-# Kết quả thực nghiệm
+# Kết quả thực nghiệm ngày 24/11/2026
+
+Trần Minh Chiến duyệt 17 nhóm gồm 23 lượt có câu trả lời.
 
 N/A: mẫu số bằng 0 hoặc chưa chấm đủ. Đọc cùng số đếm trong JSON.
 

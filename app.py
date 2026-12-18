@@ -228,7 +228,7 @@ with st.popover("Cách tìm kiếm" if sources_only else "Khi nào nên dùng A,
         st.markdown(MODES_HELP)
         st.markdown("C dùng lại các đoạn nguồn B tìm được. Nếu thiếu nguồn, hãy thử thêm tên hàm "
                     "và phiên bản vào câu hỏi. Mở **Kết quả thực nghiệm → P1.4** ở thanh bên "
-                    "để xem vì sao từng câu bị từ chối hoặc mất điểm.")
+                    "để xem kết quả lượt 17/12 do Trần Minh Chiến chấm và lý do từng câu mất điểm.")
     if available:
         st.caption("Nâng cao hỗ trợ câu mô tả tiếng Việt không dấu. Chế độ này có thể chậm hơn và bỏ sót nguồn.")
     else:

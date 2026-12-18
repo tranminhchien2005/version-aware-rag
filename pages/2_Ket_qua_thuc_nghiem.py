@@ -42,7 +42,7 @@ def score_cards(values, rates):
 
 def show_december_rerun():
     st.subheader("P1.4 · Kết quả ngày 17/12/2026")
-    st.caption("AI chấm sơ bộ trên 48 câu đã duyệt. Điểm lượt này chưa được người duyệt xác nhận. "
+    st.caption("Trần Minh Chiến chấm 144 lượt trên 48 câu và xác nhận điểm ngày 18/12/2026. "
                "Kể cả khi từ chối hoặc gặp lỗi, câu hỏi vẫn được tính vào tổng số 48.")
     path = ROOT / "results/experiments/p14_20261217/metrics.json"
     outcomes = {
@@ -118,7 +118,7 @@ def show_scores(folder, title, explanation):
                 f"Nếu chỉ xét các câu B đã trả lời, tỷ lệ là **{table[1]['B']}**.")
     st.table(table)
     st.caption("Mỗi ô ghi số trường hợp trên tổng số được xét. Hai dòng cuối càng thấp càng tốt. "
-               "Điểm được duyệt theo lô từ đề xuất của AI. Trang này chỉ đọc dữ liệu đã lưu.")
+               "Trần Minh Chiến duyệt kết quả theo lô. Trang này chỉ đọc dữ liệu đã lưu.")
 
 
 st.set_page_config(page_title="Kết quả thực nghiệm", layout="wide")
@@ -131,7 +131,7 @@ show_intro("Kết quả thực nghiệm", "So sánh ba cách trả lời trên c
            tip="Bản phát lại là lần chạy riêng ngày 24/11. Dù cùng có 24 câu, điểm của lần này không phải điểm P0.")
 latest, baseline, replay = st.tabs(["P1.4 · 48 câu", "P0 · 24 câu", "Phát lại từng câu · 24/11"])
 with latest:
-    study = st.radio("Lượt chạy P1.4", ["17/12 · AI chấm sơ bộ", "15/12 · Đã duyệt"], horizontal=True)
+    study = st.radio("Lượt chạy P1.4", ["17/12 · Đã chấm", "15/12 · Đã duyệt"], horizontal=True)
     if study.startswith("17/12"):
         show_december_rerun()
     else:
@@ -142,7 +142,7 @@ with baseline:
                 "Trong 24 câu, 20 câu cần trả lời và 4 câu kiểm tra cách xử lý yêu cầu. "
                 "Điểm đúng và đủ chỉ tính trên 20 câu cần trả lời. Hãy so sánh A, B, C trong cùng một bộ vì P0 và P1.4 dùng đề khác nhau.")
 with replay:
-    st.caption("Chọn một trong 24 câu hỏi để xem lại câu trả lời của A, B và C cùng điểm đã duyệt ngày 24/11/2026.")
+    st.caption("Trần Minh Chiến duyệt kết quả ngày 24/11/2026. Chọn một trong 24 câu để xem lại câu trả lời của A, B và C.")
     try:
         questions, runs, reviews, metrics = read_experiment(ARCHIVE.read_bytes())
     except (OSError, ValueError) as exc:

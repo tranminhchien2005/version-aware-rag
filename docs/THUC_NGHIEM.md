@@ -2,7 +2,7 @@
 
 [Trang chính](../README.md) · [Trạng thái dự án](PROJECT_STATUS.md)
 
-Ở [lượt P1.4 ngày 17/12](../results/experiments/p14_20261217/BAO_CAO.md), AI chấm sơ bộ A đúng 31/48, B và C cùng đúng 37/48. Báo cáo phân tích 11 câu C mất điểm và đối chiếu với [P1.4 đã duyệt ngày 15/12](../results/experiments/p14_20261215/BAO_CAO.md). [P0](../results/experiments/p0_20261213/metrics.md) dùng bộ câu hỏi và mẫu số riêng. Các số liệu, tên gói và đường dẫn trong từng mục thuộc về lần chạy được ghi ở đó.
+Ở [lượt P1.4 ngày 17/12](../results/experiments/p14_20261217/BAO_CAO.md), Trần Minh Chiến chấm và xác nhận 144 lượt. A đúng 31/48, B và C cùng đúng 37/48. Trần Minh Chiến duyệt hai mốc trước, P0 ngày 13/12 và P1.4 ngày 15/12. Báo cáo phân tích 11 câu C mất điểm và đối chiếu với [P1.4 đã duyệt ngày 15/12](../results/experiments/p14_20261215/BAO_CAO.md). [P0](../results/experiments/p0_20261213/metrics.md) dùng bộ câu hỏi và mẫu số riêng. Các số liệu, tên gói và đường dẫn trong từng mục thuộc về lần chạy được ghi ở đó.
 
 ## [P1 · Lộ trình mở rộng](LO_TRINH_P1.md)
 

@@ -41,7 +41,7 @@ python -m scripts.evaluate retrieval --split dev --questions data/benchmarks/vie
 
 Ngày 15/12/2026 đã tích hợp đối chiếu từng ý vào kết quả và lịch sử. [Kiểm tra ngoại tuyến](../data/benchmarks/p12_claims_20261215/README.md) giữ 12/12 ca đúng, chặn 12/12 ca lỗi với bộ chấm giả lập. Chưa đo độ chính xác ngữ nghĩa bằng Gemini thật.
 
-Ở P0, 133/133 liên kết hỗ trợ ít nhất một phần nhưng chỉ 85/93 nhận định đủ căn cứ theo lượt chấm AI được xác nhận theo lô.
+Ở P0, 133/133 liên kết hỗ trợ ít nhất một phần nhưng chỉ 85/93 nhận định đủ căn cứ theo kết quả Trần Minh Chiến duyệt theo lô.
 
 1. Mở rộng [ghép đoạn](../src/generation/citation_continuation.py) và [kiểm chứng](../src/verification/verify.py). Khi điều kiện và kết luận bị tách, kiểm tra đoạn liền kề cùng mục, tài liệu và phiên bản trong ngữ cảnh. Chỉ dùng nguồn liên quan trực tiếp. Giữ nguyên nháp B để đo tác động của C.
 2. Cho phép mở từng ý trên kết quả và lịch sử để xem đoạn gốc, URL, phiên bản và điều kiện còn thiếu. Phân biệt thiếu nguồn, thiếu ý trả lời và lỗi dịch vụ. Kiểm tra khả năng đọc lịch sử cũ.

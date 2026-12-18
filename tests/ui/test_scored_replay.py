@@ -30,10 +30,11 @@ class ScoredReplayTests(unittest.TestCase):
                          ["P1.4 · 48 câu", "P0 · 24 câu", "Phát lại từng câu · 24/11"])
         self.assertEqual([metric.value for metric in page.metric],
                          ["31/48", "37/48", "37/48", "14/20", "15/20", "14/20"])
-        self.assertTrue(any("AI chấm sơ bộ" in c.value for c in page.caption))
+        self.assertTrue(any("Trần Minh Chiến chấm 144 lượt" in c.value for c in page.caption))
         self.assertEqual(page.table[0].value["C"].tolist(), [37, 1, 7, 2, 1, 0])
         self.assertEqual(len(page.dataframe[0].value), 48)
         page.radio[0].set_value("15/12 · Đã duyệt").run()
+        self.assertTrue(any("Trần Minh Chiến duyệt kết quả theo lô" in c.value for c in page.caption))
         self.assertFalse(page.exception)
         self.assertEqual([metric.value for metric in page.metric],
                          ["30/48", "33/48", "31/48", "14/20", "15/20", "14/20"])

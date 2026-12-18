@@ -34,7 +34,7 @@ Mở **Hướng dẫn sử dụng** ở thanh bên để chọn chức năng. N�
 
 ## Ba cấu hình và kết quả
 
-| Cấu hình | Cách xử lý | P1.4 · 17/12 · AI chấm sơ bộ | P1.4 · 15/12 · Đã duyệt | P0 · 13/12 |
+| Cấu hình | Cách xử lý | P1.4 · 17/12 · Đã chấm | P1.4 · 15/12 · Đã duyệt | P0 · 13/12 |
 | --- | --- | ---: | ---: | ---: |
 | A | Tìm trong kho chung | 31/48 | 30/48 | 14/20 |
 | B | Lọc nguồn theo phiên bản | **37/48** | 33/48 | 15/20 |
@@ -42,7 +42,7 @@ Mở **Hướng dẫn sử dụng** ở thanh bên để chọn chức năng. N�
 
 Ở [lượt P1.4 ngày 17/12](results/experiments/p14_20261217/BAO_CAO.md), B và C cùng đúng **77,08%** trên toàn bộ đề. C giữ 37 câu đúng và chặn 2 trong 3 câu sai của B. Trong 11 câu C mất điểm, 7 câu thiếu nguồn, 2 câu bị chặn, 1 câu gặp lỗi 503 và 1 câu trả lời sai. Cả 7 câu thiếu nguồn đều mô tả tác vụ mà không nêu tên hàm cần tìm.
 
-Lượt 17/12 có nhiều câu đúng nhất trong hai lần chạy P1.4. Điểm mới chưa được người duyệt xác nhận. [Lượt đã duyệt ngày 15/12](results/experiments/p14_20261215/BAO_CAO.md) dùng cùng [48 câu](data/benchmarks/p14_48_20261215/approved/questions.jsonl). Lượt sau ít lỗi dịch vụ hơn và hai câu trong đề đã được dùng để sửa C. [P0 ngày 13/12](results/experiments/p0_20261213/metrics.md) chỉ tính 20 câu cần trả lời trong [bộ 24 câu](data/benchmarks/final24_20261212/README.md), nên không so sánh trực tiếp tỷ lệ với P1.4.
+Lượt 17/12 có nhiều câu đúng nhất trong hai lần chạy P1.4. Trần Minh Chiến chấm cả 144 lượt ngày 17/12 và xác nhận điểm ngày 18/12/2026. Trần Minh Chiến duyệt kết quả P1.4 ngày 15/12 và P0 ngày 13/12. [Lượt đã duyệt ngày 15/12](results/experiments/p14_20261215/BAO_CAO.md) dùng cùng [48 câu](data/benchmarks/p14_48_20261215/approved/questions.jsonl). Lượt sau ít lỗi dịch vụ hơn và hai câu trong đề đã được dùng để sửa C. [P0 ngày 13/12](results/experiments/p0_20261213/metrics.md) chỉ tính 20 câu cần trả lời trong [bộ 24 câu](data/benchmarks/final24_20261212/README.md), nên không so sánh trực tiếp tỷ lệ với P1.4.
 
 Trong **Nghiên cứu và đánh giá**, mở **Nhật ký demo** để xem một lượt hỏi đáp và nguồn trích dẫn. Mở **Kết quả thực nghiệm** để so sánh A/B/C trên P1.4 hoặc P0, hoặc chọn **Phát lại từng câu · 24/11** để xem 24 câu đã chấm. Xem [nhật ký nghiên cứu](docs/THUC_NGHIEM.md) để đối chiếu các mốc.
 

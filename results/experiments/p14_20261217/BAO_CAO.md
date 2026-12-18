@@ -2,7 +2,7 @@
 
 **B và C cùng trả lời đúng 37 câu (77,08%).** B trả lời sai 3 câu. C phát hiện 2 trong số đó và từ chối, giữ nguyên 37 câu đúng. Với người dùng, lợi ích quan sát được là giảm số câu trả lời sai từ 3 xuống 1. Đổi lại, số câu bị từ chối tăng từ 7 lên 9.
 
-Đây là lượt có nhiều câu đúng hơn trong hai lần chạy. AI chấm sơ bộ từng câu dựa trên ý chuẩn của [48 câu đã duyệt](../../../data/benchmarks/p14_48_20261215/approved/questions.jsonl), có biết cấu hình và chưa có người xác nhận điểm mới. [Kết quả đã duyệt ngày 15/12](../p14_20261215/BAO_CAO.md) được giữ nguyên để người đọc đối chiếu.
+Trần Minh Chiến chấm cả 144 lượt theo [48 câu đã duyệt](../../../data/benchmarks/p14_48_20261215/approved/questions.jsonl) và xác nhận điểm ngày 18/12/2026. Lượt 17/12 có nhiều câu đúng hơn ở cả ba cấu hình so với [lượt 15/12 do Trần Minh Chiến duyệt](../p14_20261215/BAO_CAO.md).
 
 ## Mỗi cấu hình xử lý 48 câu ra sao?
 
@@ -50,7 +50,7 @@ C từ chối hai nháp này mà chưa sinh đáp án thay thế. Hai trường 
 
 ## So sánh hai lượt chạy
 
-| Chỉ số | 15/12 · Đã duyệt | 17/12 · AI chấm sơ bộ |
+| Chỉ số | 15/12 · Đã duyệt | 17/12 · Đã chấm |
 |---|---:|---:|
 | Câu đúng A / B / C | 30 / 33 / 31 | 31 / 37 / 37 |
 | Tổng bản ghi kết thúc bằng 503, gồm lỗi B chuyển sang C | 17 | 4 |

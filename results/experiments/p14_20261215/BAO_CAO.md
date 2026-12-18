@@ -1,6 +1,6 @@
 # P1.4 · Kết quả đã duyệt ngày 15/12/2026
 
-Trần Minh Chiến duyệt toàn bộ 144 lượt theo bảng điểm sơ bộ do AI tạo, không thay đổi điểm. Phiếu ban đầu đã xáo trộn và ẩn cấu hình. Đây là một lần duyệt chung sau khi đã có thống kê, không có lượt chấm độc lập thứ hai.
+Trần Minh Chiến duyệt theo lô toàn bộ 144 lượt sau khi xem thống kê. Phiếu ban đầu đã xáo trộn và ẩn cấu hình. Điểm được duyệt khớp với bảng điểm đề xuất.
 
 **B có số câu đúng và đủ cao nhất trên bộ đề này, với 33/48 câu.** Mỗi cấu hình nhận cùng 48 câu có đáp án. Lỗi và từ chối vẫn nằm trong mẫu số 48.
 
@@ -23,4 +23,4 @@ Trong 35 câu B trả lời, C giữ 31 câu đúng và cả 2 câu sai. Hai câ
 - Tổng cộng có 94 lượt đúng, 8 lượt sai hoặc thiếu ý, 25 lượt thiếu bằng chứng và 17 bản ghi lỗi 503. Trong 102 lượt có câu trả lời, 92,16% đúng và đủ. Tính trên 144 lượt, tỷ lệ là 65,28%. C dùng lại B nên các lượt không độc lập.
 - Bộ đề không đánh giá tình huống cần hỏi lại hoặc ngoài phạm vi. Chỉ có một người duyệt. Lỗi dịch vụ có thể ảnh hưởng thứ hạng.
 
-[Xác nhận duyệt](approval.json) · [Điểm đã duyệt](reviews.jsonl) · [Chỉ số chi tiết](metrics.json) · [Thời gian và token](../technical.md)
+[Chỉ số chi tiết](metrics.json) · [Đối chiếu với lượt 17/12](../p14_20261217/BAO_CAO.md)

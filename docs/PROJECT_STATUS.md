@@ -8,7 +8,7 @@ Trên [12 họ module mới](../data/benchmarks/p1_discovery_families/README.md)
 
 Đã chọn mã ứng dụng `7b46464` và kho 80.803 đoạn. Windows đạt 685 ca qua hai lượt, gồm 3 ca tích hợp. Gói P0 đã qua 7/7 luồng demo dùng phản hồi mô phỏng. [Kế hoạch, giới hạn và biên bản P0](../data/benchmarks/final24_20261212/README.md)
 
-Đã duyệt 24 câu và chạy Gemini thật đủ 72 lượt. AI đề xuất điểm cho 47 lượt trả lời, người dùng xác nhận theo lô. Trên 20 câu cần trả lời, A đạt 14, B đạt 15 và C đạt 14. C gặp một lỗi 503. Cả ba đạt 8/8 câu so sánh và 0/4 câu mô tả theo tiêu chí đủ ý. Với 4 câu mô tả, mỗi cấu hình từ chối 3 câu và trả lời thiếu ý 1 câu. Mẫu này còn nhỏ.
+Đã duyệt 24 câu và chạy Gemini thật đủ 72 lượt. Trần Minh Chiến duyệt theo lô 47 lượt có câu trả lời. Trên 20 câu cần trả lời, A đạt 14, B đạt 15 và C đạt 14. C gặp một lỗi 503. Cả ba đạt 8/8 câu so sánh và 0/4 câu mô tả theo tiêu chí đủ ý. Với 4 câu mô tả, mỗi cấu hình từ chối 3 câu và trả lời thiếu ý 1 câu. Mẫu này còn nhỏ.
 
 Hồ sơ cục bộ gồm [snapshot P0](../results/experiments/frozen/p0_20261213/freeze.json) và [phân tích theo cặp](../results/experiments/runs/p0_20261212/batch_confirmation_20261213/metrics.md). Mốc 6/6 dưới đây chỉ đo tiến độ mở rộng tính năng trước P0.
 
@@ -70,7 +70,7 @@ Bản phát hành `release-2026-11-25` ở commit `69e9a30`. Tài liệu và bi�
 | Hồi quy câu nhiều ý 27/11 | Chọn đoạn theo từng vế, ưu tiên cặp tham số/giá trị và đầu định nghĩa, đọc nối cả hai chiều. B lấy đủ bộ ID nguồn ở 36/36 câu dev+test mở rộng; phần test tăng từ 15/24 lên 24/24. Gemini sinh đủ ý cho 9 câu lru_cache, bisect_left, asdict ở B; C cuối giữ cả 9. | Đây là hồi quy trên câu đã dùng sửa lỗi. A vẫn không lọc phiên bản: 15/24 bộ nguồn test, hai ca mất bộ ID so với lượt trước. Độ phủ ID không đồng nhất độ đúng đáp án. |
 | Độ đầy đủ asdict | C đọc danh sách kiểu đệ quy từ các đoạn nguồn liền nhau theo từng phiên bản; chặn B cũ thiếu dict ở 3.11 và thiếu dataclass lồng nhau ở 3.10, giữ B so sánh đầy đủ. Hai ca thiếu bị chặn trước lời gọi LLM, ghi rõ missing_requirements. | Quy tắc có phạm vi hẹp: danh sách đệ quy tường minh và các tên kiểu đã nhận diện. Chấm ngữ nghĩa vẫn cần cho các bản không bị quy tắc từ chối; không dùng gold hoặc ID cố định trong mã sản phẩm. |
 | Deprecated và hành vi hiện tại | Bổ sung định nghĩa cùng khối deprecated; giữ nguyên nguồn và thêm metadata phạm vi tương lai trong ngữ cảnh. B/C trả lời đúng 3 câu random.sample 3.10/3.11/so sánh theo đối chiếu Codex. Giữ 32/32 hồi quy C, 36/36 bộ nguồn và 282/282 kiểm thử. | 5/6 đối chứng đạt; C vẫn coi đáp án so sánh cũ chỉ nêu cảnh báo tương lai cho 3.10 là đủ ý. A không lọc thiếu nguồn 3.11 ở câu đơn và từ chối. Chưa kiểm chứng tổng quát mọi API deprecated. |
-| Điểm đã duyệt 24/11 | Đủ 24 câu và 72 bản ghi; A/B/C đúng lần lượt 6/20, 7/20, 6/20 câu có đáp án. Chủ dự án đã duyệt 17 nhóm tương ứng 23 đầu ra trả lời. | Trang phát lại, báo cáo và slide dùng mốc này; chưa có người chấm độc lập thứ hai. |
+| Điểm đã duyệt 24/11 | Đủ 24 câu và 72 bản ghi; A/B/C đúng lần lượt 6/20, 7/20, 6/20 câu có đáp án. Trần Minh Chiến duyệt 17 nhóm tương ứng 23 đầu ra trả lời. | Trang phát lại, báo cáo và slide dùng mốc này; chưa có người chấm độc lập thứ hai. |
 | Hồi quy 25/11 | Đủ 24 câu và 72 bản ghi; Codex chấm A/B/C đúng 9/20, 15/20, 12/20. Lỗi dịch vụ lần lượt 7, 5, 8 lượt. | `human_reviewed=false`; tập câu hỏi đã dùng trong phát triển. Giữ nguyên lỗi trong bảng điểm. |
 | Gemini | Kiểm chứng ba bản B lưu sẵn × ba lần lặp: 9/9 thành công, 3/9 thành công lần đầu, 6/9 phục hồi sau thử lại; 18 lần gọi API. Trung vị 16,34 giây, lâu nhất 44,85 giây. | Chỉ đo bước C trên mẫu nhỏ trong một khoảng thời gian; chưa đo độ ổn định dài hạn. |
 | Cài đặt và kiểm thử | Venv sạch Python 3.11.17 tải từ PyPI: 85/85 thư viện khớp khóa, `pip check` đạt, 136/136 kiểm thử đạt, 0 bỏ qua. | Thực hiện trên cùng máy Windows bằng lệnh trực tiếp; chưa kiểm tra quy trình `setup.ps1`. |
@@ -110,7 +110,7 @@ Các mốc kiểm thử ngày 26/11 lần lượt đạt 147 ca sau khi thêm th
 
 ## Lịch sử kiểm chứng và điểm đã duyệt ngày 24/11
 
-- Đã đọc 17 nhóm câu trả lời cùng nguồn cho 23 lượt A/B/C có trả lời. Ngày 24/11, chủ dự án duyệt cả 17 mục. A/B/C lần lượt trả lời đúng 6/20, 7/20, 6/20 câu có đáp án. Bốn lượt cần cân nhắc là test05 A và B, test14 B, test17 A. Phiếu duyệt liên kết từng quyết định với mã lượt trong log. [Phiếu duyệt trong ZIP kết quả](../results/experiments/test24_gemini_scored_20261124.zip)
+- Đã đọc 17 nhóm câu trả lời cùng nguồn cho 23 lượt A/B/C có trả lời. Ngày 24/11, Trần Minh Chiến duyệt cả 17 mục. A/B/C lần lượt trả lời đúng 6/20, 7/20, 6/20 câu có đáp án. Bốn lượt cần cân nhắc là test05 A và B, test14 B, test17 A. Phiếu duyệt liên kết từng quyết định với mã lượt trong log. [Phiếu duyệt trong ZIP kết quả](../results/experiments/test24_gemini_scored_20261124.zip)
 
 - Snapshot test chính thức `6024345a38157f08634537942db4602259e21c2d76a63eda3b1d5f4275e55da3` có 24 câu, seed 2026, một lần lặp. Đã xác minh fingerprint trước và sau khi đo truy xuất offline. A lấy đủ bộ ID nguồn ở 4/20 câu có đáp án và B ở 7/20. Hai cấu hình cùng thiếu nguồn chuẩn ở 13 câu. [Kết quả truy xuất test](../results/experiments/test24_frozen_retrieval_20261124.json)
 
