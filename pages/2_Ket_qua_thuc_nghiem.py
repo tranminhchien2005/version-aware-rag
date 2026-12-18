@@ -9,7 +9,7 @@ import streamlit as st
 from src.core.common import ROOT, digest
 from src.ui.guide import apply_theme, show_intro
 
-ARCHIVE = ROOT / "results/experiments/test24_gemini_scored_20261124.zip"
+ARCHIVE = ROOT / "examples/replay/test24_gemini_scored_20261124.zip"
 ARCHIVE_SHA256 = "f2bdf745c35b9704b75a8bf4cc5849b6311046e10ee75af2ca540011f2e90cda"
 LABELS = {
     "answer": "Trả lời", "clarify": "Hỏi lại phiên bản",

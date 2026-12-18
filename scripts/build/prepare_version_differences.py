@@ -205,7 +205,7 @@ def prepare(root, out):
             source_reviews.append({"api": api, "version": version, "url": citations[version],
                 "local_path": source["local_path"], "source_sha256": source["sha256"],
                 "anchor_present": p is not None, "spans": spans, "ordinary_evidence_ids": selected[version],
-                "absence_inferred_from_missing_anchor": False, "checked_by": "Codex", "checked_at": stamp,
+                "absence_inferred_from_missing_anchor": False, "checked_by": "automated_source_check", "checked_at": stamp,
                 "human_reviewed": False})
         if note["source_sha256"] != manifest[note["source_id"]]["sha256"]:
             raise DataError("Ghi chú lịch sử không khớp nguồn")
@@ -219,7 +219,7 @@ def prepare(root, out):
             source_reviews.append({"api": api, "context_api": "asyncio.TimeoutError", "version": "3.11",
                 "role": "review_context_for_equivalent_alias_wording", "url": alias["url"],
                 "local_path": source["local_path"], "source_sha256": source["sha256"], "spans": [span],
-                "ordinary_evidence_ids": span["evidence_ids"], "checked_by": "Codex", "checked_at": stamp, "human_reviewed": False})
+                "ordinary_evidence_ids": span["evidence_ids"], "checked_by": "automated_source_check", "checked_at": stamp, "human_reviewed": False})
             context_urls = [alias["url"]]
         # The complete note is already an ordinary chunk in this corpus.
         note_ids = [c["chunk_id"] for c in chunks if c["source_id"] == note["source_id"]
@@ -230,7 +230,7 @@ def prepare(root, out):
             "reviewer": "", "reviewed_at": "", "human_reviewed": False, "decision": None,
             "proposed_history_targets": ["3.10", "3.11"], "event_api": api,
             "ordinary_note_id": note_ids[0], "proposed_scope": historical_scope(spec),
-            "scope_caution": spec["caveat"], "source_checked_by": "Codex", "source_checked_at": stamp,
+            "scope_caution": spec["caveat"], "source_checked_by": "automated_source_check", "source_checked_at": stamp,
             "review_notes": ""})
         previous = [q["question_id"] for q in old_questions
                     if re.search(r"(?<![\w.])" + re.escape(api) + r"(?![\w.])", q["question"])]
@@ -249,7 +249,7 @@ def prepare(root, out):
                 "gold_claims": [] if needs_history else facts,
                 "acceptable_evidence_sets": [] if needs_history else [evidence],
                 "source_urls": list(dict.fromkeys(citations[v] for v in versions)), "rationale": reason,
-                "review_status": "codex_source_reviewed", "reviewer": "Codex", "reviewed_at": stamp,
+                "review_status": "automated_source_reviewed", "reviewer": "automated_source_check", "reviewed_at": stamp,
                 "human_reviewed": False, "history_dependent": needs_history,
                 "prior_question_ids": previous, "independent_benchmark": False}
             proposed = set(evidence)
@@ -298,7 +298,7 @@ def prepare(root, out):
         "corpus_version": read_json(root / "data/corpus/index/meta.json")["corpus_version"],
         "label_policy": "Current corpus labels obey eligibility; reference answers after scoped history approval are separate proposals.",
         "split_policy": "Whole module families remain in one split. Asyncio and random are dev due to prior exposure.",
-        "limitations": ["Sources and proposed answers checked by Codex; no independent human gold yet.",
+        "limitations": ["Automated checks of sources and proposed answers; no independent human gold yet.",
             "The 36 questions are three formulations of 12 events, not 36 independent changes.",
             "Some APIs and entire source modules appeared in earlier questions or retrieval checks.",
             "A missing API anchor never proves absence; explicit New/Changed notes require scoped human review for cross-version use.",

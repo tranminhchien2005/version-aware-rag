@@ -32,62 +32,11 @@ tmp/
 *.log
 *.zip
 
-# Keep generated research outputs local by default. List public reports and
-# fixtures explicitly so demo pages, evaluation scripts and published results
-# can still use them after a fresh clone.
+# Keep the demo replay and the three published score reports.
+!/examples/replay/test24_gemini_scored_20261124.zip
 /results/*
 !/results/experiments/
-!/results/audits/
 /results/experiments/*
-/results/audits/*
-!/results/audits/acceptance_ui_20261126.json
-!/results/audits/choice_coverage_20261127.json
-!/results/audits/clean_install_20261126.json
-!/results/audits/corpus_expansion_20261126.json
-!/results/audits/current_behavior_coverage_20261128.json
-!/results/audits/current_behavior_supplement_job_20261128.json
-!/results/audits/current_behavior_supplement_review_20261128.json
-!/results/experiments/deprecation_runs_20261127.jsonl
-!/results/audits/deprecation_scope_20261127.json
-!/results/audits/deprecation_transfer_20261128.json
-!/results/experiments/dev_retrieval_scope_fix_20261124.jsonl
-!/results/experiments/dev_reviewed_retrieval_20261124.json
-!/results/experiments/dev_version_diagnostics_20261124.json
-!/results/audits/exception_transition_20261129.json
-!/results/experiments/expanded28_20261126.json
-!/results/experiments/expanded28_20261126.md
-!/results/experiments/expanded28_codex_scores_20261126.jsonl
-!/results/experiments/expanded28_runs_20261126.jsonl
-!/results/audits/history_answer_fix_20261127.json
-!/results/experiments/history_answer_fix_runs_20261127.jsonl
-!/results/audits/iso8601_qualifier_fix_20261129.json
-!/results/audits/iso8601_qualifier_tests_20261129.json
-!/results/experiments/live_smoke.json
-!/results/audits/multifact_20261127.json
-!/results/audits/proposition_verification_20261127.json
-!/results/audits/removal_coverage_20261129.json
-!/results/audits/symbol_map_final_20261127.json
-!/results/experiments/test24_frozen_retrieval_20261124.json
-!/results/experiments/test24_gemini_scored_20261124.zip
-!/results/experiments/test24_metrics_final.md
-!/results/audits/version_diff_annotations_20261128.json
-!/results/audits/version_diff_review_summary_20261128.json
-!/results/experiments/version_differences_20261127.json
-!/results/experiments/version_differences_run_20261127.json
-!/results/experiments/version_differences_runs_20261127.jsonl
-
-# Saved review of the 108 version-difference answers
-!/results/audits/answer_audits/
-/results/audits/answer_audits/*
-!/results/audits/answer_audits/version_differences_20261128/
-/results/audits/answer_audits/version_differences_20261128/*
-!/results/audits/answer_audits/version_differences_20261128/answer_review.html
-!/results/audits/answer_audits/version_differences_20261128/cited_sources.jsonl
-!/results/audits/answer_audits/version_differences_20261128/codex_reviews.jsonl
-!/results/audits/answer_audits/version_differences_20261128/error_matrix.html
-!/results/audits/answer_audits/version_differences_20261128/error_matrix.json
-!/results/audits/answer_audits/version_differences_20261128/reference_sections_not_original_context.jsonl
-!/results/audits/answer_audits/version_differences_20261128/review_manifest.json
 
 # Local research drafts and superseded files
 /data/local/

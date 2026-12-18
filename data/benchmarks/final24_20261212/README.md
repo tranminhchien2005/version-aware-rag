@@ -1,6 +1,6 @@
 # Kế hoạch nghiệm thu RAG 3.10 và 3.11 ngày 12/12/2026
 
-**Trạng thái khi lập kế hoạch** — 24 câu đề xuất đang chờ duyệt. [Phiếu đọc gọn](DUYET_NGUON.md) ghi câu, đáp án, từng phiên bản và đoạn minh chứng. [Tệp đầu vào](questions.jsonl) là bản đề xuất của Codex. Phiếu duyệt nguồn và phiếu chấm kết quả có hai mục đích riêng. Người duyệt đề cần xác nhận câu hỏi rõ nghĩa, đáp án đủ và nguồn chứng minh đúng phiên bản trước khi chạy.
+**Trạng thái khi lập kế hoạch** — 24 câu đề xuất đang chờ duyệt. [Phiếu đọc gọn](DUYET_NGUON.md) ghi câu, đáp án, từng phiên bản và đoạn minh chứng. [Tệp đầu vào](questions.jsonl) là bộ câu hỏi đề xuất được tạo tự động. Phiếu duyệt nguồn và phiếu chấm kết quả có hai mục đích riêng. Người duyệt đề cần xác nhận câu hỏi rõ nghĩa, đáp án đủ và nguồn chứng minh đúng phiên bản trước khi chạy.
 
 ## Kiểm tra nguồn ngày 13/12/2026
 

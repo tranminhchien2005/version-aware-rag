@@ -1,6 +1,6 @@
 # Phiếu duyệt nguồn cho câu hỏi mô tả tiếng Việt
 
-Bộ này có 24 câu và 37 ý trả lời đề xuất cho Python 3.10 và 3.11. Codex đã đối chiếu các đoạn được chọn với corpus cục bộ và kiểm tra SHA-256 của 24 trang nguồn. Các câu đang chờ người duyệt xác nhận nội dung.
+Bộ này có 24 câu và 37 ý trả lời đề xuất cho Python 3.10 và 3.11. Các đoạn được chọn đã qua bước đối chiếu tự động với corpus cục bộ và kiểm tra SHA-256 của 24 trang nguồn. Các câu đang chờ người duyệt xác nhận nội dung.
 
 Mỗi ý dưới đây có các đoạn tài liệu cần đọc cùng nhau. Khi duyệt, ghi rõ ý nào đúng, cần sửa hoặc thiếu nguồn. Với câu so sánh, kiểm tra tài liệu ở cả hai phiên bản.
 

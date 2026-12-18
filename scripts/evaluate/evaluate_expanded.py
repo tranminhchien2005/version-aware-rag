@@ -1,4 +1,4 @@
-"""Exploratory evaluation with explicitly Codex-reviewed sources, separate from human gold."""
+"""Evaluate source coverage on automatically reviewed development questions."""
 import argparse
 from collections import Counter
 from types import SimpleNamespace
@@ -67,7 +67,7 @@ def prepare():
             assert file_hash(ROOT / source_path(source['local_path'])) == source['sha256']
             source_reviews.append({'api': api, 'version': version, 'url': p['url'], 'source_sha256': source['sha256'],
                 'parent_id': p['parent_id'], 'gold_claim': gold, 'checked_fragments': fragments,
-                'evidence_ids': supports[version], 'reviewer': 'Codex', 'review_status': 'codex_source_reviewed',
+                'evidence_ids': supports[version], 'reviewer': 'automated_source_check', 'review_status': 'automated_source_reviewed',
                 'human_reviewed': False, 'reviewed_at': utc_now()})
         for suffix, versions in [('310',['3.10']),('311',['3.11']),('compare',['3.10','3.11'])]:
             q = f'Python {versions[0]}: {api} {prompt}' if len(versions)==1 else f'So sánh Python 3.10 và 3.11: với {api}, {prompt} Nêu riêng từng phiên bản.'
@@ -76,7 +76,7 @@ def prepare():
                 'expected_action': 'answer', 'gold_claims': [f'Python {v}: {gold}' for v in versions],
                 'acceptable_evidence_sets': [sum([supports[v] for v in versions],[])], 'source_urls': [urls[v] for v in versions],
                 'rationale': 'Đối chiếu hai mục tài liệu đúng phiên bản, không suy diễn từ bản mới sang bản cũ.',
-                'review_status': 'codex_source_reviewed', 'reviewer': 'Codex', 'reviewed_at': utc_now(), 'human_reviewed': False})
+                'review_status': 'automated_source_reviewed', 'reviewer': 'automated_source_check', 'reviewed_at': utc_now(), 'human_reviewed': False})
     for i,(q,versions,action) in enumerate([
         ('Hướng dẫn dùng decimal.Decimal', [], 'clarify'),
         ('Python 3.12: cách dùng sqlite3.connect', [], 'out_of_scope'),
@@ -85,7 +85,7 @@ def prepare():
         all_rows.append({'question_id':f'expanded_policy_{i}', 'question':q,'requested_versions':versions,'group_id':f'expanded_policy_{i}',
             'split':'test','expected_action':action,'gold_claims':[],'acceptable_evidence_sets':[], 'source_urls':[],
             'rationale':'Chính sách đầu vào: cần phiên bản, chỉ hỗ trợ 3.10/3.11 và không nhận yêu cầu mâu thuẫn.',
-            'review_status':'codex_source_reviewed','reviewer':'Codex','reviewed_at':utc_now(),'human_reviewed':False})
+            'review_status':'automated_source_reviewed','reviewer':'automated_source_check','reviewed_at':utc_now(),'human_reviewed':False})
     dev = [q for q in all_rows if q['split']=='dev']
     test = [q for q in all_rows if q['split']=='test']
     validate_dataset(test, dev, require_review=False, chunks_by_id=by_id)
@@ -100,7 +100,7 @@ def prepare():
         raise DataError('Chưa cấu hình model')
     snapshot = {'created_at':utc_now(),'split':'test','state':state,'fingerprint':digest(state),
         'questions_sha256':file_hash(FROZEN/'questions.jsonl'),'seed':2026,'repeats':1,
-        'review_policy':'exploratory_codex_source_reviewed_not_human_gold',
+        'review_policy':'exploratory_automated_source_reviewed_not_human_gold',
         'dataset_files':{p.relative_to(ROOT).as_posix():file_hash(p) for p in DATA.glob('*')},
         'timing':'Local embedding loaded and warmed up before run; C reuses B; failed calls retained.'}
     snapshot['snapshot_id']=digest(snapshot)
@@ -140,7 +140,7 @@ def summary():
     write_json(ROOT/'results/experiments/expanded28_20261126.json',{'created_at':utc_now(),'snapshot_id':snapshot['snapshot_id'],
         'corpus_version':records[0]['corpus_version'],'questions':len(questions),'records':len(records),'modes':modes,
         'http_calls':usage_calls,'paired_b_c_verified':True,'human_reviewed':False,
-        'notice':'Exploratory Codex source review. Status and evidence coverage are measured; answer accuracy pending separate scoring.'})
+        'notice':'Exploratory automated source review. Status and evidence coverage are measured; answer accuracy pending separate scoring.'})
     write_jsonl(ROOT/'results/experiments/expanded28_review_20261126.jsonl',[
         {'run_id':r['run_id'],'question_id':r['question_id'],'mode':r['mode'],'question':r['question'],
          'gold_claims':by_q[r['question_id']]['gold_claims'],'status':r['status'],'answer':r['answer'],

@@ -41,9 +41,9 @@ def approved_notes(root, proposal, stamp):
         if file_hash(root / source_path(source["local_path"])) != c["source_sha256"]:
             raise DataError("Nguồn HTML đã đổi sau chuẩn bị")
         record = dict(c, history_targets=["3.10", "3.11"], review_status="human_reviewed",
-            reviewer="Chủ dự án (chấp thuận công bố trong phiên; nguồn do Codex đối chiếu)",
-            reviewed_at=stamp, approval_kind="owner_authorized_codex_source_review",
-            source_checked_by="Codex", independent_human_source_check=False,
+            reviewer="Chủ dự án (chấp thuận công bố sau bước đối chiếu nguồn tự động)",
+            reviewed_at=stamp, approval_kind="owner_authorized_automated_source_review",
+            source_checked_by="automated_source_check", independent_human_source_check=False,
             approved_scope=note["proposed_scope"], scope_caution=note["scope_caution"])
         published.append(record)
         audit.append(dict(record, event_api=note["event_api"], decision="approve",
@@ -85,7 +85,7 @@ def finalize_questions(proposal, chunks_by_id, approved_ids, stamp):
             row = dict(original, expected_action="answer", gold_claims=ref["reference_claims"],
                 acceptable_evidence_sets=[ids], source_urls=ref["source_urls"],
                 rationale="Đáp án chốt trước khi xem đầu ra; dùng nguồn thường đúng bản và 5 ghi chú được chủ dự án cho phép công bố.",
-                review_status="codex_source_reviewed", reviewer="Codex (chốt đáp án theo chỉ dẫn chủ dự án)",
+                review_status="automated_source_reviewed", reviewer="automated_source_check",
                 reviewed_at=stamp, human_reviewed=False, owner_authorized=True,
                 previous_expected_action=original["expected_action"], independent_benchmark=False)
             rows.append(row)
@@ -169,8 +169,8 @@ def prepare(corpus=CORPUS, frozen=FROZEN):
     for split in ("dev", "test"):
         write_jsonl(corpus / ("data/benchmarks/" + split + ".jsonl"), [r for r in rows if r["split"] == split])
     write_json(corpus / "approval.json", {"recorded_at": stamp, "authorization_text": AUTHORIZATION,
-        "approval_kind": "owner_authorized_codex_source_review", "independent_human_source_check": False,
-        "question_gold_review": "codex_source_reviewed_not_independent_human_gold", "history": audit})
+        "approval_kind": "owner_authorized_automated_source_review", "independent_human_source_check": False,
+        "question_gold_review": "automated_source_reviewed_not_independent_human_gold", "history": audit})
     write_json(corpus / "lineage.json", {"created_at": stamp, "base_corpus_version": base_index["corpus_version"],
         "base_chunks": len(base_chunks), "new_chunks": len(chunks), "added_history_ids": [c["chunk_id"] for c in additions],
         "base_chunks_unchanged": chunks[:len(base_chunks)] == base_chunks,
@@ -190,7 +190,7 @@ def prepare(corpus=CORPUS, frozen=FROZEN):
         write_jsonl(folder / "questions.jsonl", [r for r in rows if r["split"] == split])
         plan = {"created_at": stamp, "split": split, "state": state, "fingerprint": digest(state),
             "questions_sha256": file_hash(folder / "questions.jsonl"), "seed": 2026, "repeats": 1,
-            "review_policy": "owner_authorized_codex_source_review_not_independent_human_gold",
+            "review_policy": "owner_authorized_automated_source_review_not_independent_human_gold",
             "corpus_root": str(corpus), "corpus_version": searcher.corpus_version,
             "timing": "Embedding preloaded and warmed up; exact B draft/evidence reused by C; physical failures retained."}
         plan["snapshot_id"] = digest(plan)

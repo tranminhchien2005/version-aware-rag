@@ -2,19 +2,18 @@
 
 Ứng dụng RAG trả lời câu hỏi tiếng Việt dựa trên tài liệu Python **3.10 và 3.11**. Bạn có thể xem đoạn nguồn cho từng nhận định, so sánh hai phiên bản hoặc kiểm tra khả năng tương thích của mã Python. Kho chính có 933 trang và 80.803 đoạn. Python 3.12 dùng [kho thử nghiệm riêng](data/corpus/p13_stdlib/README.md).
 
-[Thử ứng dụng V2](https://python-version-rag-v2.streamlit.app/) · [Hướng dẫn kỹ thuật](docs/HUONG_DAN.md) · [Kết quả thực nghiệm](docs/PROJECT_STATUS.md)
+[Thử ứng dụng V2](https://python-version-rag-v2.streamlit.app/) · [Kết quả thực nghiệm](#ba-cấu-hình-và-kết-quả)
 
 ## Chạy trên Windows
 
-Cài Python 3.11 rồi mở PowerShell tại thư mục chứa [app.py](app.py). Chạy lệnh sau một lần để tạo môi trường, cài thư viện theo tệp khóa và tạo `.env` nếu chưa có.
+Cài Python 3.11 rồi mở PowerShell tại thư mục chứa [app.py](app.py). Với bản ZIP gọn, chạy lệnh sau một lần khi có mạng để cài thư viện, tạo `.env` và tải mô hình tra cứu.
 
 ```powershell
-.\setup.ps1
+.\setup.ps1 -DownloadModel
 ```
 
-Nếu PowerShell chặn script, dùng [các lệnh cài thủ công](docs/HUONG_DAN.md#1-cài-môi-trường-trên-windows).
-
-- **Bản ZIP bàn giao** đã kèm chỉ mục và mô hình embedding. Giữ thư mục `.cache` khi giải nén. Sau khi cài thư viện, bạn có thể tra cứu nguồn ngoại tuyến.
+- **Bản ZIP gọn** có sẵn các chỉ mục. Trên máy mới, dùng `.\setup.ps1 -DownloadModel` ngay từ lần cài đầu để tải mô hình embedding. Sau đó bạn có thể tra cứu nguồn ngoại tuyến.
+- **Bản ZIP ngoại tuyến** có thêm mô hình embedding trong `.cache`. Giữ thư mục này khi giải nén và dùng `.\setup.ps1`.
 - **Bản clone từ GitHub** cần tải chỉ mục và mô hình khi tra cứu lần đầu. Chạy `$env:RAG_CLOUD_CORPUS = "1"` trong cùng cửa sổ PowerShell trước khi mở ứng dụng. Chế độ này chỉ lưu lịch sử trong phiên.
 - **Hỏi đáp qua Gemini** cần `GEMINI_API_KEY` và `LLM_MODEL` trong `.env` trên máy hoặc trong Secrets trên Streamlit Cloud. Dùng **Tra cứu nguồn** để thử tìm kiếm khi chưa cấu hình Gemini.
 
@@ -30,7 +29,7 @@ Mở **Hướng dẫn sử dụng** ở thanh bên để chọn chức năng. N�
 
 1. Mở **Tra cứu nguồn**, chọn mẫu **3.10 và 3.11** rồi nhấn **Tra cứu**. Với `math.cbrt`, hãy xem liên kết tài liệu 3.11 và thông báo thiếu đoạn ở 3.10. Bước này không cần Gemini.
 2. Mở **Hỏi đáp tài liệu**, chọn mẫu **Python 3.11** và giữ cấu hình B. Nhấn **Tra cứu** rồi đối chiếu kết quả `dict` của `tomllib.loads` với nguồn.
-3. Chọn C để xem cách hệ thống kiểm chứng từng ý. Xem thêm [hai câu thử giới hạn bằng chứng](docs/HUONG_DAN.md#hai-câu-hỏi-để-thử-giới-hạn-bằng-chứng) và [demo tương thích mã](docs/TUONG_THICH.md).
+3. Chọn C để xem cách hệ thống kiểm chứng từng ý. Trong **Kiểm tra tương thích**, thử `math.sumprod([1], [2])` với Python 3.11 rồi đổi sang 3.12 để so sánh cảnh báo.
 
 ## Ba cấu hình và kết quả
 
@@ -44,7 +43,7 @@ Mở **Hướng dẫn sử dụng** ở thanh bên để chọn chức năng. N�
 
 Lượt 17/12 có nhiều câu đúng nhất trong hai lần chạy P1.4. Trần Minh Chiến chấm cả 144 lượt ngày 17/12 và xác nhận điểm ngày 18/12/2026. Trần Minh Chiến duyệt kết quả P1.4 ngày 15/12 và P0 ngày 13/12. [Lượt đã duyệt ngày 15/12](results/experiments/p14_20261215/BAO_CAO.md) dùng cùng [48 câu](data/benchmarks/p14_48_20261215/approved/questions.jsonl). Lượt sau ít lỗi dịch vụ hơn và hai câu trong đề đã được dùng để sửa C. [P0 ngày 13/12](results/experiments/p0_20261213/metrics.md) chỉ tính 20 câu cần trả lời trong [bộ 24 câu](data/benchmarks/final24_20261212/README.md), nên không so sánh trực tiếp tỷ lệ với P1.4.
 
-Trong **Nghiên cứu và đánh giá**, mở **Nhật ký demo** để xem một lượt hỏi đáp và nguồn trích dẫn. Mở **Kết quả thực nghiệm** để so sánh A/B/C trên P1.4 hoặc P0, hoặc chọn **Phát lại từng câu · 24/11** để xem 24 câu đã chấm. Xem [nhật ký nghiên cứu](docs/THUC_NGHIEM.md) để đối chiếu các mốc.
+Trong **Nghiên cứu và đánh giá**, mở **Nhật ký demo** để xem một lượt hỏi đáp và nguồn trích dẫn. Mở **Kết quả thực nghiệm** để so sánh A/B/C trên P1.4 hoặc P0, hoặc chọn **Phát lại từng câu · 24/11** để xem 24 câu đã chấm.
 
 ## Đọc mã và kiểm tra
 
@@ -56,8 +55,8 @@ Trong **Nghiên cứu và đánh giá**, mở **Nhật ký demo** để xem mộ
 | [scripts/](scripts/) | `build` dựng dữ liệu, `evaluate` chạy thực nghiệm, `audit` kiểm định, `release` chạy demo và đóng gói |
 | [tests/](tests/) | Kiểm thử theo sáu nhóm mã nguồn và `integration` cho các luồng liên mô-đun |
 | [data/](data/) | `sources` chứa danh mục và HTML, `corpus` chứa kho và chỉ mục, `benchmarks` chứa bộ câu hỏi và hồ sơ duyệt |
-| [results/](results/) | `experiments` chứa kết quả, `audits` chứa biên bản kiểm định |
-| [docs/](docs/) | [Trạng thái dự án](docs/PROJECT_STATUS.md) và [lộ trình P1](docs/LO_TRINH_P1.md) |
+| [examples/replay/](examples/replay/) | Dữ liệu mẫu để xem nhật ký và phát lại câu trả lời trên web |
+| [results/](results/) | Bảng điểm và báo cáo của ba mốc 13, 15 và 17/12/2026 |
 
 Chạy kiểm thử phần mềm từ thư mục dự án. Hai lệnh cuối cần dữ liệu trong bản bàn giao hoặc kho đã dựng đầy đủ.
 
@@ -67,4 +66,4 @@ Chạy kiểm thử phần mềm từ thư mục dự án. Hai lệnh cuối c�
 .\.venv\Scripts\python.exe -m scripts.evaluate.run_p14 --check-only
 ```
 
-Kiểm tra P1.4 đối chiếu SHA-256 của [27 tệp lịch sử](data/benchmarks/p14_48_20261215/checked_splits.json). Xem [quy trình dựng dữ liệu, đánh giá và đóng gói](docs/HUONG_DAN.md) khi cần tái lập.
+Kiểm tra P1.4 đối chiếu SHA-256 của [27 tệp lịch sử](data/benchmarks/p14_48_20261215/checked_splits.json).

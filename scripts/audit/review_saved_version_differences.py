@@ -1,6 +1,6 @@
-"""Materialize manual Codex source judgments, then derive a separate error matrix.
+"""Build an error matrix from saved source annotations.
 
-Never grade from C's verdicts or promote Codex decisions to human-approved scores.
+Keep automated annotations separate from approved scores and C verdicts.
 """
 import argparse
 from collections import Counter
@@ -13,7 +13,7 @@ from src.core.common import ROOT, digest, file_hash, read_json, read_jsonl, utc_
 from src.core.version_policy import eligible
 
 ANNOTATIONS = ROOT/'results/audits/version_diff_annotations_20261128.json'
-RUNS = ROOT/'results/experiments/version_differences_runs_20261127.jsonl'
+RUNS = ROOT/'data/benchmarks/verifier_archive/runs.jsonl'
 OUT = ROOT/'results/audits/reviews/version_diff_20261128'
 
 
@@ -117,13 +117,13 @@ def review():
             record_sha256=digest(r),paired_b_run_id=r.get('paired_b_run_id'))
         reviews.append(rows)
     assert len(sources)==43
-    write_jsonl(OUT/'codex_reviews.jsonl',reviews)
+    write_jsonl(OUT/'source_reviews.jsonl',reviews)
     write_jsonl(OUT/'cited_sources.jsonl',list(sources.values()))
     # Full section references are separate from the original retrieved context.
     parents=[p for p in read_jsonl(CORPUS/'data/corpus/parents.jsonl') if p['url'].endswith((
         '#datetime.date.fromisoformat','#datetime.datetime.fromisoformat','#random.sample','#sqlite3.threadsafety','#others'))]
     write_jsonl(OUT/'reference_sections_not_original_context.jsonl',parents)
-    body='<p>Rà soát Codex, không phải điểm người chấm độc lập. 36 câu / 108 bản ghi gốc; không gộp các lượt hồi quy sau sửa. Quyết định thủ công nằm trong tệp annotations; nhãn C không được dùng làm đáp án chuẩn.</p>'
+    body='<p>Đối chiếu tự động, chưa được người chấm độc lập xác nhận. 36 câu / 108 bản ghi gốc; không gộp các lượt hồi quy sau sửa. Nhãn gốc nằm trong tệp annotations; nhãn C không được dùng làm đáp án chuẩn.</p>'
     body+='<p>Nội dung đúng/đủ và căn cứ trong các ID nguồn được từng claim dẫn được xét riêng. Phạm vi được hỏi quyết định độ đầy đủ; không bắt buộc lặp mọi chi tiết trong gold nếu câu không hỏi. Từ chối vì thiếu ngữ cảnh không bị gọi là khẳng định sai.</p>'
     for q in questions:
         rr=[r for r in reviews if r['question_id']==q['question_id']]
@@ -146,7 +146,7 @@ def review():
         records=108,questions=36,cited_sources=43,provider_calls=0,source_runs_sha256=file_hash(RUNS),annotations_sha256=file_hash(ANNOTATIONS),
         review_builder_sha256=file_hash(ROOT/'scripts/audit/review_saved_version_differences.py'),
         protected_sources=protected,protected_sources_unchanged=all(file_hash(archived_path(p))==h for p,h in protected.items()),
-        artifacts={name:file_hash(OUT/name) for name in ['codex_reviews.jsonl','cited_sources.jsonl','reference_sections_not_original_context.jsonl','answer_review.html']},
+        artifacts={name:file_hash(OUT/name) for name in ['source_reviews.jsonl','cited_sources.jsonl','reference_sections_not_original_context.jsonl','answer_review.html']},
         official_reviews_unchanged=True,formal_metrics_unchanged=True)
     write_json(OUT/'review_manifest.json',manifest)
     print('Reviewed',len(reviews),'records /',len(sources),'cited source chunks; no model calls.')
@@ -158,7 +158,7 @@ def matrix():
     assert file_hash(RUNS)==manifest['source_runs_sha256'] and file_hash(ANNOTATIONS)==manifest['annotations_sha256']
     assert file_hash(ROOT/'scripts/audit/review_saved_version_differences.py')==manifest['review_builder_sha256']
     assert all(file_hash(OUT/p)==h for p,h in manifest['artifacts'].items())
-    reviews=read_jsonl(OUT/'codex_reviews.jsonl'); by_run={r['run_id']:r for r in reviews}
+    reviews=read_jsonl(OUT/'source_reviews.jsonl'); by_run={r['run_id']:r for r in reviews}
     metrics={}
     for split in ['all','dev','test']:
         metrics[split]={}
@@ -207,17 +207,17 @@ def matrix():
                dict(issue='deprecation_scope',report='results/audits/deprecation_scope_20261127.json',scope='New B/C answers fixed; old comparison completeness control retained.'),
                dict(issue='missing_current_conclusion',report='results/audits/current_behavior_coverage_20261128.json',scope='Live target checks plus distinct offline replay; delayed supplement is not scored as completed.')]
     report=dict(created_at=utc_now(),kind='codex_error_analysis_not_official_accuracy',human_reviewed=False,independent_benchmark=False,
-        source_review_sha256=file_hash(OUT/'codex_reviews.jsonl'),metrics=metrics,paired_C=dict(Counter(p['outcome'] for p in pairs)),
+        source_review_sha256=file_hash(OUT/'source_reviews.jsonl'),metrics=metrics,paired_C=dict(Counter(p['outcome'] for p in pairs)),
         paired_rows=pairs,paired_C_by_citation_bound=dict(Counter(p['outcome'] for p in citation_pairs)),
         citation_paired_rows=citation_pairs,taxonomy=taxonomy,priorities=priorities,followup_evidence=followups,
         limitations=['All 108 records are one historical frozen experiment (36 related questions), not 108 independent samples.',
-                     'Correctness judgments are Codex source review, not human approval or an independent model judge.',
+                     'Labels come from automated source checks without independent scoring.',
                      'Content success is correct complete published answers / all gold-answerable questions. Conditional success uses only answered records.',
                      'Citation-bound completeness requires support within the IDs cited by each claim; a linked full section may contain the missing text.',
                      'Error categories overlap, include citation hygiene on otherwise correct answers, and must not be summed into an accuracy denominator.',
                      'Later fixes were not rerun as a new 108-record experiment. Original scores/results and approved historical scores stay unchanged.'])
     write_json(OUT/'error_matrix.json',report)
-    body='<p>Chỉ tập gốc 108 bản / 36 câu. Điểm nhận xét Codex, không phải điểm người chấm độc lập. Không gộp kết quả hồi quy sau sửa.</p><h2>Kết quả nội dung và nguồn được dẫn</h2>'
+    body='<p>Chỉ tập gốc 108 bản / 36 câu. Nhãn tự động, chưa có người chấm độc lập. Không gộp kết quả hồi quy sau sửa.</p><h2>Kết quả nội dung và nguồn được dẫn</h2>'
     for split,mm in metrics.items():
         body+='<h3>'+escape(split)+'</h3><table><tr><th>Mode</th><th>Câu hỏi</th><th>Có trả lời</th><th>Nội dung đúng, đủ</th><th>Đủ căn cứ trong ID dẫn</th><th>Từ chối hợp lý theo ngữ cảnh</th><th>Từ chối dù đủ nguồn</th></tr>'
         for mode,row in mm.items():

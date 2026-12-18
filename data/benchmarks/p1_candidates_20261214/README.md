@@ -2,7 +2,7 @@
 
 Mỗi lượt đạt ở mốc K khi URL đích, gồm cả phiên bản và neo API, xuất hiện trong K URL đầu tiên. Một API chỉ chiếm một vị trí. Phép đo diễn ra trước khi chọn đoạn và áp ngân sách token. Chưa tích hợp cách kết hợp mới vào truy xuất của ứng dụng.
 
-[Bộ phát triển](questions.jsonl) do AI soạn, chờ người duyệt. Có 12 nhu cầu thuộc 12 họ module khác các bộ P1 trước, mỗi nhu cầu có bản có dấu và bỏ dấu. Sáu nhu cầu dùng Python 3.10, sáu dùng 3.11. Sau khi xem kết quả phát triển, đã thêm phương án chọn theo dấu tiếng Việt rồi giữ nguyên khi chạy ba bộ kiểm tra chéo đã xem trước.
+[Bộ phát triển](questions.jsonl) được tạo tự động, chờ người duyệt. Có 12 nhu cầu thuộc 12 họ module khác các bộ P1 trước, mỗi nhu cầu có bản có dấu và bỏ dấu. Sáu nhu cầu dùng Python 3.10, sáu dùng 3.11. Sau khi xem kết quả phát triển, đã thêm phương án chọn theo dấu tiếng Việt rồi giữ nguyên khi chạy ba bộ kiểm tra chéo đã xem trước.
 
 ## Kết quả
 

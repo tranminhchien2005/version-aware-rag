@@ -25,7 +25,16 @@ LEGACY_MODULES = {
 }
 
 
+# The verifier suite records the original names and verifies both SHA-256 hashes.
+VERIFIER_INPUTS = {
+    "results/version_differences_runs_20261127.jsonl": "data/benchmarks/verifier_archive/runs.jsonl",
+    "results/answer_audits/version_differences_20261128/codex_reviews.jsonl": "data/benchmarks/verifier_archive/reviews.jsonl"
+}
+
+
 def relocated(name):
+    if name in VERIFIER_INPUTS:
+        return VERIFIER_INPUTS[name]
     if name in LEGACY_MODULES:
         return LEGACY_MODULES[name]
     if name.startswith("results/"):

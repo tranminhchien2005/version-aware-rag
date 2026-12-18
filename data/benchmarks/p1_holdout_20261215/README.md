@@ -4,7 +4,7 @@
 
 ## Phạm vi
 
-Sau khi lưu [bản đóng băng](freeze.json), AI soạn [12 nhu cầu](questions.jsonl) từ tài liệu trong corpus, biết trước API đích. Mỗi nhu cầu có bản có dấu và bản bỏ dấu, sáu nhu cầu cho mỗi phiên bản. Không trùng 85 họ tài liệu theo tên trang trước dấu chấm đầu tiên trong URL nguồn của các bộ liệt kê ở [đầu vào](inputs.json). Cả hai hệ thống vẫn tìm kiếm trên cùng corpus có chứa các trang đích.
+Sau khi lưu [bản đóng băng](freeze.json), [12 nhu cầu](questions.jsonl) được tạo tự động từ tài liệu trong corpus với API đích đã biết trước. Mỗi nhu cầu có bản có dấu và bản bỏ dấu, sáu nhu cầu cho mỗi phiên bản. Không trùng 85 họ tài liệu theo tên trang trước dấu chấm đầu tiên trong URL nguồn của các bộ liệt kê ở [đầu vào](inputs.json). Cả hai hệ thống vẫn tìm kiếm trên cùng corpus có chứa các trang đích.
 
 Đây là phép đo nội bộ trên câu mới. Không có người duyệt độc lập, chưa có mẫu người dùng thực tế. Mỗi nhu cầu chỉ có một bộ ID đề xuất nên có thể bỏ sót nguồn tương đương. Hai cách viết chung một nhu cầu không độc lập. [Phiếu đối chiếu](DUYET_NGUON.md) giữ trạng thái chờ duyệt.
 

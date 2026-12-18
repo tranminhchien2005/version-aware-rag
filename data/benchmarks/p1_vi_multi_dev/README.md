@@ -27,7 +27,7 @@ Trên 12 câu mới, P95 của B tăng từ 168 lên 190 ms và số token ngữ
 
 ## Phạm vi và giới hạn
 
-AI soạn 12 câu dev, mỗi câu có hai ý và một bộ hai đoạn cùng mục. Mười câu cho biết module. Sáu câu dùng Python 3.10, sáu câu dùng 3.11. Bộ này được dùng khi phát triển từ vựng và thuật toán, chưa được người duyệt xác nhận. Bộ kiểm tra chéo đã được xem nhiều lần trong quá trình phát triển. Cần câu mới chưa xem để đánh giá khả năng tổng quát hóa.
+Bộ phát triển gồm 12 câu được tạo tự động, mỗi câu có hai ý và một bộ hai đoạn cùng mục. Mười câu cho biết module. Sáu câu dùng Python 3.10, sáu câu dùng 3.11. Bộ này được dùng khi phát triển từ vựng và thuật toán, chưa được người duyệt xác nhận. Bộ kiểm tra chéo đã được xem nhiều lần trong quá trình phát triển. Cần câu mới chưa xem để đánh giá khả năng tổng quát hóa.
 
 ## Cách hoạt động
 

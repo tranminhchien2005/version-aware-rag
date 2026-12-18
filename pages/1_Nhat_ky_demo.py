@@ -14,7 +14,7 @@ show_intro("Nhật ký demo", "Xem lại một câu hỏi đã có câu trả l�
                   "Chọn **C** và mở **Ý 1** để xem vì sao nguồn ủng hộ câu trả lời.",
                   "Ở phần tiếp theo, so sánh phiên bản của các đoạn A và B tìm được cho một câu hỏi khác."),
            tip="Đây là ví dụ đã ghi sẵn. Muốn xem điểm trên cả bộ câu hỏi, mở **Kết quả thực nghiệm**.")
-smoke = read_json(ROOT / "results/experiments/live_smoke.json")
+smoke = read_json(ROOT / "examples/replay/live_smoke.json")
 st.subheader(smoke["records"][0]["question"])
 mode = st.radio("Cách trả lời", [row["mode"] for row in smoke["records"]], horizontal=True,
                 format_func=lambda m: f"{m} · {MODE_NAMES[m]}", help=MODES_HELP)
@@ -42,8 +42,8 @@ st.divider()
 st.subheader("Lọc phiên bản có tác dụng gì?")
 st.write("Bảng dưới dùng một bộ câu hỏi khác để kiểm tra các đoạn tài liệu A và B tìm được. "
          "Cột cuối đếm số câu có ít nhất một đoạn sai phiên bản.")
-trace = ROOT / "results/experiments/dev_retrieval_scope_fix_20261124.jsonl"
-summary = read_json(ROOT / "results/experiments/dev_version_diagnostics_20261124.json")
+trace = ROOT / "examples/replay/dev_retrieval_scope_fix_20261124.jsonl"
+summary = read_json(ROOT / "examples/replay/dev_version_diagnostics_20261124.json")
 if file_hash(trace) != summary["trace_sha256"]:
     st.error("Bảng đếm và nhật ký truy xuất thuộc hai lần chạy khác nhau.")
     st.stop()

@@ -73,7 +73,7 @@ def main():
             sources.append(dict(event=spec['key'],api=spec['api'],version=v,url=selected[0]['url'],
                 local_path=str((CORPUS/source_path(manifest[selected[0]['source_id']]['local_path'])).relative_to(ROOT)),
                 source_sha256=manifest[selected[0]['source_id']]['sha256'],spans=spans,
-                source_checked_by='Codex',checked_at=stamp,human_reviewed=False))
+                source_checked_by='automated_source_check',checked_at=stamp,human_reviewed=False))
             for truth in [True,False]:
                 text=' '.join(spec['answers'][v]) if truth else spec['wrong'].get(v) if isinstance(spec['wrong'],dict) else spec['wrong']
                 control_id=spec['key']+'_'+v.replace('.','')+('_correct' if truth else '_incorrect')
@@ -93,7 +93,7 @@ def main():
             overlap=[r['question_id'] for r in old if r.get('event_id')==spec['api']]
             row=dict(question_id=qid,question=question,requested_versions=versions,group_id='development_random_lifecycle',split='dev',
                 expected_action='answer',gold_claims=gold,acceptable_evidence_sets=[ids],source_urls=list(dict.fromkeys(by_id[cid]['url'] for cid in ids)),
-                review_status='codex_source_reviewed',reviewer='Codex',reviewed_at=stamp,human_reviewed=False,independent_benchmark=False,
+                review_status='automated_source_reviewed',reviewer='automated_source_check',reviewed_at=stamp,human_reviewed=False,independent_benchmark=False,
                 draft_gold_not_activated=True,prior_question_ids=overlap,rationale=spec['focus'])
             rows.append(row)
             reviews.append(dict(question_id=qid,decision='pending',reviewer='',reviewed_at='',human_reviewed=False,
@@ -107,7 +107,7 @@ def main():
         source_code={p:file_hash(ROOT/p) for p in ['scripts/build/prepare_deprecation_transfer.py','src/verification/verify.py','src/generation/generate.py','src/retrieval/retrieve.py']},
         protected_sources=protected,retrieval=[],reference_coverage_diagnostics=[],limitations=[
             'All development data in the same module family; shuffle overlaps an existing version-difference event. No independent holdout score.',
-            'Expected answers/labels are Codex source-derived proposals. No model has generated or verified these new controls.',
+            'Expected answers and labels are automated proposals derived from sources. No model has generated or verified these new controls.',
             'Sources, active gold, approved history and the sealed scheduled C remain unchanged.'])
     for row in rows:
         claims=[dict(claim_id='c'+str(i+1),text=text,applies_to=[v],evidence_ids=row['acceptable_evidence_sets'][0])

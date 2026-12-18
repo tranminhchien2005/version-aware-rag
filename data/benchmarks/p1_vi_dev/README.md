@@ -14,7 +14,7 @@ Mỗi ô ghi A (tìm chung) rồi B (lọc phiên bản). C dùng lại nguồn 
 
 Trên dev mới, B tăng từ 1 lên 6/8 câu mô tả hành vi, từ 1 lên 7/8 câu cho biết module và giữ 8/8 câu nêu API. Ba câu v2 còn thiếu nguồn là 01, 04 và 14. Trong 21 câu đạt, 20 câu đã đủ ở năm đoạn đầu. P95 truy xuất của B tăng từ khoảng 50 lên 180 ms và số token ngữ cảnh trung bình tăng từ 1.010 lên 1.285. Đây là một lượt đo sau khi khởi động trên máy phát triển. Token tính theo bộ mã hóa embedding.
 
-Các câu dev mới do AI soạn, xen kẽ câu có dấu cho 3.10 và không dấu cho 3.11, dùng để phát triển, chưa được người duyệt xác nhận. Vì phiên bản và dấu thay đổi cùng nhau, chưa thể tách ảnh hưởng của từng yếu tố. Mỗi câu dùng một đoạn đại diện. Một đoạn tương đương khác có thể không được tính. Trên bộ kiểm tra chéo lịch sử, 21/24 câu cần nhiều đoạn và B v2 chỉ lấy đủ 1/21, bằng mặc định. Chưa có cơ sở đổi cấu hình triển khai hay suy ra độ chính xác trả lời của Gemini.
+Các câu dev mới được tạo tự động, xen kẽ câu có dấu cho 3.10 và không dấu cho 3.11, dùng để phát triển, chưa được người duyệt xác nhận. Vì phiên bản và dấu thay đổi cùng nhau, chưa thể tách ảnh hưởng của từng yếu tố. Mỗi câu dùng một đoạn đại diện. Một đoạn tương đương khác có thể không được tính. Trên bộ kiểm tra chéo lịch sử, 21/24 câu cần nhiều đoạn và B v2 chỉ lấy đủ 1/21, bằng mặc định. Chưa có cơ sở đổi cấu hình triển khai hay suy ra độ chính xác trả lời của Gemini.
 
 ## Thay đổi
 

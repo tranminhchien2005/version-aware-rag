@@ -4,7 +4,7 @@
 
 ## Phạm vi và cách đo
 
-[Bộ mới](questions.jsonl) do AI soạn sau khi hoàn thành thuật toán, biết trước API đích. Mỗi nhu cầu có hai cách viết, có dấu và bỏ dấu. Sáu nhu cầu dùng Python 3.10, sáu dùng 3.11. Mười hai họ module không trùng họ trong URL nguồn của bảy bộ P1 đã đo. Tên định dạng như SQLite và bzip2 vẫn có thể gợi ý công nghệ. Đây là kiểm tra chuyển giao nội bộ. Câu hỏi và ID bằng chứng chưa được người duyệt độc lập xác nhận. Nhật ký ứng dụng chưa có mẫu phù hợp để đánh giá bằng câu hỏi thực tế.
+[Bộ mới](questions.jsonl) được tạo tự động sau khi hoàn thành thuật toán, với API đích đã biết trước. Mỗi nhu cầu có hai cách viết, có dấu và bỏ dấu. Sáu nhu cầu dùng Python 3.10, sáu dùng 3.11. Mười hai họ module không trùng họ trong URL nguồn của bảy bộ P1 đã đo. Tên định dạng như SQLite và bzip2 vẫn có thể gợi ý công nghệ. Đây là kiểm tra chuyển giao nội bộ. Câu hỏi và ID bằng chứng chưa được người duyệt độc lập xác nhận. Nhật ký ứng dụng chưa có mẫu phù hợp để đánh giá bằng câu hỏi thực tế.
 
 Đã ghi [SHA-256 đầu vào](inputs.json) trước khi chạy và kiểm tra lại sau khi chạy. Hai phương án dùng cùng cấu hình ngoại trừ lựa chọn mở rộng truy vấn. Không thay đổi thuật toán hoặc nhãn trong quá trình đo. Đã kiểm tra thứ tự mã câu, giới hạn token, ID trùng, phiên bản ở B và tính lại độ phủ từ các ID trả về. Không gọi Gemini.
 

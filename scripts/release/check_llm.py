@@ -20,7 +20,7 @@ def main():
     previous_verifications = []
     try:
         if args.retry_verification:
-            saved = read_json(ROOT / "results/experiments/live_smoke.json")
+            saved = read_json(ROOT / "examples/replay/live_smoke.json")
             b_record = next((record for record in saved["records"] if record["mode"] == "B"), None)
             if not b_record or b_record["status"] != "answer":
                 raise DataError("Không có bản nháp B trả lời để kiểm chứng lại")
@@ -40,7 +40,7 @@ def main():
     result = {"kind": "live_api_smoke_test_not_independent_quality_evaluation", "checked_at": utc_now(),
               "notice": "Một câu phát triển để kiểm tra tích hợp thật. Không dùng làm chỉ số chất lượng test.",
               "records": records, "previous_verification_records": previous_verifications}
-    write_json(ROOT / "results/experiments/live_smoke.json", redact(result))
+    write_json(ROOT / "examples/replay/live_smoke.json", redact(result))
     print(json.dumps(redact([{"mode": record["mode"], "status": record["status"], "answer": record["answer"],
                              "models": [llm_call.get("model_id") for llm_call in record["llm_calls"]], "usage": record["usage"],
                              "error": record["error"]} for record in records]), ensure_ascii=False, indent=2))

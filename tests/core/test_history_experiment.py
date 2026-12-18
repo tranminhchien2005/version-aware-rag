@@ -23,7 +23,7 @@ class HistoryExperimentTests(unittest.TestCase):
         self.assertEqual(len(notes), 1)
         self.assertEqual(notes[0]["history_targets"], ["3.10", "3.11"])
         self.assertFalse(notes[0]["independent_human_source_check"])
-        self.assertEqual(notes[0]["source_checked_by"], "Codex")
+        self.assertEqual(notes[0]["source_checked_by"], "automated_source_check")
         self.assertTrue(audit[0]["authorization_text"])
         self.assertEqual(read_json(self.root / "data/corpus/history_reviews.json"), [])
 
@@ -49,7 +49,7 @@ class HistoryExperimentTests(unittest.TestCase):
         self.assertEqual(len(rows), 6)
         self.assertTrue(all(r["expected_action"] == "answer" for r in rows))
         self.assertTrue(all(not r["human_reviewed"] for r in rows))
-        self.assertTrue(all(r["review_status"] == "codex_source_reviewed" for r in rows))
+        self.assertTrue(all(r["review_status"] == "automated_source_reviewed" for r in rows))
 
     def test_unapproved_dependency_prevents_finalizing_gold(self):
         self.approved()

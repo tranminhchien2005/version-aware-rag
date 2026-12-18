@@ -38,7 +38,7 @@ Lần thử đầu thay đến hai vị trí và làm mất một lượt B trê
 
 ### Dữ liệu đối chiếu mới
 
-Đã [đóng băng mã và cấu hình](freeze.json) trước khi AI soạn [12 nhu cầu](questions.jsonl) theo các API trong kho. Mỗi nhu cầu có bản có dấu và bản không dấu. Sáu nhu cầu dùng 3.10 và sáu dùng 3.11. Họ tài liệu được xác định bằng phần tên trang trước dấu chấm đầu tiên, không trùng [97 họ đã kiểm tra](inputs.json). Bộ mới tách khỏi dữ liệu phát triển nhưng do AI biết API đích khi soạn. [Phiếu nguồn](DUYET_NGUON.md) chưa được người duyệt độc lập xác nhận. Mỗi câu chỉ có một bộ ID đề xuất, có thể bỏ sót bằng chứng tương đương.
+Đã [đóng băng mã và cấu hình](freeze.json) trước khi tạo tự động [12 nhu cầu](questions.jsonl) theo các API trong kho. Mỗi nhu cầu có bản có dấu và bản không dấu. Sáu nhu cầu dùng 3.10 và sáu dùng 3.11. Họ tài liệu được xác định bằng phần tên trang trước dấu chấm đầu tiên, không trùng [97 họ đã kiểm tra](inputs.json). Bộ mới tách khỏi dữ liệu phát triển nhưng API đích đã được xác định trước khi tạo câu hỏi. [Phiếu nguồn](DUYET_NGUON.md) chưa được người duyệt độc lập xác nhận. Mỗi câu chỉ có một bộ ID đề xuất, có thể bỏ sót bằng chứng tương đương.
 
 ### Chạy lại
 

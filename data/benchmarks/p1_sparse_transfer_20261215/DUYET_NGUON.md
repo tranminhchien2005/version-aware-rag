@@ -1,6 +1,6 @@
 # P1 · Phiếu đối chiếu nguồn cho 12 nhu cầu mới
 
-Mỗi mục có hai cách viết. Câu hỏi và bằng chứng do AI đề xuất, đang chờ người duyệt. Kiểm tra độ rõ nghĩa, đáp án và tính đầy đủ của từng bộ ID.
+Mỗi mục có hai cách viết. Câu hỏi và bằng chứng được đề xuất tự động, đang chờ người duyệt. Kiểm tra độ rõ nghĩa, đáp án và tính đầy đủ của từng bộ ID.
 
 ## unseen_01 · Python 3.10
 

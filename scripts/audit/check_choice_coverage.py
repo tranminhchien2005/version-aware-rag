@@ -19,7 +19,7 @@ from src.core.pipeline import Pipeline
 
 
 INPUTS = {
-    "versions": "results/experiments/version_differences_runs_20261127.jsonl",
+    "versions": "data/benchmarks/verifier_archive/runs.jsonl",
     "multifact": "results/experiments/runs/multifact_live_network_20261127/trace.jsonl",
     "incomplete": "results/experiments/expanded28_runs_20261126.jsonl",
     "history": "results/experiments/history_answer_fix_runs_20261127.jsonl",
@@ -166,7 +166,7 @@ def main():
         "protected_sources": protected, "verifier_prompt": verify.prompt_version(),
         "previous_verifier_prompt": baseline_prompt, "previous_verifier_system": baseline_system,
         "baseline_case_ids": sorted(baseline_ids), "cases": cases,
-        "limitations": ["One development run; expectations checked by Codex, no independent human scoring.",
+        "limitations": ["One development run; automated source checks, no independent human scoring.",
                         "C reuses saved B drafts; no new B generation or retrieval is measured.",
                         "Modified controls remain synthetic; ordinary saved drafts remain real records."]}
     plan["plan_id"] = digest(plan)

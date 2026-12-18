@@ -1,4 +1,4 @@
-param([string]$Python = "py")
+param([string]$Python = "py", [switch]$DownloadModel)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 
@@ -19,6 +19,10 @@ $taskRequirements = if (Test-Path -LiteralPath 'requirements.lock.txt') { 'requi
 if ($LASTEXITCODE -ne 0) { throw 'Cài thư viện chưa hoàn tất.' }
 & .\.venv\Scripts\python.exe -m pip check
 if ($LASTEXITCODE -ne 0) { throw 'Các thư viện chưa tương thích.' }
+if ($DownloadModel) {
+    & .\.venv\Scripts\python.exe -c "from src.core.common import load_config; from src.retrieval.embedding import SentenceEmbedder; SentenceEmbedder(load_config(), allow_download=True)"
+    if ($LASTEXITCODE -ne 0) { throw 'Không tải được mô hình truy xuất. Kiểm tra kết nối và chạy lại với -DownloadModel.' }
+}
 if (-not (Test-Path -LiteralPath '.env')) { Copy-Item -LiteralPath '.env.example' -Destination '.env' }
 Write-Host 'Đã cài môi trường. Điền .env trên máy; không chia sẻ API key.'
 & .\.venv\Scripts\python.exe -m scripts.release.check_environment

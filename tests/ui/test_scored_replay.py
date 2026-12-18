@@ -51,7 +51,7 @@ class ScoredReplayTests(unittest.TestCase):
         self.assertTrue(any(c.value.startswith("Mã lượt B") for c in demo.caption))
 
     def test_all_questions_replay_their_recorded_answers_offline(self):
-        with ZipFile(ROOT / "results/experiments/test24_gemini_scored_20261124.zip") as archive:
+        with ZipFile(ROOT / "examples/replay/test24_gemini_scored_20261124.zip") as archive:
             runs = [json.loads(line) for line in archive.read("runs.jsonl").splitlines()]
             scores = {r["run_id"]: r for r in map(json.loads, archive.read("review_final.jsonl").splitlines())}
         connect = socket.socket.connect

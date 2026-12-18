@@ -25,7 +25,7 @@ Các nhóm trên lồng nhau. Có 54/60 câu không dấu thực sự thay đổ
 
 B lấy thêm đủ nguồn cho sáu câu về `shutil.move`, `webbrowser.open_new_tab`, `bz2.compress`, `getpass.getuser`, `random.getrandbits` và `time.time_ns`. Một lượt thuộc bộ phát triển, năm lượt thuộc các bộ kiểm tra chéo. Cả A và B đều không mất lượt đã đạt. Những câu không thay đổi đầu vào vector giữ nguyên thứ tự ID. Đã đối chiếu mã băm tập câu, phiên bản corpus, mã câu, ID trùng, giới hạn token, phiên bản tài liệu ở B và tính lại độ phủ từ ID. [Số liệu từng bộ và mã câu tăng giảm](accents_metrics.json)
 
-Hai cấu hình chạy lần lượt trên cùng máy với bốn luồng Torch, mỗi cấu hình một lượt sau khi làm nóng. Thời gian gồm truy xuất và đóng gói ngữ cảnh, không gồm tải mô hình. Các bộ đã được xem trước, có câu do AI soạn chưa qua duyệt. Kết quả chưa phản ánh chất lượng trả lời trên câu thật của người dùng. Giữ cấu hình tùy chọn vì độ trễ và sai dấu ở từ chuyên môn.
+Hai cấu hình chạy lần lượt trên cùng máy với bốn luồng Torch, mỗi cấu hình một lượt sau khi làm nóng. Thời gian gồm truy xuất và đóng gói ngữ cảnh, không gồm tải mô hình. Các bộ đã được xem trước, có câu được tạo tự động chưa qua duyệt. Kết quả chưa phản ánh chất lượng trả lời trên câu thật của người dùng. Giữ cấu hình tùy chọn vì độ trễ và sai dấu ở từ chuyên môn.
 
 ## Chạy lại
 

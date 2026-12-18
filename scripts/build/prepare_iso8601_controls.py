@@ -81,8 +81,8 @@ def main():
             if good_variant: gold=[f"Python {', '.join(c['applies_to'])}: {c['text']}" for c in claims]
         questions.append(dict(question_id=key,question=question,requested_versions=versions,group_id='development_datetime_iso_qualifiers',
             split='dev',expected_action='answer',gold_claims=gold,acceptable_evidence_sets=[[c['chunk_id'] for c in evidence]],
-            source_urls=list(dict.fromkeys(c['url'] for c in evidence)),review_status='codex_source_reviewed',
-            reviewer='Codex',reviewed_at=stamp,human_reviewed=False,independent_benchmark=False,draft_gold_not_activated=True,
+            source_urls=list(dict.fromkeys(c['url'] for c in evidence)),review_status='automated_source_reviewed',
+            reviewer='automated_source_check',reviewed_at=stamp,human_reviewed=False,independent_benchmark=False,draft_gold_not_activated=True,
             evaluation_context='Controlled supplied evidence; not a retrieval test',rationale=reason))
         forms.append(dict(pair_id=key,question_id=key,decision='pending',reviewer='',reviewed_at='',human_reviewed=False,
             source_evidence_ids=[c['chunk_id'] for c in evidence],proposed_good_case=pair['good_case'],proposed_bad_case=pair['bad_case'],
@@ -127,7 +127,7 @@ def main():
         add('datetime_'+key,'Python 3.11: datetime.datetime.fromisoformat — '+q,['3.11'],[th],
             one(good,[th]),one(bad,[th]),
             'Đọc đúng từng mục trong danh sách ngoại lệ; không biến hai biến thể được phép thành điều cấm. Không suy từ không hỗ trợ giờ phân số thành mọi chuỗi có dấu chấm đều gây lỗi.')
-    original=next(r for r in read_jsonl(ROOT/'results/experiments/version_differences_runs_20261127.jsonl')
+    original=next(r for r in read_jsonl(ROOT/'data/benchmarks/verifier_archive/runs.jsonl')
                   if r['mode']=='B' and r['question_id']=='diff_datetime_date_fromisoformat_compare')
     old=original['draft_claims'][0]
     old_docs=[by_id[cid] for cid in old['evidence_ids']]
@@ -170,7 +170,7 @@ def main():
         span=locate(parents[c['parent_id']],chunk_body(c),chunks)
         source_checks.append(dict(evidence_id=c['chunk_id'],source_version=c['source_version'],url=c['url'],
             local_path=str((CORPUS/source_path(original_source['local_path'])).relative_to(ROOT)),source_sha256=c['source_sha256'],span=span,
-            checked_by='Codex',human_reviewed=False))
+            checked_by='automated_source_check',human_reviewed=False))
     runtime=dict(kind='local_runtime_witness_not_model_evidence',python=platform.python_version(),rows=[],included_in_model_evidence=False)
     if sys.version_info[:2]==(3,11):
         for api,value,accepted in [('date','20191204',True),('date','2019-12',False),('date','2019-001',False),
@@ -205,7 +205,7 @@ def main():
         production_code_unchanged=True,gold_activated=False,source_code_sha256=file_hash(ROOT/'scripts/build/prepare_iso8601_controls.py'),
         question_review_forms=len(forms),review_gate_rejects_unapproved=True,pair_question_and_evidence_identity_checked=True,
         original_B_draft_and_retrieved_ids_reproduced=True,expected_keep=14,expected_reject=14,
-        limitations=['All expected labels are Codex source-derived development proposals; no C/model outcomes were observed.',
+        limitations=['All expected labels are automated development proposals derived from sources; no C/model outcomes were observed.',
             'The date comparison reproduces a known failure; these are not independent held-out questions.',
             'Example-only contexts support only the observed input. Expected insufficient is distinct from contradicted when no counterexample/qualifier is supplied.',
             'Local runtime witnesses cover Python '+runtime['python']+' only, not Python 3.10 or all 3.11 patch releases; their outputs are not added to model evidence.',

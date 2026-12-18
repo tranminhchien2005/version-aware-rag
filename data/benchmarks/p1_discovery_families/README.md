@@ -1,6 +1,6 @@
 # P1 · Tìm API trên 12 họ module mới
 
-Ngày 13/12/2026. [24 cách hỏi](questions.jsonl) gồm 12 nhu cầu, mỗi nhu cầu có một bản có dấu và một bản bỏ dấu. Sáu nhu cầu dùng Python 3.10, sáu dùng 3.11. AI soạn từ corpus sau khi xây dựng cấu hình thử nghiệm. Câu và nguồn đang chờ người duyệt. Hai cách viết cùng nhu cầu có chung nguồn nên chỉ có 12 nhóm độc lập về nội dung.
+Ngày 13/12/2026. [24 cách hỏi](questions.jsonl) gồm 12 nhu cầu, mỗi nhu cầu có một bản có dấu và một bản bỏ dấu. Sáu nhu cầu dùng Python 3.10, sáu dùng 3.11. Các câu hỏi được tạo tự động từ corpus sau khi xây dựng cấu hình thử nghiệm. Câu và nguồn đang chờ người duyệt. Hai cách viết cùng nhu cầu có chung nguồn nên chỉ có 12 nhóm độc lập về nội dung.
 
 Mỗi nhóm dùng một họ module riêng, xác định theo phần đầu tên trang trước dấu chấm. Đã kiểm tra không trùng các URL nguồn của [sáu bộ đo trước](../p1_discovery/README.md) và bộ 24 câu P0. Các module này vẫn có trong chỉ mục truy xuất. Sau lần đo này, giữ riêng đề đánh giá cuối và tránh dùng 12 nhóm đã xem để xây quy tắc.
 

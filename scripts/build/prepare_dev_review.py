@@ -1,4 +1,4 @@
-"""Suggest evidence to inspect; never promote AI proposals to reviewed gold."""
+"""Suggest evidence for review without approving draft labels."""
 import argparse
 
 from src.core.common import ROOT, DataError, file_hash, load_config, read_jsonl, write_json, write_jsonl

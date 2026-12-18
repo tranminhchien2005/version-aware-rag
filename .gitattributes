@@ -16,5 +16,6 @@
 # Preserve exact bytes used by frozen experiments on both Windows and Linux.
 data/** -text whitespace=cr-at-eol
 results/** -text whitespace=cr-at-eol
+examples/replay/** -text whitespace=cr-at-eol
 # Excerpts include spaces from the original chunk boundaries.
 data/benchmarks/p14_48_20261215/**/review/REVIEW.md whitespace=-blank-at-eol,cr-at-eol

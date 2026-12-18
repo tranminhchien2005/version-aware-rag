@@ -4,7 +4,7 @@ Ngày 13/12/2026. Bản thử `vi_discovery_v1` kế thừa [xếp hạng theo t
 
 ## Cách đo
 
-Mỗi nhu cầu có hai cách viết cùng ý, cùng phiên bản và nguồn. Dòng đầu có dấu, dòng sau bỏ dấu. Có [16 nhu cầu phát triển](dev.jsonl) và [8 nhu cầu kiểm tra chuyển giao](test.jsonl) với các API khác nhau. Hai nhóm có thể chung module. AI soạn cả hai bộ từ corpus và đã thấy các API đích. Các câu chưa được người duyệt độc lập xác nhận. Tệp test dùng cho kiểm tra kỹ thuật nội bộ, không thay cho đề đánh giá cuối.
+Mỗi nhu cầu có hai cách viết cùng ý, cùng phiên bản và nguồn. Dòng đầu có dấu, dòng sau bỏ dấu. Có [16 nhu cầu phát triển](dev.jsonl) và [8 nhu cầu kiểm tra chuyển giao](test.jsonl) với các API khác nhau. Hai nhóm có thể chung module. Cả hai bộ được tạo tự động từ corpus khi đã biết các API đích. Các câu chưa được người duyệt độc lập xác nhận. Tệp test dùng cho kiểm tra kỹ thuật nội bộ, không thay cho đề đánh giá cuối.
 
 Một cách hỏi đạt khi ngữ cảnh có đủ bộ ID đề xuất. Mỗi cách hỏi ở hai bộ này chỉ yêu cầu một đoạn. Chỉ số tìm đúng mục kiểm tra cả URL, phiên bản và phần neo API. Trong lần đo này, ở B số cách hỏi tìm đúng mục bằng số cách hỏi lấy đủ ID trên hai bộ mới. Các đoạn tương đương ngoài bộ ID có thể chưa được tính.
 

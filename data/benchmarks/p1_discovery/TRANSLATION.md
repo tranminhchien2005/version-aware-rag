@@ -8,7 +8,7 @@ Ngày 13/12/2026. Cấu hình thử nghiệm `vi_translate_v1` dùng `Helsinki-N
 2. Bỏ bản dịch chạm giới hạn sinh 96 token, vượt độ dài đầu vào MiniLM hoặc còn dưới hai từ khóa sau khi lọc. Cùng một bản dịch được dùng cho các phiên bản trong một lần tìm.
 3. Mã hóa bản tiếng Anh bằng MiniLM. Xét tối đa 64 định nghĩa khớp từ khóa tiếng Anh, lọc theo phiên bản ở B. Chọn tối đa một ứng viên bổ sung mỗi lượt xếp hạng. Giữ nhóm kết quả chính, ưu tiên nguồn dịch trong phần ngữ cảnh bổ sung. Nguồn dịch vẫn có thể cạnh tranh với các đoạn bổ sung khác trong giới hạn token.
 
-Lần đầu thay vị trí cuối trong nhóm chính làm mất hai lượt ở A và một lượt ở B trên bộ phát triển. Đã thay đổi cách ghép trên bộ phát triển rồi chạy lại cả hai cấu hình với bốn luồng Torch. Cố định thuật toán trong suốt lần đo đối chiếu. Các bộ test đã được xem trong các thử nghiệm trước. Một số câu do AI soạn và chưa có người duyệt. Chỉ số đo số lượt có đủ một bộ ID bằng chứng.
+Lần đầu thay vị trí cuối trong nhóm chính làm mất hai lượt ở A và một lượt ở B trên bộ phát triển. Đã thay đổi cách ghép trên bộ phát triển rồi chạy lại cả hai cấu hình với bốn luồng Torch. Cố định thuật toán trong suốt lần đo đối chiếu. Các bộ test đã được xem trong các thử nghiệm trước. Một số câu được tạo tự động và chưa có người duyệt. Chỉ số đo số lượt có đủ một bộ ID bằng chứng.
 
 ## Kết quả đối chiếu với vi_api_coverage_v1
 
