@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 
 from scripts.audit.check_iso8601_qualifiers import CONTROLS, assess
-from scripts.audit.paths import archived_path, verify_archived_files
+from scripts.audit.paths import require_archive_inputs, archived_path, verify_archived_files
 from src.generation import generate
 from src.verification import verify
 from src.core.common import ROOT, digest, file_hash, read_json, read_jsonl, utc_now, write_json
@@ -15,6 +15,7 @@ def main():
     parser.add_argument('--prior-run', type=Path, action='append', default=[])
     parser.add_argument('--out', type=Path, required=True)
     args=parser.parse_args()
+    require_archive_inputs(parser, "results/audits/iso8601_qualifier_tests_20261129.json")
     folder=args.run.resolve()
     plan=read_json(folder/'plan.json')
     summary=read_json(folder/'summary.json')

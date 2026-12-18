@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 
+from scripts.audit.paths import require_archive_inputs
 from src.generation import generate
 from src.verification import verify
 from src.core.common import (ROOT, file_hash, load_config, load_environment,
@@ -53,6 +54,7 @@ def main():
     action.add_argument("--live", action="store_true", help="Run new A/B/C drafts and recheck saved asdict B")
     action.add_argument("--recheck-from", type=Path, help="Recheck exact saved B drafts without generation or retrieval")
     args = parser.parse_args()
+    require_archive_inputs(parser, "results/experiments/expanded28_runs_20261126.jsonl")
     args.out.mkdir(parents=True, exist_ok=False)
     load_environment()
     if args.recheck_from:

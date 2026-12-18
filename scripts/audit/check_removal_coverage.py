@@ -5,7 +5,7 @@ from pathlib import Path
 
 from scripts.audit.check_current_behavior import RecordedReply, ReplayPipeline
 from scripts.evaluate.run_version_differences import CORPUS
-from scripts.audit.paths import archived_path, verify_archived_files, relocated
+from scripts.audit.paths import require_archive_inputs, archived_path, verify_archived_files, relocated
 from src.generation import generate
 from src.verification import verify
 from src.core.common import ROOT, digest, file_hash, load_config, load_environment, read_json, read_jsonl, utc_now, write_json
@@ -106,6 +106,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
+    require_archive_inputs(parser, "results/audits/iso8601_qualifier_fix_20261129.json",
+                           "results/experiments/runs/current_behavior_supplement_20261128/plan.json",
+                           "results/experiments/runs/iso8601_qualifiers_confirmed_20261129/trace.jsonl",
+                           CORPUS / "data/corpus/chunks.jsonl")
     frozen=read_json(DATA/'validation.json')
     assert all(file_hash(DATA/p)==h for p,h in frozen['artifact_hashes'].items())
     protected={p:h for p,h in frozen['protected_sources'].items() if p not in ('src/verify.py', 'src/verification/verify.py')}

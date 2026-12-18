@@ -9,7 +9,7 @@ import os
 from collections import Counter
 from pathlib import Path
 
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import require_archive_inputs, archived_path
 from src.generation import generate
 from src.verification import verify
 from src.core.common import (ROOT, DataError, digest, file_hash, load_config,
@@ -139,6 +139,7 @@ def main():
     parser.add_argument("--case-id", action="append", help="Replay only these planned cases (repeatable)")
     parser.add_argument("--skip-baseline", action="store_true", help="Reuse earlier baseline observations without new old-prompt calls")
     args = parser.parse_args()
+    require_archive_inputs(parser, *INPUTS.values(), "results/audits/history_answer_fix_20261127.json")
     args.out.mkdir(parents=True, exist_ok=False)
     load_environment()
     records = {key: read_jsonl(ROOT / path) for key, path in INPUTS.items()}

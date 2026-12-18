@@ -8,7 +8,7 @@ from html import escape
 from pathlib import Path
 
 from scripts.evaluate.run_version_differences import CORPUS
-from scripts.audit.paths import archived_path, verify_archived_files
+from scripts.audit.paths import require_archive_inputs, archived_path, verify_archived_files
 from src.core.common import ROOT, digest, file_hash, read_json, read_jsonl, utc_now, write_json, write_jsonl
 from src.core.version_policy import eligible
 
@@ -243,6 +243,12 @@ def main():
     parser.add_argument('--out',type=Path,default=OUT)
     args=parser.parse_args()
     OUT=args.out if args.out.is_absolute() else ROOT/args.out
+    if args.stage == "review":
+        require_archive_inputs(parser, ANNOTATIONS, RUNS, "results/audits/deprecation_scope_20261127.json",
+                               "results/audits/current_behavior_supplement_job_20261128.json",
+                               CORPUS / "data/corpus/chunks.jsonl", CORPUS / "data/corpus/parents.jsonl")
+    else:
+        require_archive_inputs(parser, ANNOTATIONS, RUNS, OUT / "review_manifest.json", OUT / "source_reviews.jsonl")
     review() if args.stage=='review' else matrix()
 
 

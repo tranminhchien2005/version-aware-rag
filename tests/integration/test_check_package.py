@@ -36,6 +36,48 @@ def make_bundle(path, model=True, lock="\ufeff# fixture\nExample_One==1.2.0\n\nE
 
 
 class PackageAcceptanceTests(unittest.TestCase):
+    def test_slim_bundle_uses_an_isolated_local_copy_only_on_request(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            local = Path(tmp) / "local"
+            bundle = Path(tmp) / "slim.zip"
+            make_bundle(bundle)
+            with ZipFile(bundle) as z:
+                z.extractall(local)
+            local = local / "app"
+            make_bundle(bundle, model=False)
+            checksum = file_hash(bundle)
+            model = Path(".cache/huggingface/hub/models--example--model/snapshots/fixed/model.safetensors")
+
+            def demo(python, root, *args):
+                self.assertEqual((root / model).read_text(), "fixture")
+                (root / model).write_text("changed")
+                return subprocess.CompletedProcess([], 0, '{"passed":1,"total":1,"checks":[{}]}', "")
+
+            with (patch("scripts.release.check_package.ROOT", local),
+                  patch("scripts.release.check_package.check_dependencies", return_value={"status": "passed"}),
+                  patch("scripts.release.check_package.check_streamlit_http", return_value=SERVER_OK),
+                  patch("scripts.release.check_package.run_python", side_effect=demo),
+                  redirect_stdout(io.StringIO()) as output):
+                self.assertEqual(main([str(bundle), "--use-local-model"]), 0)
+            self.assertEqual(json.loads(output.getvalue())["embedding_source"], "local_copy")
+            self.assertEqual((local / model).read_text(), "fixture")
+            self.assertEqual(file_hash(bundle), checksum)
+
+    def test_local_model_cannot_replace_wrong_revision_or_partial_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bundle = root / "slim.zip"
+            make_bundle(bundle, model=False)
+            config = dict(CONFIG, embedding_model="example/model", embedding_revision="wrong")
+            (root / "config.json").write_text(json.dumps(config))
+            with patch("scripts.release.check_package.ROOT", root):
+                with self.assertRaisesRegex(DataError, "phiên bản"):
+                    check_package(bundle, "test-python", 45, use_local_model=True)
+                with ZipFile(bundle, "a") as z:
+                    z.writestr("app/.cache/huggingface/hub/partial.json", "{}")
+                with self.assertRaisesRegex(DataError, "snapshot"):
+                    check_package(bundle, "test-python", 45, use_local_model=True)
+
     def test_paths_private_data_and_archive_aliases_are_rejected_before_extraction(self):
         link = ZipInfo("app/link")
         link.create_system = 3

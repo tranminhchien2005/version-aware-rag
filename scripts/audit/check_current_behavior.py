@@ -4,7 +4,7 @@ import copy
 from pathlib import Path
 
 from scripts.audit.check_choice_coverage import INPUTS, cases_from
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import require_archive_inputs, archived_path
 from src.generation import generate
 from src.verification import verify
 from src.core.common import ROOT, digest, file_hash, load_config, load_environment, read_json, read_jsonl, utc_now, write_json
@@ -39,6 +39,8 @@ def main():
     parser.add_argument('--live', action='store_true')
     parser.add_argument('--offline', action='store_true', help='Replay exact saved semantic requests/responses; no provider calls')
     args = parser.parse_args()
+    require_archive_inputs(parser, *INPUTS.values(), "results/experiments/deprecation_runs_20261127.jsonl",
+                           "results/audits/deprecation_scope_20261127.json")
     args.out.mkdir(parents=True, exist_ok=False)
     load_environment()
     config = load_config()

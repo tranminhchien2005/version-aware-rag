@@ -1,4 +1,4 @@
-"""Giải nén một ZIP bàn giao của dự án và chạy nghiệm thu bằng model trong gói."""
+"""Nghiệm thu ZIP ngoại tuyến hoặc ZIP gọn với mô hình đã tải trên máy."""
 import argparse
 import errno
 import hashlib
@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path, PureWindowsPath
 import re
+import shutil
 import socket
 import stat
 import subprocess
@@ -17,7 +18,7 @@ from uuid import uuid4
 from zipfile import BadZipFile, ZipFile
 
 from scripts.release.package_project import embedding_snapshot
-from src.core.common import DataError, load_config, redact
+from src.core.common import ROOT, DataError, load_config, redact
 from src.core.runtime import INDEX_FILES
 
 
@@ -253,7 +254,27 @@ def check_streamlit_http(root, python, timeout):
         return dict(result, port_closed=True)
 
 
-def check_package(path, python, timeout):
+def prepare_embedding(root, use_local_model):
+    config = load_config(root)
+    if (root / ".cache/huggingface/hub").exists():
+        return embedding_snapshot(root, config), "bundled"
+    if not use_local_model:
+        raise DataError("ZIP thiếu mô hình. Dùng --use-local-model cho ZIP gọn hoặc tạo lại gói "
+                        "với --include-embedding-model.")
+
+    local = load_config(ROOT)
+    if any(config.get(key) != local.get(key) for key in ("embedding_model", "embedding_revision")):
+        raise DataError("Tên hoặc phiên bản mô hình trong ZIP khác cấu hình trên máy.")
+    try:
+        source = embedding_snapshot(ROOT, local)
+    except DataError as exc:
+        raise DataError("Thiếu mô hình trên máy. Chạy .\\setup.ps1 -DownloadModel trước khi kiểm tra ZIP gọn.") from exc
+    # Give the extracted app an isolated copy, never the user's writable cache.
+    shutil.copytree(source, root / source.relative_to(ROOT))
+    return embedding_snapshot(root, config), "local_copy"
+
+
+def check_package(path, python, timeout, *, use_local_model=False):
     with TemporaryDirectory(prefix="rag-package-") as temporary:
         destination = Path(temporary) / "Unpacked App"
         with path.open("rb") as bundle:
@@ -264,7 +285,7 @@ def check_package(path, python, timeout):
                 archive.extractall(destination)
         result = {"package": path.name, "sha256": checksum, "python": str(python), "files": count}
         root = destination / project
-        snapshot = embedding_snapshot(root, load_config(root))
+        snapshot, result["embedding_source"] = prepare_embedding(root, use_local_model)
         result["embedding_snapshot"] = snapshot.relative_to(root).as_posix()
         result["dependencies"] = check_dependencies(root, python, timeout)
         if result["dependencies"]["status"] == "failed":
@@ -290,13 +311,16 @@ def check_package(path, python, timeout):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("zip", type=Path, help="Đường dẫn ZIP bàn giao do scripts.release.package_project tạo.")
+    parser.add_argument("--use-local-model", action="store_true",
+                        help="Cho phép ZIP gọn dùng bản sao mô hình cùng phiên bản đã tải trên máy.")
     parser.add_argument("--python", type=Path, default=Path(sys.executable), help="Python đã cài thư viện của dự án.")
     parser.add_argument("--timeout", type=int, default=300, help="Số giây chờ tối đa cho mỗi bước chạy Python.")
     args = parser.parse_args(argv)
     if args.timeout <= 0:
         parser.error("--timeout phải là số giây dương.")
     try:
-        result = check_package(args.zip.resolve(), args.python.resolve(), args.timeout)
+        result = check_package(args.zip.resolve(), args.python.resolve(), args.timeout,
+                               use_local_model=args.use_local_model)
     except (BadZipFile, DataError, KeyError, OSError, RuntimeError, ValueError) as exc:
         result = {"package": args.zip.name, "passed": False, "error": str(exc)}
     print(json.dumps(redact(result), ensure_ascii=False, indent=2))

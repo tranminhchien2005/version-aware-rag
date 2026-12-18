@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 from scripts.build.prepare_version_differences import locate
 from scripts.evaluate.run_version_differences import CORPUS
-from scripts.audit.paths import archived_path, verify_archived_files
+from scripts.audit.paths import require_archive_inputs, archived_path, verify_archived_files
 from src.generation import generate
 from src.core.common import source_path
 from src.core.common import DataError, ROOT, digest, file_hash, load_config, read_json, read_jsonl, utc_now, write_json, write_jsonl
@@ -24,6 +24,10 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
+    require_archive_inputs(parser, "results/audits/current_behavior_supplement_job_20261128.json",
+                           "results/audits/current_behavior_coverage_20261128.json",
+                           CORPUS / "data/corpus/chunks.jsonl", CORPUS / "data/corpus/parents.jsonl",
+                           CORPUS / "data/corpus/manifest.json")
     job=read_json(ROOT/'results/audits/current_behavior_supplement_job_20261128.json')
     protected=dict(read_json(ROOT/'results/audits/current_behavior_coverage_20261128.json')['protected_sources'])
     protected.update(job['source_code'])

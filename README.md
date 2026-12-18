@@ -67,3 +67,15 @@ Chạy kiểm thử phần mềm từ thư mục dự án. Hai lệnh cuối c�
 ```
 
 Kiểm tra P1.4 đối chiếu SHA-256 của [27 tệp lịch sử](data/benchmarks/p14_48_20261215/checked_splits.json).
+
+## Kiểm tra bản bàn giao
+
+Chạy từ thư mục dự án sau khi cài mô hình bằng `.\setup.ps1 -DownloadModel`. Thay tên ZIP nếu cần.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.release.check_package .\RAG_V2_Gon_20261218.zip --use-local-model
+```
+
+Với ZIP gọn, công cụ sao chép mô hình cùng tên và phiên bản vào thư mục giải nén tạm. Kết quả ghi `embedding_source` là `local_copy`. Để kiểm tra ZIP có sẵn mô hình, bỏ `--use-local-model`. Kết quả khi đó phải là `bundled`. Cả hai chế độ đều chạy demo ngoại tuyến bằng phản hồi Gemini giả lập.
+
+Các lệnh tái lập thí nghiệm tháng 11 cần tệp gốc ngoài gói bàn giao. Khi thiếu đầu vào, xem danh sách tệp trong thông báo lỗi. Có thể mở lại bản đã công bố bằng `git worktree add --detach ../rag-archive e8b4ac6` trong kho Git. Nhật ký chưa đưa vào Git và kho tài liệu thử nghiệm cần bản lưu riêng. Ba báo cáo tháng 12 và chức năng phát lại có đủ dữ liệu trong ZIP.

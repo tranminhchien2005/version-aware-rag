@@ -71,3 +71,18 @@ def verify_archived_files(expected):
             raise DataError(f"Thiếu tệp đối chiếu {name} tại {path}")
         if file_hash(path) != checksum:
             raise DataError(f"Sai SHA-256 của {name}. Cần dùng đúng snapshot đã đóng băng.")
+
+
+def require_archive_inputs(parser, *paths):
+    """Check historical inputs before opening an output directory or calling a provider."""
+    missing = []
+    for name in paths:
+        path = ROOT / name
+        if not path.is_file():
+            missing.append((path.relative_to(ROOT) if path.is_relative_to(ROOT) else path).as_posix())
+    if missing:
+        parser.error(
+            "Thiếu dữ liệu thí nghiệm lịch sử:\n  " + "\n  ".join(missing)
+            + "\nKhôi phục đúng tệp gốc trước khi chạy lại. Xem commit e8b4ac6 cho các tệp đã công bố. "
+            "Nhật ký và kho dữ liệu cục bộ cần bản lưu riêng."
+        )

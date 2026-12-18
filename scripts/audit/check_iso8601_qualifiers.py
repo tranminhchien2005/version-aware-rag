@@ -3,7 +3,7 @@ import argparse
 import copy
 from pathlib import Path
 
-from scripts.audit.paths import archived_path, verify_archived_files
+from scripts.audit.paths import require_archive_inputs, archived_path, verify_archived_files
 from src.verification import verify
 from src.core.common import ROOT, digest, file_hash, load_config, load_environment, read_json, read_jsonl, utc_now, write_json
 from src.generation.llm_client import GeminiClient
@@ -46,6 +46,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--resume', action='store_true', help='Continue untouched cases; retry only retryable service failures')
     args = parser.parse_args()
+    require_archive_inputs(parser, "results/audits/current_behavior_supplement_review_20261128.json")
     frozen = read_json(CONTROLS/'validation.json')
     assert all(file_hash(CONTROLS/name)==h for name,h in frozen['artifact_hashes'].items())
     # The authorized verifier change is intentionally separate from frozen inputs.

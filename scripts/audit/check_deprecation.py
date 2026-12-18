@@ -6,7 +6,7 @@ from pathlib import Path
 from scripts.audit.check_choice_coverage import INPUTS, cases_from
 from scripts.audit.check_history_answers import ControlPipeline, FixedContext
 from scripts.evaluate.run_version_differences import CORPUS
-from scripts.audit.paths import archived_path
+from scripts.audit.paths import require_archive_inputs, archived_path
 from src.generation import generate
 from src.verification import verify
 from src.core.common import (ROOT, digest, file_hash, load_config, load_environment,
@@ -20,6 +20,8 @@ def main():
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--probe-310", action="store_true")
     args = parser.parse_args()
+    require_archive_inputs(parser, *INPUTS.values(), "results/audits/proposition_verification_20261127.json",
+                           CORPUS / "data/corpus/chunks.jsonl")
     args.out.mkdir(parents=True, exist_ok=False)
     load_environment()
     from src.retrieval.embedding import SentenceEmbedder
